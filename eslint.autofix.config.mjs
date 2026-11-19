@@ -12,7 +12,11 @@ import { ignores, importSortGroups, reactPlugins } from './eslint.config.mjs';
 export default [
   { ignores },
   {
-    files: ['packages/patina/**/*.{ts,tsx}', 'apps/storybook/**/*.{ts,tsx}'],
+    files: [
+      'packages/patina/**/*.{ts,tsx}',
+      'apps/storybook/**/*.{ts,tsx}',
+      'apps/showcase/**/*.{ts,tsx}',
+    ],
     linterOptions: { reportUnusedDisableDirectives: 'off' },
     languageOptions: { parser: tseslint.parser },
     plugins: {

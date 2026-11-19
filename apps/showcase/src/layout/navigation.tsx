@@ -1,0 +1,137 @@
+import {
+  IconAppWindow,
+  IconCalendar,
+  IconClick,
+  IconColorSwatch,
+  IconForms,
+  IconHome,
+  IconInfoCircle,
+  IconLayoutDashboard,
+  IconLayoutNavbar,
+  IconListDetails,
+  IconPalette,
+  IconPhoto,
+  IconSelect,
+  IconSettings,
+  IconStack2,
+  IconTable,
+  IconTextSize,
+} from '@tabler/icons-react';
+import { useRouterState } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
+
+import {
+  Link,
+  Sidebar,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  ThemeMode,
+} from '@skonkwerks/patina';
+
+import { useStoredPreference } from '../hooks/storedpreference.js';
+import { useThemeMode } from '../hooks/theme.js';
+import { galleryGroups } from '../lib/gallery.js';
+import { isBoolean } from '../lib/preference.js';
+
+/** Each gallery page's icon, by its address. */
+const galleryIcons: Record<(typeof galleryGroups)[number]['href'], ReactNode> =
+  {
+    '/components/actions': <IconClick aria-hidden />,
+    '/components/text': <IconTextSize aria-hidden />,
+    '/components/choices': <IconSelect aria-hidden />,
+    '/components/dates': <IconCalendar aria-hidden />,
+    '/components/colors': <IconColorSwatch aria-hidden />,
+    '/components/forms': <IconForms aria-hidden />,
+    '/components/collections': <IconTable aria-hidden />,
+    '/components/navigation': <IconLayoutNavbar aria-hidden />,
+    '/components/overlays': <IconAppWindow aria-hidden />,
+    '/components/status': <IconInfoCircle aria-hidden />,
+    '/components/media': <IconPhoto aria-hidden />,
+  };
+
+/** The site's sidebar: the sample app's pages, then the gallery's, with the theme mode at its foot. */
+export const Navigation = () => {
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
+  const [isCollapsed, setIsCollapsed] = useStoredPreference(
+    'patina.sidebar.collapsed',
+    false,
+    isBoolean,
+  );
+  const { mode, changeMode } = useThemeMode();
+  return (
+    <Sidebar
+      aria-label='Main'
+      selectedRoute={pathname}
+      isCollapsed={isCollapsed}
+      onCollapsedChange={setIsCollapsed}
+      collapseLabel='Collapse sidebar'
+      expandLabel='Expand sidebar'
+      header={
+        <SidebarHeader
+          brand={
+            <Link href='/' className='flex items-center gap-2 font-semibold'>
+              <IconPalette aria-hidden className='size-7' />
+              Patina
+            </Link>
+          }
+          mark={
+            <Link href='/' aria-label='Patina'>
+              <IconPalette aria-hidden className='size-7' />
+            </Link>
+          }
+        />
+      }
+      footer={
+        <ThemeMode
+          aria-label='Theme'
+          className='ms-auto'
+          mode={mode}
+          onModeChange={changeMode}
+          systemLabel='System'
+          lightLabel='Light'
+          darkLabel='Dark'
+        />
+      }
+    >
+      <SidebarGroup id='site' title='Patina'>
+        <SidebarItem href='/' icon={<IconHome aria-hidden />} label='Home' />
+      </SidebarGroup>
+      <SidebarGroup id='sample' title='Sample app'>
+        <SidebarItem
+          href='/tracker'
+          icon={<IconLayoutDashboard aria-hidden />}
+          label='Overview'
+        />
+        <SidebarItem
+          href='/tracker/projects'
+          icon={<IconListDetails aria-hidden />}
+          label='Projects'
+          isCurrentSection={pathname.startsWith('/tracker/projects/')}
+        />
+        <SidebarItem
+          href='/tracker/settings'
+          icon={<IconSettings aria-hidden />}
+          label='Settings'
+        />
+      </SidebarGroup>
+      <SidebarGroup id='components' title='Components'>
+        <SidebarItem
+          href='/components'
+          icon={<IconStack2 aria-hidden />}
+          label='All components'
+        />
+        {galleryGroups.map((group) => (
+          <SidebarItem
+            key={group.href}
+            href={group.href}
+            icon={galleryIcons[group.href]}
+            label={group.title}
+          />
+        ))}
+      </SidebarGroup>
+    </Sidebar>
+  );
+};

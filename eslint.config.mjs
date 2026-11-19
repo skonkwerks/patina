@@ -29,6 +29,8 @@ export const importSortGroups = [
 /** Paths lint never touches. */
 export const ignores = [
   '**/{node_modules,dist,build,storybook-static}/**',
+  // Written by the router's Vite plugin, never by hand.
+  '**/*.gen.ts',
   '.sessions/**',
   '.documents/**',
   '.scratch/**',
@@ -338,6 +340,75 @@ export default tseslint.config([
     'apps/storybook/.storybook/*.{ts,tsx}',
     'apps/storybook/vitest.config.ts',
   ]),
+  ...workspace('apps/showcase'),
+
+  // The showcase's lib/ is pure (react/structure.md, "Purity and effects"): no browser globals, no
+  // import from the rest of src/, and only type imports of React, its libraries, TanStack and Patina.
+  // lib/storage.ts is the one sanctioned exception.
+  {
+    files: ['apps/showcase/src/lib/**/*.ts'],
+    ignores: [
+      'apps/showcase/src/lib/storage.ts',
+      'apps/showcase/src/lib/**/*.spec.ts',
+    ],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        ...[
+          'window',
+          'document',
+          'navigator',
+          'localStorage',
+          'sessionStorage',
+          'fetch',
+          'globalThis',
+          'location',
+          'history',
+          'matchMedia',
+        ].map((name) => ({
+          name,
+          message: 'lib/ is pure; move this access to a hook or the caller.',
+        })),
+      ],
+      'import-x/no-restricted-paths': [
+        'error',
+        {
+          basePath: import.meta.dirname,
+          zones: [
+            {
+              target: './apps/showcase/src/lib',
+              from: './apps/showcase/src',
+              except: ['./lib'],
+              message: 'lib/ is pure; it imports only other lib/ modules.',
+            },
+          ],
+        },
+      ],
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                'react',
+                'react/*',
+                'react-*',
+                'react-*/*',
+                '@tanstack/*',
+                'motion',
+                'motion/*',
+                '@tabler/*',
+                '@skonkwerks/patina',
+              ],
+              allowTypeImports: true,
+              message:
+                'lib/ is pure; only type imports of React, its libraries, TanStack and Patina are allowed.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 
   // The root's scripts and configuration, which Node runs as they are written: the same base rules
   // as a workspace's code, typed through their JSDoc by the root tsconfig.json (`checkJs`).

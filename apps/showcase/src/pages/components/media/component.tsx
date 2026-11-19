@@ -1,0 +1,62 @@
+import { Example } from '../example.js';
+import { GalleryPage } from '../gallerypage.js';
+import ChooseFolder from './choosefolder.js';
+import CoverDrop from './coverdrop.js';
+import FileList from './filelist.js';
+import FilesDropZone from './filesdropzone.js';
+import InlineViewer from './inlineviewer.js';
+import PictureCarousel from './picturecarousel.js';
+import SidewaysStrip from './sidewaysstrip.js';
+import StripWithViewer from './stripwithviewer.js';
+
+const MediaPage = () => (
+  <GalleryPage group='/components/media'>
+    <Example
+      title='Media viewer'
+      description='Landscapes with their captions and details'
+      hint='Turn it with Previous and Next, the arrow keys, a drag, or the dots.'
+    >
+      <InlineViewer />
+    </Example>
+    <Example
+      title='Media strip'
+      description='Tiles that wrap, with marks of their kind'
+      hint='Double-click a tile, or press Enter on it, to see it in a dialog.'
+    >
+      <StripWithViewer />
+    </Example>
+    <Example
+      title='A strip that scrolls sideways'
+      description='One row of compact tiles'
+      hint='Drag the row with the mouse, as touch and a trackpad scroll it; click a tile to select it.'
+    >
+      <SidewaysStrip />
+    </Example>
+    <Example
+      title='Carousel'
+      description='Slides one at a time, with dots'
+      hint='Turn it with Previous and Next, the arrow keys, or a drag.'
+    >
+      <PictureCarousel />
+    </Example>
+    <Example
+      title='Dropping files'
+      description='A drop zone, a cover card, and a list that takes files'
+      hint='Drop files from your computer on any of them, or choose them with a button.'
+    >
+      <FilesDropZone />
+      <CoverDrop />
+      <FileList />
+    </Example>
+    <Example
+      title='Choosing a folder'
+      description='A file trigger that chooses a folder'
+      hint='Choose a folder to see the files it holds.'
+    >
+      <ChooseFolder />
+    </Example>
+  </GalleryPage>
+);
+MediaPage.displayName = 'MediaPage';
+
+export default MediaPage;

@@ -1,4 +1,6 @@
 pnpm-lock.yaml
 .sessions/
 storybook-static/
+# Written by the router's Vite plugin, never by hand.
+**/*.gen.ts
 .documents/

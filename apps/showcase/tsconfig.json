@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.react.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "erasableSyntaxOnly": true,
+    "noUncheckedIndexedAccess": true,
+    // Patina's source, as Storybook renders it: the checks need no build, and a change shows at once.
+    "paths": {
+      "@skonkwerks/patina": ["../../packages/patina/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "vitest.config.ts"]
+}

@@ -1,0 +1,66 @@
+/** The gallery's pages, one per group of components, in the order the sidebar and the gallery list them. */
+export const galleryGroups = [
+  {
+    href: '/components/actions',
+    title: 'Actions',
+    description: 'Buttons, toggles, split buttons, menus and toolbars',
+  },
+  {
+    href: '/components/text',
+    title: 'Text and numbers',
+    description: 'Text fields, text areas, number and search fields, tokens',
+  },
+  {
+    href: '/components/choices',
+    title: 'Choices',
+    description:
+      'Checkboxes, radio groups, switches, selects, combo boxes, sliders',
+  },
+  {
+    href: '/components/dates',
+    title: 'Dates and times',
+    description: 'Date and time fields, date pickers, calendars',
+  },
+  {
+    href: '/components/colors',
+    title: 'Colors',
+    description: 'Color pickers, areas, wheels, sliders and swatches',
+  },
+  {
+    href: '/components/forms',
+    title: 'Forms',
+    description:
+      'A form with validation, its outcome and its actions, and field help',
+  },
+  {
+    href: '/components/collections',
+    title: 'Collections',
+    description: 'Tables, grid lists, trees, pagination and property lists',
+  },
+  {
+    href: '/components/navigation',
+    title: 'Navigation',
+    description:
+      'Breadcrumbs, tabs, disclosures, headers and the command palette',
+  },
+  {
+    href: '/components/overlays',
+    title: 'Overlays',
+    description: 'Dialogs, alert dialogs, steps, popovers and tooltips',
+  },
+  {
+    href: '/components/status',
+    title: 'Status',
+    description:
+      'Alerts, toasts, chips, empty and loading states, meters and gauges',
+  },
+  {
+    href: '/components/media',
+    title: 'Media and files',
+    description:
+      'Media viewers, strips, carousels, drop zones and file pickers',
+  },
+] as const;
+
+/** The address of one gallery page. */
+export type GalleryHref = (typeof galleryGroups)[number]['href'];

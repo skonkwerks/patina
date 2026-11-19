@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Patina: accessible React components built on React Aria Components and styled with Tailwind CSS. A sample app built from them, and a gallery of every component."
+    />
+    <title>Patina</title>
+    <!-- Applies the stored theme mode before the first paint (public/thememode.js); a blocking file,
+         not an inline script, so a Content-Security-Policy can forbid inline scripts. -->
+    <script src="/thememode.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

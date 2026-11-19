@@ -1,0 +1,38 @@
+{
+  "name": "@skonkwerks/showcase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Patina's showcase site: a sample app built from its components, and a gallery of every component",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "tsgo --noEmit",
+    "lint": "oxlint --type-aware .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.4",
+    "@skonkwerks/patina": "workspace:*",
+    "@tabler/icons-react": "^3.52.0",
+    "@tanstack/react-router": "^1.170.32",
+    "motion": "^14.14.0",
+    "react": "19.2.8",
+    "react-aria-components": "^1.22.1",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@skonkwerks/theme": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/router-plugin": "^1.168.35",
+    "@types/node": "^26.6.6",
+    "@types/react": "19.2.8",
+    "@types/react-dom": "^19.2.3",
+    "tailwindcss": "^4.3.5",
+    "tailwindcss-react-aria-components": "^2.2.0",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.0"
+  }
+}

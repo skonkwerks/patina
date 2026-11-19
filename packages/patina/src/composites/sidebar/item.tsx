@@ -1,6 +1,6 @@
 import { IconAlertCircle, IconAlertTriangle } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
-import { useLocale } from 'react-aria-components';
+import { type LinkProps, useLocale } from 'react-aria-components';
 
 import { NavigationTreeLink } from '../../aria/navigationtree/index.js';
 import { Count } from '../../count/index.js';
@@ -17,8 +17,11 @@ export type SidebarItemAlert = Readonly<{
 }>;
 
 export type SidebarItemProps = {
-  /** Where the item leads; also what identifies it in the tree. */
-  href: string;
+  /**
+   * Where the item leads; also what identifies it in the tree. Typed as React Aria's link address,
+   * so an app that types its routes for React Aria's router has the item's address checked too.
+   */
+  href: NonNullable<LinkProps['href']>;
   /** The icon before the name, such as a Tabler icon with `aria-hidden`; the item sizes it. */
   icon: ReactNode;
   /** The destination's name. */

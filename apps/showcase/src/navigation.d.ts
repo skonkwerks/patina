@@ -1,0 +1,20 @@
+import type { NavigateOptions, ToOptions } from '@tanstack/react-router';
+
+/** A route's address with its parameters filled in: `/projects/$projectId` gives `/projects/${string}`. */
+type Filled<Path extends string> =
+  Path extends `${infer Head}$${string}/${infer Tail}`
+    ? `${Head}${string}/${Filled<Tail>}`
+    : Path extends `${infer Head}$${string}`
+      ? `${Head}${string}`
+      : Path;
+
+// React Aria links take the router's typed destinations, as routes or as addresses with their
+// parameters filled in, because React Aria hands the router the address alone. A link to an address
+// with no route of its shape fails the type check. A link to another site is a full `https:`
+// address, which React Aria leaves to the browser.
+declare module 'react-aria-components' {
+  interface RouterConfig {
+    href: Filled<Exclude<ToOptions['to'], undefined>> | `https://${string}`;
+    routerOptions: Omit<NavigateOptions, keyof ToOptions>;
+  }
+}

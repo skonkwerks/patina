@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@plugin 'tailwindcss-react-aria-components';
+@import '@skonkwerks/patina/patina.css';
+@import '@skonkwerks/theme/theme.css';
+
+/* patina.css scans the package's build (dist/), which an app installs. The site renders Patina's
+   source, so it scans that here and needs no build. */
+@source '../../../packages/patina/src';
+
+/* The shell fills the height it is given, so the page gives it the window's: the shell's main area
+   scrolls, and the sidebar and the side panel stay in view. */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+}

@@ -1,0 +1,46 @@
+/**
+ * The one module that touches browser storage, so every other module stays free of direct storage
+ * access. Storage can be unavailable (a private window, blocked site data) or full, so every access
+ * is guarded: a failed read is "nothing stored" and a failed write is skipped.
+ *
+ * Every key is registered here. `patina.theme.mode` is also read by `public/thememode.js`, which
+ * `index.html` loads before any module.
+ */
+export type StorageKey =
+  /** The theme mode the visitor chose: `system`, `light` or `dark`, stored as written. */
+  | 'patina.theme.mode'
+  /** Whether the sidebar is the collapsed rail, as JSON. */
+  | 'patina.sidebar.collapsed';
+
+/**
+ * Where a value lives: `local` for a device preference, `session` for state that belongs to this
+ * tab's session, which survives navigation and reloads but not a tab opened anew.
+ */
+type StorageArea = 'local' | 'session';
+
+// Reached inside each guarded access: merely naming the storage can throw where site data is blocked.
+const storageOf = (area: StorageArea) =>
+  area === 'session' ? sessionStorage : localStorage;
+
+export const readStorage = (
+  key: StorageKey,
+  area: StorageArea = 'local',
+): string | null => {
+  try {
+    return storageOf(area).getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+export const writeStorage = (
+  key: StorageKey,
+  value: string,
+  area: StorageArea = 'local',
+): void => {
+  try {
+    storageOf(area).setItem(key, value);
+  } catch {
+    // Nothing to do: the value simply does not persist.
+  }
+};

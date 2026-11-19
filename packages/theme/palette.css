@@ -1,10 +1,11 @@
 /*
- * Storybook's default theme: a palette and per-mode semantic colors.
+ * The theme Patina's own apps use, Storybook and the showcase: a palette and per-mode semantic
+ * colors.
  *
  * Palette: Catppuccin (https://catppuccin.com/palette), Latte for light mode and Mocha for dark mode.
  * Palette variables carry no meaning and are used only in this file. The semantic --patina-clr-*
  * variables name a role (the token contract in @skonkwerks/patina/patina.css) and are defined once per
- * mode; styles.css exposes them to Tailwind as --color-* tokens. A second theme is another block
+ * mode; theme.css exposes them to Tailwind as --color-* tokens. A second theme is another block
  * that redefines the same --patina-clr-* variables, such as [data-theme='ocean'].
  */
 :root {

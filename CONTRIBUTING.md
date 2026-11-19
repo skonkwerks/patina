@@ -1,6 +1,6 @@
 # Working on Patina
 
-This repository holds `@skonkwerks/patina`, in `packages/patina`, and the Storybook that shows its components, in `apps/storybook`. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
+This repository holds `@skonkwerks/patina`, in `packages/patina`; the Storybook that shows its components, in `apps/storybook`; the showcase site, a sample app and a gallery built from it, in `apps/showcase`; and the color theme those two apps share, in `packages/theme`. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
 
 ## Commands
 
@@ -15,6 +15,7 @@ Then every command below works:
 
 ```sh
 pnpm storybook        # Storybook at http://localhost:6006
+pnpm showcase         # the showcase site at http://localhost:5173
 pnpm check            # check that the package's entry and exports map are current, then type-check every workspace and the root scripts
 pnpm exports          # rewrite the package's entry (src/index.ts) and its exports map from its component folders
 pnpm lint             # oxlint, the fast lint pass
@@ -24,10 +25,11 @@ pnpm format           # Prettier, on the project's file types
 pnpm format:check     # report files Prettier would change, without changing them
 pnpm test             # unit specs, and every story in Chromium with the axe accessibility check
 pnpm build            # compile packages/patina into its dist/ (JavaScript and type definitions)
+pnpm build:showcase   # build the showcase site into apps/showcase/dist, a static site
 pnpm check:package    # pack packages/patina, check the tarball, and install it into a throwaway app
 ```
 
-`pnpm check`, `pnpm lint`, `pnpm lint:es`, `pnpm format:check`, `pnpm test` and `pnpm check:package` are the checks a change must pass. The maintainers run them together with `just ci-local`, which also checks that their shared guidelines are linked into the checkout (`just setup` links them), so it runs only where those guidelines are.
+`pnpm check`, `pnpm lint`, `pnpm lint:es`, `pnpm format:check`, `pnpm test`, `pnpm build:showcase` and `pnpm check:package` are the checks a change must pass. The maintainers run them together with `just ci-local`, which also checks that their shared guidelines are linked into the checkout (`just setup` links them), so it runs only where those guidelines are.
 
 ## Viewing the components
 

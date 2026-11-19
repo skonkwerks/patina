@@ -1,0 +1,98 @@
+import {
+  NumberField,
+  TextArea,
+  TextField,
+  Token,
+  TokenField,
+} from '@skonkwerks/patina';
+
+import { Example } from '../example.js';
+import { GalleryPage } from '../gallerypage.js';
+import Notes from './notes.js';
+import Search from './search.js';
+import { startingTags } from './tags.js';
+
+const field = 'w-72';
+
+const TextPage = () => (
+  <GalleryPage group='/components/text'>
+    <Example
+      title='Text fields'
+      description='A description, an optional field, and an error'
+    >
+      <div className={field}>
+        <TextField
+          label='Project name'
+          description='Shown at the top of every page.'
+          placeholder='Apollo'
+        />
+      </div>
+      <div className={field}>
+        <TextField
+          label='Website'
+          optionalText='(optional)'
+          placeholder='https://example.com'
+        />
+      </div>
+      <div className={field}>
+        <TextField
+          label='Slug'
+          defaultValue='Apollo launch'
+          errorMessage='Use lowercase letters, digits and dashes'
+        />
+      </div>
+    </Example>
+    <Example
+      title='Text areas'
+      description='Plain text areas, and one that takes dropped text'
+      hint='Drag some text from another window onto Notes.'
+    >
+      <div className={field}>
+        <TextArea
+          label='Description'
+          description='A sentence or two about the project.'
+        />
+      </div>
+      <Notes />
+    </Example>
+    <Example
+      title='Numbers'
+      description='Whole numbers and an amount of money'
+      hint='The arrow keys step the value up and down.'
+    >
+      <div className={field}>
+        <NumberField label='Seats' defaultValue={5} minValue={1} />
+      </div>
+      <div className={field}>
+        <NumberField
+          label='Budget'
+          defaultValue={12000}
+          minValue={0}
+          step={500}
+          formatOptions={{ style: 'currency', currency: 'USD' }}
+        />
+      </div>
+    </Example>
+    <Example
+      title='Search'
+      description='A search field'
+      hint='Enter searches, and Escape clears the text.'
+    >
+      <Search />
+    </Example>
+    <Example title='Tokens' description='Tags typed into a field'>
+      <div className='w-96'>
+        <TokenField
+          label='Tags'
+          description='Type a tag, then a comma.'
+          defaultValue={startingTags()}
+        >
+          {(segment) => <Token>{segment.text}</Token>}
+        </TokenField>
+      </div>
+    </Example>
+  </GalleryPage>
+);
+TextPage.displayName = 'TextPage';
+
+export default TextPage;
