@@ -1,15 +1,6 @@
 import type { Color } from 'react-aria-components';
 
-/** A palette whose colors have names of their own. */
-export const palette = [
-  { color: '#d20f39', name: 'Cherry' },
-  { color: '#fe640b', name: 'Tangerine' },
-  { color: '#df8e1d', name: 'Honey' },
-  { color: '#40a02b', name: 'Fern' },
-  { color: '#179299', name: 'Lagoon' },
-  { color: '#1e66f5', name: 'Ocean' },
-  { color: '#8839ef', name: 'Violet' },
-] as const;
+export { palette } from '../../../lib/palette.js';
 
 /**
  * A color held as React Aria gives it, or as the text it started from, which is written in the
