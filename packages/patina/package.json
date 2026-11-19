@@ -1,8 +1,26 @@
 {
   "name": "@skonkwerks/patina",
   "version": "0.1.0",
-  "private": true,
-  "description": "Styled wrappers around React Aria Components, themed with Tailwind tokens. Depends only on React and React DOM, React Aria Components, Tabler icons, Motion, tailwind-variants (with tailwind-merge) and Immer.",
+  "description": "Accessible React components built on React Aria Components and styled with Tailwind CSS, themed by your own color tokens.",
+  "keywords": [
+    "react",
+    "react-aria",
+    "react-aria-components",
+    "tailwindcss",
+    "components",
+    "accessibility",
+    "design-system",
+    "ui"
+  ],
+  "homepage": "https://github.com/skonkwerks/patina/tree/main/packages/patina#readme",
+  "bugs": {
+    "url": "https://github.com/skonkwerks/patina/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skonkwerks/patina.git",
+    "directory": "packages/patina"
+  },
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -14,6 +32,9 @@
       "default": "./dist/index.js"
     },
     "./patina.css": "./patina.css"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "dist",

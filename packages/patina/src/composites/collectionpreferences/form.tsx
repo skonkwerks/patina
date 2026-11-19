@@ -27,9 +27,9 @@ type PreferencesFormProps = Readonly<{
  * mounts each time the panel shows it, with nothing staged, and holds the person's changes until
  * Save gives the app the preferences it shows; Cancel, Escape or the panel's close drop them, since
  * the form goes with the panel. A preference the person hasn't changed shows the stored one, so a
- * newer stored value replaces it, and one they changed keeps their value (`ux/forms.md`, "Save and
- * Cancel"). While what it shows is what is stored, Save says so and sends nothing. A section shows
- * for each preference the app holds, and page size where the app gives its sizes.
+ * newer stored value replaces it, and one they changed keeps their value. While what it shows is
+ * what is stored, Save says so and sends nothing. A section shows for each preference the app
+ * holds, and page size where the app gives its sizes.
  */
 const C = ({
   preferences,

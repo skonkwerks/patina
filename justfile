@@ -1,6 +1,6 @@
 # Patina's recipes. Names match the owner's other projects for like operations (setup, ci-local).
 
-# The machine's one clone of the shared guidelines (docs/linking.md in the guidelines).
+# The machine's one clone of the shared guidelines, which `setup` links into the checkout.
 guidelines_dir := env('GUIDELINES_DIR', home_directory() / 'code' / 'guidelines')
 
 # Links the shared guidelines into .documents/guidelines/general. The clone must already exist:

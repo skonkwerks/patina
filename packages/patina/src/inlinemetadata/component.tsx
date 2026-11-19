@@ -19,8 +19,8 @@ export type InlineMetadataProps = {
 
 /**
  * One line of muted metadata values under a row's title, never wrapping (each value is cut where
- * it runs out of room), separated by a spaced pipe, the one separator
- * the guidelines allow between adjacent values. The values are a list, so assistive technology reads
+ * it runs out of room), separated by a spaced pipe, the one separator Patina uses between adjacent
+ * values. The values are a list, so assistive technology reads
  * them as separate items; the pipe is decorative and hidden from it.
  */
 export const InlineMetadata = ({

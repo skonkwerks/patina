@@ -2,7 +2,7 @@
   "name": "patina",
   "version": "0.1.0",
   "private": true,
-  "description": "Patina: shared React Aria Components wrappers and composite components for the owner's web apps",
+  "description": "Patina's workspace: the @skonkwerks/patina package and the Storybook that shows its components",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@11.22.0",

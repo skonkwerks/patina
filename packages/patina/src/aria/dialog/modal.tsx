@@ -18,9 +18,10 @@ export type DialogModalProps = Omit<
    * Where the modal stands; the call site chooses. `center` (the default): as large as its content
    * needs, up to 90% of the window's height, scrolling past that. `right`: the modal drawer, the
    * window's full height at the right edge, with the same set width (which `className` may change
-   * for what it shows) and its title and close control fixed over a body that scrolls. When the
-   * modal drawer fits is the guidelines' `ux/editing-surfaces.md#the-modal-drawer`; both
-   * placements keep every rule of `ux/dialogs.md`.
+   * for what it shows) and its title and close control fixed over a body that scrolls. It is for a
+   * short, self-contained task whose content is tall, or a set of fields about one thing, where
+   * nothing behind it needs to stay usable; a long form belongs on a page, never in a modal. Both
+   * placements keep every rule of a dialog.
    */
   placement?: 'center' | 'right';
   /**

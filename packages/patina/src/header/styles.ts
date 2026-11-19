@@ -21,7 +21,8 @@ export const headerStyles = tv({
     info: 'flex items-center',
     badges: 'ms-1 flex shrink-0 items-center gap-1',
     // One line, cut with an ellipsis where the actions leave the title's column narrow. No hover
-    // `title` holds the rest: nothing is available on hover only (`ux/accessibility.md`).
+    // `title` holds the rest: nothing is available on hover only, out of reach of keyboard and
+    // touch.
     description: 'text-canvas-foreground-muted truncate text-sm',
     actions: 'flex shrink-0 flex-wrap items-center gap-2',
   },

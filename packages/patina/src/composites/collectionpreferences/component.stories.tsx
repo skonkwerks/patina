@@ -198,7 +198,7 @@ export const Default: Story = {
     await expect(panel).toBeInTheDocument();
     await expect(args.onConfirm).not.toHaveBeenCalled();
     // A submit that doesn't come through Save, such as a browser's own from a field, sends nothing
-    // either: the submit holds the same reason (`react/react-aria.md`), and the panel stays.
+    // either: the submit holds the same reason as the button, and the panel stays.
     const element = panel.querySelector('form');
     if (!(element instanceof HTMLFormElement)) {
       throw new Error('The panel holds no form to submit.');
@@ -303,9 +303,9 @@ export const OnlyHeldPreferences: Story = {
 };
 
 /**
- * A page with two tables: each gear is named for its table, and its panel is titled so, as
- * `ux/editing-surfaces.md` has a drawer name what it is about: with its own title where one is
- * given, and the gear's name otherwise.
+ * A page with two tables: each gear is named for its table, and its panel is titled so, since a
+ * panel names what it is about: with its own title where one is given, and the gear's name
+ * otherwise.
  */
 export const TwoTables: Story = {
   args: { name: 'Invoices', preferencesName: 'Invoice preferences' },
@@ -342,7 +342,7 @@ export const TwoTables: Story = {
 /**
  * A preference stored elsewhere while the form is open, as from another tab: the form shows the
  * newer value wherever the person hasn't changed that preference, and keeps their own value where
- * they have (`ux/forms.md`, "Save and Cancel").
+ * they have.
  */
 export const NewerStoredValue: Story = {
   args: {

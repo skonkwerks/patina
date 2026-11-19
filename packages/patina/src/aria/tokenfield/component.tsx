@@ -52,9 +52,8 @@ export type TokenFieldProps<V extends TokenFieldValue = TokenFieldValue> = Omit<
  * Alpha: React Aria marks TokenField as alpha, and its API has changed in a minor release (1.21.0
  * replaced the value's `caretPosition` with `selectedRange`). Until React Aria marks it stable, the
  * component and the value an app builds alike may change with any React Aria minor version that
- * Patina's peer range allows. An app takes the value and its types from Patina, so a change reaches
- * it through Patina's changelog. It has no validation and no form value of its own yet, so the
- * wrapper takes no `errorMessage`.
+ * Patina's peer range allows. It has no validation and no form value of its own yet, so the wrapper
+ * takes no `errorMessage`.
  */
 export const TokenField = <V extends TokenFieldValue = TokenFieldValue>({
   label,

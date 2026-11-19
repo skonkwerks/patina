@@ -5,7 +5,7 @@ import type { CollectionPreferencesValue } from './types.js';
 /**
  * The form's state: the preferences the person has changed and not yet saved, and only those, as
  * `fieldsReducer` sets them. A preference the person hasn't touched stays out, so the form shows
- * the stored one, newer values included (`ux/forms.md`, "Save and Cancel").
+ * the stored one, newer values included.
  */
 export type StagedPreferences = CollectionPreferencesValue;
 

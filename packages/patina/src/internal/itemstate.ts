@@ -9,9 +9,9 @@ import { focusRing } from './focus.js';
  * disabled look. The selected fills are light enough for the muted text and the chips an item holds
  * to keep their contrast on them; an app checks its text contrast on these two fills.
  *
- * A fill is never the only sign of selection (`ux/accessibility.md`: color is never the only
- * signal): a row adds `rowStateStyles`' bar (a `Table`'s row draws the same bar in its first cell),
- * and a tile its wider primary border.
+ * A fill is never the only sign of selection, since color is never the only signal: a row adds
+ * `rowStateStyles`' bar (a `Table`'s row draws the same bar in its first cell), and a tile its
+ * wider primary border.
  */
 export const itemStateStyles = tv({
   extend: focusRing,

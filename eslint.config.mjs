@@ -155,7 +155,7 @@ const ariaImports = (extra = []) => {
           // Any package other than these; relative imports stay inside the package.
           regex: `^(?!\\.)(?!(${allowed.map((name) => name.replace('/', '\\/')).join('|')})(/.*)?$)`,
           message:
-            '@skonkwerks/patina imports only React, React DOM, React Aria Components, tailwind-variants, Tabler icons, Motion, Immer and its own files. See packages/patina/README.md.',
+            '@skonkwerks/patina imports only React, React DOM, React Aria Components, tailwind-variants, Tabler icons, Motion, Immer and its own files. See CONTRIBUTING.md.',
         },
       ],
       paths: [noReactFC],
@@ -199,7 +199,7 @@ const restrictedSyntax = [
       "Use the React Aria component for this control; a hand-rolled control needs the owner's approval.",
   },
   {
-    // typescript/style.md, Objects built under conditions: at most two conditional spreads.
+    // An object built under conditions takes at most two conditional spreads.
     selector: `${conditionalSpread} ~ ${conditionalSpread} ~ ${conditionalSpread}`,
     message:
       "At most two conditional spreads in one object, list, call, or set of props: give a prop its own value, list a list's parts and filter out the absent ones, or build an object with Immer's produce.",
@@ -215,7 +215,7 @@ const restrictedSyntax = [
     'ExportAllDeclaration',
     'ImportExpression',
   ].map((node) => ({
-    // typescript/style.md, Imports: a relative import names the file that runs.
+    // A relative import names the file that runs.
     selector: `${node}${extensionless}`,
     message:
       'A relative import names the file it loads, extension included (.js for a TypeScript module).',
@@ -367,16 +367,16 @@ export default tseslint.config([
         node: { extensions: ['.ts', '.tsx', '.js', '.jsx', '.mjs'] },
       },
     },
-    // Scripts report to the terminal: the console is their output (typescript/style.md).
+    // Scripts report to the terminal: the console is their output.
     rules: { ...baseRules, 'no-console': 'off' },
   },
 
-  // The aria hard rule (packages/patina/README.md).
+  // The aria hard rule (CONTRIBUTING.md#the-hard-rule-no-outside-dependencies).
   {
     files: ['packages/patina/src/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': ariaImports(),
-      // The tiers (packages/patina/README.md#layout): internal/ imports only internal/; a core family
+      // The tiers (CONTRIBUTING.md#layout): internal/ imports only internal/; a core family
       // at the root of src/ adds the other core families; aria/ adds aria/; composites/ may import
       // anything in the package. A tier never reaches up into one above it.
       'import-x/no-restricted-paths': ['error', { zones: tierZones }],

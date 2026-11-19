@@ -15,7 +15,7 @@ import { compareByField, matchRows, pageRows, sortRows } from './rows.js';
 export type UseCollectionOptions<T extends object> = {
   /**
    * What the table shows when there are no rows at all: required, since only the app can say what
-   * is empty (`ux/states-and-feedback.md`).
+   * is empty and what to do about it.
    */
   emptyState: TableEmptyState;
   /** How the search looks, as Cloudscape's `filtering`. */
@@ -72,7 +72,7 @@ export type UseCollectionResult<T extends object> = {
   /**
    * Empties the search and gives the focus to the page's heading, as a no-match state's clear
    * button does: the button goes with the no-match state once the rows come back, and the focus
-   * goes to something that stays (`ux/accessibility.md`, "Focus never falls").
+   * goes to something that stays, so it never falls to the document.
    */
   clearSearch: () => void;
 };
@@ -90,8 +90,8 @@ export type UseCollectionResult<T extends object> = {
  * - With no rows at all the table shows the app's `emptyState`; with rows but none the search
  *   matches, the no-match state.
  *
- * It holds no selection. A table that lets the person select rows keeps the selection itself and,
- * as `ux/lists.md` asks, never acts on a row the search hides.
+ * It holds no selection. A table that lets the person select rows keeps the selection itself, and
+ * never acts on a row the search hides.
  */
 export const useCollection = <T extends object>(
   items: readonly T[],

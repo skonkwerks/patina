@@ -31,9 +31,9 @@ export type CollectionPreferencesProps = {
 
 /**
  * A table's preferences, as Cloudscape's: a gear in the table's `preferences` slot that opens them
- * in the shell's side panel, beside the table, as `ux/editing-surfaces.md` places "a form of
- * several preferences". The panel holds a form of the preferences the app holds: the page size, a
- * radio group of the app's sizes; wrapped lines, striped rows and compact rows, each a checkbox.
+ * in the shell's side panel, beside the table, where a form of several preferences belongs. The
+ * panel holds a form of the preferences the app holds: the page size, a radio group of the app's
+ * sizes; wrapped lines, striped rows and compact rows, each a checkbox.
  * Save gives the app the new preferences and closes the panel; Cancel, Escape and the panel's
  * close drop the changes, and the focus goes back to the gear; while nothing has changed, Save
  * says so. Its words are the words in force; the gear's name and the panel's title are also given

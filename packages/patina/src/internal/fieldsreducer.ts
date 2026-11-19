@@ -12,11 +12,11 @@ type FieldsAction<State extends object> = {
 }[keyof State];
 
 /**
- * The one reducer of every form whose only transition is that a field takes a value
- * (`react/state.md`, "Forms"). Such a form keeps its own state type and default factory beside it
- * and calls `useReducer(fieldsReducer<State>, undefined, defaultState)`. It has the one action, so
- * there is nothing for it to switch on. A form in which one field changes another has transitions,
- * and a reducer, of its own.
+ * The one reducer of every form whose only transition is that a field takes a value. Such a form
+ * keeps its own state type and default factory beside it and calls
+ * `useReducer(fieldsReducer<State>, undefined, defaultState)`. It has the one action, so there is
+ * nothing for it to switch on. A form in which one field changes another has transitions, and a
+ * reducer, of its own.
  */
 export const fieldsReducer = <State extends object>(
   state: State,
