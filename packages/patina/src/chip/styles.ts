@@ -5,9 +5,18 @@ import { tv } from 'tailwind-variants';
  * tint of the same hue; `neutral` draws a plain surface chip with a border, so a category reads as
  * a label and never as an action (the neutral button fill is not used). An application that needs
  * a chip in its own colors, such as one per category, extends this with its own `tone`-like variant.
+ *
+ * A chip keeps its width beside the other things in a row, which give way first. Where the space
+ * it stands in is narrower than its words, such as a small tile, it takes that space's width, its
+ * words on one line ending with an ellipsis. It narrows no further than 3.75em, room for one
+ * character and the ellipsis in any script, a full-width one included; in a space narrower than
+ * that it keeps that width and stands past the space, as a chip with no words left would show its
+ * color alone. The ellipsis is drawn by the words' own element (`chipLabelStyles`), so a chip of an
+ * application's own puts its words in one, as `Chip` and `Tag` do; without it, a narrowed chip's
+ * words run past its edge.
  */
 export const chipStyles = tv({
-  base: 'inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap',
+  base: 'inline-flex max-w-[max(100%,3.75em)] min-w-0 shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap',
   variants: {
     tone: {
       neutral: 'bg-surface text-surface-foreground border-surface-border',
@@ -19,3 +28,9 @@ export const chipStyles = tv({
   },
   defaultVariants: { tone: 'neutral' },
 });
+
+/**
+ * A chip's words: one line, ended with an ellipsis where the chip is narrower than them. The whole
+ * words stay in the page, so assistive technology reads them in full.
+ */
+export const chipLabelStyles = tv({ base: 'min-w-0 truncate' });

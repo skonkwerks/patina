@@ -141,6 +141,29 @@ export const Tags: Story = {
   },
 };
 
+/**
+ * A token longer than the field is wide: it is part of the text the person edits, so it is never
+ * cut to the field, and every word of it shows, as the text around it does.
+ */
+export const ALongToken: Story = {
+  args: {
+    defaultValue: new TokenFieldValue([
+      { type: 'token', text: 'Quarterly planning review with finance' },
+    ]),
+  },
+  decorators: [
+    (Story) => (
+      <div className='w-40'>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    const token = canvas.getByText('Quarterly planning review with finance');
+    await expect(token.scrollWidth).toBeLessThanOrEqual(token.clientWidth);
+  },
+};
+
 /** Line breaks allowed: the field is a few lines tall. */
 export const Multiline: Story = {
   args: { defaultValue: greeting(), allowsNewlines: true },

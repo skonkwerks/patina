@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 
 import { Chip, type StatusTone } from './index.js';
 
@@ -47,4 +48,69 @@ export const BesideATitle: Story = {
       <Chip>Finance</Chip>
     </div>
   ),
+};
+
+/**
+ * In a space narrower than its words, such as a small tile: the chip takes the space's width and
+ * ends its words with an ellipsis on one line, and the whole words stay in the page.
+ */
+export const InANarrowSpace: Story = {
+  args: { children: 'Collecting outputs', tone: 'info' },
+  render: (args) => (
+    <div className='bg-surface border-surface-border flex size-20 flex-col items-center justify-center rounded-lg border p-1'>
+      <Chip {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const label = canvas.getByText('Collecting outputs');
+    const chip = label.parentElement;
+    const tile = chip?.parentElement;
+    if (!chip || !tile) {
+      throw new Error('The chip has no tile.');
+    }
+    const inner = tile.getBoundingClientRect();
+    const space = getComputedStyle(tile);
+    const start =
+      inner.left +
+      parseFloat(space.borderLeftWidth) +
+      parseFloat(space.paddingLeft);
+    const end =
+      inner.right -
+      parseFloat(space.borderRightWidth) -
+      parseFloat(space.paddingRight);
+    const drawn = chip.getBoundingClientRect();
+    await expect(drawn.left).toBeGreaterThanOrEqual(start);
+    await expect(drawn.right).toBeLessThanOrEqual(end);
+    // Its words are cut, on one line.
+    await expect(label.scrollWidth).toBeGreaterThan(label.clientWidth);
+    await expect(drawn.height).toBeLessThan(24);
+  },
+};
+
+/**
+ * In a space narrower than one character and the ellipsis: the chip keeps that room (3.75em) and
+ * stands past the space, so it still shows the start of its words, never its color alone.
+ */
+export const InATinySpace: Story = {
+  args: { children: 'At risk', tone: 'warning' },
+  render: (args) => (
+    <div className='flex w-4 items-center'>
+      <Chip {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const label = canvas.getByText('At risk');
+    const chip = label.parentElement;
+    if (!chip) {
+      throw new Error('The words have no chip.');
+    }
+    const chipFont = getComputedStyle(chip);
+    await expect(chip.getBoundingClientRect().width).toBe(
+      3.75 * parseFloat(chipFont.fontSize),
+    );
+    // What is left for the words holds a full-width character and a full-width ellipsis, 1em each.
+    await expect(label.clientWidth).toBeGreaterThanOrEqual(
+      2 * parseFloat(getComputedStyle(label).fontSize),
+    );
+  },
 };

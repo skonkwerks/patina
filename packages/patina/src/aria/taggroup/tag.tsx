@@ -7,7 +7,7 @@ import {
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 
-import { chipStyles } from '../../chip/index.js';
+import { chipLabelStyles, chipStyles } from '../../chip/index.js';
 import { DISABLED } from '../../internal/disabled.js';
 import { focusRing } from '../../internal/focus.js';
 
@@ -15,27 +15,36 @@ import { focusRing } from '../../internal/focus.js';
  * A tag: the chip's rounded label (`chipStyles`, its neutral tone), made interactive. It adds the
  * height of a row of tags, the shared focus ring, a fill under the pointer where pressing it does
  * something, the primary fill while it is selected, and room at its end for the remove control.
- * The chip's tone is a variant of its own, so the tag's fills override it as compound variants
- * (styling-anti-patterns.md: an extending style's override).
+ * Its width and its words' ellipsis are the chip's (`chipStyles`, `chipLabelStyles`); with its
+ * remove control, its narrowest width adds the control's room, so its words keep the room for one
+ * character and the ellipsis that a chip's do. Each override of the chip's classes, the remove
+ * control's room and the fills over the chip's tone, is a compound variant, so it comes after
+ * every class of the chip's.
  */
 export const tagStyles = tv({
   extend: chipStyles,
   base: [
     focusRing.base,
-    'h-6 max-w-full cursor-default gap-1 transition-colors select-none',
+    'h-6 cursor-default gap-1 transition-colors select-none',
   ],
   slots: {
-    label: 'min-w-0 truncate',
+    label: chipLabelStyles.base,
     removeIcon: 'h-3 w-3',
   },
   variants: {
     isFocusVisible: focusRing.variants.isFocusVisible,
-    allowsRemoving: { true: 'pr-1' },
+    allowsRemoving: { true: '' },
     isSelected: { true: '' },
     isHovered: { true: '' },
     isDisabled: { true: DISABLED },
   },
   compoundVariants: [
+    // The chip's 3.75em, plus the remove control's 1rem; its 0.25rem gap takes the place of the
+    // end padding it gives up (`pr-1` for the chip's `px-2`).
+    {
+      allowsRemoving: true,
+      class: 'max-w-[max(100%,calc(3.75em+1rem))] pr-1',
+    },
     { isSelected: false, isHovered: true, class: 'bg-surface-hover' },
     {
       isSelected: true,

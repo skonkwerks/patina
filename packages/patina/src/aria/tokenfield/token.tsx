@@ -12,12 +12,13 @@ import { chipStyles } from '../../chip/index.js';
  * field. It stands a little apart from the text beside it, and fills with the primary color while
  * the text selection covers it, as a selected tag does; the fill overrides the chip's tone as a
  * compound variant. It draws no disabled look of its own: a disabled field fades its whole box, the
- * tokens with it.
+ * tokens with it. Unlike a chip, it is never cut to its space: it is part of the text a person
+ * edits, so every word of it shows, as the text around it does.
  */
 export const tokenStyles = tv({
   extend: chipStyles,
   // A line of text is 20px, so the token takes that height and none of the chip's padding.
-  base: 'mx-0.5 h-5 cursor-default py-0 selection:bg-transparent',
+  base: 'mx-0.5 h-5 max-w-none cursor-default py-0 selection:bg-transparent',
   variants: {
     isSelected: { true: '' },
   },

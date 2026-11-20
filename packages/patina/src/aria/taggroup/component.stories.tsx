@@ -117,6 +117,77 @@ export const RemoveEveryTag: Story = {
 };
 
 /**
+ * The remove control's focus ring is drawn whole: nothing between the control and the group clips
+ * the ring, which stands 2px outside the control with a 2px gap.
+ */
+export const RemoveControlRing: Story = {
+  render: (args) => <RemovableTags {...args} />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const group = canvas.getByRole('grid', { name: 'Labels' });
+    await userEvent.tab();
+    pressTab(canvasElement.ownerDocument);
+    const remove = within(group).getByRole('button', { name: 'Remove Bug' });
+    await expect(remove).toHaveFocus();
+    const style = getComputedStyle(remove);
+    const reach =
+      parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+    await expect(reach).toBe(4);
+    const control = remove.getBoundingClientRect();
+    for (
+      let element = remove.parentElement;
+      element !== null && element !== group.parentElement;
+      element = element.parentElement
+    ) {
+      const { overflowX, overflowY } = getComputedStyle(element);
+      if (overflowX === 'visible' && overflowY === 'visible') {
+        continue;
+      }
+      // A clip cuts at the inside of the element's border.
+      const outer = element.getBoundingClientRect();
+      const top = outer.top + element.clientTop;
+      const left = outer.left + element.clientLeft;
+      await expect(control.top - reach).toBeGreaterThanOrEqual(top);
+      await expect(control.bottom + reach).toBeLessThanOrEqual(
+        top + element.clientHeight,
+      );
+      await expect(control.left - reach).toBeGreaterThanOrEqual(left);
+      await expect(control.right + reach).toBeLessThanOrEqual(
+        left + element.clientWidth,
+      );
+    }
+  },
+};
+
+/**
+ * Removable tags in a space too narrow for any of their words: each keeps room for one character
+ * and the ellipsis beside its remove control, so it never shows the control alone.
+ */
+export const RemovableInATinySpace: Story = {
+  render: (args) => <RemovableTags {...args} />,
+  decorators: [
+    (Story) => (
+      <div className='w-4'>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    const group = canvas.getByRole('grid', { name: 'Labels' });
+    const isCut = (words: HTMLElement) => words.scrollWidth > words.clientWidth;
+    await expect(isCut(within(group).getByText('Documentation'))).toBe(true);
+    for (const { name } of labels) {
+      const words = within(group).getByText(name);
+      // Words cut to the floor keep a full-width character and a full-width ellipsis, 1em each.
+      if (isCut(words)) {
+        await expect(words.clientWidth).toBeGreaterThanOrEqual(
+          2 * parseFloat(getComputedStyle(words).fontSize),
+        );
+      }
+    }
+  },
+};
+
+/**
  * The group is one Tab stop: Tab enters on the first tag, and the arrow keys move between tags. In a
  * removable group the focused tag's remove control is the one further stop React Aria gives it, so
  * Tab goes from the tag to its remove control and then leaves the group for the control after it,
