@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, use } from 'react';
 import {
   GridListItem as AriaGridListItem,
   type GridListItemProps as AriaGridListItemProps,
@@ -7,13 +7,13 @@ import {
 import { tv } from 'tailwind-variants';
 
 import { gridListTileStateStyles } from '../gridlist/index.js';
+import { MediaStripCheckerboardContext } from './backdrop.js';
 
 export const mediaStripItemStyles = tv({
   extend: gridListTileStateStyles,
   base: 'group overflow-hidden text-xs',
   slots: {
-    // The canvas shows where a picture's shape differs from the square frame.
-    media: 'bg-canvas aspect-square w-full overflow-hidden',
+    media: 'aspect-square w-full overflow-hidden',
     caption: 'flex min-w-0 items-center gap-1 px-2 py-1',
     startContent: 'flex shrink-0 items-center gap-1',
     title: 'min-w-0 flex-1 truncate text-sm font-medium',
@@ -22,6 +22,12 @@ export const mediaStripItemStyles = tv({
     description: 'min-w-0 px-2 pb-2',
   },
   variants: {
+    // What shows where a picture's shape differs from the square frame, and through a picture's
+    // clear parts: the plain canvas, or the checkerboard (patina.css) where the strip asks for it.
+    hasCheckerboard: {
+      false: { media: 'bg-canvas' },
+      true: { media: 'checkerboard' },
+    },
     isCompact: {
       // A compact tile keeps its picture alone and lays the caption over its bottom edge: shown by
       // the pointer over the tile, by focus within it, and always on a touch screen, which has no
@@ -37,6 +43,7 @@ export const mediaStripItemStyles = tv({
       },
     },
   },
+  defaultVariants: { hasCheckerboard: false },
 });
 
 export type MediaStripItemProps = Omit<
@@ -60,7 +67,9 @@ export type MediaStripItemProps = Omit<
   dragHandle?: ReactNode;
   /**
    * What fills the tile's square frame, sized by the frame: the picture, or what stands for it,
-   * with any marks over its corners (such as `ImageOverlay`) placed by the caller.
+   * with any marks over its corners (such as `ImageOverlay`) placed by the caller. Where it leaves
+   * the frame showing, the frame is the canvas, or the checkerboard in a strip that asks for it
+   * (`MediaStrip`'s `hasCheckerboard`).
    */
   media: ReactNode;
   /**
@@ -99,7 +108,8 @@ export const MediaStripItem = ({
   isCompact = false,
   ...rest
 }: MediaStripItemProps) => {
-  const styles = mediaStripItemStyles({ isCompact });
+  const hasCheckerboard = use(MediaStripCheckerboardContext);
+  const styles = mediaStripItemStyles({ hasCheckerboard, isCompact });
   return (
     <AriaGridListItem
       {...rest}

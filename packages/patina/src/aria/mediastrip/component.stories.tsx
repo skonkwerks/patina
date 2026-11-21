@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
 import { IconGripVertical, IconPhoto } from '@tabler/icons-react';
 import { useState } from 'react';
 import {
@@ -6,6 +6,7 @@ import {
   useDragAndDrop,
   useListData,
 } from 'react-aria-components';
+import { expect, within } from 'storybook/test';
 
 import { IconMark } from '../../iconmark/index.js';
 import { InlineMetadata } from '../../inlinemetadata/index.js';
@@ -67,9 +68,12 @@ const pictures: Picture[] = [
  * A picture as an image, as an application's photos are, so a drag that starts on it is tested
  * (`Media` sets `draggable={false}`, as a reorderable strip's pictures must).
  */
-const pictureSource = ([from, to]: [string, string]) =>
+const pictureSource = (
+  [from, to]: [string, string],
+  [width, height]: [number, number] = [8, 8],
+) =>
   `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="8" height="8" fill="url(#g)"/></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${String(width)} ${String(height)}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="${String(width)}" height="${String(height)}" fill="url(#g)"/></svg>`,
   )}`;
 
 /** The tile's title names it, so the picture itself is decorative. */
@@ -101,6 +105,51 @@ const tiles = (isCompact = false) =>
     />
   ));
 
+/** A picture's width and height, from its size ("1536 × 1024"). */
+const shapeOf = (size: string): [number, number] => {
+  const [width = 1, height = 1] = size.split(' × ').map(Number);
+  return [width, height];
+};
+
+/** Each picture whole, in its own shape, so a wide or tall one leaves part of its frame showing. */
+const wholeTiles = () =>
+  pictures.map((picture) => (
+    <MediaStripItem
+      key={picture.id}
+      id={picture.id}
+      title={picture.title}
+      media={
+        <img
+          alt=''
+          src={pictureSource(picture.colors, shapeOf(picture.size))}
+          draggable={false}
+          className='size-full object-contain'
+        />
+      }
+    />
+  ));
+
+/** The frame that holds a tile's picture. */
+const frameOf = (canvasElement: HTMLElement, title: string) => {
+  const frame = within(canvasElement)
+    .getByRole('row', { name: title })
+    .querySelector('img')?.parentElement;
+  if (!(frame instanceof HTMLElement)) {
+    throw new Error(`No picture frame in the tile "${title}".`);
+  }
+  return frame;
+};
+
+/** The computed color of a theme token, as the browser draws it. */
+const tokenColor = (canvasElement: HTMLElement, token: string) => {
+  const probe = canvasElement.ownerDocument.createElement('span');
+  probe.style.color = `var(--color-${token})`;
+  canvasElement.append(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  return color;
+};
+
 const empty = {
   title: 'No pictures yet',
   description: 'Pictures you add appear here.',
@@ -116,10 +165,55 @@ export default meta;
 type Story = StoryObj<MediaStripProps<object>>;
 
 /**
+ * The play context. The props' union (the grid list's) keeps Storybook from inferring it for a
+ * story, so each play function names it.
+ */
+type Context = StoryContext;
+
+/**
  * Vertical, the default: wrapping square tiles that share the row, each with a caption, an end
  * mark, and a description.
  */
 export const Wrap: Story = {};
+
+/**
+ * Pictures shown whole: where a wide or tall picture leaves its square frame showing, the frame is
+ * the plain canvas, unless the strip asks for the checkerboard.
+ */
+export const PicturesShownWhole: Story = {
+  args: { children: wholeTiles() },
+  play: async ({ canvasElement }: Context) => {
+    const frame = getComputedStyle(frameOf(canvasElement, 'Harbor at noon'));
+    await expect(frame.backgroundImage).toBe('none');
+    await expect(frame.backgroundColor).toBe(
+      tokenColor(canvasElement, 'canvas'),
+    );
+  },
+};
+
+/**
+ * The checkerboard behind pictures shown whole (`hasCheckerboard`): squares of the canvas's border
+ * color on the canvas, so the space a picture leaves reads as the frame's backdrop in every mode.
+ */
+export const Checkerboard: Story = {
+  args: { children: wholeTiles(), hasCheckerboard: true },
+  play: async ({ canvasElement }: Context) => {
+    for (const { title } of pictures) {
+      const frame = getComputedStyle(frameOf(canvasElement, title));
+      await expect(frame.backgroundColor).toBe(
+        tokenColor(canvasElement, 'canvas'),
+      );
+      await expect(
+        frame.backgroundImage.match(/linear-gradient\(45deg/g),
+      ).toHaveLength(2);
+      await expect(frame.backgroundImage).toContain(
+        tokenColor(canvasElement, 'canvas-border'),
+      );
+      await expect(frame.backgroundSize).toBe('24px 24px');
+      await expect(frame.backgroundPosition).toBe('0px 0px, 12px 12px');
+    }
+  },
+};
 
 /**
  * Horizontal: one row that scrolls sideways, and the arrow and page keys move along it. The

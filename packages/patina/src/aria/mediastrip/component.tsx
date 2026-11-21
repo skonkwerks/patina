@@ -2,6 +2,7 @@ import { tv } from 'tailwind-variants';
 
 import { panScrollTargetStyles } from '../../panscroll/index.js';
 import { GridList, type GridListProps } from '../gridlist/index.js';
+import { MediaStripCheckerboardContext } from './backdrop.js';
 
 /**
  * The strip's grid: wrapping square tiles (`vertical`), or one row that scrolls sideways
@@ -46,6 +47,12 @@ export type MediaStripProps<T extends object> = OmitFromEach<
    * row at 8rem or more each, and a row's tiles are 8rem wide.
    */
   tileWidth?: number;
+  /**
+   * Every tile's frame draws the checkerboard (`checkerboard`, from patina.css) behind its picture,
+   * for pictures shown whole (`object-contain`) whose shape differs from the square frame, or with
+   * clear parts. Left out, the frame is the plain canvas.
+   */
+  hasCheckerboard?: boolean;
 };
 
 /** The inline grid template for a chosen tile width, or none. */
@@ -72,15 +79,18 @@ const tileWidthStyle = (orientation: Orientation, tileWidth?: number) => {
 export const MediaStrip = <T extends object>({
   orientation = 'vertical',
   tileWidth,
+  hasCheckerboard = false,
   className,
   ...props
 }: MediaStripProps<T>) => (
-  <GridList
-    {...props}
-    layout='grid'
-    orientation={orientation}
-    shouldSelectOnPressUp
-    style={tileWidthStyle(orientation, tileWidth)}
-    className={mediaStripStyles({ orientation, className })}
-  />
+  <MediaStripCheckerboardContext value={hasCheckerboard}>
+    <GridList
+      {...props}
+      layout='grid'
+      orientation={orientation}
+      shouldSelectOnPressUp
+      style={tileWidthStyle(orientation, tileWidth)}
+      className={mediaStripStyles({ orientation, className })}
+    />
+  </MediaStripCheckerboardContext>
 );
