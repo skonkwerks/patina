@@ -22,8 +22,16 @@ export const PAN_MOVING = 'data-panning';
 /**
  * The attribute that marks an item's drag handle inside what `PanScroll` drives, such as the
  * handle of a reorderable `MediaStripItem`, which sets it. On the handle of an item that can be
- * dragged, a mouse press picks the item up and never pans; a mouse press anywhere else pans, and
- * the item's drag is not started, the handle of an item that cannot be dragged (such as a disabled
- * tile's) included.
+ * dragged, a mouse press picks the item up at once and never pans; anywhere else on such an item,
+ * it pans when it moves before it has held still for half a second. On an item that cannot be
+ * dragged, such as a disabled tile, a mouse press pans whenever it moves, from its handle too.
  */
 export const PAN_DRAG_HANDLE = 'data-drag-handle';
+
+/**
+ * The attribute `PanScroll` sets on an item that can be dragged once a mouse press has held still
+ * on it long enough to pick it up, until the press ends or the item's drag starts: the item shows
+ * that the next move carries it, not the row. `panScrollTargetStyles` draws it, as Tailwind needs a
+ * literal.
+ */
+export const PAN_HELD = 'data-held';

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, waitFor } from 'storybook/test';
 
+import { pause } from '../../internal/time.testing.js';
 import { TextFilter, type TextFilterProps } from './index.js';
 
 const customers = [
@@ -41,12 +42,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-/** Waits a while, as a person typing might pause for less than the announcement's delay. */
-const pause = (ms: number) =>
-  new Promise<void>((resolve) => {
-    setTimeout(resolve, ms);
-  });
 
 /** The live region the count is announced in. */
 const liveRegionOf = (canvasElement: HTMLElement) => {

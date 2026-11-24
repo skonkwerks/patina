@@ -62,9 +62,10 @@ export type MediaStripItemProps = Omit<
    * In a strip whose tiles are reordered by dragging (React Aria's `useDragAndDrop` on the strip),
    * the handle: an `IconButton` with `slot='drag'`, named for the tile, such as "Move Dawn". It
    * stands after the title and before the end marks, and gives the drag a keyboard path. In a strip
-   * under `PanScroll`, the mouse picks the tile up only from the handle, and a mouse drag anywhere
-   * else on the tile pans the row; without it, the mouse picks the tile up from anywhere on it. Its
-   * pictures set `draggable={false}`, so the browser does not drag the raw image.
+   * under `PanScroll`, the mouse picks the tile up from the handle at once, or from anywhere on the
+   * tile once the press has held still for half a second, and a mouse drag that moves before then
+   * pans the row; without it, the mouse picks the tile up from anywhere on it. Its pictures set
+   * `draggable={false}`, so the browser does not drag the raw image.
    */
   dragHandle?: ReactNode;
   /**

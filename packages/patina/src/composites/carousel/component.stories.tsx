@@ -6,6 +6,7 @@ import { expect, waitFor, within } from 'storybook/test';
 import { Button } from '../../aria/button/index.js';
 import { nextFrame } from '../../internal/frame.testing.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
+import { pause } from '../../internal/time.testing.js';
 import { AFTER_RELEASE_MS, dragSideways } from './drag.testing.js';
 import { Carousel, useCarouselState } from './index.js';
 import {
@@ -124,10 +125,7 @@ const settled = (carousel: HTMLElement) =>
   );
 
 /** Waits out what a press may still do after the pointer is released, such as React Aria's own click. */
-const afterRelease = () =>
-  new Promise<void>((resolve) => {
-    setTimeout(resolve, AFTER_RELEASE_MS);
-  });
+const afterRelease = () => pause(AFTER_RELEASE_MS);
 
 /** How long a turn is watched: longer than its spring takes to settle. */
 const TURN_MS = 1000;
