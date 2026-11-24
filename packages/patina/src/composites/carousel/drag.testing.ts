@@ -12,16 +12,13 @@
  * dispatched, not real input, so they move no focus.
  */
 
+import { nextFrame } from '../../internal/frame.testing.js';
+
 /** How many frames the pointer takes to travel the distance. */
 const STEPS = 8;
 
 /** Long enough for what a press does after the release (React Aria's own click waits 80ms). */
 export const AFTER_RELEASE_MS = 200;
-
-const nextFrame = (window: Window) =>
-  new Promise<void>((resolve) => {
-    window.requestAnimationFrame(() => resolve());
-  });
 
 type PointerKind = 'mouse' | 'touch';
 

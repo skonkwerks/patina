@@ -2,14 +2,21 @@ import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
 import { IconGripVertical, IconPhoto } from '@tabler/icons-react';
 import { useState } from 'react';
 import {
+  I18nProvider,
   type Selection,
   useDragAndDrop,
   useListData,
 } from 'react-aria-components';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { IconMark } from '../../iconmark/index.js';
 import { InlineMetadata } from '../../inlinemetadata/index.js';
+import {
+  dragData,
+  type Place,
+  sendDragEvent,
+} from '../../internal/dragdrop.testing.js';
+import { nextFrame } from '../../internal/frame.testing.js';
 import { IconButton } from '../iconbutton/index.js';
 import { MediaStrip, MediaStripItem, type MediaStripProps } from './index.js';
 
@@ -283,7 +290,11 @@ export const Numbered: Story = {
   },
 };
 
-const ReorderableStrip = () => {
+const ReorderableStrip = ({
+  orientation,
+}: {
+  orientation?: 'vertical' | 'horizontal';
+}) => {
   const list = useListData({ initialItems: pictures });
   const { dragAndDropHooks } = useDragAndDrop({
     getItems: (keys) => [...keys].map((key) => ({ 'text/plain': String(key) })),
@@ -299,6 +310,7 @@ const ReorderableStrip = () => {
     <MediaStrip
       aria-label='Pictures in order'
       emptyState={empty}
+      orientation={orientation}
       items={list.items}
       dragAndDropHooks={dragAndDropHooks}
     >
@@ -330,6 +342,123 @@ const ReorderableStrip = () => {
 /**
  * Reordered by dragging: React Aria's `useDragAndDrop`, with each tile's drag handle (also the
  * keyboard path: focus the handle and press Enter) and its position updating as the order changes.
- * Under `PanScroll`, the same row pans as well (`Core/PanScroll`'s `WithReorderableRow`).
  */
 export const Reorderable: Story = { render: () => <ReorderableStrip /> };
+
+/**
+ * Drags a tile onto a place in its strip, with the events the browser sends: the drag's start on
+ * the tile, then over and dropped on what is at the place, then the drag's end on the tile.
+ */
+const dragOnto = async (tile: Element, place: Place) => {
+  const dataTransfer = dragData();
+  sendDragEvent(tile, 'dragstart', dataTransfer, place);
+  await nextFrame();
+  const over = document.elementFromPoint(place.clientX, place.clientY);
+  if (!over) {
+    throw new Error('Nothing is at the drop place.');
+  }
+  sendDragEvent(over, 'dragenter', dataTransfer, place);
+  sendDragEvent(over, 'dragover', dataTransfer, place);
+  await nextFrame();
+  sendDragEvent(over, 'drop', dataTransfer, place);
+  sendDragEvent(tile, 'dragend', dataTransfer, place);
+  await nextFrame();
+};
+
+/** A place in a tile, as fractions of its width and height from its top left. */
+const placeIn = (tile: Element, across: number, down: number): Place => {
+  const box = tile.getBoundingClientRect();
+  return {
+    clientX: box.left + box.width * across,
+    clientY: box.top + box.height * down,
+  };
+};
+
+/** A place in the strip's edge just under a tile, as a fraction of the tile's width. */
+const placeUnder = (tile: Element, across: number): Place => {
+  const box = tile.getBoundingClientRect();
+  return { clientX: box.left + box.width * across, clientY: box.bottom + 6 };
+};
+
+/**
+ * Drops a tile onto the far half of another near its top, onto the near half of a second near its
+ * bottom, and onto the strip's edge under the near half of a third: after the first, before the
+ * others. Far is right, or left right to left.
+ */
+const dropAlongTheRow = async (
+  { canvasElement }: Context,
+  isRightToLeft: boolean,
+) => {
+  const canvas = within(canvasElement);
+  const tileOf = (title: string) => canvas.getByRole('row', { name: title });
+  const order = () =>
+    canvas.getAllByRole('row').map((row) => row.getAttribute('aria-label'));
+  const far = isRightToLeft ? 0.2 : 0.8;
+  const near = 1 - far;
+
+  // Onto the far half of the third tile, near its top: after it.
+  await dragOnto(
+    tileOf('Dawn over the ridge'),
+    placeIn(tileOf('Forest path'), far, 0.25),
+  );
+  await waitFor(() =>
+    expect(order().slice(0, 3)).toEqual([
+      'Harbor at noon',
+      'Forest path',
+      'Dawn over the ridge',
+    ]),
+  );
+
+  // Onto the near half of the first tile, near its bottom: before it.
+  await dragOnto(
+    tileOf('Dawn over the ridge'),
+    placeIn(tileOf('Harbor at noon'), near, 0.75),
+  );
+  await waitFor(() =>
+    expect(order().slice(0, 3)).toEqual([
+      'Dawn over the ridge',
+      'Harbor at noon',
+      'Forest path',
+    ]),
+  );
+
+  // Onto the strip's edge under the third tile, on its near half: before it, as on the tile.
+  await dragOnto(
+    tileOf('Dawn over the ridge'),
+    placeUnder(tileOf('Forest path'), near),
+  );
+  await waitFor(() =>
+    expect(order().slice(0, 3)).toEqual([
+      'Harbor at noon',
+      'Dawn over the ridge',
+      'Forest path',
+    ]),
+  );
+};
+
+/**
+ * Reordered in one row: a tile dropped on another lands after it on its far half and before it on
+ * its near half, whatever the height the pointer is at, as along any row (mirrored right to left).
+ * React Aria's own rule for a sideways grid reads columns of tiles, top to bottom; a strip's row
+ * is one tile high, so the strip keeps the rule along the row.
+ */
+export const ReorderableRow: Story = {
+  render: () => (
+    <div className='max-w-lg'>
+      <ReorderableStrip orientation='horizontal' />
+    </div>
+  ),
+  play: (context: Context) => dropAlongTheRow(context, false),
+};
+
+/** The same row right to left: a tile's far half is its left half. */
+export const ReorderableRowRightToLeft: Story = {
+  render: () => (
+    <I18nProvider locale='ar-EG'>
+      <div dir='rtl' className='max-w-lg'>
+        <ReorderableStrip orientation='horizontal' />
+      </div>
+    </I18nProvider>
+  ),
+  play: (context: Context) => dropAlongTheRow(context, true),
+};

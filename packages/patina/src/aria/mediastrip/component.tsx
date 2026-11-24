@@ -3,6 +3,7 @@ import { tv } from 'tailwind-variants';
 import { panScrollTargetStyles } from '../../panscroll/index.js';
 import { GridList, type GridListProps } from '../gridlist/index.js';
 import { MediaStripCheckerboardContext } from './backdrop.js';
+import { rowDropHooks } from './rowdrop.js';
 
 /**
  * The strip's grid: wrapping square tiles (`vertical`), or one row that scrolls sideways
@@ -75,7 +76,9 @@ const tileWidthStyle = (orientation: Orientation, tileWidth?: number) => {
  * (`shouldSelectOnPressUp`), so a drag that `PanScroll` turns into a pan never changes the
  * selection; pass `ref` to drive the row with `PanScroll`. A strip whose tiles are reordered by
  * dragging (`useDragAndDrop`) gives each tile a `dragHandle`; under `PanScroll`, the mouse picks a
- * tile up by its handle and pans the row from anywhere else.
+ * tile up by its handle and pans the row from anywhere else. In a row, a tile dropped on another
+ * lands before or after it by its near or far half along the row, on the tile or in the strip's
+ * edge above or below it.
  */
 export const MediaStrip = <T extends object>({
   orientation = 'vertical',
@@ -83,15 +86,31 @@ export const MediaStrip = <T extends object>({
   hasCheckerboard = false,
   className,
   ...props
-}: MediaStripProps<T>) => (
-  <MediaStripCheckerboardContext value={hasCheckerboard}>
-    <GridList
-      {...props}
-      layout='grid'
-      orientation={orientation}
-      shouldSelectOnPressUp
-      style={tileWidthStyle(orientation, tileWidth)}
-      className={mediaStripStyles({ orientation, className })}
-    />
-  </MediaStripCheckerboardContext>
-);
+}: MediaStripProps<T>) => {
+  // One row drops along the row (`rowDropHooks`); wrapping tiles keep React Aria's grid rule. A
+  // strip given files (`fileDrop`) takes drops only on the strip as a whole, where the axis does
+  // not matter, so its hooks go on as they are. Built each render: React Aria's `GridList` makes a
+  // new rule from the hooks on every render, and Patina's `GridList` spreads them into a new
+  // object.
+  const { dragAndDropHooks } = props;
+  const rowHooks =
+    dragAndDropHooks && orientation === 'horizontal'
+      ? rowDropHooks(dragAndDropHooks)
+      : undefined;
+  const listProps =
+    rowHooks && props.fileDrop === undefined
+      ? { ...props, dragAndDropHooks: rowHooks }
+      : props;
+  return (
+    <MediaStripCheckerboardContext value={hasCheckerboard}>
+      <GridList
+        {...listProps}
+        layout='grid'
+        orientation={orientation}
+        shouldSelectOnPressUp
+        style={tileWidthStyle(orientation, tileWidth)}
+        className={mediaStripStyles({ orientation, className })}
+      />
+    </MediaStripCheckerboardContext>
+  );
+};

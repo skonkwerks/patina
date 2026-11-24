@@ -6,6 +6,12 @@ import { expect, waitFor, within } from 'storybook/test';
 
 import { IconButton } from '../aria/iconbutton/index.js';
 import { MediaStrip, MediaStripItem } from '../aria/mediastrip/index.js';
+import {
+  dragData,
+  type Place,
+  sendDragEvent,
+} from '../internal/dragdrop.testing.js';
+import { nextFrame } from '../internal/frame.testing.js';
 import { PanScroll } from './index.js';
 
 /**
@@ -128,16 +134,6 @@ const ReorderableRow = () => {
 /** Long enough for a glide and its rebound to end: a glide lasts up to 1.6s. */
 const GLIDE_WAIT_MS = 5000;
 
-/** The pan follows the pointer a frame later, as the browser draws. */
-const nextFrame = () =>
-  new Promise<void>((resolve) => {
-    requestAnimationFrame(() => {
-      resolve();
-    });
-  });
-
-type Place = { clientX: number; clientY: number };
-
 /** The middle of an element, as a pointer's place. */
 const middleOf = (element: Element): Place => {
   const box = element.getBoundingClientRect();
@@ -249,23 +245,10 @@ const press = async (
  * The drag the browser starts from a press that moves: `dragstart` on the tile's row, the element
  * a reorderable strip makes draggable. Whether it went ahead is whether it was not cancelled.
  */
-const startDrag = (row: Element) =>
-  row.dispatchEvent(
-    new DragEvent('dragstart', {
-      bubbles: true,
-      cancelable: true,
-      dataTransfer: new DataTransfer(),
-    }),
-  );
+const startDrag = (row: Element) => sendDragEvent(row, 'dragstart', dragData());
 
 /** The end of that drag, dropped nowhere. */
-const endDrag = (row: Element) =>
-  row.dispatchEvent(
-    new DragEvent('dragend', {
-      bubbles: true,
-      dataTransfer: new DataTransfer(),
-    }),
-  );
+const endDrag = (row: Element) => sendDragEvent(row, 'dragend', dragData());
 
 const meta = {
   title: 'Core/PanScroll',

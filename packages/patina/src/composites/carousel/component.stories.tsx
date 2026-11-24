@@ -4,6 +4,7 @@ import { I18nProvider } from 'react-aria-components';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
+import { nextFrame } from '../../internal/frame.testing.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
 import { AFTER_RELEASE_MS, dragSideways } from './drag.testing.js';
 import { Carousel, useCarouselState } from './index.js';
@@ -149,9 +150,7 @@ const coveredThroughout = async (carousel: HTMLElement) => {
   }
   const end = window.performance.now() + TURN_MS;
   while (window.performance.now() < end) {
-    await new Promise<void>((resolve) => {
-      window.requestAnimationFrame(() => resolve());
-    });
+    await nextFrame(window);
     const frame = frameOf(carousel).getBoundingClientRect();
     const slides = drawnSlides(carousel).map((slide) =>
       slide.getBoundingClientRect(),
