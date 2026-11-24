@@ -6,6 +6,7 @@ import {
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 
+import { PAN_DRAG_HANDLE } from '../../panscroll/index.js';
 import { gridListTileStateStyles } from '../gridlist/index.js';
 import { MediaStripCheckerboardContext } from './backdrop.js';
 
@@ -60,8 +61,9 @@ export type MediaStripItemProps = Omit<
   /**
    * In a strip whose tiles are reordered by dragging (React Aria's `useDragAndDrop` on the strip),
    * the handle: an `IconButton` with `slot='drag'`, named for the tile, such as "Move Dawn". It
-   * stands after the title and before the end marks, and gives the drag a keyboard path. A
-   * reorderable strip is not wrapped by `PanScroll`: a drag there moves a tile, not the row. Its
+   * stands after the title and before the end marks, and gives the drag a keyboard path. In a strip
+   * under `PanScroll`, the mouse picks the tile up only from the handle, and a mouse drag anywhere
+   * else on the tile pans the row; without it, the mouse picks the tile up from anywhere on it. Its
    * pictures set `draggable={false}`, so the browser does not drag the raw image.
    */
   dragHandle?: ReactNode;
@@ -125,7 +127,11 @@ export const MediaStripItem = ({
         )}
         <span className={styles.title()}>{title}</span>
         {dragHandle && (
-          <span className={styles.dragHandle()}>{dragHandle}</span>
+          // Marked as the tile's handle, so a strip under `PanScroll` lets the mouse pick the tile
+          // up from here and pans from anywhere else.
+          <span className={styles.dragHandle()} {...{ [PAN_DRAG_HANDLE]: '' }}>
+            {dragHandle}
+          </span>
         )}
         {endContent && (
           <span className={styles.endContent()}>{endContent}</span>

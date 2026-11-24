@@ -330,6 +330,6 @@ const ReorderableStrip = () => {
 /**
  * Reordered by dragging: React Aria's `useDragAndDrop`, with each tile's drag handle (also the
  * keyboard path: focus the handle and press Enter) and its position updating as the order changes.
- * Not wrapped by `PanScroll`, where a drag would pan instead.
+ * Under `PanScroll`, the same row pans as well (`Core/PanScroll`'s `WithReorderableRow`).
  */
 export const Reorderable: Story = { render: () => <ReorderableStrip /> };

@@ -18,3 +18,12 @@ export const PAN_OVERSCROLL = '--pan-overscroll';
  * it, as Tailwind needs a literal.
  */
 export const PAN_MOVING = 'data-panning';
+
+/**
+ * The attribute that marks an item's drag handle inside what `PanScroll` drives, such as the
+ * handle of a reorderable `MediaStripItem`, which sets it. On the handle of an item that can be
+ * dragged, a mouse press picks the item up and never pans; a mouse press anywhere else pans, and
+ * the item's drag is not started, the handle of an item that cannot be dragged (such as a disabled
+ * tile's) included.
+ */
+export const PAN_DRAG_HANDLE = 'data-drag-handle';

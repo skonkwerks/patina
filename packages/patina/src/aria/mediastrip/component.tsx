@@ -74,7 +74,8 @@ const tileWidthStyle = (orientation: Orientation, tileWidth?: number) => {
  * any drop policy, as it would to a `GridList`. A tile selects when the pointer comes up on it
  * (`shouldSelectOnPressUp`), so a drag that `PanScroll` turns into a pan never changes the
  * selection; pass `ref` to drive the row with `PanScroll`. A strip whose tiles are reordered by
- * dragging (`useDragAndDrop`) gives each tile a `dragHandle` and is not wrapped by `PanScroll`.
+ * dragging (`useDragAndDrop`) gives each tile a `dragHandle`; under `PanScroll`, the mouse picks a
+ * tile up by its handle and pans the row from anywhere else.
  */
 export const MediaStrip = <T extends object>({
   orientation = 'vertical',
