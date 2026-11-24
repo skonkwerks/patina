@@ -76,8 +76,7 @@ const tileWidthStyle = (orientation: Orientation, tileWidth?: number) => {
  * (`shouldSelectOnPressUp`), so a drag that `PanScroll` turns into a pan never changes the
  * selection; pass `ref` to drive the row with `PanScroll`. A strip whose tiles are reordered by
  * dragging (`useDragAndDrop`) gives each tile a `dragHandle`; under `PanScroll`, the mouse picks a
- * tile up by its handle at once, or anywhere on it after a held press, and pans the row with a
- * drag that moves before then. In a row, a tile dropped on another
+ * tile up by its handle and pans the row from anywhere else. In a row, a tile dropped on another
  * lands before or after it by its near or far half along the row, on the tile or in the strip's
  * edge above or below it.
  */

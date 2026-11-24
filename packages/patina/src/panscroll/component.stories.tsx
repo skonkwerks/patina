@@ -12,9 +12,7 @@ import {
   sendDragEvent,
 } from '../internal/dragdrop.testing.js';
 import { nextFrame } from '../internal/frame.testing.js';
-import { pause } from '../internal/time.testing.js';
 import { PanScroll } from './index.js';
-import { HOLD_MS } from './press.js';
 
 /**
  * Picture stand-ins: real images (an inline SVG gradient each), so a drag that starts on a picture
@@ -193,43 +191,26 @@ const sharedAncestor = (first: Element, second: Element) => {
 /** Frames enough for a pan that had started to glide on visibly. */
 const GLIDE_FRAMES = 10;
 
-type PressOptions = {
-  /** How long the pointer holds still once it is down, before it moves. */
-  holdMs?: number;
-  /** Runs once the pointer has held still, before it moves. */
-  whileHeld?: () => Promise<void>;
-  /** The drag the browser may start at the first move; says whether the drag went ahead. */
-  drag?: () => boolean;
-  /** How long the pointer stops after its first move, before it moves on. */
-  pauseMs?: number;
-  /** Runs while the pointer has stopped after its first move. */
-  whilePaused?: () => Promise<void>;
-};
-
 /**
- * A press as the browser sends it. The pointer goes down and may hold still (`holdMs`), then
- * moves left by each of `steps` in turn (a negative step moves right), a frame apart, as the pan
- * follows the pointer, and may stop after the first move (`pauseMs`). At the first move the
- * browser may start a drag (`drag`): when it does, the browser takes the pointer, with a
- * `pointercancel` and no more moves and no click. Otherwise the release is a `pointerup` on what
- * is under the pointer then, and a `click` on what the press and the release share. Returns the
- * row's scroll position when pressed and before the release (a few frames after a drag's start,
- * where a pan would have glided on), and whether the press became a drag.
+ * A press as the browser sends it. The pointer goes down, then moves left by each of `steps` in
+ * turn (a negative step moves right), a frame apart, as the pan follows the pointer. After the
+ * first move the browser may start a drag (`drag`, which says whether the drag went ahead): when
+ * it does, the browser takes the pointer, with a `pointercancel` and no more moves and no click.
+ * Otherwise the release is a `pointerup` on what is under the pointer then, and a `click` on what
+ * the press and the release share. Returns the row's scroll position when pressed and before the
+ * release (a few frames after a drag's start, where a pan would have glided on), and whether the
+ * press became a drag.
  */
 const press = async (
   row: HTMLElement,
   place: Place,
   pointerType: 'mouse' | 'touch',
   steps: number[],
-  { holdMs, whileHeld, drag, pauseMs, whilePaused }: PressOptions = {},
+  drag?: () => boolean,
 ) => {
   const down = elementAt(place);
   sendPointer(down, 'pointerdown', pointerType, place);
   const from = row.scrollLeft;
-  if (holdMs !== undefined) {
-    await pause(holdMs);
-    await whileHeld?.();
-  }
   let last = place;
   for (const [index, step] of steps.entries()) {
     last = { ...place, clientX: place.clientX - step };
@@ -241,10 +222,6 @@ const press = async (
         await nextFrame();
       }
       return { from, to: row.scrollLeft, isDrag: true };
-    }
-    if (index === 0 && pauseMs !== undefined) {
-      await pause(pauseMs);
-      await whilePaused?.();
     }
   }
   const to = row.scrollLeft;
@@ -303,12 +280,10 @@ export const RightToLeft: Story = {
 
 /**
  * A row whose tiles are put in order by dragging (`useDragAndDrop`), under the pan: the mouse picks
- * a tile up by its handle at once, or anywhere on it once the press has held still for half a
- * second, when the tile lifts and the pointer becomes a grabbing hand. A mouse drag that moves
- * before then pans the row and picks nothing up, the handle of a disabled tile included. A touch's
- * long press picks a tile up anywhere on it, and a swipe scrolls the row natively. A pan never
- * selects; a click does, and so does a held press let go without moving. While a tile is carried
- * near an end, the row scrolls by itself, as the browser does in a drag.
+ * a tile up by its handle, and a mouse drag anywhere else pans the row and picks nothing up, the
+ * handle of a disabled tile included. A touch's long press picks a tile up anywhere on it, and a
+ * swipe scrolls the row natively. A pan never selects; a click does. While a tile is carried near
+ * an end, the row scrolls by itself, as the browser does in a drag.
  */
 export const WithReorderableRow: Story = {
   args: { target: { current: null }, children: null },
@@ -335,9 +310,9 @@ export const WithReorderableRow: Story = {
     // The mouse on a tile's handle: the tile is picked up, and the row does not pan. React Aria
     // turns the pointer off on the handle's button, so the press lands on what holds it.
     const handle = canvas.getByRole('button', { name: 'Move Picture 2' });
-    const onHandle = await press(grid, middleOf(handle), 'mouse', [20], {
-      drag: () => startDrag(rowOf('Picture 2')),
-    });
+    const onHandle = await press(grid, middleOf(handle), 'mouse', [20], () =>
+      startDrag(rowOf('Picture 2')),
+    );
     await expect(onHandle.isDrag).toBe(true);
     await expect(rowOf('Picture 2')).toHaveAttribute('data-dragging');
     await expect(onHandle.to).toBe(onHandle.from);
@@ -353,9 +328,7 @@ export const WithReorderableRow: Story = {
       middleOf(pictureOf('Picture 1')),
       'touch',
       [20],
-      {
-        drag: () => startDrag(rowOf('Picture 1')),
-      },
+      () => startDrag(rowOf('Picture 1')),
     );
     await expect(touched.isDrag).toBe(true);
     await expect(rowOf('Picture 1')).toHaveAttribute('data-dragging');
@@ -365,62 +338,7 @@ export const WithReorderableRow: Story = {
       expect(rowOf('Picture 1')).not.toHaveAttribute('data-dragging'),
     );
 
-    // The mouse held still on a tile's picture: after half a second the tile shows it is picked
-    // up, and the next move carries it, not the row. The mark goes when the drag starts, in every
-    // browser (Safari sends no pointercancel then).
-    let isMarkedAtDragStart: boolean | undefined;
-    const held = await press(
-      grid,
-      middleOf(pictureOf('Picture 2')),
-      'mouse',
-      [20],
-      {
-        holdMs: HOLD_MS + 100,
-        whileHeld: async () => {
-          // The tile shows it: it rises, and the pointer is the grabbing hand.
-          const tile = rowOf('Picture 2');
-          await expect(tile).toHaveAttribute('data-held');
-          await expect(getComputedStyle(tile).cursor).toBe('grabbing');
-          await expect(getComputedStyle(tile).translate).not.toBe('none');
-        },
-        drag: () => {
-          const isStarted = startDrag(rowOf('Picture 2'));
-          isMarkedAtDragStart = rowOf('Picture 2').hasAttribute('data-held');
-          return isStarted;
-        },
-      },
-    );
-    await expect(held.isDrag).toBe(true);
-    await expect(isMarkedAtDragStart).toBe(false);
-    await expect(rowOf('Picture 2')).toHaveAttribute('data-dragging');
-    await expect(held.to).toBe(held.from);
-    endDrag(rowOf('Picture 2'));
-    await waitFor(() =>
-      expect(rowOf('Picture 2')).not.toHaveAttribute('data-dragging'),
-    );
-
-    // A press that opens the context menu (Control and the button on a Mac) is no hold: the page
-    // may never hear its release, and the tile does not lift.
-    const menuPlace = middleOf(pictureOf('Picture 2'));
-    const menuTarget = elementAt(menuPlace);
-    sendPointer(menuTarget, 'pointerdown', 'mouse', menuPlace);
-    menuTarget.dispatchEvent(
-      new MouseEvent('contextmenu', {
-        ...menuPlace,
-        bubbles: true,
-        cancelable: true,
-        composed: true,
-        button: 0,
-      }),
-    );
-    await pause(HOLD_MS + 100);
-    await expect(rowOf('Picture 2')).not.toHaveAttribute('data-held');
-    // The release may never come; the press ends as cancelled, so the steps after start afresh.
-    sendPointer(menuTarget, 'pointercancel', 'mouse', menuPlace);
-    await nextFrame();
-
-    // The mouse on a picture: the row pans, and the tile is not picked up, even when the pointer
-    // stops for longer than a hold once the pan has started. Nothing is selected,
+    // The mouse on a picture: the row pans, and the tile is not picked up. Nothing is selected,
     // for two reasons, either enough: React Aria ends a tile's press at the drag start the browser
     // fires, cancelled or not, and the release's click lands on the row, whose tiles ignore the
     // pointer while it moves.
@@ -429,13 +347,7 @@ export const WithReorderableRow: Story = {
       middleOf(pictureOf('Picture 3')),
       'mouse',
       [20, 200],
-      {
-        drag: () => startDrag(rowOf('Picture 3')),
-        pauseMs: HOLD_MS + 100,
-        whilePaused: async () => {
-          await expect(rowOf('Picture 3')).not.toHaveAttribute('data-held');
-        },
-      },
+      () => startDrag(rowOf('Picture 3')),
     );
     await expect(onPicture.isDrag).toBe(false);
     await expect(onPicture.to).toBeGreaterThan(onPicture.from);
@@ -452,48 +364,37 @@ export const WithReorderableRow: Story = {
       middleOf(canvas.getByRole('button', { name: 'Move Picture 8' })),
       'mouse',
       [-20, -200],
-      {
-        drag: () => startDrag(rowOf('Picture 8')),
-      },
+      () => startDrag(rowOf('Picture 8')),
     );
     await expect(disabledHandle.isDrag).toBe(false);
     await expect(disabledHandle.to).toBeLessThan(disabledHandle.from);
     await expect(rowOf('Picture 8')).not.toHaveAttribute('data-dragging');
 
-    // Nothing was dropped or selected. A click on a picture in view selects its tile, and so does a
-    // press held still on another and let go without moving.
+    // Nothing was dropped or selected; a click on a picture in view selects its tile.
     await expect(order()).toEqual(before);
     await expect(selected()).toEqual([]);
     await waitFor(() => expect(grid).not.toHaveAttribute('data-panning'), {
       timeout: GLIDE_WAIT_MS,
     });
     const box = grid.getBoundingClientRect();
-    const [clicked, heldStill] = rows()
-      .filter((row) => row.getAttribute('aria-disabled') !== 'true')
-      .map((row) => row.querySelector('img'))
-      .filter((picture) => picture !== null)
-      .filter((picture) => {
-        const { clientX } = middleOf(picture);
-        return clientX > box.left && clientX < box.right;
-      });
-    if (!clicked || !heldStill) {
-      throw new Error('Fewer than two tiles are in view.');
-    }
-    const titleOf = (picture: Element) =>
-      picture.closest('[role="row"]')?.getAttribute('aria-label');
-    await press(grid, middleOf(clicked), 'mouse', []);
-    await expect(selected()).toEqual([titleOf(clicked)]);
-    await press(grid, middleOf(heldStill), 'mouse', [], {
-      holdMs: HOLD_MS + 100,
-      whileHeld: async () => {
-        await expect(heldStill.closest('[role="row"]')).toHaveAttribute(
-          'data-held',
-        );
-      },
+    const inView = rows().find((row) => {
+      const picture = row.querySelector('img');
+      const { clientX } = middleOf(picture ?? row);
+      return (
+        row.getAttribute('aria-disabled') !== 'true' &&
+        clientX > box.left &&
+        clientX < box.right
+      );
     });
-    await expect(heldStill.closest('[role="row"]')).not.toHaveAttribute(
-      'data-held',
+    if (!inView) {
+      throw new Error('No tile is in view.');
+    }
+    await press(
+      grid,
+      middleOf(inView.querySelector('img') ?? inView),
+      'mouse',
+      [],
     );
-    await expect(selected()).toEqual([titleOf(clicked), titleOf(heldStill)]);
+    await expect(selected()).toEqual([inView.getAttribute('aria-label')]);
   },
 };

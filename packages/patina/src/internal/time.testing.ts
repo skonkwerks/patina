@@ -3,8 +3,8 @@
  */
 
 /**
- * Waits `ms` milliseconds of real time, as a person does between steps: holding a press still,
- * pausing in their typing, or letting a press finish what it does after the release.
+ * Waits `ms` milliseconds of real time, as a person does between steps: pausing in their typing,
+ * or letting a press finish what it does after the release.
  */
 export const pause = (ms: number) =>
   new Promise<void>((resolve) => {
