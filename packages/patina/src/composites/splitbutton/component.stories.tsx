@@ -101,9 +101,12 @@ export const Default: Story = {
     await waitFor(async () => {
       await expect(page.queryByRole('menu')).not.toBeInTheDocument();
     });
-    await expect(
-      canvas.getByRole('button', { name: 'Run count: 3' }),
-    ).toHaveFocus();
+    // React Aria gives the focus back in the frame after the menu has gone.
+    await waitFor(async () => {
+      await expect(
+        canvas.getByRole('button', { name: 'Run count: 3' }),
+      ).toHaveFocus();
+    });
   },
 };
 

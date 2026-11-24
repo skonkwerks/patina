@@ -58,7 +58,10 @@ export const Default: Story = {
     await waitFor(async () => {
       await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
     });
-    await expect(trigger).toHaveFocus();
+    // React Aria gives the focus back in the frame after the dialog has gone.
+    await waitFor(async () => {
+      await expect(trigger).toHaveFocus();
+    });
     await expect(trigger).not.toHaveAccessibleName(/#1E66F5/);
   },
 };

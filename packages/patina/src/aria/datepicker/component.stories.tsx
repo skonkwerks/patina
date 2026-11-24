@@ -77,7 +77,10 @@ export const WithValue: Story = {
       await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
     });
     await expect(canvas.getByRole('status')).toHaveTextContent('2026-11-19');
-    await expect(button).toHaveFocus();
+    // React Aria gives the focus back in the frame after the dialog has gone.
+    await waitFor(async () => {
+      await expect(button).toHaveFocus();
+    });
   },
 };
 
@@ -108,7 +111,10 @@ export const KeyboardOpen: Story = {
     await waitFor(async () => {
       await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
     });
-    await expect(month).toHaveFocus();
+    // React Aria gives the focus back in the frame after the dialog has gone.
+    await waitFor(async () => {
+      await expect(month).toHaveFocus();
+    });
     await expect(canvas.getByRole('status')).toHaveTextContent('2026-11-18');
   },
 };

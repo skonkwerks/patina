@@ -43,7 +43,10 @@ export const Default: Story = {
     await waitFor(async () => {
       await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
     });
-    await expect(control).toHaveFocus();
+    // React Aria gives the focus back in the frame after the dialog has gone.
+    await waitFor(async () => {
+      await expect(control).toHaveFocus();
+    });
 
     // A press opens them and the dialog takes the focus; a press outside closes them, with the
     // focus back on the icon.
@@ -56,7 +59,10 @@ export const Default: Story = {
     await waitFor(async () => {
       await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
     });
-    await expect(control).toHaveFocus();
+    // React Aria gives the focus back in the frame after the dialog has gone.
+    await waitFor(async () => {
+      await expect(control).toHaveFocus();
+    });
   },
 };
 
