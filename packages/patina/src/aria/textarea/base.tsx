@@ -76,7 +76,7 @@ export const TextAreaBase = ({
       isInvalid={errorMessage === undefined ? rest.isInvalid : true}
       className={fieldStyles().root({ className })}
     >
-      {({ isDisabled }) => (
+      {({ isDisabled, isReadOnly }) => (
         <>
           <FieldHeader
             label={label}
@@ -91,7 +91,9 @@ export const TextAreaBase = ({
               ref={inputRef}
               rows={rows}
               placeholder={placeholder}
-              className={(renderProps) => textAreaInputStyles(renderProps)}
+              className={(renderProps) =>
+                textAreaInputStyles({ ...renderProps, isReadOnly })
+              }
             />,
             canEdit,
           )}

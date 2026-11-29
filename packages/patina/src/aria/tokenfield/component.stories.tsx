@@ -174,6 +174,11 @@ export const Multiline: Story = {
   },
 };
 
+/** Read-only: the shaded read-only box (`Contract/Read-only fields`), its tokens as they are. */
+export const ReadOnly: Story = {
+  args: { defaultValue: greeting(), isReadOnly: true },
+};
+
 /** Disabled: the field takes no text, and its label and box fade. */
 export const Disabled: Story = {
   args: { defaultValue: greeting(), isDisabled: true },

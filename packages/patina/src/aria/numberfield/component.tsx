@@ -38,6 +38,10 @@ export const numberFieldGroupStyles = tv({
 
 export type NumberFieldProps = Omit<AriaNumberFieldProps, 'className'> &
   FieldHeaderProps & {
+    /**
+     * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
+     * without one shows a value: its faint edge alone does not mark where an empty box stands.
+     */
     label?: string;
     errorMessage?: string;
     className?: string;
@@ -68,7 +72,7 @@ export const NumberField = ({
       isInvalid={errorMessage === undefined ? rest.isInvalid : true}
       className={fieldStyles().root({ className })}
     >
-      {({ isDisabled }) => {
+      {({ isDisabled, isReadOnly }) => {
         // A stepper is faded only for its own reason (a bound reached); inside a disabled field the
         // box is already faded, and a second fade would compound it.
         const stepperStyles = (
@@ -92,7 +96,9 @@ export const NumberField = ({
               isDisabled={isDisabled}
             />
             <Group
-              className={(renderProps) => numberFieldGroupStyles(renderProps)}
+              className={(renderProps) =>
+                numberFieldGroupStyles({ ...renderProps, isReadOnly })
+              }
             >
               <Input className={styles.input()} />
               <div className={styles.stepper()}>

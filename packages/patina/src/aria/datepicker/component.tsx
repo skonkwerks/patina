@@ -55,7 +55,10 @@ export type DatePickerProps<T extends DateValue> = Omit<
   'className' | 'children'
 > &
   FieldHeaderProps & {
-    /** The visible label; a picker in a toolbar may carry `aria-label` instead. */
+    /**
+     * The visible label; a picker in a toolbar may carry `aria-label` instead. A read-only field
+     * without one shows a value: its faint edge alone does not mark where an empty box stands.
+     */
     label?: string;
     /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
@@ -90,7 +93,7 @@ export const DatePicker = <T extends DateValue>({
       isInvalid={errorMessage === undefined ? rest.isInvalid : true}
       className={fieldStyles().root({ className })}
     >
-      {({ isDisabled }) => {
+      {({ isDisabled, isReadOnly }) => {
         const parts = fieldStyles({ isDisabled });
         return (
           <>
@@ -102,7 +105,9 @@ export const DatePicker = <T extends DateValue>({
               isDisabled={isDisabled}
             />
             <Group
-              className={(renderProps) => datePickerGroupStyles(renderProps)}
+              className={(renderProps) =>
+                datePickerGroupStyles({ ...renderProps, isReadOnly })
+              }
             >
               <DateInput className={styles.input()} />
               <AriaButton

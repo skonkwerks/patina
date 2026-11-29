@@ -82,11 +82,19 @@ export const fieldStyles = tv({
  * dragging, a double click or the keyboard, with its selection shown, and only the caret's place
  * before a selection starts is not. Its edge is under a control's 3:1 on purpose: nothing in the
  * box is operated, and a read-only field with a visible label or a value is identified by them. A
- * read-only field named only by `aria-label` therefore shows a value (`TextField`'s and
- * `ColorField`'s `label` say so). It keeps its focus ring, since the keyboard still reaches it to
- * select and copy. An input's render state does not carry read-only, so a field gives it from its
- * own (`TextField` and `ColorField` do). An invalid read-only box keeps the invalid edge, and a
- * disabled one the disabled cursor.
+ * read-only field named only by `aria-label` therefore shows a value (each field's `label` says
+ * so). It keeps its focus ring, since the keyboard still reaches it to select and copy. The box's
+ * own render state (an input's, a group's) does not carry read-only, so every field that can be
+ * read-only gives it from its own: `TextField`, `TextArea` (and `TextDropArea`), `SearchField`,
+ * `NumberField`, `ColorField`, `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`,
+ * `ComboBox` and `TokenField`. Text inside the box takes the box's color, except a date's segments,
+ * which draw their own (`dateSegmentStyles`), and a token field's tokens, which keep their chip's
+ * colors. An invalid read-only box keeps the invalid edge, and a disabled one the disabled cursor.
+ *
+ * React Aria disables the controls inside a read-only field's box (a search field's clear control,
+ * a combo box's chevron, a number field's steppers, a picker's calendar button), and the box is not
+ * faded, so each is drawn disabled itself, as any disabled control is (`fieldButtonStyles`,
+ * `iconButtonStyles`).
  */
 export const fieldBoxStyles = tv({
   extend: focusRing,
@@ -95,7 +103,10 @@ export const fieldBoxStyles = tv({
   // where both apply.
   variants: {
     isReadOnly: {
-      true: 'bg-input-readonly text-input-readonly-foreground border-input-border cursor-default caret-transparent',
+      // An input inside the box (a search, number or combo box field's) takes the text cursor from
+      // the browser rather than the box's, so it is given the arrow too; the caret's color it
+      // inherits.
+      true: 'bg-input-readonly text-input-readonly-foreground border-input-border cursor-default caret-transparent [&_input]:cursor-default',
     },
     isInvalid: { true: 'border-error' },
     isDisabled: { true: DISABLED },
@@ -106,10 +117,12 @@ export const fieldBoxStyles = tv({
  * A small control inside the field box, beside the text, defined once: the search field's clear
  * control and the combo box's chevron. It is quieter than the text until hovered and carries the
  * shared focus ring. A disabled field fades its whole box, this control with it, so it draws no
- * fade of its own; disabled, it only stops brightening under the pointer and shows the cursor of
- * a control that cannot be used. The date picker's calendar button is not drawn with it: React Aria
- * makes that button a Tab stop, so it is a ghost icon button with its own focus ring and hover
- * fill, while these two controls stay out of the Tab order.
+ * fade of its own; disabled, it only stops brightening under the pointer and shows the cursor of a
+ * control that cannot be used. A read-only field's box is not faded, and React Aria disables the
+ * control there, so it fades itself (`isReadOnly`: the field is read-only and not disabled), as any
+ * disabled control does. The date picker's calendar button is not drawn with it: React Aria makes
+ * that button a Tab stop, so it is a ghost icon button with its own focus ring and hover fill,
+ * while these two controls stay out of the Tab order.
  */
 export const fieldButtonStyles = tv({
   extend: focusRing,
@@ -118,6 +131,7 @@ export const fieldButtonStyles = tv({
     isDisabled: {
       true: 'hover:text-surface-foreground-muted cursor-not-allowed',
     },
+    isReadOnly: { true: DISABLED },
   },
 });
 

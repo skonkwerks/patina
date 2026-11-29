@@ -24,6 +24,14 @@ export const WithoutVisibleLabel: Story = {
 };
 
 /**
+ * Read-only: the shaded read-only box (`Contract/Read-only fields`); its clear control, which React
+ * Aria disables, is drawn disabled.
+ */
+export const ReadOnly: Story = {
+  args: { isReadOnly: true, defaultValue: 'aria' },
+};
+
+/**
  * Disabled: the field fades as a whole, and its clear control shows the cursor of a control that
  * cannot be used, without brightening under the pointer.
  */

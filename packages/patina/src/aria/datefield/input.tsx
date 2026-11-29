@@ -25,6 +25,16 @@ export const dateSegmentStyles = tv({
       true: 'bg-primary text-primary-foreground forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
     },
   },
+  compoundVariants: [
+    // A read-only field's value, in the read-only box's text color (`fieldBoxStyles`); a segment
+    // draws its own color, so it does not inherit the box's. The focused segment keeps its fill's.
+    {
+      isPlaceholder: false,
+      isReadOnly: true,
+      isFocused: false,
+      class: 'text-input-readonly-foreground',
+    },
+  ],
 });
 
 export type DateInputProps = Omit<AriaDateInputProps, 'children'>;

@@ -48,7 +48,10 @@ export type SearchFieldProps = Omit<
   FieldHeaderProps & {
     /** What Enter does; by default nothing, so a search inside a form never submits the form. */
     onSubmit?: (value: string) => void;
-    /** The visible label; a field in a toolbar may carry `aria-label` instead. */
+    /**
+     * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
+     * without one shows a value: its faint edge alone does not mark where an empty box stands.
+     */
     label?: string;
     /** An example value, never a label or an instruction. */
     placeholder?: string;
@@ -78,7 +81,7 @@ export const SearchField = ({
       onSubmit={onSubmit ?? (() => undefined)}
       className={fieldStyles().root({ className: styles.root({ className }) })}
     >
-      {({ isDisabled, isInvalid }) => (
+      {({ isDisabled, isInvalid, isReadOnly }) => (
         <>
           <FieldHeader
             label={label}
@@ -91,13 +94,21 @@ export const SearchField = ({
             role='presentation'
             isDisabled={isDisabled}
             isInvalid={isInvalid}
-            className={(renderProps) => searchFieldBoxStyles(renderProps)}
+            className={(renderProps) =>
+              searchFieldBoxStyles({ ...renderProps, isReadOnly })
+            }
           >
             <IconSearch aria-hidden className={styles.icon()} />
             <Input placeholder={placeholder} className={styles.input()} />
             {/* React Aria names the clear button ("Clear search") through the search field's context. */}
             <AriaButton
-              className={(renderProps) => searchFieldClearStyles(renderProps)}
+              className={(renderProps) =>
+                searchFieldClearStyles({
+                  ...renderProps,
+                  // Inside a disabled field the box is already faded; a second fade would compound.
+                  isReadOnly: isReadOnly && !isDisabled,
+                })
+              }
             >
               <IconX aria-hidden className={styles.clearIcon()} />
             </AriaButton>

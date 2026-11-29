@@ -74,7 +74,10 @@ export type ComboBoxProps<
   | 'allowsEmptyCollection'
 > &
   FieldHeaderProps & {
-    /** The visible label; a combo box in a toolbar may carry `aria-label` instead. */
+    /**
+     * The visible label; a combo box in a toolbar may carry `aria-label` instead. A read-only field
+     * without one shows a value: its faint edge alone does not mark where an empty box stands.
+     */
     label?: string;
     /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
@@ -142,7 +145,7 @@ export const ComboBox = <
       allowsEmptyCollection
       className={fieldStyles().root({ className })}
     >
-      {({ isDisabled }) => {
+      {({ isDisabled, isReadOnly }) => {
         const parts = fieldStyles({ isDisabled });
         return (
           <>
@@ -164,12 +167,20 @@ export const ComboBox = <
               isDisabled={isDisabled}
             />
             <Group
-              className={(renderProps) => comboBoxFieldStyles(renderProps)}
+              className={(renderProps) =>
+                comboBoxFieldStyles({ ...renderProps, isReadOnly })
+              }
             >
               <Input placeholder={placeholder} className={styles.input()} />
               {/* React Aria names the chevron ("Show suggestions") and keeps it out of the Tab order. */}
               <AriaButton
-                className={(renderProps) => comboBoxButtonStyles(renderProps)}
+                className={(renderProps) =>
+                  comboBoxButtonStyles({
+                    ...renderProps,
+                    // Inside a disabled field the box is already faded; a second fade would compound.
+                    isReadOnly: isReadOnly && !isDisabled,
+                  })
+                }
               >
                 <IconChevronDown aria-hidden className={styles.chevron()} />
               </AriaButton>

@@ -32,7 +32,10 @@ export type TokenFieldProps<V extends TokenFieldValue = TokenFieldValue> = Omit<
   'className' | 'children'
 > &
   FieldHeaderProps & {
-    /** The visible label; a field without one carries `aria-label`. */
+    /**
+     * The visible label; a field without one carries `aria-label`. A read-only field without one
+     * shows a value: its faint edge alone does not mark where an empty box stands.
+     */
     label?: string;
     /** An example value, never a label or an instruction. */
     placeholder?: string;
@@ -81,10 +84,11 @@ export const TokenField = <V extends TokenFieldValue = TokenFieldValue>({
           data-placeholder={placeholder}
           // A text field shows the focus ring whenever it holds the focus, by pointer too, as the
           // text input wrappers do.
-          className={({ isFocused, isDisabled: isInputDisabled }) =>
+          className={({ isFocused, isDisabled: isInputDisabled, isReadOnly }) =>
             tokenInputStyles({
               isFocusVisible: isFocused,
               isDisabled: isInputDisabled,
+              isReadOnly,
               allowsNewlines: rest.allowsNewlines ?? false,
             })
           }

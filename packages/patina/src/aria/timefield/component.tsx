@@ -24,7 +24,10 @@ export type TimeFieldProps<T extends TimeValue> = Omit<
   'className' | 'children'
 > &
   FieldHeaderProps & {
-    /** The visible label; a field in a toolbar may carry `aria-label` instead. */
+    /**
+     * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
+     * without one shows a value: its faint edge alone does not mark where an empty box stands.
+     */
     label?: string;
     /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
@@ -58,7 +61,7 @@ export const TimeField = <T extends TimeValue>({
       isInvalid={errorMessage === undefined ? rest.isInvalid : true}
       className={fieldStyles().root({ className })}
     >
-      {({ isDisabled }) => {
+      {({ isDisabled, isReadOnly }) => {
         const parts = fieldStyles({ isDisabled });
         return (
           <>
@@ -70,7 +73,9 @@ export const TimeField = <T extends TimeValue>({
               isDisabled={isDisabled}
             />
             <DateInput
-              className={(renderProps) => timeFieldInputStyles(renderProps)}
+              className={(renderProps) =>
+                timeFieldInputStyles({ ...renderProps, isReadOnly })
+              }
             />
             <FieldError className={parts.error()}>{errorMessage}</FieldError>
           </>

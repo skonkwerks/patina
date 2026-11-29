@@ -200,6 +200,14 @@ export const Required: Story = {
   },
 };
 
+/**
+ * Read-only: the shaded read-only box (`Contract/Read-only fields`); its chevron, which React Aria
+ * disables, is drawn disabled.
+ */
+export const ReadOnly: Story = {
+  args: { isReadOnly: true, defaultValue: 'us-east' },
+};
+
 /** Disabled: the input takes no text and the chevron opens nothing. */
 export const Disabled: Story = {
   args: { isDisabled: true, defaultValue: 'us-east' },
