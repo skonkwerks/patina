@@ -70,11 +70,33 @@ export const fieldStyles = tv({
  * state. Its text size is every field's: what is typed or shown inside the box (an input, a date's
  * segments, a trigger's text) takes it from the box and does not restate it, so a change here
  * reaches every field.
+ *
+ * A read-only box (`isReadOnly`) holds a value the person can read, select and copy, but not
+ * change, so it does not look like a place to type: it is shaded (`input-readonly`), its value is
+ * drawn in `input-readonly-foreground` (quieter than an editable value where the theme's shade is
+ * too slight to show alone, yet held to 4.5:1 to be read and copied), its edge is the input's faint
+ * line (`input-border`) instead of a control's edge (`control-border`), the pointer over it is the
+ * arrow, not the text cursor, and the caret the browser draws in a focused read-only input is
+ * hidden (`caret-transparent`). The owner chose the arrow and no caret, since both the text cursor
+ * and a blinking caret say "type here"; the value is still selected and copied as before, by
+ * dragging, a double click or the keyboard, with its selection shown, and only the caret's place
+ * before a selection starts is not. Its edge is under a control's 3:1 on purpose: nothing in the
+ * box is operated, and a read-only field with a visible label or a value is identified by them. A
+ * read-only field named only by `aria-label` therefore shows a value (`TextField`'s and
+ * `ColorField`'s `label` say so). It keeps its focus ring, since the keyboard still reaches it to
+ * select and copy. An input's render state does not carry read-only, so a field gives it from its
+ * own (`TextField` and `ColorField` do). An invalid read-only box keeps the invalid edge, and a
+ * disabled one the disabled cursor.
  */
 export const fieldBoxStyles = tv({
   extend: focusRing,
   base: 'bg-input text-input-foreground border-control-border rounded-md border text-sm',
+  // Read-only comes before invalid and disabled, so the invalid edge and the disabled cursor win
+  // where both apply.
   variants: {
+    isReadOnly: {
+      true: 'bg-input-readonly text-input-readonly-foreground border-input-border cursor-default caret-transparent',
+    },
     isInvalid: { true: 'border-error' },
     isDisabled: { true: DISABLED },
   },

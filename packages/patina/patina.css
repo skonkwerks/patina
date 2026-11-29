@@ -25,6 +25,14 @@
  *   surface  surface-foreground  surface-foreground-muted  surface-border  surface-hover
  *   overlay  overlay-foreground  overlay-foreground-muted  overlay-border  overlay-hover   (popovers, menus, dialogs)
  *   input    input-foreground    input-placeholder         input-border
+ *            input-readonly      input-readonly-foreground                                     (a read-only field)
+ *
+ *   `input-readonly` is the fill of a read-only field's box, a shade apart from `input`, and
+ *   `input-readonly-foreground` the value drawn on it: the same as `input-foreground`, or quieter
+ *   where the shade alone is too close to `input` to show (a dark mode, where a lighter shade would
+ *   take the placeholder under 4.5:1), so a value that can be read and copied but not changed does
+ *   not look like a place to type. `input-readonly-foreground` and `input-placeholder` must reach
+ *   4.5:1 on `input-readonly`, in every mode.
  *
  *   Actions: what a button or a menu item does. `destructive` is an action that will destroy
  *   something (Delete), never a status.
@@ -41,10 +49,13 @@
  *
  *   A layer's `-border` is a faint line that divides its rows, panels or a field's inner parts.
  *   `canvas-border` also draws the checkerboard's squares on `canvas` (`checkerboard`, below), so
- *   a theme's value for it serves both.
+ *   a theme's value for it serves both. `input-border` also draws the edge of a read-only field's
+ *   box (on `input-readonly`), in place of `control-border`; it need not reach 3:1, since a
+ *   read-only field is identified by its visible label or its value (one named only by
+ *   `aria-label` shows a value).
  *
  *   Controls
- *   control-border   the edge of a control: a field's box, a checkbox's or radio's mark, a
+ *   control-border   the edge of a control: an editable field's box, a checkbox's or radio's mark, a
  *                    switch's off track, a slider's rail, a color swatch, a color slider's
  *                    track, a color area, a color wheel's track. It must reach 3:1 (non-text
  *                    contrast) against every layer and hover fill it stands on, in every mode:

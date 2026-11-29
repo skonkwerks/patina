@@ -62,6 +62,10 @@
   --patina-clr-input-foreground: var(--cat-latte-text);
   --patina-clr-input-placeholder: var(--cat-latte-subtext1);
   --patina-clr-input-border: var(--cat-latte-surface1);
+  /* A shade darker than the input (1.17:1 against base): text holds 6.04:1 on it, the
+     placeholder 4.73:1. */
+  --patina-clr-input-readonly: var(--cat-latte-crust);
+  --patina-clr-input-readonly-foreground: var(--cat-latte-text);
   /* A control's edge, held to 3:1 against every layer it stands on: 3.49:1 on base (surface,
      overlay, input), 3.25:1 on mantle (canvas, surface-hover, overlay-hover). */
   --patina-clr-control-border: var(--cat-latte-overlay2);
@@ -147,6 +151,12 @@
   --patina-clr-input-foreground: var(--cat-mocha-text);
   --patina-clr-input-placeholder: var(--cat-mocha-overlay1);
   --patina-clr-input-border: var(--cat-mocha-surface1);
+  /* A shade darker than the input, as in the light mode; the placeholder holds 5.07:1 on it. A
+     lighter shade (surface0) would leave the placeholder at 3.40:1, so a shade this close to the
+     input is joined by quieter text: subtext0 holds 8.42:1 on crust, and stays apart from both the
+     input's text (1.54:1) and its placeholder (1.66:1). */
+  --patina-clr-input-readonly: var(--cat-mocha-crust);
+  --patina-clr-input-readonly-foreground: var(--cat-mocha-subtext0);
   /* A control's edge, held to 3:1 against every layer it stands on: 5.07:1 on crust (canvas),
      4.44:1 on base (surface, overlay), 4.75:1 on mantle (input), 3.40:1 on surface0
      (surface-hover, overlay-hover). */

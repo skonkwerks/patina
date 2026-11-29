@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { type Color, parseColor } from 'react-aria-components';
 import { expect, within } from 'storybook/test';
 
+import { fieldBoxLook } from '../../internal/field.testing.js';
+import { TRANSPARENT } from '../../internal/itemstate.testing.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
 import { Button } from '../button/index.js';
 import { Form } from '../form/index.js';
@@ -110,7 +112,31 @@ export const RequiredInForm: Story = {
 
 export const Disabled: Story = { args: { isDisabled: true } };
 
-export const ReadOnly: Story = { args: { isReadOnly: true } };
+/**
+ * A read-only field above an editable one, each labeled for what it is: the read-only box draws
+ * `TextField`'s read-only look.
+ */
+export const ReadOnly: Story = {
+  args: { label: 'Read-only', isReadOnly: true },
+  render: (args) => (
+    <div className='flex flex-col gap-4'>
+      <ColorField {...args} />
+      <ColorField label='Editable, for comparison' defaultValue='#1e66f5' />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const readOnly = fieldBoxLook(
+      canvas.getByRole('textbox', { name: 'Read-only' }),
+    );
+    const editable = fieldBoxLook(
+      canvas.getByRole('textbox', { name: 'Editable, for comparison' }),
+    );
+    await expect(readOnly.fill).not.toBe(editable.fill);
+    await expect(readOnly.edge).not.toBe(editable.edge);
+    await expect(readOnly.cursor).toBe('default');
+    await expect(readOnly.caret).toBe(TRANSPARENT);
+  },
+};
 
 /** No visible label, as in a toolbar: the field carries `aria-label`. */
 export const WithoutVisibleLabel: Story = {

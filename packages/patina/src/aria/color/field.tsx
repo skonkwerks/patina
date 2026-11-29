@@ -24,7 +24,9 @@ export type ColorFieldProps = Omit<AriaColorFieldProps, 'className'> &
   FieldHeaderProps & {
     /**
      * The visible label. Without one, a field that edits one `channel` is named by React Aria's
-     * localized name of the channel; a hex field needs a label or an `aria-label`.
+     * localized name of the channel; a hex field needs a label or an `aria-label`. A read-only
+     * field without one shows a value: its faint edge alone does not mark where an empty box
+     * stands.
      */
     label?: string;
     /** The error to show under the field; also marks the field invalid. */
@@ -65,7 +67,7 @@ export const ColorField = ({
       isInvalid={errorMessage === undefined ? rest.isInvalid : true}
       className={fieldStyles().root({ className })}
     >
-      {({ isDisabled }) => {
+      {({ isDisabled, isReadOnly }) => {
         const parts = fieldStyles({ isDisabled });
         return (
           <>
@@ -78,7 +80,9 @@ export const ColorField = ({
             />
             <Input
               placeholder={placeholder}
-              className={(renderProps) => colorFieldInputStyles(renderProps)}
+              className={(renderProps) =>
+                colorFieldInputStyles({ ...renderProps, isReadOnly })
+              }
             />
             <FieldError className={parts.error()}>{errorMessage}</FieldError>
           </>

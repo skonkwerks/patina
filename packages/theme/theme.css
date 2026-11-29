@@ -27,6 +27,10 @@
   --color-input-foreground: var(--patina-clr-input-foreground);
   --color-input-placeholder: var(--patina-clr-input-placeholder);
   --color-input-border: var(--patina-clr-input-border);
+  --color-input-readonly: var(--patina-clr-input-readonly);
+  --color-input-readonly-foreground: var(
+    --patina-clr-input-readonly-foreground
+  );
   --color-control-border: var(--patina-clr-control-border);
   --color-primary: var(--patina-clr-primary);
   --color-primary-foreground: var(--patina-clr-primary-foreground);
