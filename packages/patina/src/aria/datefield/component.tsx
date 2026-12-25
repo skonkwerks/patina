@@ -12,7 +12,10 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
-import { useShownErrorFollowsValue } from '../../internal/shownerror.js';
+import {
+  useShownErrorFollowsValue,
+  type ValidationDependenciesProps,
+} from '../../internal/shownerror.js';
 import { DateInput } from './input.js';
 
 /**
@@ -29,7 +32,8 @@ export type DateFieldProps<T extends DateValue> = Omit<
   AriaDateFieldProps<T>,
   'className' | 'children'
 > &
-  FieldHeaderProps & {
+  FieldHeaderProps &
+  ValidationDependenciesProps & {
     /**
      * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
      * without one shows a value: its faint edge alone does not mark where an empty box stands.
@@ -54,10 +58,11 @@ export const DateField = <T extends DateValue>({
   description,
   errorMessage,
   className,
+  validationDependencies,
   ...rest
 }: DateFieldProps<T>) => {
   const field = useRef<HTMLDivElement>(null);
-  useShownErrorFollowsValue(field, rest.value);
+  useShownErrorFollowsValue(field, rest.value, validationDependencies);
   return (
     <AriaDateField
       ref={field}

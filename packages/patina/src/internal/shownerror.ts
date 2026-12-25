@@ -1,4 +1,24 @@
-import { type RefObject, useEffect } from 'react';
+import { type RefObject, useEffect, useRef } from 'react';
+
+/** What every field whose shown error follows its value takes for a `validate` that reads more. */
+export type ValidationDependenciesProps = {
+  /**
+   * The values `validate` reads besides the field's own value, such as the first entry of a
+   * passphrase typed twice. While the field shows an error, a change of any of them judges the
+   * field again, as a change of its own value does, so an error the person fixed in another field
+   * clears at once and never stands under a value that now passes. Each is compared by identity
+   * (`Object.is`), as React compares an effect's dependencies, so a value made anew on every
+   * render counts as a change every time. A field showing no error is left alone. Like a change of
+   * the field's own value, the new judgment also clears a server error the field shows.
+   */
+  validationDependencies?: readonly unknown[];
+};
+
+const NONE: readonly unknown[] = [];
+
+/** Whether two lists hold the same values in the same order, each compared by identity. */
+const isSame = (a: readonly unknown[], b: readonly unknown[]) =>
+  a.length === b.length && a.every((value, i) => Object.is(value, b[i]));
 
 /**
  * Keeps a field's shown error true to its value. React Aria shows the validation it last
@@ -8,6 +28,14 @@ import { type RefObject, useEffect } from 'react';
  * preset) and, in a text field, while the person typed the fix. While the field shows an error,
  * each change of its `value` prop commits again; a field showing no error is left alone, so none
  * appears before the person has done anything.
+ *
+ * A `validate` can read more than the field's value, such as the other entry of a passphrase typed
+ * twice. The values it reads are the field's `validationDependencies`, and a change of any of them
+ * commits again in the same way, so an error the person fixed in the other field clears.
+ *
+ * A field that mounts is left alone: nothing it has committed can show yet, and a commit then would
+ * clear a server error the person never fixed (a form's `validationErrors`, shown from the start),
+ * which React Aria keeps until the person changes the field's value.
  *
  * A number field's `value` changes only when React Aria commits the typed text (on blur, Enter,
  * paste, or a step button), so there a typed fix still clears when it is committed; a value set
@@ -23,13 +51,26 @@ import { type RefObject, useEffect } from 'react';
  * native `change` listener of its private `useFormValidation`, and the date fields' two hidden
  * inputs. Check it again when upgrading React Aria: show an error, set the value from code, and see
  * the error clear (the `SetFromCode` stories of `DateField`, `TimeField`, `DatePicker` and
- * `DateRangePicker` do this for the date fields).
+ * `DateRangePicker` do this for the date fields), and change a value `validate` reads (the
+ * `Contract/Validation dependencies` story does this for every field).
  */
 export const useShownErrorFollowsValue = (
   field: RefObject<HTMLElement | null>,
   value: unknown,
+  validationDependencies: readonly unknown[] = NONE,
 ) => {
+  // What the effect saw on its last run, committed or not, so an unchanged render commits nothing;
+  // read and written only in the effect, and nothing renders from it.
+  const seen = useRef<readonly unknown[] | null>(null);
+  // No dependency list: the field's dependencies are a list of the caller's, compared by identity
+  // here, as React compares an effect's.
   useEffect(() => {
+    const now = [value, ...validationDependencies];
+    const before = seen.current;
+    seen.current = now;
+    if (before === null || isSame(before, now)) {
+      return;
+    }
     const root = field.current;
     if (root === null) {
       return;
@@ -42,5 +83,5 @@ export const useShownErrorFollowsValue = (
         ? root.querySelector('input:not([form=""])')
         : null);
     shownInput?.dispatchEvent(new Event('change'));
-  }, [field, value]);
+  });
 };

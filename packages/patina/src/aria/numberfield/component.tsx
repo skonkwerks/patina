@@ -16,7 +16,10 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
-import { useShownErrorFollowsValue } from '../../internal/shownerror.js';
+import {
+  useShownErrorFollowsValue,
+  type ValidationDependenciesProps,
+} from '../../internal/shownerror.js';
 import { iconButtonStyles } from '../iconbutton/index.js';
 
 export const numberFieldStyles = tv({
@@ -37,7 +40,8 @@ export const numberFieldGroupStyles = tv({
 });
 
 export type NumberFieldProps = Omit<AriaNumberFieldProps, 'className'> &
-  FieldHeaderProps & {
+  FieldHeaderProps &
+  ValidationDependenciesProps & {
     /**
      * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
      * without one shows a value: its faint edge alone does not mark where an empty box stands.
@@ -58,10 +62,11 @@ export const NumberField = ({
   description,
   errorMessage,
   className,
+  validationDependencies,
   ...rest
 }: NumberFieldProps) => {
   const field = useRef<HTMLDivElement>(null);
-  useShownErrorFollowsValue(field, rest.value);
+  useShownErrorFollowsValue(field, rest.value, validationDependencies);
   const styles = numberFieldStyles();
   return (
     <AriaNumberField

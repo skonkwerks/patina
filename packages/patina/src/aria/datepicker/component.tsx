@@ -16,7 +16,10 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
-import { useShownErrorFollowsValue } from '../../internal/shownerror.js';
+import {
+  useShownErrorFollowsValue,
+  type ValidationDependenciesProps,
+} from '../../internal/shownerror.js';
 import { CalendarLayerContext } from '../calendar/context.js';
 import { Calendar } from '../calendar/index.js';
 import { DateInput } from '../datefield/input.js';
@@ -54,7 +57,8 @@ export type DatePickerProps<T extends DateValue> = Omit<
   AriaDatePickerProps<T>,
   'className' | 'children'
 > &
-  FieldHeaderProps & {
+  FieldHeaderProps &
+  ValidationDependenciesProps & {
     /**
      * The visible label; a picker in a toolbar may carry `aria-label` instead. A read-only field
      * without one shows a value: its faint edge alone does not mark where an empty box stands.
@@ -79,10 +83,11 @@ export const DatePicker = <T extends DateValue>({
   description,
   errorMessage,
   className,
+  validationDependencies,
   ...rest
 }: DatePickerProps<T>) => {
   const field = useRef<HTMLDivElement>(null);
-  useShownErrorFollowsValue(field, rest.value);
+  useShownErrorFollowsValue(field, rest.value, validationDependencies);
   const styles = datePickerStyles();
   return (
     <AriaDatePicker

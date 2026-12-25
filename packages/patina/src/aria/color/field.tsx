@@ -14,14 +14,18 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
-import { useShownErrorFollowsValue } from '../../internal/shownerror.js';
+import {
+  useShownErrorFollowsValue,
+  type ValidationDependenciesProps,
+} from '../../internal/shownerror.js';
 import { textFieldInputStyles } from '../textfield/index.js';
 
 /** The input: `TextField`'s look, one line of the shared field box, extended here for the color field alone. */
 export const colorFieldInputStyles = tv({ extend: textFieldInputStyles });
 
 export type ColorFieldProps = Omit<AriaColorFieldProps, 'className'> &
-  FieldHeaderProps & {
+  FieldHeaderProps &
+  ValidationDependenciesProps & {
     /**
      * The visible label. Without one, a field that edits one `channel` is named by React Aria's
      * localized name of the channel; a hex field needs a label or an `aria-label`. A read-only
@@ -50,6 +54,7 @@ export const ColorField = ({
   errorMessage,
   placeholder,
   className,
+  validationDependencies,
   ...rest
 }: ColorFieldProps) => {
   const field = useRef<HTMLDivElement>(null);
@@ -57,7 +62,11 @@ export const ColorField = ({
   // and the picker's other controls (an area, a swatch) set it: the shown error follows that value
   // too, so it clears once another control has fixed the color.
   const fromPicker = useSlottedContext(ColorFieldContext, rest.slot);
-  useShownErrorFollowsValue(field, rest.value ?? fromPicker?.value);
+  useShownErrorFollowsValue(
+    field,
+    rest.value ?? fromPicker?.value,
+    validationDependencies,
+  );
   return (
     <AriaColorField
       ref={field}

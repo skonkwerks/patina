@@ -12,7 +12,10 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
-import { useShownErrorFollowsValue } from '../../internal/shownerror.js';
+import {
+  useShownErrorFollowsValue,
+  type ValidationDependenciesProps,
+} from '../../internal/shownerror.js';
 
 /** The text area itself: the shared field box, several lines tall. */
 export const textAreaInputStyles = tv({
@@ -22,7 +25,8 @@ export const textAreaInputStyles = tv({
 
 /** The props `TextArea` and `TextDropArea` share. */
 export type TextAreaFieldProps = Omit<AriaTextFieldProps, 'className'> &
-  FieldHeaderProps & {
+  FieldHeaderProps &
+  ValidationDependenciesProps & {
     label: string;
     inputRef?: Ref<HTMLTextAreaElement>;
     /** Actions at the end of the label row, such as a link that fills in a template. */
@@ -62,10 +66,11 @@ export const TextAreaBase = ({
   className,
   renderInput,
   inputMessage,
+  validationDependencies,
   ...rest
 }: TextAreaBaseProps) => {
   const field = useRef<HTMLDivElement>(null);
-  useShownErrorFollowsValue(field, rest.value);
+  useShownErrorFollowsValue(field, rest.value, validationDependencies);
   const canEdit = rest.isDisabled !== true && rest.isReadOnly !== true;
   return (
     <AriaTextField

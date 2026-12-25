@@ -21,6 +21,7 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
+import type { ValidationDependenciesProps } from '../../internal/shownerror.js';
 import { FieldPending, type FieldPendingProps } from '../form/pending.js';
 import { Popover } from '../popover/index.js';
 import List from './list.js';
@@ -73,7 +74,8 @@ export type ComboBoxProps<
   | 'onSelectionChange'
   | 'allowsEmptyCollection'
 > &
-  FieldHeaderProps & {
+  FieldHeaderProps &
+  ValidationDependenciesProps & {
     /**
      * The visible label; a combo box in a toolbar may carry `aria-label` instead. A read-only field
      * without one shows a value: its faint edge alone does not mark where an empty box stands.
@@ -122,6 +124,7 @@ export const ComboBox = <
   valuePlaceholder,
   children,
   className,
+  validationDependencies,
   ...rest
 }: ComboBoxProps<T, M>) => {
   const field = useRef<HTMLDivElement>(null);
@@ -149,7 +152,10 @@ export const ComboBox = <
         const parts = fieldStyles({ isDisabled });
         return (
           <>
-            <ShownError field={field} />
+            <ShownError
+              field={field}
+              validationDependencies={validationDependencies}
+            />
             <FieldHeader
               label={label}
               optionalText={optionalText}

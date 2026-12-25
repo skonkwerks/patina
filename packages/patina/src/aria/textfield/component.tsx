@@ -12,7 +12,10 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
-import { useShownErrorFollowsValue } from '../../internal/shownerror.js';
+import {
+  useShownErrorFollowsValue,
+  type ValidationDependenciesProps,
+} from '../../internal/shownerror.js';
 
 /**
  * The input itself: the shared field box, one line tall. A value or a placeholder too long for the
@@ -26,7 +29,8 @@ export const textFieldInputStyles = tv({
 });
 
 export type TextFieldProps = Omit<AriaTextFieldProps, 'className'> &
-  FieldHeaderProps & {
+  FieldHeaderProps &
+  ValidationDependenciesProps & {
     /**
      * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
      * without one shows a value: its faint edge alone does not mark where an empty box stands.
@@ -53,10 +57,11 @@ export const TextField = ({
   errorMessage,
   placeholder,
   className,
+  validationDependencies,
   ...rest
 }: TextFieldProps) => {
   const field = useRef<HTMLDivElement>(null);
-  useShownErrorFollowsValue(field, rest.value);
+  useShownErrorFollowsValue(field, rest.value, validationDependencies);
   return (
     <AriaTextField
       ref={field}

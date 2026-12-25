@@ -62,7 +62,10 @@ export const Validation: Story = {
   },
 };
 
-/** A server's answer about one field, given as `validationErrors`. */
+/**
+ * A server's answer about one field, given as `validationErrors`: it shows under its field from the
+ * start and stays until the person changes that field's value.
+ */
 export const ServerErrors: Story = {
   render: (args) => (
     <Form
@@ -79,6 +82,18 @@ export const ServerErrors: Story = {
       />
     </Form>
   ),
+  play: async ({ canvas }) => {
+    const email = canvas.getByRole('textbox', { name: 'Email' });
+    await waitFor(async () => {
+      await expect(email).toHaveAttribute('aria-invalid', 'true');
+    });
+    await expect(
+      canvas.getByText('That email is already registered.'),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('textbox', { name: 'Name' }),
+    ).not.toHaveAttribute('aria-invalid');
+  },
 };
 
 /**

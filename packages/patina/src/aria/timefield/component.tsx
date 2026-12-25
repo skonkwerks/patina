@@ -12,7 +12,10 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
-import { useShownErrorFollowsValue } from '../../internal/shownerror.js';
+import {
+  useShownErrorFollowsValue,
+  type ValidationDependenciesProps,
+} from '../../internal/shownerror.js';
 import { dateFieldInputStyles } from '../datefield/index.js';
 import { DateInput } from '../datefield/input.js';
 
@@ -23,7 +26,8 @@ export type TimeFieldProps<T extends TimeValue> = Omit<
   AriaTimeFieldProps<T>,
   'className' | 'children'
 > &
-  FieldHeaderProps & {
+  FieldHeaderProps &
+  ValidationDependenciesProps & {
     /**
      * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
      * without one shows a value: its faint edge alone does not mark where an empty box stands.
@@ -48,10 +52,11 @@ export const TimeField = <T extends TimeValue>({
   description,
   errorMessage,
   className,
+  validationDependencies,
   ...rest
 }: TimeFieldProps<T>) => {
   const field = useRef<HTMLDivElement>(null);
-  useShownErrorFollowsValue(field, rest.value);
+  useShownErrorFollowsValue(field, rest.value, validationDependencies);
   return (
     <AriaTimeField
       ref={field}

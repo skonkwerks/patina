@@ -195,3 +195,56 @@ export const Controlled: Story = {
     );
   },
 };
+
+/**
+ * A passphrase typed twice: the repeated entry's `validate` reads the first entry, which it lists
+ * as its `validationDependencies`. Its error shows when it is left unequal, and clears as soon as
+ * the first entry is changed to match it, while the focus is still in the first entry.
+ */
+export const RepeatedEntry: Story = {
+  render: function Render() {
+    const [passphrase, setPassphrase] = useState('');
+    const [repeated, setRepeated] = useState('');
+    return (
+      <div className='flex w-80 flex-col gap-3'>
+        <TextField
+          label='New passphrase'
+          type='password'
+          value={passphrase}
+          onChange={setPassphrase}
+        />
+        <TextField
+          label='Repeat the new passphrase'
+          type='password'
+          value={repeated}
+          onChange={setRepeated}
+          validate={(value) =>
+            value === passphrase
+              ? undefined
+              : 'Type the same new passphrase twice.'
+          }
+          validationDependencies={[passphrase]}
+        />
+      </div>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const first = canvas.getByLabelText('New passphrase');
+    const repeated = canvas.getByLabelText('Repeat the new passphrase');
+    await userEvent.type(first, 'tiles of patina');
+    await userEvent.type(repeated, 'tiles of patin');
+    await userEvent.tab();
+    await expect(repeated).toHaveAttribute('aria-invalid', 'true');
+    await expect(
+      canvas.getByText('Type the same new passphrase twice.'),
+    ).toBeVisible();
+
+    await userEvent.click(first);
+    await userEvent.keyboard('{Backspace}');
+    await expect(first).toHaveFocus();
+    await expect(repeated).not.toHaveAttribute('aria-invalid');
+    await expect(
+      canvas.queryByText('Type the same new passphrase twice.'),
+    ).toBeNull();
+  },
+};
