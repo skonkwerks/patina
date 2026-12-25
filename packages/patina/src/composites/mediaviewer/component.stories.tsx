@@ -8,10 +8,7 @@ import { DialogTrigger } from '../../aria/dialog/index.js';
 import { TextField } from '../../aria/textfield/index.js';
 import { IconToggle } from '../../aria/togglegroup/index.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
-import {
-  LIVE_ANNOUNCER_CLEAR_MS,
-  LIVE_ANNOUNCER_MESSAGE,
-} from '../../internal/liveannouncer.testing.js';
+import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { useCarouselState } from '../carousel/index.js';
 import {
   carouselText,
@@ -179,18 +176,6 @@ const GalleryDialog = ({
   );
 };
 
-/**
- * Waits until React Aria's live announcer lets go of the dialog it announced, which is gone once
- * the dialog has closed (see `LIVE_ANNOUNCER_MESSAGE`).
- */
-const announcerCleared = async (document: Document) =>
-  waitFor(
-    async () => {
-      await expect(document.querySelector(LIVE_ANNOUNCER_MESSAGE)).toBeNull();
-    },
-    { timeout: LIVE_ANNOUNCER_CLEAR_MS },
-  );
-
 /** The frame a viewer's slides slide in. */
 const frameIn = (viewer: HTMLElement) => {
   const slide = viewer.querySelector('[aria-roledescription="slide"]');
@@ -209,7 +194,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The viewer's own area: the carousel's parent, holding its caption line and details too. */
+/**
+ * The column the carousel stands in: its parent, holding the caption line and the details under it
+ * too.
+ */
 const viewerOf = (carousel: HTMLElement) => {
   const viewer = carousel.parentElement;
   if (!viewer) {
@@ -635,5 +623,169 @@ export const AppSetSize: Story = {
       `2 of ${mixedPictures.length}`,
     );
     await expect(boxOf(modalOf(dialog))).toEqual(modal);
+  },
+};
+
+/**
+ * A viewer in a dialog whose page holds where it is (`state`), reads the picture shown as it turns,
+ * and opens it on a picture or where it was. Each picture's values stand in a column beside it
+ * (`detailsPlacement='end'`), and its Turn writes a quarter turn of the picture, which holds the
+ * viewer still and the dialog open (`isPending`) until the write is answered.
+ */
+const PhotoDialog = () => {
+  const items = pictures(8);
+  const state = useCarouselState({ items });
+  const [isOpen, setIsOpen] = useState(false);
+  const [turns, setTurns] = useState<Readonly<Record<string, number>>>({});
+  const [turning, setTurning] = useState<string>();
+  const turnsOf = (id: string) => turns[id] ?? 0;
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <div className='flex gap-2'>
+        <Button
+          onPress={() => {
+            state.turnTo('picture-3');
+            setIsOpen(true);
+          }}
+        >
+          Open picture 3
+        </Button>
+        <Button onPress={() => setIsOpen(true)}>Open where it was</Button>
+      </div>
+      <p className='text-canvas-foreground text-sm'>
+        Shown: {state.current?.title}
+      </p>
+      <MediaViewerDialog
+        {...carouselText}
+        state={state}
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        title='Photos'
+        closeLabel='Close'
+        fullScreenLabel='Full screen'
+        shape={{ width: 4, height: 3 }}
+        renderSlide={(picture) => <PictureSlide picture={picture} />}
+        renderCaption={(picture) =>
+          `${picture.title}, turned ${turnsOf(picture.id) * 90} degrees`
+        }
+        renderActions={(picture) => (
+          <Button
+            isPending={turning === picture.id}
+            onPress={() => {
+              setTurning(picture.id);
+              setTimeout(() => {
+                setTurns((all) => ({
+                  ...all,
+                  [picture.id]: ((all[picture.id] ?? 0) + 1) % 4,
+                }));
+                setTurning(undefined);
+              }, WRITE_MS);
+            }}
+          >
+            Turn
+          </Button>
+        )}
+        detailsPlacement='end'
+        renderDetails={(picture) => (
+          <dl className='grid grid-cols-[auto_1fr] gap-x-3 gap-y-1'>
+            <dt className='font-medium'>Title</dt>
+            <dd>{picture.title}</dd>
+            <dt className='font-medium'>Size</dt>
+            <dd>{`${picture.width} by ${picture.height}`}</dd>
+          </dl>
+        )}
+        isPending={turning !== undefined}
+        pendingText='Wait until the photo is turned'
+      />
+    </div>
+  );
+};
+
+/** How long the story's write takes to be answered. */
+const WRITE_MS = 400;
+
+/**
+ * A viewer whose page holds where it is: the page reads the picture shown as the person turns,
+ * opens it on a picture (`turnTo`), or where it was, which it keeps between openings. Each
+ * picture's values stand in a column at the viewer's end, as high as the viewer, beside the
+ * carousel and its caption line. A write started from a picture (its Turn) holds the viewer still
+ * on it, and the dialog open, until it is answered; then the viewer turns again.
+ */
+export const HeldByThePage: Story = {
+  render: () => <PhotoDialog />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const document = canvasElement.ownerDocument;
+    const page = within(document.body);
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Open picture 3' }),
+    );
+    const dialog = await page.findByRole('dialog', { name: 'Photos' });
+    const status = within(dialog).getByRole('status');
+    await expect(status).toHaveTextContent('3 of 8');
+    await expect(canvas.getByText('Shown: Picture 3')).toBeInTheDocument();
+
+    // The values stand beside the carousel and its caption line, as high as the viewer.
+    const carousel = within(dialog).getByRole('group', {
+      name: 'Photos',
+    });
+    const column = viewerOf(carousel);
+    const viewer = column.parentElement;
+    const values = within(dialog).getByText('Size').closest('[tabindex]');
+    if (!(viewer instanceof HTMLElement) || !(values instanceof HTMLElement)) {
+      throw new Error('The viewer has no details column.');
+    }
+    const viewerBox = viewer.getBoundingClientRect();
+    const valuesBox = values.getBoundingClientRect();
+    await expect(valuesBox.left).toBeGreaterThan(
+      column.getBoundingClientRect().right,
+    );
+    await expect(valuesBox.height).toBe(viewerBox.height);
+    await expect(valuesBox.right).toBe(viewerBox.right);
+    await expect(valuesBox.width).toBe(Math.min(320, viewerBox.width * 0.4));
+
+    // The page reads the picture shown as it turns.
+    await waitFor(async () => {
+      await expect(dialog).toHaveFocus();
+    });
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(status).toHaveTextContent('4 of 8');
+    await expect(canvas.getByText('Shown: Picture 4')).toBeInTheDocument();
+
+    // While its write is on its way, the viewer holds still and the dialog stays open.
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Turn' }));
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(status).toHaveTextContent('4 of 8');
+    await expect(
+      within(dialog).getByRole('button', { name: 'Next' }),
+    ).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.keyboard('{Escape}');
+    await expect(dialog).toBeInTheDocument();
+    // The write is answered on the picture it was started from, and the viewer turns again.
+    await expect(
+      await within(dialog).findByText('Picture 4, turned 90 degrees'),
+    ).toBeVisible();
+    await expect(
+      within(dialog).getByRole('button', { name: 'Next' }),
+    ).not.toHaveAttribute('aria-disabled');
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(status).toHaveTextContent('5 of 8');
+
+    // Closed and opened again, it is where it was.
+    await userEvent.keyboard('{Escape}');
+    await waitFor(async () => {
+      await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Open where it was' }),
+    );
+    const reopened = await page.findByRole('dialog', { name: 'Photos' });
+    await expect(within(reopened).getByRole('status')).toHaveTextContent(
+      '5 of 8',
+    );
+    await userEvent.keyboard('{Escape}');
+    await waitFor(async () => {
+      await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+    await announcerCleared(document);
   },
 };

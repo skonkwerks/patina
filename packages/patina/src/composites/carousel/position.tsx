@@ -16,6 +16,9 @@ type PositionProps<T extends CarouselItem> = {
   indicator: CarouselIndicator<T> | undefined;
   /** Turns to the slide at this index, which the scrubber was left on. */
   onTurn: (index: number) => void;
+  /** Whether the carousel holds still (`CarouselPending`), and why: the scrubber says it. */
+  isPending: boolean;
+  pendingText: string | undefined;
 };
 
 /**
@@ -33,6 +36,8 @@ const C = <T extends CarouselItem>({
   positionText,
   indicator,
   onTurn,
+  isPending,
+  pendingText,
 }: PositionProps<T>) => {
   const [isScrubberFocused, setIsScrubberFocused] = useState(false);
   // A scrubber that is gone holds no focus, though it went without a blur: removed with the focus
@@ -63,6 +68,8 @@ const C = <T extends CarouselItem>({
           indicator={indicator}
           onTurn={onTurn}
           onFocusChange={setIsScrubberFocused}
+          isPending={isPending}
+          pendingText={pendingText}
         />
       )}
     </div>

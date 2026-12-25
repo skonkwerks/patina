@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import {
   Slider as AriaSlider,
   SliderThumb,
@@ -24,6 +24,12 @@ type ScrubberProps<T extends CarouselItem> = {
   onTurn: (index: number) => void;
   /** Whether the thumb holds the focus, as it takes and gives it up. */
   onFocusChange: (isFocused: boolean) => void;
+  /**
+   * Whether the carousel holds still (`CarouselPending`): the thumb then stays where it is, keeps
+   * the focus, and is reported disabled, with `pendingText` as its description.
+   */
+  isPending: boolean;
+  pendingText: string | undefined;
 };
 
 /**
@@ -45,7 +51,10 @@ const C = <T extends CarouselItem>({
   indicator,
   onTurn,
   onFocusChange,
+  isPending,
+  pendingText,
 }: ScrubberProps<T>) => {
+  const pendingId = useId();
   const isRightToLeft = useLocale().direction === 'rtl';
   // The slide the pointer is over, and the one the thumb is being moved to, by position from 1.
   const [pointed, setPointed] = useState<number>();
@@ -65,11 +74,23 @@ const C = <T extends CarouselItem>({
   // and this runs after it, so the words always stand when the browser reads them. This relies on
   // React Aria's implementation (react-aria-components 1.22.1), so check it on every upgrade: the
   // `WithScrubber` story asserts the value text, and fails if it changes.
+  // While the carousel holds still, the thumb is reported disabled and says why the same way: React
+  // Aria's `isDisabled` would take the focus from it, so the attributes are set on its input here,
+  // on the same reliance. The `Pending` story asserts both.
   useLayoutEffect(() => {
-    thumbInput.current?.setAttribute('aria-valuetext', valueText);
+    const input = thumbInput.current;
+    input?.setAttribute('aria-valuetext', valueText);
+    if (isPending) {
+      input?.setAttribute('aria-disabled', 'true');
+      input?.setAttribute('aria-describedby', pendingId);
+    } else {
+      input?.removeAttribute('aria-disabled');
+      input?.removeAttribute('aria-describedby');
+    }
   });
   const styles = carouselScrubberStyles();
-  const slider = sliderStyles();
+  // While pending, drawn as disabled, as Previous and Next are beside it.
+  const slider = sliderStyles({ isDisabled: isPending });
   return (
     <AriaSlider<number>
       aria-label={indicator.scrubberLabel}
@@ -77,10 +98,11 @@ const C = <T extends CarouselItem>({
       maxValue={count}
       step={1}
       value={value}
-      onChange={setMoved}
+      // While pending, the thumb does not follow a drag or a key, and nothing turns.
+      onChange={isPending ? undefined : setMoved}
       onChangeEnd={(position) => {
         setMoved(undefined);
-        if (position !== currentPosition) {
+        if (!isPending && position !== currentPosition) {
           onTurn(position - 1);
         }
       }}
@@ -124,9 +146,19 @@ const C = <T extends CarouselItem>({
         )}
         <SliderThumb
           inputRef={thumbInput}
-          className={(thumb) => sliderThumbStyles(thumb)}
+          className={(thumb) =>
+            sliderThumbStyles({
+              ...thumb,
+              isDisabled: thumb.isDisabled || isPending,
+            })
+          }
           onFocusChange={onFocusChange}
         />
+        {isPending && (
+          <span id={pendingId} className='sr-only'>
+            {pendingText}
+          </span>
+        )}
       </SliderTrack>
     </AriaSlider>
   );

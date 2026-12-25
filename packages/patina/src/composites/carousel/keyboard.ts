@@ -24,14 +24,19 @@ const keyTarget = (target: EventTarget): KeyTarget | null =>
  * group, or toolbar stop the keys they use), one from an element that uses the arrows itself (a
  * text field, a native select, a video's own player), and one with a modifier are left alone. In a
  * right-to-left layout the left arrow goes on. The press it takes is prevented, so a host around a
- * `Carousel` that takes them too does not turn it twice.
+ * `Carousel` that takes them too does not turn it twice. While `isPending` (the carousel holds
+ * still, `CarouselPending`), it takes none.
  */
 export const useCarouselKeyboard = <T extends CarouselItem>(
   state: Pick<CarouselState<T>, 'turnBy'>,
+  isPending = false,
 ) => {
   const { direction } = useLocale();
   return {
     onKeyDown: (event: KeyboardEvent) => {
+      if (isPending) {
+        return;
+      }
       const step = arrowStep(
         {
           key: event.key,

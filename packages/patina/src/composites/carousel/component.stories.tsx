@@ -987,3 +987,182 @@ export const RightToLeft: Story = {
     await expect(status).toHaveTextContent('1 of 4');
   },
 };
+
+/**
+ * A carousel whose page holds a delete of the slide shown, started and finished by the buttons
+ * under it, and turns it to a picture itself.
+ */
+const DeletingCarousel = () => {
+  const items = pictures(24);
+  const state = useCarouselState({ items });
+  const [isDeleting, setIsDeleting] = useState(false);
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <Carousel
+        {...carouselText}
+        state={state}
+        aria-label='Pictures'
+        shape={{ width: 4, height: 3 }}
+        renderSlide={(picture) => <PictureSlide picture={picture} />}
+        indicator={{
+          scrubberLabel: 'Picture',
+          renderThumbnail: (picture) => <PictureThumbnail picture={picture} />,
+        }}
+        isPending={isDeleting}
+        pendingText='Wait until the picture is deleted'
+        className='w-full max-w-xl'
+      />
+      <div className='flex gap-2'>
+        <Button onPress={() => setIsDeleting(true)}>Start the delete</Button>
+        <Button onPress={() => setIsDeleting(false)}>Finish the delete</Button>
+        <Button onPress={() => state.turnTo('picture-5')}>
+          Show picture 5
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * While a write started from the slide shown is on its way (`isPending`), the carousel holds still
+ * on that slide: Previous and Next cannot be pressed and say why (`pendingText`), staying
+ * focusable; the arrow keys, a drag, and the scrubber leave it where it is. The page's own
+ * `turnTo` still turns it, and once the write is done it turns again.
+ */
+export const Pending: Story = {
+  render: () => <DeletingCarousel />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const document = canvasElement.ownerDocument;
+    const page = within(document.body);
+    const carousel = carouselNamed(canvasElement);
+    const status = within(carousel).getByRole('status');
+    const previous = canvas.getByRole('button', { name: 'Previous' });
+    const next = canvas.getByRole('button', { name: 'Next' });
+    const scrubber = within(carousel).getByRole('slider', { name: 'Picture' });
+    await settled(carousel);
+    // Held while the turn to it is still under way, the carousel still comes to rest on the slide.
+    await userEvent.click(next);
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Start the delete' }),
+    );
+    await expect(status).toHaveTextContent('2 of 24');
+    await settled(carousel);
+    // Previous and Next say why they cannot be pressed, and keep the focus. Back from the page's
+    // button past the scrubber to Next.
+    pressTab(document, { isShift: true });
+    pressTab(document, { isShift: true });
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
+    await expect(previous).toHaveAttribute('aria-disabled', 'true');
+    await expect(await page.findByRole('tooltip')).toHaveTextContent(
+      'Wait until the picture is deleted',
+    );
+    await userEvent.keyboard('{Enter}');
+    await expect(status).toHaveTextContent('2 of 24');
+    await expect(next).toHaveFocus();
+    // The arrow keys.
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(status).toHaveTextContent('2 of 24');
+    // The scrubber: it keeps the focus, is reported disabled and says why, and its thumb stays at
+    // the slide shown, from a key or a drag.
+    pressTab(document);
+    await expect(scrubber).toHaveFocus();
+    await expect(scrubber).toHaveAttribute('aria-disabled', 'true');
+    await expect(scrubber).toHaveAccessibleDescription(
+      'Wait until the picture is deleted',
+    );
+    // Drawn disabled, as Previous and Next are beside it.
+    const rail = within(carousel).getByRole('group', { name: 'Picture' })
+      .firstElementChild?.firstElementChild;
+    await expect(rail && getComputedStyle(rail).opacity).toBe('0.5');
+    const thumbBox = scrubber.closest('[class*="rounded-full"]');
+    await expect(thumbBox && getComputedStyle(thumbBox).opacity).toBe('0.5');
+    await userEvent.keyboard('{End}');
+    await expect(scrubber).toHaveValue('2');
+    await expect(scrubber).toHaveFocus();
+    await expect(status).toHaveTextContent('2 of 24');
+    // A press along the track, three quarters of the way, held: the thumb stays.
+    const track = within(carousel).getByRole('group', {
+      name: 'Picture',
+    }).firstElementChild;
+    if (!(track instanceof HTMLElement)) {
+      throw new Error('The scrubber has no track.');
+    }
+    const box = track.getBoundingClientRect();
+    await userEvent.pointer({
+      keys: '[MouseLeft>]',
+      target: track,
+      coords: { clientX: box.left + box.width * 0.75, clientY: box.top + 4 },
+    });
+    await expect(scrubber).toHaveValue('2');
+    await userEvent.pointer({
+      target: track,
+      coords: { clientX: box.left + box.width * 0.9, clientY: box.top + 4 },
+    });
+    await expect(scrubber).toHaveValue('2');
+    await userEvent.pointer({ keys: '[/MouseLeft]', target: track });
+    await expect(scrubber).toHaveValue('2');
+    await expect(status).toHaveTextContent('2 of 24');
+    // A drag does not move the slide.
+    await settled(carousel);
+    const frame = frameOf(carousel);
+    const width = frame.getBoundingClientRect().width;
+    const release = await dragSideways(
+      currentSlide(carousel),
+      (-width * 3) / 10,
+    );
+    await expect(
+      Math.abs(
+        currentSlide(carousel).getBoundingClientRect().left -
+          frame.getBoundingClientRect().left,
+      ),
+    ).toBeLessThan(1);
+    await release();
+    await afterRelease();
+    await settled(carousel);
+    await expect(status).toHaveTextContent('2 of 24');
+
+    // The page itself still turns it.
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Show picture 5' }),
+    );
+    await expect(status).toHaveTextContent('5 of 24');
+
+    // Once the write is done, it turns again.
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Finish the delete' }),
+    );
+    await expect(next).not.toHaveAttribute('aria-disabled');
+    await expect(scrubber).not.toHaveAttribute('aria-disabled');
+    await expect(rail && getComputedStyle(rail).opacity).toBe('1');
+    await userEvent.click(next);
+    await expect(status).toHaveTextContent('6 of 24');
+  },
+};
+
+/**
+ * The hold follows `isPending` alone: given empty words, Previous and Next still cannot turn it,
+ * though they then have no reason to show.
+ */
+export const PendingWithEmptyWords: Story = {
+  render: function Render() {
+    const state = useCarouselState({ items: pictures(3) });
+    return (
+      <Carousel
+        {...carouselText}
+        state={state}
+        aria-label='Pictures'
+        shape={{ width: 4, height: 3 }}
+        renderSlide={(picture) => <PictureSlide picture={picture} />}
+        isPending
+        pendingText=''
+        className='max-w-xl'
+      />
+    );
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const status = within(carouselNamed(canvasElement)).getByRole('status');
+    await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
+    await expect(status).toHaveTextContent('1 of 3');
+  },
+};

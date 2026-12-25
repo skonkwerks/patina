@@ -5,6 +5,7 @@ import {
   type CarouselBaseProps,
   type CarouselItem,
   type CarouselName,
+  type CarouselPending,
   useCarouselKeyboard,
 } from '../carousel/index.js';
 import { mediaViewerStyles } from './styles.js';
@@ -26,17 +27,27 @@ export type MediaViewerContentProps<T extends CarouselItem> = Omit<
    */
   renderActions?: (item: T) => ReactNode;
   /**
-   * The current slide's longer text, such as the prompt it was made from, the whole width under
-   * the caption line, in an area of one height for every slide that scrolls past it: 6rem, or
-   * `--media-viewer-details-height` when the caller sets it (`[--media-viewer-details-height:10rem]`
-   * in `className`) for its text's common length.
+   * The current slide's longer text or its values, such as the prompt it was made from, or a
+   * photo's date, camera, lens and exposure, in an area of one size for every slide that scrolls
+   * past it (`detailsPlacement` says where).
    */
   renderDetails?: (item: T) => ReactNode;
+  /**
+   * Where the details stand. `below` (the default): the whole width under the caption line, 6rem
+   * high, or `--media-viewer-details-height` when the caller sets it
+   * (`[--media-viewer-details-height:10rem]` in `className`) for its text's common length. `end`: a
+   * column beside the carousel and its caption line, at the viewer's end, the viewer's whole
+   * height, 20rem wide or `--media-viewer-details-width`, and never more than two fifths of the
+   * viewer, for details too long for the area under the caption line, such as a list of a photo's
+   * values.
+   */
+  detailsPlacement?: 'below' | 'end';
 };
 
 export type MediaViewerProps<T extends CarouselItem> =
   MediaViewerContentProps<T> &
     CarouselName &
+    CarouselPending &
     Pick<CarouselBaseProps<T>, 'state' | 'role'> & {
       /**
        * Layout and size: the viewer fills the height it is given (32rem unless the caller gives
@@ -53,48 +64,54 @@ export type MediaViewerProps<T extends CarouselItem> =
  * inline on a page, named by the page's own heading over it (`aria-labelledby`), or in a dialog,
  * which `MediaViewerDialog` gives it, with its title and full screen. The arrow keys turn it while
  * the focus is anywhere in it, its caption line and details included, and not in a control there
- * that uses them; two viewers on a page each take only their own. The component that shows it
- * holds where it is (`useCarouselState`), so it can read the current slide and turn it. It does
- * not fit its picture: its size is the one its caller gives it, and stays the same while the
- * slides turn, since a picture of another shape sits whole inside the frame with bars, and the
- * caption line and the details area are each one height for every slide; so nothing moves between
- * pictures of different shapes or texts of different lengths, the frame, Previous, and Next
- * included.
+ * that uses them; two viewers on a page each take only their own. While a write started from one of
+ * its actions is on its way (`isPending`), it holds still, as its carousel does
+ * (`CarouselPending`). The component that shows it holds where it is (`useCarouselState`), so it
+ * can read the current slide and turn it. It does not fit its picture: its size is the one its
+ * caller gives it, and stays the same while the slides turn, since a picture of another shape sits
+ * whole inside the frame with bars, and the caption line and the details area are each one height
+ * for every slide; so nothing moves between pictures of different shapes or texts of different
+ * lengths, the frame, Previous, and Next included.
  */
 export const MediaViewer = <T extends CarouselItem>({
   renderCaption,
   renderActions,
   renderDetails,
+  detailsPlacement = 'below',
   className,
   ...carousel
 }: MediaViewerProps<T>) => {
   const { current } = carousel.state;
-  const keyboard = useCarouselKeyboard(carousel.state);
-  const styles = mediaViewerStyles();
+  const keyboard = useCarouselKeyboard(carousel.state, carousel.isPending);
+  const styles = mediaViewerStyles({ detailsPlacement });
+  const details = renderDetails && (
+    // A Tab stop, so a longer text can be scrolled from the keyboard: an area that scrolls is
+    // reachable by the keyboard only when it takes the focus, and not every browser makes it.
+    <div tabIndex={0} className={styles.details()}>
+      {current && renderDetails(current)}
+    </div>
+  );
   return (
     // The viewer's own area takes the arrow keys, as its carousel does: the carousel prevents a
     // press it takes, so one press never turns it twice.
     <div className={styles.root({ className })} {...keyboard}>
-      <Carousel {...carousel} className={styles.carousel()} />
-      {(renderCaption !== undefined || renderActions !== undefined) && (
-        <div className={styles.captionLine()}>
-          <div className={styles.caption()}>
-            {current && renderCaption?.(current)}
-          </div>
-          {renderActions && (
-            <div className={styles.actions()}>
-              {current && renderActions(current)}
+      <div className={styles.main()}>
+        <Carousel {...carousel} className={styles.carousel()} />
+        {(renderCaption !== undefined || renderActions !== undefined) && (
+          <div className={styles.captionLine()}>
+            <div className={styles.caption()}>
+              {current && renderCaption?.(current)}
             </div>
-          )}
-        </div>
-      )}
-      {renderDetails && (
-        // A Tab stop, so a longer text can be scrolled from the keyboard: an area that scrolls is
-        // reachable by the keyboard only when it takes the focus, and not every browser makes it.
-        <div tabIndex={0} className={styles.details()}>
-          {current && renderDetails(current)}
-        </div>
-      )}
+            {renderActions && (
+              <div className={styles.actions()}>
+                {current && renderActions(current)}
+              </div>
+            )}
+          </div>
+        )}
+        {detailsPlacement === 'below' && details}
+      </div>
+      {detailsPlacement === 'end' && details}
     </div>
   );
 };

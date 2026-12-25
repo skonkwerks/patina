@@ -3,27 +3,41 @@ import { tv } from 'tailwind-variants';
 import { focusVisibleRing } from '../../internal/focus.js';
 
 /**
- * A media viewer's parts, in a column of a given height (32rem unless the caller sizes it), which
- * never follows the picture shown: the carousel takes what the area under it leaves. Under it,
- * the caption line is one line of one height for every slide (the caption cut at its end, the
- * actions after it), and the details area is one height for every slide,
- * `--media-viewer-details-height` (6rem unless the caller sets it, for the common length of its
- * text), scrolling inside past that, so the frame keeps its size as the slides turn; it takes the
- * focus, with the shared focus ring (`focusVisibleRing`), so the keyboard can scroll it. Its text
- * takes the color of where it stands.
+ * A media viewer's parts, in an area of a given height (32rem unless the caller sizes it), which
+ * never follows the picture shown: the carousel takes what the areas under and beside it leave.
+ * Under it, the caption line is one line of one height for every slide (the caption cut at its
+ * end, the actions after it). The details area is one size for every slide: under the caption
+ * line, `--media-viewer-details-height` high (6rem unless the caller sets it, for the common
+ * length of its text), or beside the carousel at the viewer's end, `--media-viewer-details-width`
+ * wide (20rem, and at most two fifths of the viewer); it scrolls inside past that, so the frame
+ * keeps its size as the slides turn. It takes the focus, with the shared focus ring
+ * (`focusVisibleRing`), so the keyboard can scroll it. Its text takes the color of where it stands.
  */
 export const mediaViewerStyles = tv({
   slots: {
-    root: 'flex h-[32rem] min-h-0 min-w-0 flex-col gap-3',
+    root: 'flex h-[32rem] min-h-0 min-w-0 gap-4',
+    // The carousel, its caption line, and the details below it: a column the carousel fills.
+    main: 'flex min-h-0 min-w-0 flex-1 flex-col gap-3',
     carousel: 'h-auto min-h-0 flex-1',
     captionLine: 'flex h-8 shrink-0 items-center gap-3',
     caption: 'min-w-0 flex-1 truncate text-sm',
     actions: 'flex shrink-0 items-center gap-2',
     details: [
       focusVisibleRing(),
-      'h-[var(--media-viewer-details-height,6rem)] shrink-0 overflow-y-auto rounded-sm text-sm',
+      'shrink-0 overflow-y-auto rounded-sm text-sm',
     ],
   },
+  variants: {
+    // Under the caption line, one height for every slide; or beside the carousel at the viewer's
+    // end, one width for every slide, as high as the viewer.
+    detailsPlacement: {
+      below: { details: 'h-[var(--media-viewer-details-height,6rem)]' },
+      end: {
+        details: 'w-[var(--media-viewer-details-width,20rem)] max-w-[40%]',
+      },
+    },
+  },
+  defaultVariants: { detailsPlacement: 'below' },
 });
 
 /**

@@ -42,7 +42,10 @@ export type CarouselBaseProps<T extends CarouselItem> = {
   renderSlide: (item: T, slide: CarouselSlideState) => ReactNode;
   /** The vocabulary's word for a slide, which assistive technology says after a slide's name. */
   slideRoleDescription: string;
-  /** A slide's name, such as its picture's title; its position in words (`positionText`) when absent. */
+  /**
+   * A slide's name, such as its picture's title; its position in words (`positionText`) when
+   * absent.
+   */
   slideLabel?: (item: T) => string;
   /**
    * Where the carousel is, in words, from the slide's position (from 1) and the set's count: "3 of
@@ -80,8 +83,29 @@ export type CarouselBaseProps<T extends CarouselItem> = {
   className?: string;
 };
 
+/**
+ * Whether the carousel holds still while a write started from its slide is on its way, such as a
+ * delete or a rating, so the write's outcome lands on the slide it was started from: Previous and
+ * Next cannot be pressed and give `pendingText` as the reason, staying focusable; the arrow keys, a
+ * drag, and the scrubber leave the carousel where it is (the scrubber's thumb stays, reported
+ * disabled with the same words). The app's own `turnTo` still turns it, and the set may still
+ * change under it. `pendingText` is required while `isPending`, so a control that cannot be pressed
+ * always says why.
+ */
+export type CarouselPending =
+  | { isPending?: false; pendingText?: string }
+  | {
+      isPending: boolean;
+      /**
+       * Why Previous and Next cannot be pressed meanwhile, such as "Wait until the photo is
+       * deleted".
+       */
+      pendingText: string;
+    };
+
 export type CarouselProps<T extends CarouselItem> = CarouselBaseProps<T> &
-  CarouselName;
+  CarouselName &
+  CarouselPending;
 
 /**
  * A set of slides shown one at a time, the same inline on a page and in a dialog: the WAI-ARIA
@@ -101,7 +125,8 @@ export type CarouselProps<T extends CarouselItem> = CarouselBaseProps<T> &
  * shrinks to nine or fewer, Previous and Next when the set empties), the carousel itself takes it,
  * and then shows the focus ring. Motion that carries nothing (the slide's slide, the spring back)
  * is left out under reduced motion. An empty set shows an empty frame, with Previous and Next
- * disabled and no position.
+ * disabled and no position. While a write started from its slide is on its way (`isPending`), it
+ * holds still (`CarouselPending`).
  */
 export const Carousel = <T extends CarouselItem>({
   state,
@@ -121,6 +146,8 @@ export const Carousel = <T extends CarouselItem>({
   shape,
   indicator,
   className,
+  isPending = false,
+  pendingText,
 }: CarouselProps<T>) => {
   const region = useRef<HTMLDivElement>(null);
   // Whether the focus is in the carousel, or left it for nowhere while the person stayed. A control
@@ -132,7 +159,7 @@ export const Carousel = <T extends CarouselItem>({
   const count = items.length;
   const kind = indicator === undefined ? 'none' : indicatorKind(count);
   const isEmpty = count === 0;
-  const keyboard = useCarouselKeyboard(state);
+  const keyboard = useCarouselKeyboard(state, isPending);
   const styles = carouselStyles();
 
   // A press outside the carousel moves the focus there, or to nothing when what is pressed takes
@@ -175,9 +202,11 @@ export const Carousel = <T extends CarouselItem>({
     }
   }, [current?.id, isEmpty, kind]);
 
+  // A drag or the scrubber let go while the carousel holds still turns nothing: the frame springs
+  // back, and the scrubber's thumb returns to the slide shown.
   const turnTo = (next: number) => {
     const item = items[next];
-    if (item !== undefined) {
+    if (item !== undefined && !isPending) {
       state.turnTo(item.id);
     }
   };
@@ -211,9 +240,21 @@ export const Carousel = <T extends CarouselItem>({
           aria-label={previousLabel}
           isDisabled={isEmpty}
           disabledReason={
-            !isEmpty && index === 0 ? previousDisabledReason : undefined
+            isEmpty
+              ? undefined
+              : isPending
+                ? pendingText
+                : index === 0
+                  ? previousDisabledReason
+                  : undefined
           }
-          onPress={() => state.turnBy(-1)}
+          // Held still by `isPending` alone, whatever its words: an empty reason is no reason to
+          // a button, so it would not be disabled by it.
+          onPress={() => {
+            if (!isPending) {
+              state.turnBy(-1);
+            }
+          }}
         >
           <IconChevronLeft aria-hidden className={styles.buttonIcon()} />
         </IconButton>
@@ -225,7 +266,7 @@ export const Carousel = <T extends CarouselItem>({
             slideLabel?.(item) ?? positionText(position, count)
           }
           slideRoleDescription={slideRoleDescription}
-          allowsDragging={allowsDragging}
+          allowsDragging={allowsDragging && !isPending}
           shape={shape}
           onTurn={turnTo}
         />
@@ -233,9 +274,19 @@ export const Carousel = <T extends CarouselItem>({
           aria-label={nextLabel}
           isDisabled={isEmpty}
           disabledReason={
-            !isEmpty && index === count - 1 ? nextDisabledReason : undefined
+            isEmpty
+              ? undefined
+              : isPending
+                ? pendingText
+                : index === count - 1
+                  ? nextDisabledReason
+                  : undefined
           }
-          onPress={() => state.turnBy(1)}
+          onPress={() => {
+            if (!isPending) {
+              state.turnBy(1);
+            }
+          }}
         >
           <IconChevronRight aria-hidden className={styles.buttonIcon()} />
         </IconButton>
@@ -247,6 +298,8 @@ export const Carousel = <T extends CarouselItem>({
         positionText={positionText}
         indicator={indicator}
         onTurn={turnTo}
+        isPending={isPending}
+        pendingText={pendingText}
       />
     </div>
   );

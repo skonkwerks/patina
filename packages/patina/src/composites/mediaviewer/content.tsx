@@ -1,44 +1,49 @@
 import { IconArrowsMaximize, IconArrowsMinimize } from '@tabler/icons-react';
 import { useState } from 'react';
-import type { Key } from 'react-aria-components';
 
 import { Dialog } from '../../aria/dialog/index.js';
 import { IconToggle } from '../../aria/togglegroup/index.js';
 import {
   type CarouselItem,
+  type CarouselPending,
+  type CarouselState,
   useCarouselKeyboard,
-  useCarouselState,
 } from '../carousel/index.js';
 import { MediaViewer, type MediaViewerContentProps } from './component.js';
 import { mediaViewerDialogStyles } from './styles.js';
 
-type ContentProps<T extends CarouselItem> = MediaViewerContentProps<T> & {
-  items: readonly T[];
-  defaultCurrentId?: Key;
-  title: string;
-  closeLabel: string;
-  fullScreenLabel: string;
+/** What the dialog's content shows, whoever holds where the viewer is. */
+export type ContentBaseProps<T extends CarouselItem> =
+  MediaViewerContentProps<T> &
+    CarouselPending & {
+      title: string;
+      closeLabel: string;
+      fullScreenLabel: string;
+    };
+
+type ContentProps<T extends CarouselItem> = ContentBaseProps<T> & {
+  /** Where the viewer is: the caller's, or the one `OwnState` holds for this opening. */
+  state: CarouselState<T>;
 };
 
 /**
  * A sidecar of `MediaViewerDialog`, private to the media viewer family: what the dialog holds while
- * it is open. It is mounted each time the dialog opens, so where the viewer is starts from the
- * slide it was opened on, and full screen starts off. The dialog's element says while it is in full
- * screen (`data-full-screen`), which the modal around it fills the window for. That element takes
- * the arrow keys, so they turn the viewer while the focus is anywhere in the dialog: on the dialog
- * itself as it opens, on full screen or the close control, on an action; not in a control that
- * uses them. The viewer is a group named by the dialog's title, which already names the dialog.
+ * it is open. It is mounted each time the dialog opens, so full screen starts off; where the viewer
+ * is comes with it (`state`), the caller's or `OwnState`'s. The dialog's element says while it is
+ * in full screen (`data-full-screen`), which the modal around it fills the window for. That element
+ * takes the arrow keys, so they turn the viewer while the focus is anywhere in the dialog: on the
+ * dialog itself as it opens, on full screen or the close control, on an action; not in a control
+ * that uses them. The viewer is a group named by the dialog's title, which already names the
+ * dialog.
  */
 const C = <T extends CarouselItem>({
-  items,
-  defaultCurrentId,
+  state,
   title,
   closeLabel,
   fullScreenLabel,
   ...viewer
 }: ContentProps<T>) => {
-  const state = useCarouselState({ items, defaultCurrentId });
-  const keyboard = useCarouselKeyboard(state);
+  const keyboard = useCarouselKeyboard(state, viewer.isPending);
   const [isFullScreen, setIsFullScreen] = useState(false);
   const styles = mediaViewerDialogStyles();
   return (
