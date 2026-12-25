@@ -1,7 +1,7 @@
 import type { Ref } from 'react';
 import type { ButtonProps as AriaButtonProps } from 'react-aria-components';
 
-import { ButtonBase } from './base.js';
+import { ButtonBase, spinnerSizeFor } from './base.js';
 import { type ButtonStyleProps, buttonStyles } from './styles.js';
 
 export type ButtonProps = Omit<AriaButtonProps, 'className'> &
@@ -44,6 +44,6 @@ export const Button = ({
     {...rest}
     styles={(state) => buttonStyles({ ...state, variant, tone, size, radius })}
     pendingIndicator='leading'
-    spinnerSize={size === 'sm' ? 'sm' : 'md'}
+    spinnerSize={spinnerSizeFor(size)}
   />
 );

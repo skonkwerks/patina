@@ -1,6 +1,6 @@
 import { tv } from 'tailwind-variants';
 
-import { ButtonBase } from '../button/base.js';
+import { ButtonBase, spinnerSizeFor } from '../button/base.js';
 import type { ButtonProps } from '../button/index.js';
 import { buttonStyles } from '../button/index.js';
 
@@ -49,6 +49,6 @@ export const IconButton = ({
       iconButtonStyles({ ...state, variant, tone, size, radius })
     }
     pendingIndicator='replace'
-    spinnerSize={size === 'sm' ? 'sm' : 'md'}
+    spinnerSize={spinnerSizeFor(size)}
   />
 );

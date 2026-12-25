@@ -1,9 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { IconCheck, IconInfoCircle } from '@tabler/icons-react';
+import {
+  IconCheck,
+  IconHeart,
+  IconHeartFilled,
+  IconInfoCircle,
+  IconLayoutGrid,
+  IconList,
+} from '@tabler/icons-react';
 import { useState } from 'react';
 import type { Key } from 'react-aria-components';
 import { expect } from 'storybook/test';
 
+import { Button } from '../button/index.js';
 import { IconToggle, Toggle, ToggleGroup } from './index.js';
 
 const meta = {
@@ -160,4 +168,135 @@ export const IconToggles: Story = {
       </IconToggle>
     </div>
   ),
+};
+
+/**
+ * A favorite saved when it is pressed (`isPending`, with `pendingText`, until the save is
+ * answered): the spinner stands in place of the heart, in the same square, and the toggle says it
+ * is saving; a press or Space changes nothing and calls none of its press or key handlers; it
+ * keeps the focus and its name and is reported disabled. The heart fills once the save is
+ * answered, here by the button beside it. A pending toggle that holds its own state, and a pending
+ * segment of a group, are not changed by a press either.
+ */
+export const Pending: Story = {
+  render: function Render() {
+    const [isFavorite, setIsFavorite] = useState(false);
+    const [saving, setSaving] = useState<boolean>();
+    const [presses, setPresses] = useState(0);
+    const [keys, setKeys] = useState(0);
+    const stored = isFavorite ? 'A favorite' : 'Not a favorite';
+    const write = saving === undefined ? '' : ', saving';
+    return (
+      <div className='flex flex-col items-start gap-3'>
+        <div className='flex items-center gap-3'>
+          <IconToggle
+            aria-label='Favorite'
+            isSelected={isFavorite}
+            onChange={setSaving}
+            onPress={() => setPresses((count) => count + 1)}
+            onKeyDown={() => setKeys((count) => count + 1)}
+            isPending={saving !== undefined}
+            pendingText='Saving'
+          >
+            {({ isSelected }) =>
+              isSelected ? (
+                <IconHeartFilled aria-hidden className='text-primary size-4' />
+              ) : (
+                <IconHeart aria-hidden className='size-4' />
+              )
+            }
+          </IconToggle>
+          <Button
+            onPress={() => {
+              if (saving !== undefined) {
+                setIsFavorite(saving);
+              }
+              setSaving(undefined);
+            }}
+          >
+            Answer the save
+          </Button>
+        </div>
+        <p className='text-canvas-foreground-muted text-xs'>
+          {`${stored}${write}; pressed ${presses}; keys ${keys}`}
+        </p>
+        <IconToggle aria-label='Pinned' isPending pendingText='Saving'>
+          {() => <IconCheck aria-hidden className='size-4' />}
+        </IconToggle>
+        <ToggleGroup aria-label='Layout' defaultSelectedKeys={['list']}>
+          <IconToggle id='list' aria-label='List'>
+            {() => <IconList aria-hidden className='size-4' />}
+          </IconToggle>
+          <IconToggle
+            id='grid'
+            aria-label='Grid'
+            isPending
+            pendingText='Saving'
+          >
+            {() => <IconLayoutGrid aria-hidden className='size-4' />}
+          </IconToggle>
+        </ToggleGroup>
+      </div>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const heart = canvas.getByRole('button', { name: 'Favorite' });
+    const said = (text: string) =>
+      expect(canvas.getByText(/^(A|Not a) favorite/)).toHaveTextContent(text);
+    const width = heart.getBoundingClientRect().width;
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await expect(heart).not.toHaveAttribute('aria-disabled');
+    await expect(heart).not.toHaveAccessibleDescription('Saving');
+    await expect(heart.querySelector('.tabler-icon-heart')).not.toBe(null);
+
+    await userEvent.click(heart);
+    await said('Not a favorite, saving; pressed 1; keys 0');
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await expect(heart).toHaveAttribute('aria-disabled', 'true');
+    await expect(heart).toHaveAccessibleDescription('Saving');
+    await expect(heart).toHaveAccessibleName('Favorite');
+    await expect(heart).toHaveFocus();
+    await expect(heart.querySelector('[class*="tabler-icon-heart"]')).toBe(
+      null,
+    );
+    await expect(heart.querySelector('svg')).not.toBe(null);
+    await expect(heart.getBoundingClientRect().width).toBe(width);
+    await expect(getComputedStyle(heart).cursor).toBe('progress');
+
+    // While the save is on its way, neither a press nor Space changes it or calls its handlers;
+    // each is checked on its own, since two changes would cancel out.
+    await userEvent.click(heart);
+    await said('Not a favorite, saving; pressed 1; keys 0');
+    await userEvent.keyboard(' ');
+    await said('Not a favorite, saving; pressed 1; keys 0');
+    await expect(heart).toHaveAttribute('aria-pressed', 'false');
+    await expect(heart).toHaveFocus();
+
+    // The save is answered: the heart fills.
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Answer the save' }),
+    );
+    await said('A favorite; pressed 1; keys 0');
+    await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    await expect(heart).not.toHaveAttribute('aria-disabled');
+    await expect(heart).not.toHaveAccessibleDescription('Saving');
+    await expect(heart.querySelector('.tabler-icon-heart-filled')).not.toBe(
+      null,
+    );
+
+    // A pending toggle that holds its own state stays as it is.
+    const pinned = canvas.getByRole('button', { name: 'Pinned' });
+    await userEvent.click(pinned);
+    await expect(pinned).toHaveAttribute('aria-pressed', 'false');
+
+    // A pending segment of a group is not chosen by a press; the others still are.
+    const grid = canvas.getByRole('radio', { name: 'Grid' });
+    await expect(grid).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.click(grid);
+    await expect(grid).toHaveAttribute('aria-checked', 'false');
+    await expect(canvas.getByRole('radio', { name: 'List' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+  },
 };

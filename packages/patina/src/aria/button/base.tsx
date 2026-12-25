@@ -9,6 +9,14 @@ import {
 import { Spinner, type SpinnerProps } from '../../spinner/index.js';
 import ButtonTooltip from './tooltip.js';
 
+/**
+ * The spinner's size for a control on the control scale: `sm` in a small control, `md` in the
+ * others, so a pending `Button`, `IconButton` and `IconToggle` show the same spinner at each size.
+ */
+export const spinnerSizeFor = (
+  size: 'sm' | 'md' | 'lg' | undefined,
+): SpinnerProps['size'] => (size === 'sm' ? 'sm' : 'md');
+
 export type ButtonBaseProps = Omit<AriaButtonProps, 'className'> & {
   className?: string;
   /** The look, given React Aria's render state with `isDisabled` true while a reason disables it. */

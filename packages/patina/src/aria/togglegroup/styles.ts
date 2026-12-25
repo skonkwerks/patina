@@ -33,6 +33,8 @@ export const toggleStyles = tv({
     },
     isSelected: { true: 'z-10', false: '' },
     isDisabled: { true: DISABLED },
+    /** While a press's change is on its way, as a pending `Button` shows: the progress cursor. */
+    isPending: { true: 'cursor-progress', false: '' },
   },
   compoundVariants: [
     {
