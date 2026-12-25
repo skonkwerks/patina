@@ -12,3 +12,12 @@ export const nextFrame = (view: Window = window) =>
       resolve();
     });
   });
+
+/**
+ * Two frames, past the frame in which React Aria gives the focus back to a closed dialog's
+ * opener.
+ */
+export const nextFrames = async (view: Window = window) => {
+  await nextFrame(view);
+  await nextFrame(view);
+};

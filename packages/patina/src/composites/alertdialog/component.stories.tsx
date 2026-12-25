@@ -5,10 +5,8 @@ import { expect, waitFor, within } from 'storybook/test';
 import { Button } from '../../aria/button/index.js';
 import { Dialog, DialogModal, DialogTrigger } from '../../aria/dialog/index.js';
 import { Header } from '../../header/index.js';
-import {
-  LIVE_ANNOUNCER_CLEAR_MS,
-  LIVE_ANNOUNCER_MESSAGE,
-} from '../../internal/liveannouncer.testing.js';
+import { nextFrames } from '../../internal/frame.testing.js';
+import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { Alert } from '../alert/index.js';
 import { AlertDialog, Confirmation } from './index.js';
 
@@ -101,18 +99,6 @@ const DeleteProject = ({
     </div>
   );
 };
-
-/**
- * Waits until React Aria's live announcer lets go of the pending Yes it announced, which is gone
- * once the dialog has closed (see `LIVE_ANNOUNCER_MESSAGE`).
- */
-const announcerCleared = async (document: Document) =>
-  waitFor(
-    async () => {
-      await expect(document.querySelector(LIVE_ANNOUNCER_MESSAGE)).toBeNull();
-    },
-    { timeout: LIVE_ANNOUNCER_CLEAR_MS },
-  );
 
 const meta = {
   title: 'Composites/AlertDialog',
@@ -398,12 +384,6 @@ const ProjectList = ({ rereadMs }: ProjectListProps) => {
     </div>
   );
 };
-
-/** Waits two frames, past the frame in which React Aria would give the focus back to the opener. */
-const nextFrames = (window: Window) =>
-  new Promise((resolve) => {
-    window.requestAnimationFrame(() => window.requestAnimationFrame(resolve));
-  });
 
 /**
  * A confirmed write that removes its own opener: the row, its Delete and the confirmation leave

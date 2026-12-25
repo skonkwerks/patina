@@ -3,12 +3,13 @@ import { IconInfoCircle } from '@tabler/icons-react';
 import { useState } from 'react';
 import { expect, waitFor, within } from 'storybook/test';
 
-import {
-  LIVE_ANNOUNCER_CLEAR_MS,
-  LIVE_ANNOUNCER_MESSAGE,
-} from '../../internal/liveannouncer.testing.js';
+import { ActionMenu } from '../../composites/actionmenu/index.js';
+import { Header } from '../../header/index.js';
+import { nextFrames } from '../../internal/frame.testing.js';
+import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { Button } from '../button/index.js';
 import { IconButton } from '../iconbutton/index.js';
+import { MenuItem } from '../menu/index.js';
 import { TextField } from '../textfield/index.js';
 import {
   Dialog,
@@ -187,14 +188,113 @@ export const ModalDrawer: Story = {
     await waitFor(() =>
       expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
     );
-    // React Aria announced the dialog by its title, now gone (see `LIVE_ANNOUNCER_MESSAGE`).
-    await waitFor(
-      async () => {
-        await expect(
-          canvasElement.ownerDocument.querySelector(LIVE_ANNOUNCER_MESSAGE),
-        ).toBeNull();
-      },
-      { timeout: LIVE_ANNOUNCER_CLEAR_MS },
+    // React Aria announced the dialog by its title, now gone.
+    await announcerCleared(canvasElement.ownerDocument);
+  },
+};
+
+/**
+ * Days, each with a menu whose Archive opens a dialog; archiving a day removes its row, menu and
+ * all.
+ */
+const Days = () => {
+  const [days, setDays] = useState(['Monday', 'Tuesday', 'Wednesday']);
+  const [day, setDay] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <div className='flex w-80 flex-col gap-3'>
+      <Header title='Days' />
+      <ul className='flex flex-col gap-2'>
+        {days.map((each) => (
+          <li key={each} className='flex items-center justify-between'>
+            <span className='text-canvas-foreground text-sm'>{each}</span>
+            <ActionMenu
+              aria-label={`Actions for ${each}`}
+              onAction={() => {
+                setDay(each);
+                setIsOpen(true);
+              }}
+            >
+              <MenuItem id='archive'>Archive…</MenuItem>
+            </ActionMenu>
+          </li>
+        ))}
+      </ul>
+      <DialogModal isOpen={isOpen} onOpenChange={setIsOpen}>
+        <Dialog title={`Archive ${day}`} closeLabel='Close'>
+          {({ close }) => (
+            <>
+              <p className='text-overlay-foreground-muted text-sm'>
+                {`${day}'s photos move to the archive.`}
+              </p>
+              <div className='flex justify-end gap-2'>
+                <DialogCancel>Cancel</DialogCancel>
+                <Button
+                  variant='solid'
+                  tone='primary'
+                  onPress={() => {
+                    close({ isOpenerRemoved: true });
+                    setDays((all) => all.filter((other) => other !== day));
+                  }}
+                >
+                  Archive
+                </Button>
+              </div>
+            </>
+          )}
+        </Dialog>
+      </DialogModal>
+    </div>
+  );
+};
+
+/**
+ * A write that removes its own opener: a day archived from its own menu takes the menu with its
+ * row, so the dialog closes with `close({ isOpenerRemoved: true })` and gives the focus to the
+ * page's heading once it has gone, rather than letting it fall to the document. Cancel leaves the
+ * row, and the focus goes back to its menu's button.
+ */
+export const RemovesItsOpener: Story = {
+  render: () => <Days />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const window = canvasElement.ownerDocument.defaultView ?? globalThis.window;
+    const page = within(canvasElement.ownerDocument.body);
+    const heading = canvas.getByRole('heading', { level: 1, name: 'Days' });
+    const menuButton = canvas.getByRole('button', {
+      name: 'Actions for Tuesday',
+    });
+    const archiveFromMenu = async () => {
+      await userEvent.click(menuButton);
+      await userEvent.click(
+        await page.findByRole('menuitem', { name: 'Archive…' }),
+      );
+      return page.findByRole('dialog', { name: 'Archive Tuesday' });
+    };
+
+    // Cancel: the row stays, and the focus goes back to its menu's button.
+    await userEvent.click(
+      within(await archiveFromMenu()).getByRole('button', { name: 'Cancel' }),
     );
+    await waitFor(async () => {
+      await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+    await waitFor(async () => {
+      await expect(menuButton).toHaveFocus();
+    });
+
+    // Archive: the row and its menu leave, and the heading takes the focus.
+    await userEvent.click(
+      within(await archiveFromMenu()).getByRole('button', { name: 'Archive' }),
+    );
+    await waitFor(async () => {
+      await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+    await expect(menuButton).not.toBeInTheDocument();
+    await waitFor(async () => {
+      await expect(heading).toHaveFocus();
+    });
+    await nextFrames(window);
+    await expect(heading).toHaveFocus();
+    await announcerCleared(canvasElement.ownerDocument);
   },
 };

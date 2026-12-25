@@ -13,8 +13,30 @@
  * React Aria upgrade: if a wait fails or nears its timeout, the announcer changed.
  */
 
+import { pause } from './time.testing.js';
+
 /** A labelled message React Aria's live announcer still holds. */
 export const LIVE_ANNOUNCER_MESSAGE = '[data-live-announcer] [aria-labelledby]';
 
 /** Longer than React Aria's live announcer keeps a message (7 seconds in react-aria 3.53.1). */
 export const LIVE_ANNOUNCER_CLEAR_MS = 10_000;
+
+/** How often a wait for the announcer looks again. */
+const POLL_MS = 50;
+
+/**
+ * Waits until React Aria's live announcer lets go of what it announced (a pending control, a
+ * dialog's opening), which is gone once that control's state ended or the dialog closed; it fails
+ * the story if the announcer still holds it after `LIVE_ANNOUNCER_CLEAR_MS`.
+ */
+export const announcerCleared = async (document: Document) => {
+  for (let waited = 0; waited < LIVE_ANNOUNCER_CLEAR_MS; waited += POLL_MS) {
+    if (document.querySelector(LIVE_ANNOUNCER_MESSAGE) === null) {
+      return;
+    }
+    await pause(POLL_MS);
+  }
+  throw new Error(
+    `React Aria's live announcer still holds a message after ${LIVE_ANNOUNCER_CLEAR_MS}ms.`,
+  );
+};

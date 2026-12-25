@@ -2,10 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState } from 'react';
 import { expect, waitFor } from 'storybook/test';
 
-import {
-  LIVE_ANNOUNCER_CLEAR_MS,
-  LIVE_ANNOUNCER_MESSAGE,
-} from '../../internal/liveannouncer.testing.js';
+import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { LoadFailure, LoadStatus } from './index.js';
 
 const meta = {
@@ -146,15 +143,8 @@ export const RetryThenSuccess: Story = {
       canvas.queryByRole('button', { name: 'Retry' }),
     ).not.toBeInTheDocument();
 
-    // React Aria announced the pending Retry, now gone (see `LIVE_ANNOUNCER_MESSAGE`).
-    await waitFor(
-      async () => {
-        await expect(
-          canvasElement.ownerDocument.querySelector(LIVE_ANNOUNCER_MESSAGE),
-        ).toBeNull();
-      },
-      { timeout: LIVE_ANNOUNCER_CLEAR_MS },
-    );
+    // React Aria announced the pending Retry, now gone.
+    await announcerCleared(canvasElement.ownerDocument);
   },
 };
 

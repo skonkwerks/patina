@@ -2,24 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { showToast, toastQueue } from '../../aria/toast/index.js';
-import {
-  LIVE_ANNOUNCER_CLEAR_MS,
-  LIVE_ANNOUNCER_MESSAGE,
-} from '../../internal/liveannouncer.testing.js';
+import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { Shell } from './demo.testing.js';
-
-/**
- * Waits until React Aria's live announcer has let go of a message labelled by an element this story
- * removed (a pending Save, a closed dialog's title), so the axe check and the next story meet no
- * label to a removed node (see `LIVE_ANNOUNCER_MESSAGE`).
- */
-const announcerCleared = (document: Document) =>
-  waitFor(
-    async () => {
-      await expect(document.querySelector(LIVE_ANNOUNCER_MESSAGE)).toBeNull();
-    },
-    { timeout: LIVE_ANNOUNCER_CLEAR_MS },
-  );
 
 const meta = {
   title: 'Composites/AppShell',

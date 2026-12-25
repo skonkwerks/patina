@@ -13,10 +13,7 @@ import {
   surfaceBehind,
 } from '../../internal/contrast.testing.js';
 import { TRANSPARENT } from '../../internal/itemstate.testing.js';
-import {
-  LIVE_ANNOUNCER_CLEAR_MS,
-  LIVE_ANNOUNCER_MESSAGE,
-} from '../../internal/liveannouncer.testing.js';
+import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { Button } from '../button/index.js';
 import {
   Cell,
@@ -621,13 +618,7 @@ export const LoadMore: Story = {
     // The button had the focus as the bar went: it moves to the first row the last page read.
     await expect(canvas.getByRole('row', { name: '1046' })).toHaveFocus();
 
-    // React Aria announced the pending button, now gone (see `LIVE_ANNOUNCER_MESSAGE`).
-    await waitFor(
-      () =>
-        expect(
-          canvasElement.ownerDocument.querySelector(LIVE_ANNOUNCER_MESSAGE),
-        ).toBeNull(),
-      { timeout: LIVE_ANNOUNCER_CLEAR_MS },
-    );
+    // React Aria announced the pending button, now gone.
+    await announcerCleared(canvasElement.ownerDocument);
   },
 };
