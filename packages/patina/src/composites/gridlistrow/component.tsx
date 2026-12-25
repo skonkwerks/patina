@@ -7,6 +7,7 @@ import {
   InlineMetadata,
   type InlineMetadataItem,
 } from '../../inlinemetadata/index.js';
+import type { OpenAction } from '../../internal/openaction.js';
 import { gridListRowStyles } from './styles.js';
 
 export type GridListRowProps = {
@@ -41,7 +42,7 @@ export type GridListRowProps = {
    * name), and `onPress` does the opening. On the row itself a click selects, and a double click
    * or Enter opens, which is the list's `onAction`.
    */
-  openAction?: { label: string; onPress: () => void };
+  openAction?: OpenAction;
   /** The row's controls at the right: buttons and icon actions first, the vertical-dots menu last. */
   actions?: ReactNode;
   /**
