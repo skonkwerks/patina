@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 
 import { InlineMetadata } from './index.js';
 
@@ -31,6 +32,42 @@ export const UnderAName: Story = {
 
 /** Body size, for a line that stands on its own. */
 export const BodySize: Story = { args: { size: 'md' } };
+
+/**
+ * A line that is the content itself, a chart's legend of figures and their shares: in the body text
+ * color, with the pipe between them still muted.
+ */
+export const Figures: Story = {
+  args: {
+    size: 'md',
+    isMuted: false,
+    items: [
+      { id: 'web', value: 'Web 1,204 (48%)' },
+      { id: 'mobile', value: 'Mobile 903 (36%)' },
+      { id: 'api', value: 'API 401 (16%)' },
+    ],
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const colorOf = (className: string) => {
+      const probe = canvasElement.ownerDocument.createElement('span');
+      probe.className = className;
+      canvasElement.append(probe);
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    };
+    await expect(
+      getComputedStyle(canvas.getByText('Web 1,204 (48%)')).color,
+    ).toBe(colorOf('text-surface-foreground'));
+    const [pipe] = canvas.getAllByText('|');
+    if (pipe === undefined) {
+      throw new Error('The line draws no separator.');
+    }
+    await expect(getComputedStyle(pipe).color).toBe(
+      colorOf('text-surface-foreground-muted'),
+    );
+  },
+};
 
 export const SingleItem: Story = {
   args: { items: [{ id: 'owner', value: 'Ada Lovelace' }] },
