@@ -3,12 +3,12 @@ import {
   DialogModal,
   type DialogModalProps,
 } from '../../aria/dialog/index.js';
-import type { ConfirmationProps } from './confirmation.js';
 import Content, { type AlertDialogCloseOptions } from './content.js';
+import type { Question } from './question.js';
 
 export type { AlertDialogCloseOptions };
 
-export type AlertDialogProps = Omit<ConfirmationProps, 'onAction'> &
+export type AlertDialogProps = Omit<Question, 'onAction'> &
   Pick<DialogModalProps, 'isOpen' | 'defaultOpen' | 'onOpenChange'> & {
     /** The dialog's title and accessible name: for a confirmation, the name of the thing alone. */
     title: string;
