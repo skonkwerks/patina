@@ -7,7 +7,7 @@
 export const MAX_SCALE = 4;
 
 /** How much one zoom step enlarges or reduces the picture. */
-export const STEP = 1.5;
+const STEP = 1.5;
 
 /** Two scales this close are the same step, so a step never lands a hair beside another. */
 const SAME = 0.001;

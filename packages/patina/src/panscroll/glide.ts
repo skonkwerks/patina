@@ -1,5 +1,5 @@
 /** How a released drag carries a scroll position on. */
-export type Glide = {
+type Glide = {
   /** How long the glide runs, in seconds; zero when it starts at the end it heads for. */
   duration: number;
   /** The scroll position `t` seconds in, for `t` from 0 to `duration`. */

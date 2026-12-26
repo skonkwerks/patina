@@ -10,10 +10,10 @@ import { type KeyTarget, usesArrowKeys } from '../../internal/keytarget.js';
  */
 
 /** How far a drag must carry the slide, as a fraction of the frame's width, to turn to its neighbor. */
-export const SWIPE_FRACTION = 0.15;
+const SWIPE_FRACTION = 0.15;
 
 /** Up to this many slides, the indicator is a dot for each; past it, a scrubber. */
-export const MAX_DOTS = 9;
+const MAX_DOTS = 9;
 
 /** Which indicator a carousel shows under its frame. */
 export type IndicatorKind = 'none' | 'dots' | 'scrubber';
@@ -132,7 +132,7 @@ export const swipeIndex = (
 };
 
 /** What of a key press decides whether the carousel takes it. */
-export type ArrowPress = Readonly<{
+type ArrowPress = Readonly<{
   key: string;
   defaultPrevented: boolean;
   altKey: boolean;

@@ -1,5 +1,5 @@
 /** A place in a pagination's row: a page's number, or an ellipsis standing for pages left out. */
-export type PagePlace = number | 'gap';
+type PagePlace = number | 'gap';
 
 /** How many places stand between the first page and the last, at most, an ellipsis taking one. */
 const MIDDLE_PLACES = 7;

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Tooltip, TooltipTrigger } from '../tooltip/index.js';
 
-export type ButtonTooltipProps = {
+type ButtonTooltipProps = {
   /** Why the button cannot be pressed, shown at once on hover and focus; none while it can be. */
   reason: string | undefined;
   /** A hint shown while there is no reason, such as an icon button's name. */

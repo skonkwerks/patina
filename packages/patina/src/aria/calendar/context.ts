@@ -1,7 +1,7 @@
 import { createContext } from 'react';
 
 /** The layer a calendar stands on, which decides its text and hover colors. */
-export type CalendarLayer = 'surface' | 'overlay';
+type CalendarLayer = 'surface' | 'overlay';
 
 /**
  * The layer a calendar stands on: a page's surface by default, or the overlay of the date pickers'

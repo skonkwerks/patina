@@ -1,7 +1,7 @@
 import type { Key, SortDescriptor } from 'react-aria-components';
 
 /** Whether a text holds a search's text, as React Aria's `useFilter` decides it. */
-export type Contains = (text: string, query: string) => boolean;
+type Contains = (text: string, query: string) => boolean;
 
 /**
  * The texts a search looks in: the given fields' values, or all of a row's, that are text or
@@ -100,7 +100,7 @@ export const sortRows = <T extends object>(
 /**
  * One page of the rows, as Cloudscape's: how many pages there are, the page shown, and its rows.
  */
-export type RowsPage<T> = Readonly<{
+type RowsPage<T> = Readonly<{
   /** How many pages the rows fill; none for no rows. */
   pageCount: number;
   /** The page shown, counted from 1: the one asked for, or the last there is when it is past it. */

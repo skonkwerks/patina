@@ -38,7 +38,7 @@ export type TextAreaFieldProps = Omit<AriaTextFieldProps, 'className'> &
     className?: string;
   };
 
-export type TextAreaBaseProps = TextAreaFieldProps & {
+type TextAreaBaseProps = TextAreaFieldProps & {
   /**
    * Places the input: `TextArea` gives it as it is, `TextDropArea` inside its drop target. Given
    * whether the field can be edited now (neither disabled nor read-only).
