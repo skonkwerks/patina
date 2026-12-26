@@ -27,7 +27,10 @@ export const selectStyles = tv({
     count: 'text-xs',
     value: 'placeholder-shown:text-input-placeholder truncate',
     chevron: 'h-4 w-4 shrink-0',
-    popover: 'max-h-72 w-(--trigger-width) overflow-auto p-1',
+    // At least as wide as the trigger, and as wide as its longest option beyond that, up to the
+    // window's edge, as React Aria's starter has it: a trigger sized to its value would otherwise
+    // break a one-word option mid-word.
+    popover: 'max-h-72 min-w-(--trigger-width) overflow-auto p-1',
     listBox: 'outline-0',
   },
 });

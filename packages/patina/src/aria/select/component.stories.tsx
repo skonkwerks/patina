@@ -143,8 +143,9 @@ const mumbai = 'Asia Pacific South (Mumbai, the first region in India)';
 const singapore = 'Asia Pacific South (Singapore, the first region in Asia)';
 
 /**
- * Long options that begin alike: each option's label wraps inside the list, so the two can be told
- * apart; the trigger keeps one line.
+ * Long options that begin alike: the list grows to show each on one line, up to the window's edge,
+ * past which a label wraps rather than being cut, so the two can be told apart; the trigger keeps
+ * one line.
  */
 export const LongOptions: Story = {
   args: {
@@ -163,6 +164,50 @@ export const LongOptions: Story = {
       await expect(label.scrollWidth).toBeLessThanOrEqual(label.clientWidth);
       await expect(label.getClientRects().length).toBeGreaterThan(0);
     }
+  },
+};
+
+/**
+ * A trigger sized to its value, narrower than an option one word long: the list grows to its
+ * longest option, so every option stays on one line.
+ */
+export const ContentSizedTrigger: Story = {
+  args: {
+    label: 'Order',
+    className: 'w-fit',
+    items: [
+      { id: 'name', name: 'Name' },
+      { id: 'randomized', name: 'Randomized' },
+      { id: 'newest', name: 'Newest' },
+    ],
+    defaultValue: 'name',
+  },
+  play: async ({ canvas, canvasElement, userEvent }: Context) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: /Order/ }));
+    const listBox = await page.findByRole('listbox');
+    for (const name of ['Name', 'Randomized', 'Newest']) {
+      const lines = canvasElement.ownerDocument.createRange();
+      lines.selectNodeContents(within(listBox).getByText(name));
+      await expect(lines.getClientRects()).toHaveLength(1);
+    }
+  },
+};
+
+/** Options narrower than the trigger: the list is still as wide as the trigger. */
+export const ListAsWideAsTheTrigger: Story = {
+  play: async ({ canvas, canvasElement, userEvent }: Context) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole('button', { name: /Region/ });
+    await userEvent.click(trigger);
+    const listBox = await page.findByRole('listbox');
+    const popover = listBox.parentElement;
+    if (popover === null) {
+      throw new Error('The list box stands in no popover.');
+    }
+    await expect(Math.round(popover.getBoundingClientRect().width)).toBe(
+      Math.round(trigger.getBoundingClientRect().width),
+    );
   },
 };
 
