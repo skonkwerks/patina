@@ -4,7 +4,12 @@ import { tv } from 'tailwind-variants';
  * The one small rounded label. A status tone draws its text in the strong status color on a faint
  * tint of the same hue; `neutral` draws a plain surface chip with a border, so a category reads as
  * a label and never as an action (the neutral button fill is not used). An application that needs
- * a chip in its own colors, such as one per category, extends this with its own `tone`-like variant.
+ * a chip in its own colors, such as one per category, adds them to `tone` itself, as further values
+ * (`tv({ extend: chipStyles, variants: { tone: { pink: '...' } } })`, its border, background and
+ * text colors from its own hue tokens, called with `tone: 'pink'`), never as a variant group of its
+ * own: an extending style applies its own groups before the extended `tone`, whose default
+ * `neutral` colors then come last, and the class merge drops the application's background, text
+ * and border colors.
  *
  * A chip keeps its width beside the other things in a row, which give way first. Where the space
  * it stands in is narrower than its words, such as a small tile, it takes that space's width, its
