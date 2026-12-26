@@ -20,6 +20,12 @@ export type HeaderProps = {
   level?: HeaderLevel;
   /** The heading text. */
   title: string;
+  /**
+   * The heading element's id, for a component named by the title through `aria-labelledby`, such
+   * as a carousel or a list the section holds. Its name then reads the count too, as the heading
+   * does.
+   */
+  titleId?: string;
   /** A count after the title in muted text, formatted by the caller, such as `(3)`. Give it once the number is known. */
   count?: string;
   /** One short phrase under the title, on one line, cut at its end. Instructions belong in the page's help, not here. */
@@ -45,6 +51,7 @@ export const Header = ({
   variant = 'page',
   level = variant === 'page' ? 1 : 2,
   title,
+  titleId,
   count,
   description,
   media,
@@ -67,6 +74,7 @@ export const Header = ({
           <div className={styles.text()}>
             <div className={styles.titleRow()}>
               <Heading
+                id={titleId}
                 className={styles.title()}
                 tabIndex={isPageHeading ? -1 : undefined}
                 {...{ [PAGE_HEADING_ATTRIBUTE]: isPageHeading || undefined }}

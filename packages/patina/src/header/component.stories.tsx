@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconPhoto } from '@tabler/icons-react';
+import { useId } from 'react';
 import { expect } from 'storybook/test';
 
 import { Button } from '../aria/button/index.js';
@@ -42,6 +43,33 @@ export const Section: Story = {
     title: 'Recent activity',
     count: '(4)',
     actions: <Button size='sm'>View all</Button>,
+  },
+};
+
+/** A section whose heading names its list, with an id of its own from `useId()`, as an app's is. */
+const RecentProjects = () => {
+  const titleId = useId();
+  return (
+    <section>
+      <Header variant='section' title='Recent projects' titleId={titleId} />
+      <ul aria-labelledby={titleId} className='text-canvas-foreground text-sm'>
+        <li>Spring launch</li>
+        <li>Annual report</li>
+      </ul>
+    </section>
+  );
+};
+
+/**
+ * A section's heading names what the section holds, through `titleId` and `aria-labelledby`, as a
+ * carousel or a list named by its visible label is.
+ */
+export const NamesWhatItHeads: Story = {
+  render: () => <RecentProjects />,
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('list', { name: 'Recent projects' }),
+    ).toBeInTheDocument();
   },
 };
 

@@ -7,6 +7,7 @@ import { Button } from '../../aria/button/index.js';
 import { DialogTrigger } from '../../aria/dialog/index.js';
 import { TextField } from '../../aria/textfield/index.js';
 import { IconToggle } from '../../aria/togglegroup/index.js';
+import { Header } from '../../header/index.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
 import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { useCarouselState } from '../carousel/index.js';
@@ -82,12 +83,7 @@ const InlineViewer = ({ title = 'Gallery', from = 1 }: InlineViewerProps) => {
   );
   return (
     <section className='flex max-w-3xl flex-col gap-4'>
-      <h2
-        id={headingId}
-        className='text-canvas-foreground text-lg font-semibold'
-      >
-        {title}
-      </h2>
+      <Header variant='section' title={title} titleId={headingId} />
       <MediaViewer
         {...carouselText}
         state={state}
