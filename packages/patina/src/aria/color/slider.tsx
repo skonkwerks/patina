@@ -20,7 +20,8 @@ export const colorSliderStyles = tv({
   slots: {
     // The shared field column (`fieldStyles`' `root`) stacks the header and the track.
     root: 'min-w-0',
-    output: 'text-surface-foreground-muted text-sm tabular-nums',
+    // At the label's size, which the label row's end gives it.
+    output: 'text-surface-foreground-muted tabular-nums',
     // An inner edge in `control-border`, so the track's extent shows where its gradient is as light
     // or as dark as the layer, or clear (an alpha track's end).
     track: 'inset-ring-control-border relative shrink-0 rounded-md inset-ring',

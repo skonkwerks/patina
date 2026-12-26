@@ -11,6 +11,12 @@ import { focusRing } from './focus.js';
 const labelLineBox = 'h-5 items-center';
 
 /**
+ * The label's text size, which the label row's end takes too, so what stands there (a text area's
+ * actions, a slider's value) matches the label; `labelLineBox`'s height is this size's line.
+ */
+const LABEL_TEXT = 'text-sm';
+
+/**
  * The parts every field draws around its control, defined once, in the column `root` stacks from
  * the top: the label row (`labelRow`: the `labelLine`, which holds the `labelText`, the `label`
  * with the `optional` text inside it and the field's `info` control after it, and a pending field's
@@ -38,8 +44,8 @@ export const fieldStyles = tv({
     // puts before the control), only inside the label, so a last word with no room for the
     // control takes it onto the next line, and the control never stands alone at a line's start.
     // The label's text size gives every line the label's height.
-    labelText: 'text-sm whitespace-nowrap',
-    label: 'text-surface-foreground text-sm font-medium whitespace-normal',
+    labelText: `${LABEL_TEXT} whitespace-nowrap`,
+    label: `text-surface-foreground ${LABEL_TEXT} font-medium whitespace-normal`,
     // Inside the label, after its text: quieter than the label, at the label's size. It wraps with
     // the label's words, but as one piece, so a marker of several words is never split.
     optional: 'text-surface-foreground-muted font-normal whitespace-nowrap',
@@ -55,7 +61,10 @@ export const fieldStyles = tv({
     // control below it; only its focus ring, 4px outside the box and drawn on top, reaches past
     // the gap, over the top of the line below, while the control has the keyboard's focus.
     info: [labelLineBox, 'ms-1 inline-flex align-top'],
-    rowEnd: 'ms-auto ps-1',
+    // At the label's text size (`LABEL_TEXT`), so what stands there matches the label: a
+    // link-styled action, which takes the size of the text around it, would otherwise take the
+    // page's, and the row's line would be the page's too.
+    rowEnd: `ms-auto ps-1 ${LABEL_TEXT}`,
     description: 'text-surface-foreground-muted text-xs',
     error: 'text-error text-xs',
   },

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 
 import { InfoButton } from '../../composites/infobutton/index.js';
 import { Button } from '../button/index.js';
@@ -40,7 +41,10 @@ export const ReadOnly: Story = {
 
 export const FewerRows: Story = { args: { rows: 3 } };
 
-/** An info control beside the label, and actions at the end of the label row. */
+/**
+ * An info control beside the label, and actions at the end of the label row, at the label's text
+ * size.
+ */
 export const WithInfoAndLabelActions: Story = {
   args: {
     info: <InfoButton aria-label='About descriptions' />,
@@ -49,5 +53,12 @@ export const WithInfoAndLabelActions: Story = {
         Use template
       </Button>
     ),
+  },
+  play: async ({ canvas }) => {
+    const action = canvas.getByRole('button', { name: 'Use template' });
+    const label = canvas.getByText('Description');
+    await expect(getComputedStyle(action).fontSize).toBe(
+      getComputedStyle(label).fontSize,
+    );
   },
 };

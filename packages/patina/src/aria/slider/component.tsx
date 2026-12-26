@@ -21,7 +21,8 @@ export const sliderStyles = tv({
     // The shared field column (`fieldStyles`' `root`) stacks the header and the track. The track
     // is 32px around the 16px thumb, so the thumb and its focus ring stay inside it.
     root: 'min-w-0',
-    output: 'text-surface-foreground-muted text-sm tabular-nums',
+    // At the label's size, which the label row's end gives it.
+    output: 'text-surface-foreground-muted tabular-nums',
     track: 'relative h-8 w-full',
     rail: 'bg-control-border absolute top-1/2 h-1 w-full -translate-y-1/2 rounded-full',
   },

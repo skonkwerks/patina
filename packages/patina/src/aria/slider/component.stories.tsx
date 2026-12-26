@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { expect } from 'storybook/test';
 
 import { Slider } from './index.js';
 
@@ -34,6 +35,29 @@ export const WithoutVisibleLabel: Story = {
 
 /** `hasValueOutput` puts the current value at the end of the label row. */
 export const WithValueOutput: Story = { args: { hasValueOutput: true } };
+
+/**
+ * A slider that shows its value beside one that does not: the value stands in the label's line, so
+ * the two are as tall, and their tracks are level.
+ */
+export const ValueKeepsTheRowLevel: Story = {
+  render: (args) => (
+    // `items-start`: a stretching row would make the two as tall whatever their headers.
+    <div className='flex items-start gap-4'>
+      <Slider {...args} label='Volume' hasValueOutput />
+      <Slider {...args} label='Balance' />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const [withValue, without] = canvas.getAllByRole('group');
+    if (withValue === undefined || without === undefined) {
+      throw new Error('The story draws two sliders.');
+    }
+    await expect(withValue.getBoundingClientRect().height).toBe(
+      without.getBoundingClientRect().height,
+    );
+  },
+};
 
 /** The value is formatted for the user's locale with `formatOptions`, here as a percent. */
 export const WithValueOutputAsPercent: Story = {
