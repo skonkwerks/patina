@@ -17,6 +17,7 @@ import {
   sendDragEvent,
 } from '../../internal/dragdrop.testing.js';
 import { nextFrame } from '../../internal/frame.testing.js';
+import { gradientPicture } from '../../internal/picture.testing.js';
 import { IconButton } from '../iconbutton/index.js';
 import { MediaStrip, MediaStripItem, type MediaStripProps } from './index.js';
 
@@ -72,22 +73,14 @@ const pictures: Picture[] = [
 ];
 
 /**
- * A picture as an image, as an application's photos are, so a drag that starts on it is tested
- * (`Media` sets `draggable={false}`, as a reorderable strip's pictures must).
+ * The tile's picture: decorative, since the tile's title names it, and an image, as an
+ * application's photos are, so a drag that starts on it is tested (`draggable={false}`, as a
+ * reorderable strip's pictures must).
  */
-const pictureSource = (
-  [from, to]: [string, string],
-  [width, height]: [number, number] = [8, 8],
-) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${String(width)} ${String(height)}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="${String(width)}" height="${String(height)}" fill="url(#g)"/></svg>`,
-  )}`;
-
-/** The tile's title names it, so the picture itself is decorative. */
 const Media = ({ colors }: { colors: [string, string] }) => (
   <img
     alt=''
-    src={pictureSource(colors)}
+    src={gradientPicture(colors)}
     draggable={false}
     className='size-full object-cover'
   />
@@ -128,7 +121,7 @@ const wholeTiles = () =>
       media={
         <img
           alt=''
-          src={pictureSource(picture.colors, shapeOf(picture.size))}
+          src={gradientPicture(picture.colors, shapeOf(picture.size))}
           draggable={false}
           className='size-full object-contain'
         />

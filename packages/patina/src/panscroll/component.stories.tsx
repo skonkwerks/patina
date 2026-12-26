@@ -12,6 +12,7 @@ import {
   sendDragEvent,
 } from '../internal/dragdrop.testing.js';
 import { nextFrame } from '../internal/frame.testing.js';
+import { gradientPicture } from '../internal/picture.testing.js';
 import { PanScroll } from './index.js';
 
 /**
@@ -28,11 +29,6 @@ const gradients: [string, string][] = [
   ['#f0abfc', '#7e22ce'],
   ['#a5f3fc', '#0d9488'],
 ];
-
-const pictureSource = ([from, to]: [string, string]) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="8" height="8" fill="url(#g)"/></svg>`,
-  )}`;
 
 const PannedRow = ({ dir }: { dir?: 'ltr' | 'rtl' }) => {
   const strip = useRef<HTMLDivElement>(null);
@@ -54,7 +50,7 @@ const PannedRow = ({ dir }: { dir?: 'ltr' | 'rtl' }) => {
               media={
                 <img
                   alt=''
-                  src={pictureSource(colors)}
+                  src={gradientPicture(colors)}
                   className='size-full object-cover'
                 />
               }
@@ -110,7 +106,7 @@ const ReorderableRow = () => {
             media={
               <img
                 alt=''
-                src={pictureSource(tile.colors)}
+                src={gradientPicture(tile.colors)}
                 draggable={false}
                 className='size-full object-cover'
               />

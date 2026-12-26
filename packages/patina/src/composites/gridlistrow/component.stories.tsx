@@ -11,6 +11,7 @@ import {
   GridListSection,
 } from '../../aria/gridlist/index.js';
 import { MenuItem, MenuSeparator } from '../../aria/menu/index.js';
+import { Chip } from '../../chip/index.js';
 import { RowTile } from '../../rowtile/index.js';
 import { ActionMenu } from '../actionmenu/index.js';
 import { GridListRow } from './index.js';
@@ -119,11 +120,7 @@ export const FullRow: Story = {
             <IconInfoCircle aria-hidden className='h-full w-full' />
           </RowTile>
         }
-        badges={
-          <span className='bg-neutral text-neutral-foreground rounded px-1.5 py-0.5 text-xs'>
-            Draft
-          </span>
-        }
+        badges={<Chip>Draft</Chip>}
         metadata={[
           { id: 'kind', value: 'PDF' },
           { id: 'pages', value: '12 pages' },

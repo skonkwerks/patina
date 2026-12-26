@@ -389,9 +389,12 @@ export const OpensAView: Story = {
       ),
     ).toBeLessThan(archiveTitle.getBoundingClientRect().height);
     // 8px after the title's text, as a grid list row's chips stand.
+    const archiveChips = archiveChip.parentElement;
+    if (archiveChips === null) {
+      throw new Error("The archive's chip stands in no row of chips.");
+    }
     await expect(
-      (archiveChip.parentElement?.getBoundingClientRect().left ?? 0) -
-        textRight(archiveTitle),
+      archiveChips.getBoundingClientRect().left - textRight(archiveTitle),
     ).toBeCloseTo(8, 0);
     await expect(archive.getBoundingClientRect().height).toBe(32);
     // The open chevron ends the row, at its end padding.
@@ -619,7 +622,10 @@ export const NarrowRow: Story = {
     await expect(count.clientWidth).toBeGreaterThan(0);
     await expect(getComputedStyle(count).textOverflow).toBe('ellipsis');
     const text = title.parentElement;
-    await expect(text?.getBoundingClientRect().right ?? 0).toBeLessThanOrEqual(
+    if (text === null) {
+      throw new Error("The coast's title stands in no line.");
+    }
+    await expect(text.getBoundingClientRect().right).toBeLessThanOrEqual(
       open.getBoundingClientRect().left,
     );
     await expect(canvas.getByRole('treegrid').scrollWidth).toBe(
@@ -632,11 +638,14 @@ export const NarrowRow: Story = {
     const offline = within(hills).getByText('Offline');
     const unlisted = within(hills).getByText('Could not be listed');
     const line = within(hills).getByText('Hills').parentElement;
+    if (line === null) {
+      throw new Error("The hills' title stands in no line.");
+    }
     await expect(offline.scrollWidth).toBe(offline.clientWidth);
     await expect(unlisted.getBoundingClientRect().right).toBeGreaterThan(
-      line?.getBoundingClientRect().right ?? 0,
+      line.getBoundingClientRect().right,
     );
-    await expect(line?.getBoundingClientRect().right ?? 0).toBeLessThanOrEqual(
+    await expect(line.getBoundingClientRect().right).toBeLessThanOrEqual(
       canvas
         .getByRole('button', { name: 'Open the hills' })
         .getBoundingClientRect().left,

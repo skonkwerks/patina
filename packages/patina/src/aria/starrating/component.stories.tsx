@@ -144,10 +144,13 @@ export const RightToLeft: Story = {
     await expect(rating).toHaveAttribute('aria-valuenow', '3');
     await userEvent.keyboard('{ArrowRight}{ArrowRight}');
     await expect(rating).toHaveAttribute('aria-valuenow', '1');
-    const stars = [...rating.children];
-    const first = stars[0]?.getBoundingClientRect().left ?? 0;
-    const last = stars[4]?.getBoundingClientRect().left ?? 0;
-    await expect(first).toBeGreaterThan(last);
+    const [first, , , , last] = [...rating.children];
+    if (first === undefined || last === undefined) {
+      throw new Error('The rating draws fewer than five stars.');
+    }
+    await expect(first.getBoundingClientRect().left).toBeGreaterThan(
+      last.getBoundingClientRect().left,
+    );
   },
 };
 

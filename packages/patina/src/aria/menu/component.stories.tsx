@@ -228,15 +228,13 @@ export const ContextMenu: Story = {
 
     // The menu opens at the pointer: its popover's top start corner is where the click was.
     const popover = menu.closest<HTMLElement>('[data-trigger]');
-    await expect(popover).not.toBeNull();
+    if (popover === null) {
+      throw new Error('The menu stands in no popover.');
+    }
     await waitFor(async () => {
-      const opened = popover?.getBoundingClientRect();
-      await expect(Math.round(opened?.left ?? 0)).toBe(
-        Math.round(point.clientX),
-      );
-      await expect(Math.round(opened?.top ?? 0)).toBe(
-        Math.round(point.clientY),
-      );
+      const opened = popover.getBoundingClientRect();
+      await expect(Math.round(opened.left)).toBe(Math.round(point.clientX));
+      await expect(Math.round(opened.top)).toBe(Math.round(point.clientY));
     });
 
     await userEvent.click(
