@@ -35,10 +35,14 @@ export const Default: Story = {
     // Enter opens the words, and the dialog takes the focus (its ring is CSS `:focus-visible`, which
     // only trusted keyboard input sets, so it is checked by eye, not here); Escape closes them and
     // the focus returns to the icon.
+    // React Aria focuses the dialog in an effect after it mounts, which can run after `findByRole`
+    // has found it, so the check waits for the focus, as the package's other dialog stories do.
     await userEvent.keyboard('{Enter}');
     const dialog = await page.findByRole('dialog', { name: 'Why it failed' });
     await expect(dialog).toBeVisible();
-    await expect(dialog).toHaveFocus();
+    await waitFor(async () => {
+      await expect(dialog).toHaveFocus();
+    });
     await userEvent.keyboard('{Escape}');
     await waitFor(async () => {
       await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
@@ -54,7 +58,9 @@ export const Default: Story = {
     const pointerDialog = await page.findByRole('dialog', {
       name: 'Why it failed',
     });
-    await expect(pointerDialog).toHaveFocus();
+    await waitFor(async () => {
+      await expect(pointerDialog).toHaveFocus();
+    });
     await userEvent.click(canvasElement.ownerDocument.body);
     await waitFor(async () => {
       await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
