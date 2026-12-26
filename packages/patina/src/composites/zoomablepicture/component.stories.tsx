@@ -14,7 +14,7 @@ import {
 } from '../carousel/drag.testing.js';
 import { Carousel, useCarouselState } from '../carousel/index.js';
 import { carouselText } from '../carousel/pictures.testing.js';
-import { ZoomablePicture } from './index.js';
+import { ZoomablePicture, type ZoomablePictureView } from './index.js';
 
 /** A picture `width` by `height` pixels: a gradient with a grid, so a zoom shows where it is. */
 const svg = (width: number, height: number, label: string) =>
@@ -584,5 +584,354 @@ export const RightToLeft: Story = {
     await nextFrames(view);
     await expect(room.scrollLeft).toBeCloseTo(800 * 0.45 - 240, 0);
     await expect(room.scrollTop).toBeCloseTo(600 * 0.45 - 180, 0);
+  },
+};
+
+type SideProps = {
+  name: string;
+  /** The room's size. */
+  className: string;
+  view: ZoomablePictureView | null;
+  onViewChange: (view: ZoomablePictureView | null) => void;
+};
+
+/** One of two pictures side by side, which reads its full size when it is asked for. */
+const Side = ({ name, className, view, onViewChange }: SideProps) => {
+  const [fullSizeSrc, setFullSizeSrc] = useState<string>();
+  return (
+    <figure aria-label={name} className='flex flex-col items-start gap-2'>
+      <div className={className}>
+        <ZoomablePicture
+          src={FITTED}
+          alt={`The harbor, ${name.toLowerCase()}`}
+          width={1600}
+          height={1200}
+          fullSizeSrc={fullSizeSrc}
+          onFullSizeWanted={() => setFullSizeSrc(FULL)}
+          view={view}
+          onViewChange={onViewChange}
+        />
+      </div>
+      <figcaption className='text-canvas-foreground text-sm'>
+        {fullSizeSrc === undefined ? 'Fitted only' : 'Full size asked for'}
+      </figcaption>
+    </figure>
+  );
+};
+
+/** Two pictures side by side, in rooms of two sizes, given one view the page holds. */
+const Compared = () => {
+  const [view, setView] = useState<ZoomablePictureView | null>(null);
+  return (
+    <div className='flex items-start gap-4'>
+      <Side
+        name='Before'
+        className='h-[240px] w-[320px]'
+        view={view}
+        onViewChange={setView}
+      />
+      <Side
+        name='After'
+        className='h-[300px] w-[400px]'
+        view={view}
+        onViewChange={setView}
+      />
+    </div>
+  );
+};
+
+/**
+ * Two pictures side by side, given one view the page holds, zoom and pan as one: a zoom or a pan
+ * of either is both's, each at the same scale of its own pixels with the same point of it at its
+ * room's middle, though their rooms differ. A picture zoomed by the other's asks for its own full
+ * size; Fit on either fits both. A view zoomed in less than a picture's fit shows that one fitted,
+ * and it takes no step out, by its controls, its keys or the wheel alike.
+ */
+export const SideBySide: Story = {
+  render: () => <Compared />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const side = (name: string) => {
+      const figure = canvas.getByRole('figure', { name });
+      return {
+        room: roomNamed(figure, `The harbor, ${name.toLowerCase()}`),
+        button: (label: string) =>
+          within(figure).getByRole('button', { name: label }),
+        percent: () => within(figure).getByText(/^\d+%$/).textContent,
+        caption: () => within(figure).getByText(/^F/),
+      };
+    };
+    const before = side('Before');
+    const after = side('After');
+    await waitFor(() => expect(before.percent()).toBe('20%'));
+    await waitFor(() => expect(after.percent()).toBe('25%'));
+
+    // Zoom in on Before, a step of its own from 20%: both show 30%, with the picture's middle at
+    // each room's (160 by 120 in Before's, 200 by 150 in After's).
+    await userEvent.click(before.button('Zoom in'));
+    await expect(before.percent()).toBe('30%');
+    await expect(after.percent()).toBe('30%');
+    await nextFrames(view);
+    await expect(before.room.scrollLeft).toBeCloseTo(800 * 0.3 - 160, 0);
+    await expect(before.room.scrollTop).toBeCloseTo(600 * 0.3 - 120, 0);
+    await expect(after.room.scrollLeft).toBeCloseTo(800 * 0.3 - 200, 0);
+    await expect(after.room.scrollTop).toBeCloseTo(600 * 0.3 - 150, 0);
+
+    // An arrow pans Before a tenth of its room, 32 pixels; After follows by as many of the
+    // picture's.
+    before.room.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() => expect(before.room.scrollLeft).toBeCloseTo(80 + 32, 0));
+    await waitFor(() => expect(after.room.scrollLeft).toBeCloseTo(40 + 32, 0));
+    // Another goes past where After can follow: it stops at its end, 80 (its 480 in a room of
+    // 400), and does not hold Before back.
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() => expect(before.room.scrollLeft).toBeCloseTo(144, 0));
+    await waitFor(() => expect(after.room.scrollLeft).toBeCloseTo(80, 0));
+    await nextFrames(view);
+    await expect(before.room.scrollLeft).toBeCloseTo(144, 0);
+
+    // A drag on After pans both, back to the picture's middle.
+    await dragBy(after.room, { x: 40, y: 0 });
+    await waitFor(() => expect(after.room.scrollLeft).toBeCloseTo(40, 0));
+    await waitFor(() => expect(before.room.scrollLeft).toBeCloseTo(80, 0));
+
+    // Zoomed past the fitted picture's 600 pixels (720 at 45%), each asks for its full size.
+    await expect(after.caption()).toHaveTextContent('Fitted only');
+    await userEvent.click(before.button('Zoom in'));
+    await expect(after.percent()).toBe('45%');
+    await waitFor(() =>
+      expect(after.caption()).toHaveTextContent('Full size asked for'),
+    );
+    await expect(before.caption()).toHaveTextContent('Full size asked for');
+
+    // Fit on After fits both.
+    await userEvent.click(after.button('Fit'));
+    await expect(before.percent()).toBe('20%');
+    await expect(after.percent()).toBe('25%');
+    await expect(before.room).toHaveAttribute('tabindex', '-1');
+
+    // The wheel on Before zooms it to 22%, which is less than After's fit: After stays fitted.
+    zoomWheel(before.room, -10, 160, 120);
+    await waitFor(() => expect(before.percent()).toBe('22%'));
+    await expect(after.percent()).toBe('25%');
+    await expect(after.room).toHaveAttribute('tabindex', '-1');
+    // After, fitted, takes no step out: its Fit says why, and its `0`, its `-` and the wheel out
+    // leave Before at 22%.
+    await expect(after.button('Fit')).toHaveAttribute('aria-disabled', 'true');
+    after.room.focus();
+    await userEvent.keyboard('0');
+    await userEvent.keyboard('-');
+    zoomWheel(after.room, 100, 200, 150);
+    await nextFrames(view);
+    await expect(before.percent()).toBe('22%');
+    // Before's Fit fits both.
+    await userEvent.click(before.button('Fit'));
+    await expect(before.percent()).toBe('20%');
+  },
+};
+
+/**
+ * The view the page holds, which it keeps whatever is asked: zoomed in from the fitted 30%, though
+ * not past the fitted picture's 600 pixels (576 of its 1600).
+ */
+const HELD: ZoomablePictureView = { scale: 0.36, center: { x: 0.5, y: 0.5 } };
+
+/** Another picture of the same size. */
+const OTHER = svg(600, 450, 'Other');
+
+/** What a picture last asked for, in words. */
+const askedText = (asked: ZoomablePictureView | null | undefined) =>
+  asked === undefined
+    ? 'Nothing asked for'
+    : asked === null
+      ? 'Asked to fit'
+      : `Asked for ${asPercent(asked.scale)}, ${asPercent(asked.center.x)} across`;
+
+/**
+ * A picture whose view the page holds and never changes, what the picture asked for, and buttons
+ * that give it another picture and turn it away, as a carousel does.
+ */
+const Held = () => {
+  const [asked, setAsked] = useState<ZoomablePictureView | null>();
+  const [count, setCount] = useState(0);
+  const [src, setSrc] = useState(FITTED);
+  const [isCurrent, setIsCurrent] = useState(true);
+  const [isFullSizeAsked, setIsFullSizeAsked] = useState(false);
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <div className='h-[360px] w-[480px]'>
+        <ZoomablePicture
+          src={src}
+          alt='The harbor at dusk'
+          width={1600}
+          height={1200}
+          isCurrent={isCurrent}
+          onFullSizeWanted={() => setIsFullSizeAsked(true)}
+          view={HELD}
+          onViewChange={(next) => {
+            setAsked(next);
+            setCount((n) => n + 1);
+          }}
+        />
+      </div>
+      <div className='flex gap-2'>
+        <Button onPress={() => setSrc(OTHER)}>Show another picture</Button>
+        <Button onPress={() => setIsCurrent(false)}>Turn it away</Button>
+      </div>
+      <p className='text-canvas-foreground text-sm'>{askedText(asked)}</p>
+      <p className='text-canvas-foreground text-sm'>{`${count} asked`}</p>
+      <p className='text-canvas-foreground text-sm'>
+        {isFullSizeAsked ? 'Full size asked for' : 'Fitted only'}
+      </p>
+    </div>
+  );
+};
+
+/**
+ * A view the page holds is what the picture shows: a pan, a zoom or Fit is asked for, once each,
+ * and undone while the page keeps its view, as a controlled field's typing is; a zoom past the
+ * fitted picture's pixels that the page does not take asks for no full size. The view is the
+ * page's to reset: another picture, or the picture turned away from, keeps it.
+ */
+export const HeldByThePage: Story = {
+  render: () => <Held />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const room = roomNamed(canvasElement, 'The harbor at dusk');
+    const percent = () => within(canvasElement).getByText(/^\d+%$/).textContent;
+    // At 36%, the picture 576 by 432 in a room 480 by 360, its middle at the room's.
+    const isAtTheView = async () => {
+      await expect(percent()).toBe('36%');
+      await expect(room.scrollLeft).toBeCloseTo(288 - 240, 0);
+      await expect(room.scrollTop).toBeCloseTo(216 - 180, 0);
+    };
+    await waitFor(() => expect(percent()).toBe('36%'));
+    await nextFrames(view);
+    await isAtTheView();
+
+    // An arrow asks for a pan of a tenth of the room, to its end (96, so 58% across), once; the
+    // page keeps its view, so the room goes back.
+    room.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() =>
+      expect(canvas.getByText('Asked for 36%, 58% across')).toBeVisible(),
+    );
+    await waitFor(() => expect(room.scrollLeft).toBeCloseTo(48, 0));
+    await nextFrames(view);
+    await expect(room.scrollLeft).toBeCloseTo(48, 0);
+    await expect(canvas.getByText('1 asked')).toBeVisible();
+
+    // Zoom in (to 45%, past the fitted picture's pixels) and Fit are asked for; the picture stays
+    // at the page's view, and asks for no full size.
+    await userEvent.click(canvas.getByRole('button', { name: 'Zoom in' }));
+    await expect(canvas.getByText('Asked for 45%, 50% across')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Fit' }));
+    await expect(canvas.getByText('Asked to fit')).toBeVisible();
+    await nextFrames(view);
+    await isAtTheView();
+    await expect(canvas.getByText('3 asked')).toBeVisible();
+    await expect(canvas.getByText('Fitted only')).toBeVisible();
+
+    // Another picture, and the picture turned away from, keep the page's view, and ask nothing.
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Show another picture' }),
+    );
+    await waitFor(() =>
+      expect(
+        canvasElement.querySelector('img[alt="The harbor at dusk"]'),
+      ).toHaveAttribute('src', OTHER),
+    );
+    await nextFrames(view);
+    await isAtTheView();
+    await userEvent.click(canvas.getByRole('button', { name: 'Turn it away' }));
+    await nextFrames(view);
+    await isAtTheView();
+    await expect(canvas.getByText('3 asked')).toBeVisible();
+  },
+};
+
+/** A picture holding its own view, which it reports, in a room the button widens. */
+const Widened = () => {
+  const [asked, setAsked] = useState<ZoomablePictureView | null>();
+  const [isWide, setIsWide] = useState(false);
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <div className={isWide ? 'h-[360px] w-[640px]' : 'h-[360px] w-[480px]'}>
+        <ZoomablePicture
+          src={FITTED}
+          alt='The harbor at night'
+          width={1600}
+          height={1200}
+          onViewChange={setAsked}
+        />
+      </div>
+      <Button onPress={() => setIsWide(true)}>Widen the room</Button>
+      <p className='text-canvas-foreground text-sm'>{askedText(asked)}</p>
+    </div>
+  );
+};
+
+/**
+ * A picture that holds its own view reports it as it changes, and keeps the point at its room's
+ * middle as the room is resized.
+ */
+export const KeepsItsMiddleAsItsRoomIsResized: Story = {
+  render: () => <Widened />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const room = roomNamed(canvasElement, 'The harbor at night');
+    const percent = () => within(canvasElement).getByText(/^\d+%$/).textContent;
+    await waitFor(() => expect(percent()).toBe('30%'));
+    room.focus();
+    await userEvent.keyboard('1');
+    await expect(canvas.getByText('Asked for 100%, 50% across')).toBeVisible();
+    await nextFrames(view);
+    await expect(room.scrollLeft).toBeCloseTo(800 - 240, 0);
+    // An arrow pans a tenth of the room: the room's middle is the picture's 848, 53% across.
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() =>
+      expect(canvas.getByText('Asked for 100%, 53% across')).toBeVisible(),
+    );
+    // Widened to 640, the room keeps the picture's 848 at its middle.
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Widen the room' }),
+    );
+    await waitFor(() => expect(room.clientWidth).toBe(640));
+    await waitFor(() => expect(room.scrollLeft).toBeCloseTo(848 - 320, 0));
+  },
+};
+
+/**
+ * A picture zoomed in, panned away and back, fitted, and zoomed in the same way again is drawn at
+ * the point it zoomed to, not from its corner.
+ */
+export const ZoomsAgainAfterAPanBack: Story = {
+  render: () => <Photo />,
+  play: async ({ canvasElement, userEvent }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const room = roomNamed(canvasElement, 'The harbor at dawn');
+    const percent = () => within(canvasElement).getByText(/^\d+%$/).textContent;
+    await waitFor(() => expect(percent()).toBe('30%'));
+    room.focus();
+    await userEvent.keyboard('1');
+    await nextFrames(view);
+    await expect(room.scrollLeft).toBeCloseTo(560, 0);
+    // Each pan is reported once its scroll is, a frame later: two presses in one frame are one
+    // scroll, and no pan.
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(room.scrollLeft).toBeCloseTo(608, 0);
+    await nextFrames(view);
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(room.scrollLeft).toBeCloseTo(560, 0);
+    await nextFrames(view);
+    await userEvent.keyboard('0');
+    await expect(percent()).toBe('30%');
+    await nextFrames(view);
+    await userEvent.keyboard('1');
+    await expect(percent()).toBe('100%');
+    await nextFrames(view);
+    await expect(room.scrollLeft).toBeCloseTo(560, 0);
+    await expect(room.scrollTop).toBeCloseTo(420, 0);
   },
 };

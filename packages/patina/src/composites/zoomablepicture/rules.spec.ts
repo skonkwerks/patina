@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 
 import {
   anchoredScroll,
+  centerAt,
   centeredOffset,
   clampScale,
   fitScale,
   isActualSize,
   isFitted,
   MAX_SCALE,
+  scrollFor,
   wantsFullSize,
   zoomedIn,
   zoomedOut,
@@ -138,6 +140,28 @@ describe('anchoredScroll', () => {
   it('centers a picture smaller than its room', () => {
     expect(centeredOffset(500, 200)).toBe(150);
     expect(centeredOffset(500, 800)).toBe(0);
+  });
+});
+
+describe('centerAt and scrollFor', () => {
+  it("give the point at the room's middle as a share of the picture, and back", () => {
+    // 1000 long in a room 400 long, scrolled 100: the room's middle is the picture's 300.
+    expect(centerAt(100, 400, 1000)).toBe(0.3);
+    expect(scrollFor(0.3, 400, 1000)).toBeCloseTo(100, 9);
+    // The same share is the same point in another room and at another length.
+    expect(scrollFor(0.3, 200, 2000)).toBeCloseTo(500, 9);
+  });
+  it('keep a room to the scroll it can have', () => {
+    expect(scrollFor(0, 400, 1000)).toBe(0);
+    expect(scrollFor(1, 400, 1000)).toBe(600);
+    // Past the end, the room's middle is as near the end as the picture reaches.
+    expect(centerAt(900, 400, 1000)).toBe(0.8);
+    expect(centerAt(-50, 400, 1000)).toBe(0.2);
+  });
+  it('hold a centered picture at its middle', () => {
+    expect(centerAt(0, 500, 200)).toBe(0.5);
+    expect(scrollFor(0.9, 500, 200)).toBe(0);
+    expect(centerAt(0, 500, 0)).toBe(0.5);
   });
 });
 

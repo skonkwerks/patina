@@ -106,6 +106,40 @@ export const centeredOffset = (room: number, size: number): number =>
   Math.max((room - size) / 2, 0);
 
 /**
+ * The point of a picture `length` long at the middle of a room `room` long, along one axis, as a
+ * share of the picture (0 at its start, 1 at its end), when the room is scrolled by `scroll`, kept
+ * to the scroll it can have. A share holds for a room of another size and a picture of another
+ * size, so two pictures shown side by side can show the same point. A centered picture, smaller
+ * than its room, has its middle there: one half.
+ */
+export const centerAt = (
+  scroll: number,
+  room: number,
+  length: number,
+): number => {
+  if (length <= 0) {
+    return 0.5;
+  }
+  const kept = Math.min(Math.max(scroll, 0), Math.max(length - room, 0));
+  return (kept + room / 2 - centeredOffset(room, length)) / length;
+};
+
+/**
+ * Where a room `room` long scrolls to, along one axis, so the point of a picture `length` long at
+ * `center` (a share of it, as `centerAt` gives) is at the room's middle, or as near it as the
+ * picture reaches: a room never scrolls past either end.
+ */
+export const scrollFor = (
+  center: number,
+  room: number,
+  length: number,
+): number =>
+  Math.min(
+    Math.max(center * length + centeredOffset(room, length) - room / 2, 0),
+    Math.max(length - room, 0),
+  );
+
+/**
  * Whether a picture shown at `scale` shows more pixels than the fitted picture has, so the larger
  * one is wanted: its width at that scale is past the fitted picture's own.
  */
