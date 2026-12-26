@@ -1,4 +1,5 @@
 import { IconDownload } from '@tabler/icons-react';
+import type { Ref } from 'react';
 import { DropZone as AriaDropZone, Text } from 'react-aria-components';
 
 import {
@@ -26,6 +27,11 @@ export type DropZoneProps = {
    * shows the failure beside the zone.
    */
   onDropError: (reason: DropFailureReason) => void;
+  /**
+   * React 19 ref prop: the zone's file picker button, its one visible control. For a caller that
+   * gives the focus back to the zone, such as when the person dismisses a drop's failure.
+   */
+  ref?: Ref<HTMLButtonElement>;
   className?: string;
 };
 
@@ -43,6 +49,7 @@ export const DropZone = ({
   isDisabled = false,
   onFiles,
   onDropError,
+  ref,
   className,
 }: DropZoneProps) => {
   const styles = dropZoneStyles({ isDisabled });
@@ -69,6 +76,7 @@ export const DropZone = ({
       </Text>
       {description && <p className={styles.description()}>{description}</p>}
       <FilePickerButton
+        ref={ref}
         label={chooseLabel}
         size='sm'
         isDisabled={isDisabled}
