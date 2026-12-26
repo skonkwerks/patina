@@ -14,6 +14,7 @@ import {
 } from 'react';
 import { type Key, useLocale } from 'react-aria-components';
 
+import { keepsItsPress, keyTargetOf } from '../../internal/keytarget.js';
 import { dragBounds, stripPosition, swipeIndex, turnStart } from './rules.js';
 import type { CarouselItem } from './state.js';
 import { carouselStyles } from './styles.js';
@@ -176,13 +177,11 @@ const C = <T extends CarouselItem>({
             const isOwnDrag =
               target instanceof Element &&
               target.closest(`[${CAROUSEL_OWN_DRAG}]`) !== null;
-            // A press on a text field in a slide selects its text, as Motion's own listener left
-            // it to: an input, a select, a text area, or editable text starts no drag.
-            const isTextInput =
-              target instanceof HTMLElement &&
-              (['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName) ||
-                target.isContentEditable);
-            if (isDraggable && !isOwnDrag && !isTextInput) {
+            // A press on a text field in a slide is its own (`keepsItsPress`), as Motion's own
+            // listener left it: it starts no drag, so it can focus the field and select text.
+            const keyTarget = keyTargetOf(target);
+            const isItsOwn = keyTarget !== null && keepsItsPress(keyTarget);
+            if (isDraggable && !isOwnDrag && !isItsOwn) {
               dragControls.start(event);
             }
           }}

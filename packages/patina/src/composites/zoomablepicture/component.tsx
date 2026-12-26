@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import Picture from './picture.js';
 
 /**
@@ -32,6 +34,28 @@ export type ZoomablePictureProps = {
    * app then reads the full-size one and gives it as `fullSizeSrc`.
    */
   onFullSizeWanted?: () => void;
+  /**
+   * Called when the fitted picture (`src`) fails to load, such as to give the next smaller picture
+   * the app has as `src`, which is a new picture, or to say that none could be shown.
+   */
+  onError?: () => void;
+  /**
+   * Called when the full-size picture (`fullSizeSrc`) fails to load: the fitted picture stays
+   * shown, as it does until a full-size one has loaded, and the full size is not asked for again
+   * for this picture, so the app says that it could not be shown.
+   */
+  onFullSizeError?: () => void;
+  /**
+   * What is drawn on the picture, such as boxes around the faces in it: inside the picture's box,
+   * above both pictures, so a layer that fills it (`absolute inset-0`), with what it draws placed
+   * in percentages of it, follows every zoom and pan. It is inside the room, so a drag that starts
+   * on it pans the picture, unless it takes the pointer itself; a layer that only draws passes the
+   * pointer through (`pointer-events-none`), and one that adds nothing to the picture's name is
+   * hidden from assistive technology (`aria-hidden`). An element in it that keeps its keys for
+   * itself, such as a text field, keeps them and its presses: the picture neither zooms nor pans
+   * from it.
+   */
+  children?: ReactNode;
   /**
    * Whether the picture is the slide shown, in a carousel (`CarouselSlideState.isCurrent`): one
    * that is turned away from goes back to fitting its room, so it is fitted when it comes back. A
@@ -69,10 +93,11 @@ export type ZoomablePictureProps = {
  * picture fits. Past the pixels of the fitted picture (`src`), it asks the app for the full-size
  * one (`onFullSizeWanted`), and shows it over the fitted one once it has loaded (`fullSizeSrc`). A
  * new picture (`src`), or one shown again after another, starts fitted, unless the app holds its
- * view, and asks for its own full size. The app can hold its view (`view` and `onViewChange`), so
- * that pictures shown side by side zoom and pan as one. It fills the box it is given; a box with no
- * height shows nothing. Its pan is React Aria's `useMove`; its controls are `IconButton`s whose
- * names show as tooltips.
+ * view, and asks for its own full size. The app is told when either picture fails to load
+ * (`onError`, `onFullSizeError`), and can draw on the picture (`children`), following its zoom and
+ * pan. The app can hold its view (`view` and `onViewChange`), so that pictures shown side by side
+ * zoom and pan as one. It fills the box it is given; a box with no height shows nothing. Its pan is
+ * React Aria's `useMove`; its controls are `IconButton`s whose names show as tooltips.
  */
 export const ZoomablePicture = (props: ZoomablePictureProps) => (
   <Picture {...props} />

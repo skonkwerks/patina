@@ -1,5 +1,7 @@
 import type { Key } from 'react-aria-components';
 
+import { type KeyTarget, usesArrowKeys } from '../../internal/keytarget.js';
+
 /*
  * The rules of a carousel that shows one slide of a set at a time, kept pure so they are tested:
  * where it is while the set changes under it, where a turn lands, which slide a drag lands on,
@@ -127,42 +129,6 @@ export const swipeIndex = (
   }
   const towardStart = isRightToLeft ? offset < 0 : offset > 0;
   return clampIndex(towardStart ? index - 1 : index + 1, count);
-};
-
-/** What of the focused element decides whether it keeps the arrow keys for itself. */
-export type KeyTarget = Readonly<{
-  localName: string;
-  /** An `input`'s type; none for any other element. */
-  type: string | undefined;
-  isContentEditable: boolean;
-}>;
-
-/** Input types whose control has no use for the left and right arrow keys. */
-const INPUTS_WITHOUT_ARROWS = new Set([
-  'button',
-  'checkbox',
-  'color',
-  'file',
-  'hidden',
-  'image',
-  'reset',
-  'submit',
-]);
-
-/**
- * Whether the focused element uses the left and right arrow keys itself: a text field's caret, a
- * native select or range, radio buttons, editable text, and a video's or an audio's own player,
- * which seeks with them. React Aria's controls that use them (a slider, a radio group, a toolbar)
- * stop the key where they handle it, so it never reaches the carousel.
- */
-export const usesArrowKeys = (target: KeyTarget): boolean => {
-  if (target.isContentEditable) {
-    return true;
-  }
-  if (target.localName === 'input') {
-    return !INPUTS_WITHOUT_ARROWS.has(target.type ?? 'text');
-  }
-  return ['textarea', 'select', 'video', 'audio'].includes(target.localName);
 };
 
 /** What of a key press decides whether the carousel takes it. */

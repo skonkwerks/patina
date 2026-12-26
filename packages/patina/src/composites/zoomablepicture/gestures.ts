@@ -1,11 +1,17 @@
 import {
   type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
   type RefObject,
   useEffect,
   useEffectEvent,
 } from 'react';
 import { mergeProps, useMove } from 'react-aria';
 
+import {
+  keepsItsPress,
+  keyTargetOf,
+  usesArrowKeys,
+} from '../../internal/keytarget.js';
 import { zoomedIn, zoomedOut } from './rules.js';
 
 /** How far an arrow key pans, as a share of the room's width or height. */
@@ -36,12 +42,25 @@ type GestureOptions = Readonly<{
  *   (`CAROUSEL_OWN_DRAG`, on the same element while zoomed in) is what keeps that drag from
  *   starting. Fitted, the element takes neither, and they turn the carousel.
  * - **Zooming by keys**: `+` (or `=`) and `-` a step, `0` to fit, `1` to the actual size.
+ * - **An element that keeps its keys or its press**, such as a text field the app draws on the
+ *   picture, keeps them. The picture takes neither its zoom keys nor its arrows from an element
+ *   that uses the arrows itself (`usesArrowKeys`: text entry, a native choice, editable text, a
+ *   player). A press on an element whose press is its own (`keepsItsPress`: an input, a select, a
+ *   text area, or editable text) starts no pan, which would cancel the press's default, so a field
+ *   could take no focus and select no text.
  * - **The pinch**: two fingers, by their distance, at their middle. React Aria has no pinch, so it
  *   follows the touch pointers itself, in listeners outside React (on the room for a finger's
  *   press, which `useMove` stopping a press does not reach, and on the window for its moves and
  *   its lifting, so one lifted outside the room is still forgotten).
  * - **The wheel with Control or Command held**, which is also what a trackpad's pinch gives, at the
  *   pointer, on a listener that is not passive, as React's are, so the page does not zoom.
+ *
+ * The pan relies on `useMove`'s implementation, not its documented API, which documents
+ * `moveProps` only as props to spread (react-aria 3.54.0): it takes the arrows in `onKeyDown`,
+ * where it prevents and stops them, and the press in `onPointerDown`, where it prevents and stops
+ * it, and the props below wrap those two handlers by name. Check it on every React Aria upgrade:
+ * `InACarousel` fails if the arrows go on to the carousel, and `KeysInADrawnField` if the arrows or
+ * the press are taken in another handler.
  */
 export const useRoomGestures = ({
   room,
@@ -162,5 +181,40 @@ export const useRoomGestures = ({
     };
   }, [room]);
 
-  return isZoomed ? mergeProps(moveProps, keyProps) : keyProps;
+  // Fitted, the picture takes only its zoom keys; the press is left alone, to a carousel around it.
+  if (!isZoomed) {
+    return {
+      onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
+        if (!keepsItsKeys(event.target)) {
+          keyProps.onKeyDown(event);
+        }
+      },
+    };
+  }
+  const zoomed = mergeProps(moveProps, keyProps);
+  return {
+    ...zoomed,
+    onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
+      if (!keepsItsKeys(event.target)) {
+        zoomed.onKeyDown(event);
+      }
+    },
+    onPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (!keepsItsPressOf(event.target)) {
+        zoomed.onPointerDown?.(event);
+      }
+    },
+  };
+};
+
+/** Whether a key comes from an element that keeps its keys for itself. */
+const keepsItsKeys = (target: EventTarget) => {
+  const keyTarget = keyTargetOf(target);
+  return keyTarget !== null && usesArrowKeys(keyTarget);
+};
+
+/** Whether a press is on an element whose press is its own. */
+const keepsItsPressOf = (target: EventTarget) => {
+  const keyTarget = keyTargetOf(target);
+  return keyTarget !== null && keepsItsPress(keyTarget);
 };

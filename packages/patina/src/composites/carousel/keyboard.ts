@@ -1,18 +1,9 @@
 import type { KeyboardEvent } from 'react';
 import { useLocale } from 'react-aria-components';
 
-import { arrowStep, type KeyTarget } from './rules.js';
+import { keyTargetOf } from '../../internal/keytarget.js';
+import { arrowStep } from './rules.js';
 import type { CarouselItem, CarouselState } from './state.js';
-
-/** What of the element a key press came from decides whether it keeps the arrow keys. */
-const keyTarget = (target: EventTarget): KeyTarget | null =>
-  target instanceof HTMLElement
-    ? {
-        localName: target.localName,
-        type: target instanceof HTMLInputElement ? target.type : undefined,
-        isContentEditable: target.isContentEditable,
-      }
-    : null;
 
 /**
  * The left and right arrow keys of an element that holds a carousel, as handlers to spread on it:
@@ -45,7 +36,7 @@ export const useCarouselKeyboard = <T extends CarouselItem>(
           ctrlKey: event.ctrlKey,
           metaKey: event.metaKey,
           shiftKey: event.shiftKey,
-          target: keyTarget(event.target),
+          target: keyTargetOf(event.target),
         },
         direction === 'rtl',
       );

@@ -4,6 +4,7 @@ import { I18nProvider } from 'react-aria-components';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
+import { TextField } from '../../aria/textfield/index.js';
 import { nextFrames } from '../../internal/frame.testing.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
 import { pause } from '../../internal/time.testing.js';
@@ -933,5 +934,207 @@ export const ZoomsAgainAfterAPanBack: Story = {
     await nextFrames(view);
     await expect(room.scrollLeft).toBeCloseTo(560, 0);
     await expect(room.scrollTop).toBeCloseTo(420, 0);
+  },
+};
+
+/** The pictures the story's app has for one photo, the first of which does not load. */
+const FALLBACKS = [NOT_A_PICTURE, FITTED];
+
+/**
+ * A picture that moves to the next picture the app has when one fails to load, and says when the
+ * full size fails.
+ */
+const FallsBack = () => {
+  const [index, setIndex] = useState(0);
+  const [fullSizeSrc, setFullSizeSrc] = useState<string>();
+  const [hasFullSizeFailed, setHasFullSizeFailed] = useState(false);
+  const src = FALLBACKS[index];
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <div className='h-[360px] w-[480px]'>
+        {src === undefined ? (
+          <p className='text-canvas-foreground text-sm'>
+            The picture could not be shown
+          </p>
+        ) : (
+          <ZoomablePicture
+            src={src}
+            alt='The harbor at noon'
+            width={1600}
+            height={1200}
+            onError={() => setIndex((at) => at + 1)}
+            fullSizeSrc={fullSizeSrc}
+            onFullSizeWanted={() => setFullSizeSrc(NOT_A_PICTURE)}
+            onFullSizeError={() => setHasFullSizeFailed(true)}
+          />
+        )}
+      </div>
+      <p className='text-canvas-foreground text-sm'>
+        {hasFullSizeFailed
+          ? 'The full size could not be shown'
+          : `Showing picture ${index + 1}`}
+      </p>
+    </div>
+  );
+};
+
+/**
+ * The app is told when a picture fails to load: here it gives the next picture it has, which is a
+ * new picture. When the full size fails, the fitted picture stays shown, and the app says so.
+ */
+export const LoadFailures: Story = {
+  render: () => <FallsBack />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const picture = () =>
+      canvasElement.querySelector<HTMLImageElement>(
+        'img[alt="The harbor at noon"]',
+      );
+    await waitFor(() => expect(picture()).toHaveAttribute('src', FITTED));
+    await expect(canvas.getByText('Showing picture 2')).toBeVisible();
+    await waitFor(() =>
+      expect(within(canvasElement).getByText(/^\d+%$/)).toHaveTextContent(
+        '30%',
+      ),
+    );
+    await waitFor(() => expect(picture()?.complete).toBe(true));
+
+    // Zoomed past the fitted picture's 600 pixels, it asks for the full size, which fails.
+    const zoomIn = canvas.getByRole('button', { name: 'Zoom in' });
+    await userEvent.click(zoomIn);
+    await userEvent.click(zoomIn);
+    await expect(
+      await canvas.findByText('The full size could not be shown'),
+    ).toBeVisible();
+    const full =
+      canvasElement.querySelector<HTMLImageElement>('img[aria-hidden]');
+    await expect(full?.style.opacity).toBe('0');
+    await expect(picture()).toBeVisible();
+  },
+};
+
+/** A picture with a box drawn on it, a tenth of its size, from its middle. */
+const WithABox = () => (
+  <div className='h-[360px] w-[480px]'>
+    <ZoomablePicture
+      src={FITTED}
+      alt='The harbor at dawn'
+      width={1600}
+      height={1200}
+    >
+      <div aria-hidden className='pointer-events-none absolute inset-0'>
+        <div
+          data-box
+          className='absolute top-1/2 left-1/2 h-[10%] w-[10%] border-2 border-white'
+        />
+      </div>
+    </ZoomablePicture>
+  </div>
+);
+
+/**
+ * What the app draws on the picture stands above it, inside its box, so a box placed in
+ * percentages of the picture follows every zoom and pan.
+ */
+export const DrawnOn: Story = {
+  render: () => <WithABox />,
+  play: async ({ canvasElement, userEvent }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const room = roomNamed(canvasElement, 'The harbor at dawn');
+    const box = canvasElement.querySelector<HTMLElement>('[data-box]');
+    const picture = room.querySelector('img');
+    const percent = () => within(canvasElement).getByText(/^\d+%$/).textContent;
+    if (box === null || picture === null) {
+      throw new Error('The story draws no box, or shows no picture.');
+    }
+    // Above the picture, in its box.
+    await expect(
+      picture.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    const where = () => {
+      const roomBox = room.getBoundingClientRect();
+      const drawn = box.getBoundingClientRect();
+      return {
+        left: drawn.left - roomBox.left,
+        top: drawn.top - roomBox.top,
+        width: drawn.width,
+        height: drawn.height,
+      };
+    };
+
+    // Fitted at 30%: the picture is the room, 480 by 360, and the box starts at its middle.
+    await waitFor(() => expect(percent()).toBe('30%'));
+    await expect(where()).toEqual({
+      left: 240,
+      top: 180,
+      width: 48,
+      height: 36,
+    });
+
+    // At the actual size the box is 160 by 120, its corner still at the room's middle.
+    room.focus();
+    await userEvent.keyboard('1');
+    await nextFrames(view);
+    await expect(where()).toEqual({
+      left: 240,
+      top: 180,
+      width: 160,
+      height: 120,
+    });
+
+    // A pan moves it with the picture.
+    await userEvent.keyboard('{ArrowRight}');
+    await nextFrames(view);
+    await expect(where().left).toBeCloseTo(240 - 48, 0);
+  },
+};
+
+/** A picture with a field drawn on it, as an app might name a face where its box is. */
+const WithAField = () => (
+  <div className='h-[360px] w-[480px]'>
+    <ZoomablePicture
+      src={FITTED}
+      alt='The harbor at dawn'
+      width={1600}
+      height={1200}
+    >
+      <div className='absolute top-1/2 left-1/2'>
+        <TextField label='Name this face' />
+      </div>
+    </ZoomablePicture>
+  </div>
+);
+
+/**
+ * A key typed in a field drawn on the picture is the field's: digits and `-` are typed, not zoomed,
+ * and the arrows move the caret, not the picture.
+ */
+export const KeysInADrawnField: Story = {
+  render: () => <WithAField />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const room = roomNamed(canvasElement, 'The harbor at dawn');
+    const percent = () => within(canvasElement).getByText(/^\d+%$/).textContent;
+    await waitFor(() => expect(percent()).toBe('30%'));
+    const field = canvas.getByRole('textbox', { name: 'Name this face' });
+
+    // Fitted, a digit typed in the field is the field's.
+    await userEvent.click(field);
+    await userEvent.keyboard('1');
+    await expect(field).toHaveValue('1');
+    await expect(percent()).toBe('30%');
+
+    // Zoomed in, a press on the field still focuses it, and digits, `-` and an arrow are its own.
+    room.focus();
+    await userEvent.keyboard('1');
+    await nextFrames(view);
+    await expect(percent()).toBe('100%');
+    const left = room.scrollLeft;
+    await userEvent.click(field);
+    await userEvent.keyboard('0-');
+    await userEvent.keyboard('{ArrowLeft}');
+    await nextFrames(view);
+    await expect(field).toHaveValue('10-');
+    await expect(percent()).toBe('100%');
+    await expect(room.scrollLeft).toBe(left);
   },
 };

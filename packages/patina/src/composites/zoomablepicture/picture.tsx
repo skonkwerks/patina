@@ -26,6 +26,9 @@ const C = ({
   height,
   fullSizeSrc,
   onFullSizeWanted,
+  onError,
+  onFullSizeError,
+  children,
   isCurrent = true,
   view,
   onViewChange,
@@ -167,6 +170,7 @@ const C = ({
                 );
               }
             }}
+            onError={() => onError?.()}
           />
           {fullSizeSrc !== undefined && (
             <img
@@ -178,8 +182,10 @@ const C = ({
               className={styles.picture()}
               style={{ opacity: showsFullSize ? 1 : 0 }}
               onLoad={() => setLoadedFullSizeSrc(fullSizeSrc)}
+              onError={() => onFullSizeError?.()}
             />
           )}
+          {children}
         </div>
       </div>
       {isMeasured && (

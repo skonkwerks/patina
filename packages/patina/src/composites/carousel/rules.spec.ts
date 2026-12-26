@@ -15,7 +15,6 @@ import {
   swipeIndex,
   turnedPlace,
   turnStart,
-  usesArrowKeys,
 } from './rules.js';
 
 const element = (localName: string, type?: string) => ({
@@ -186,30 +185,6 @@ describe('swipeIndex', () => {
   it('reads a drag the other way round right to left', () => {
     expect(swipeIndex(1, 3, 200, 1000, true)).toBe(2);
     expect(swipeIndex(1, 3, -200, 1000, true)).toBe(0);
-  });
-});
-
-describe('usesArrowKeys', () => {
-  it('leaves the arrows to text entry, native choices, and players', () => {
-    expect(usesArrowKeys(element('input'))).toBe(true);
-    expect(usesArrowKeys(element('input', 'text'))).toBe(true);
-    expect(usesArrowKeys(element('input', 'range'))).toBe(true);
-    expect(usesArrowKeys(element('input', 'radio'))).toBe(true);
-    expect(usesArrowKeys(element('textarea'))).toBe(true);
-    expect(usesArrowKeys(element('select'))).toBe(true);
-    expect(usesArrowKeys(element('video'))).toBe(true);
-    expect(usesArrowKeys(element('audio'))).toBe(true);
-    expect(usesArrowKeys({ ...element('div'), isContentEditable: true })).toBe(
-      true,
-    );
-  });
-
-  it('takes them from buttons, checkboxes, and plain elements', () => {
-    expect(usesArrowKeys(element('button'))).toBe(false);
-    expect(usesArrowKeys(element('input', 'checkbox'))).toBe(false);
-    expect(usesArrowKeys(element('input', 'submit'))).toBe(false);
-    expect(usesArrowKeys(element('section'))).toBe(false);
-    expect(usesArrowKeys(element('a'))).toBe(false);
   });
 });
 
