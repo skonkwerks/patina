@@ -72,7 +72,7 @@ const C = <T extends CarouselItem>({
   // state object's identity). So after each commit the words are set on the input itself, through
   // the thumb's documented `inputRef`; React sets that attribute only when its own label changes,
   // and this runs after it, so the words always stand when the browser reads them. This relies on
-  // React Aria's implementation (react-aria-components 1.22.1), so check it on every upgrade: the
+  // React Aria's implementation (react-aria-components 1.23.0), so check it on every upgrade: the
   // `WithScrubber` story asserts the value text, and fails if it changes.
   // While the carousel holds still, the thumb is reported disabled and says why the same way: React
   // Aria's `isDisabled` would take the focus from it, so the attributes are set on its input here,

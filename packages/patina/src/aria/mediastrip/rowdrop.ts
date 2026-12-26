@@ -20,7 +20,7 @@ type Rule = DragAndDropHooks['ListDropTargetDelegate'];
  * Tab does.
  *
  * This leans on React Aria's implementation, not its documented interface (react-aria-components
- * 1.22.1, react-aria 3.53.1): the documented delegate, `dropTargetDelegate`, needs the collection
+ * 1.23.0, react-aria 3.54.0): the documented delegate, `dropTargetDelegate`, needs the collection
  * only `GridList` holds, and `GridList` builds its rule from the hooks' `ListDropTargetDelegate`,
  * a class `react-aria-components` does not export. `Aria/MediaStrip`'s `ReorderableRow` and
  * `ReorderableRowRightToLeft` check it; run them on every upgrade of React Aria.

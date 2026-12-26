@@ -195,7 +195,7 @@ const C = <T extends CarouselItem>({
             // finger is lifted. It is sent to the document alone, where React Aria listens for it,
             // without bubbling, so it never reaches the window, where Motion's drag listens.
             // React Aria's `useLongPress` cancels a press the same way. This relies on React
-            // Aria's implementation (react-aria 3.53.1, `usePress`: a `pointercancel` on the
+            // Aria's implementation (react-aria 3.54.0, `usePress`: a `pointercancel` on the
             // document ends the press, whichever pointer it names); check it on every upgrade.
             // The `SwipeFromAControl` story fails if it changes.
             frame.current?.ownerDocument.dispatchEvent(

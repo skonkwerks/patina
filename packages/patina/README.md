@@ -47,10 +47,10 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 
 ## Install
 
-Patina takes React and React DOM, React Aria Components and React Aria, Tailwind CSS, Tabler icons and Motion from your app, so the app has one copy of each: React 19.2.0, React Aria Components 1.22.1, Tailwind CSS 4.3.3, Tabler icons 3.52.0 and Motion 14.14.0, or a later version with the same major number. React Aria is the version your React Aria Components pins (3.53.1 for 1.22.1; `npm ls react-aria` shows it), so the two stay one copy. Install Patina with them, and the Tailwind plugin for React Aria's states:
+Patina takes React and React DOM, React Aria Components and React Aria, Tailwind CSS, Tabler icons and Motion from your app, so the app has one copy of each: React 19.2.0, React Aria Components 1.23.0, Tailwind CSS 4.3.3, Tabler icons 3.52.0 and Motion 14.14.0, or a later version with the same major number. React Aria is the version your React Aria Components pins (3.54.0 for 1.23.0; `npm ls react-aria` shows it), so the two stay one copy. Install Patina with them, and the Tailwind plugin for React Aria's states:
 
 ```sh
-npm install @skonkwerks/patina react react-dom react-aria-components react-aria@3.53.1 @tabler/icons-react motion tailwindcss
+npm install @skonkwerks/patina react react-dom react-aria-components react-aria@3.54.0 @tabler/icons-react motion tailwindcss
 npm install --save-dev tailwindcss-react-aria-components
 ```
 

@@ -9,8 +9,8 @@
  * before it ends.
  *
  * This relies on React Aria's implementation, not its documented API: the `[data-live-announcer]`
- * container, its labelled child, and its 7-second clear (react-aria 3.53.1). Check it again on every
- * React Aria upgrade: if a wait fails or nears its timeout, the announcer changed.
+ * container, its labelled child, and its 7-second clear (react-aria 3.54.0). Check it again on
+ * every React Aria upgrade: if a wait fails or nears its timeout, the announcer changed.
  */
 
 import { pause } from './time.testing.js';
@@ -18,7 +18,7 @@ import { pause } from './time.testing.js';
 /** A labelled message React Aria's live announcer still holds. */
 export const LIVE_ANNOUNCER_MESSAGE = '[data-live-announcer] [aria-labelledby]';
 
-/** Longer than React Aria's live announcer keeps a message (7 seconds in react-aria 3.53.1). */
+/** Longer than React Aria's live announcer keeps a message (7 seconds in react-aria 3.54.0). */
 export const LIVE_ANNOUNCER_CLEAR_MS = 10_000;
 
 /** How often a wait for the announcer looks again. */

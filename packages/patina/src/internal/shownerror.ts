@@ -49,10 +49,11 @@ const isSame = (a: readonly unknown[], b: readonly unknown[]) =>
  *
  * This relies on how the installed React Aria implements commits, not on its documented API: the
  * native `change` listener of its private `useFormValidation`, and the date fields' two hidden
- * inputs. Check it again when upgrading React Aria: show an error, set the value from code, and see
- * the error clear (the `SetFromCode` stories of `DateField`, `TimeField`, `DatePicker` and
- * `DateRangePicker` do this for the date fields), and change a value `validate` reads (the
- * `Contract/Validation dependencies` story does this for every field).
+ * inputs (react-aria 3.54.0, react-aria-components 1.23.0). Check it again when upgrading React
+ * Aria: show an error, set the value from code, and see the error clear (the `SetFromCode` stories
+ * of `DateField`, `TimeField`, `DatePicker` and `DateRangePicker` do this for the date fields), and
+ * change a value `validate` reads (the `Contract/Validation dependencies` story does this for every
+ * field).
  */
 export const useShownErrorFollowsValue = (
   field: RefObject<HTMLElement | null>,

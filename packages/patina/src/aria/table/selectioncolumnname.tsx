@@ -7,8 +7,9 @@ import { CheckboxContext, useSlottedContext } from 'react-aria-components';
  *
  * This reads React Aria's implementation, not its documented API: React Aria's table documentation
  * leaves that column empty, and the name comes from `useTableSelectAllCheckbox`, which React Aria's
- * header row passes to a checkbox in its `selection` slot through `CheckboxContext`. It is checked
- * on every React Aria upgrade; the story "Select One" fails if it changes.
+ * header row passes to a checkbox in its `selection` slot through `CheckboxContext`
+ * (react-aria-components 1.23.0, react-aria 3.54.0). It is checked on every React Aria upgrade; the
+ * story "Select One" fails if it changes.
  */
 export const SelectionColumnName = () => {
   const name = useSlottedContext(CheckboxContext, 'selection')?.['aria-label'];

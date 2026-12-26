@@ -34,7 +34,7 @@ export const FilePicker = ({
     // way to disable it. A disabled input ignores the click, so the picker refuses the press there
     // and the tree around the child never changes. This relies on FileTrigger's implementation, not
     // its documented API: that its ref reaches the hidden input, and that a press opens the picker
-    // through input.click() and nothing else does (react-aria-components 1.22.1). Check it again on
+    // through input.click() and nothing else does (react-aria-components 1.23.0). Check it again on
     // every React Aria upgrade; the SplitButton WrappedAction story is the check.
     ref={(input) => {
       if (input) {

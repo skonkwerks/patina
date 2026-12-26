@@ -10,7 +10,7 @@ import InstallCommand from './installcommand.js';
 
 const icon = 'size-5';
 
-/** The page's opening: the pitch, the ways in, and the install command. */
+/** The page's opening: the pitch, the ways in, and the install commands. */
 const C = () => (
   <section aria-label='Introduction' className='flex max-w-3xl flex-col gap-6'>
     <p className='text-canvas-foreground text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl'>

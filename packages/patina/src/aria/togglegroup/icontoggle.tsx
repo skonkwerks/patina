@@ -68,7 +68,7 @@ export const IconToggle = ({
   // React Aria's toggle has no pending state, and its own state changes on every press, so the
   // toggle's state is held here, and a change while pending is not passed on. In a `ToggleGroup`
   // the group's state decides instead, so while pending the toggle is given that state with every
-  // way to change it taken out. This relies on React Aria's implementation (react-aria 3.53.1,
+  // way to change it taken out. This relies on React Aria's implementation (react-aria 3.54.0,
   // `useToggleButtonGroupItem` changes the group only through the state's `setSelected` and
   // `toggleKey`); check it on every upgrade: the `Pending` story's pending segment fails if it
   // changes.

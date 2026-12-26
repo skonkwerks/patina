@@ -54,9 +54,9 @@ export const Menu = <T extends object>({
   // Stately's `OverlayTriggerState`: the cursor position when the overlay was triggered); a menu
   // opened by a press has none. React Aria then anchors the popover at that point with its own
   // placement and no offset, so this menu gives neither: a prop left `undefined` keeps React Aria's
-  // value. That is React Aria's implementation, not its documented API (`useContextProps` merges
-  // with `mergeProps`, which keeps the earlier value for a prop that is `undefined`); the story
-  // "Context Menu" fails if it changes.
+  // value. That is React Aria's implementation, not its documented API (react-aria-components
+  // 1.23.0: `useContextProps` merges with `mergeProps`, which keeps the earlier value for a prop
+  // that is `undefined`); check it on every upgrade: the story "Context Menu" fails if it changes.
   const opensAtPoint = use(RootMenuTriggerStateContext)?.point != null;
   const styles = menuStyles();
   return (
