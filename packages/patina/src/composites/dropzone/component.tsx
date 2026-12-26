@@ -66,8 +66,10 @@ export const DropZone = ({
           }
         });
       }}
-      className={({ isDropTarget }) =>
-        dropZoneStyles({ isDropTarget, isDisabled }).root({ className })
+      className={({ isDropTarget, isFocusVisible }) =>
+        dropZoneStyles({ isDropTarget, isDisabled, isFocusVisible }).root({
+          className,
+        })
       }
     >
       <IconDownload aria-hidden className={styles.icon()} />

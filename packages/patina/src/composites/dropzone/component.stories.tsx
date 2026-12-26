@@ -130,3 +130,38 @@ export const FocusAfterAFailure: Story = {
     await expect(choose).toHaveFocus();
   },
 };
+
+/**
+ * Tab reaches React Aria's hidden drop button first, the target of a keyboard drop or a paste: the
+ * zone draws the shared focus ring while it has the focus, and gives it up as Tab moves on to the
+ * zone's Choose button, which draws its own.
+ */
+export const FocusRing: Story = {
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const choose = canvas.getByRole('button', { name: 'Choose files' });
+    const zone = choose.closest('div');
+    if (zone === null) {
+      throw new Error('The Choose button stands in no zone.');
+    }
+    const ring = canvasElement.ownerDocument.createElement('div');
+    ring.className = 'outline-focus-ring';
+    canvasElement.append(ring);
+    const ringColor = getComputedStyle(ring).outlineColor;
+    ring.remove();
+
+    await userEvent.tab();
+    const dropButton = canvasElement.ownerDocument.activeElement;
+    await expect(dropButton).not.toBe(choose);
+    await expect(zone.contains(dropButton)).toBe(true);
+    await waitFor(() =>
+      expect(getComputedStyle(zone).outlineWidth).toBe('2px'),
+    );
+    await expect(getComputedStyle(zone).outlineColor).toBe(ringColor);
+
+    await userEvent.tab();
+    await expect(choose).toHaveFocus();
+    await waitFor(() =>
+      expect(getComputedStyle(zone).outlineWidth).toBe('0px'),
+    );
+  },
+};

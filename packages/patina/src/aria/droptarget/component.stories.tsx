@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { expect, waitFor } from 'storybook/test';
 
 import { FilePickerButton } from '../../composites/filepicker/index.js';
 import { readDroppedFiles } from '../../internal/droppedfiles.js';
@@ -55,4 +56,43 @@ export const Default: Story = {
 
 export const Disabled: Story = {
   render: () => <CoverDrop isDisabled />,
+};
+
+/**
+ * Tab reaches React Aria's hidden drop button first, the target of a keyboard drop or a paste: the
+ * surface draws the shared focus ring while it has the focus, and gives it up as Tab moves on to
+ * the card's own button.
+ */
+export const FocusRing: Story = {
+  render: () => <CoverDrop />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const choose = canvas.getByRole('button', { name: 'Choose cover' });
+    // React Aria names its hidden drop button by the target's `aria-label`; the surface is the
+    // nearest React Aria element around it.
+    const dropButton = canvas.getByRole('button', {
+      name: 'Drop a cover image',
+    });
+    const surface = dropButton.closest('[data-rac]');
+    if (!(surface instanceof HTMLElement)) {
+      throw new Error('The drop button stands in no drop surface.');
+    }
+    const ring = canvasElement.ownerDocument.createElement('div');
+    ring.className = 'outline-focus-ring';
+    canvasElement.append(ring);
+    const ringColor = getComputedStyle(ring).outlineColor;
+    ring.remove();
+
+    await userEvent.tab();
+    await expect(dropButton).toHaveFocus();
+    await waitFor(() =>
+      expect(getComputedStyle(surface).outlineWidth).toBe('2px'),
+    );
+    await expect(getComputedStyle(surface).outlineColor).toBe(ringColor);
+
+    await userEvent.tab();
+    await expect(choose).toHaveFocus();
+    await waitFor(() =>
+      expect(getComputedStyle(surface).outlineWidth).toBe('0px'),
+    );
+  },
 };
