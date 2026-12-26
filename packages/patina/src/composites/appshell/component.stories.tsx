@@ -35,6 +35,21 @@ export const OpensAndCloses: Story = {
   },
 };
 
+/**
+ * Open, the panel's frame fits it exactly: none of its content is cut, and nothing in it can
+ * scroll it sideways. The two widths match only once the panel has finished opening.
+ */
+export const FrameFitsThePanel: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Edit Alpha' }));
+    const panel = await canvas.findByRole('complementary', {
+      name: 'Edit Alpha',
+    });
+    await waitFor(() => expect(panel.scrollWidth).toBe(panel.clientWidth));
+    await expect(panel.clientWidth).toBe(384);
+  },
+};
+
 /** One panel at a time: the help control and another Edit replace what it shows. */
 export const SwapsContent: Story = {
   play: async ({ canvas, userEvent }) => {
