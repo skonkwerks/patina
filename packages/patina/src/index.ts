@@ -34,6 +34,7 @@ export * from './aria/searchfield/index.js';
 export * from './aria/select/index.js';
 export * from './aria/separator/index.js';
 export * from './aria/slider/index.js';
+export * from './aria/starrating/index.js';
 export * from './aria/switch/index.js';
 export * from './aria/table/index.js';
 export * from './aria/tabs/index.js';

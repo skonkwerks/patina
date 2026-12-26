@@ -33,7 +33,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 
 - **Actions:** `Button`, `IconButton`, `LinkButton`, `Toggle`, `IconToggle`, `ToggleGroup`, `SplitButton`, `ActionMenu`, `Menu`, `Toolbar`, `Link`, `FileTrigger`, `FilePicker`.
 - **Text and numbers:** `TextField`, `TextArea`, `TextDropArea`, `NumberField`, `SearchField`, `TokenField`.
-- **Choices:** `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`, `Select`, `ComboBox`, `MultiSelect`, `ListBox`, `TagGroup`, `Slider`.
+- **Choices:** `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`, `Select`, `ComboBox`, `MultiSelect`, `ListBox`, `TagGroup`, `Slider`, `StarRating`.
 - **Dates and times:** `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`.
 - **Colors:** `ColorPicker`, `ColorArea`, `ColorWheel`, `ColorSlider`, `ColorField`, `ColorSwatch`, `ColorSwatchPicker`, `ColorLabelPicker`.
 - **Forms:** `Form`, which lays out the fields, the outcome of the last write and the actions, and checks every field on submit, and `InfoButton`, the help control beside a field's label.
