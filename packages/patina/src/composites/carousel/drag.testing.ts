@@ -98,3 +98,39 @@ export const dragSideways = async (
     await nextFrame(window);
   };
 };
+
+/**
+ * Presses at the middle of `element` with the mouse and moves it `x` and `y` CSS pixels, in steps a
+ * frame apart, then releases it, as a person pans something in both directions. Its events carry
+ * the page coordinates a real pointer's do, which React Aria's `useMove` measures by, unlike
+ * Storybook's simulated pointer.
+ */
+export const dragBy = async (
+  element: HTMLElement,
+  { x, y }: Readonly<{ x: number; y: number }>,
+) => {
+  const window = element.ownerDocument.defaultView;
+  if (window === null) {
+    throw new Error('The element is not in a window.');
+  }
+  const box = element.getBoundingClientRect();
+  const startX = box.left + box.width / 2;
+  const startY = box.top + box.height / 2;
+  element.dispatchEvent(pointerEvent('pointerdown', 'mouse', startX, startY));
+  for (let step = 1; step <= STEPS; step += 1) {
+    await nextFrame(window);
+    element.dispatchEvent(
+      pointerEvent(
+        'pointermove',
+        'mouse',
+        startX + (x * step) / STEPS,
+        startY + (y * step) / STEPS,
+      ),
+    );
+  }
+  await nextFrame(window);
+  element.dispatchEvent(
+    pointerEvent('pointerup', 'mouse', startX + x, startY + y),
+  );
+  await nextFrame(window);
+};

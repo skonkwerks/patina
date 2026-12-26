@@ -53,6 +53,7 @@ export default defineConfig({
       'react',
       'react-dom',
       'react-aria-components',
+      'react-aria',
       '@tabler/icons-react',
       'motion',
     ],
@@ -86,6 +87,7 @@ src/
 The package imports only:
 
 - `react` and `react-aria-components` (peer dependencies)
+- `react-aria` (peer dependency, at the version `react-aria-components` pins), for the hooks under a control that React Aria Components has no component for; a control React Aria Components has is always its component
 - `react-dom` (peer dependency), for `createPortal` alone: the side panel renders a page's content into the shell's panel
 - `@tabler/icons-react` (peer dependency), for the icons the components draw, under Tabler's own names (`IconCheck`, `IconX`)
 - `motion` (peer dependency, imported from `motion/react`), for motion that is part of a component's behavior, such as `PanScroll`'s glide

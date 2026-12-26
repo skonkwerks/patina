@@ -26,3 +26,9 @@ export type CarouselIndicator<T extends CarouselItem> = Readonly<{
    */
   renderThumbnail: (item: T) => ReactNode;
 }>;
+
+/**
+ * The attribute an element in a slide carries while a press on it is its own, such as a zoomed
+ * picture that pans by a drag: a press there starts no drag of the carousel's strip.
+ */
+export const CAROUSEL_OWN_DRAG = 'data-carousel-own-drag';

@@ -4,6 +4,7 @@ import { I18nProvider } from 'react-aria-components';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
+import { TextField } from '../../aria/textfield/index.js';
 import { nextFrame } from '../../internal/frame.testing.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
 import { pause } from '../../internal/time.testing.js';
@@ -1163,6 +1164,51 @@ export const PendingWithEmptyWords: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     const status = within(carouselNamed(canvasElement)).getByRole('status');
     await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
+    await expect(status).toHaveTextContent('1 of 3');
+  },
+};
+
+/** Slides that each hold a text field, such as a caption to edit, and the carousel's position. */
+const CaptionedCarousel = () => {
+  const items = pictures(3);
+  const state = useCarouselState({ items });
+  return (
+    <Carousel
+      {...carouselText}
+      state={state}
+      aria-label='Pictures'
+      shape={{ width: 4, height: 3 }}
+      renderSlide={(picture) => (
+        <div className='relative size-full'>
+          <PictureSlide picture={picture} />
+          <TextField
+            label={`Caption of ${picture.title}`}
+            defaultValue='A long afternoon by the water'
+            className='absolute inset-x-4 bottom-4'
+          />
+        </div>
+      )}
+      className='max-w-xl'
+    />
+  );
+};
+
+/**
+ * A drag that starts on a text field in a slide selects its text and drags no slide, as Motion's
+ * own drag left a text field alone; a drag elsewhere in the slide still turns the carousel.
+ */
+export const DragFromATextField: Story = {
+  render: () => <CaptionedCarousel />,
+  play: async ({ canvas, canvasElement }) => {
+    const carousel = carouselNamed(canvasElement);
+    const status = within(carousel).getByRole('status');
+    await settled(carousel);
+    const width = frameOf(carousel).getBoundingClientRect().width;
+    const field = canvas.getByRole('textbox', { name: 'Caption of Picture 1' });
+    const release = await dragSideways(field, (-width * 3) / 10);
+    await release();
+    await afterRelease();
+    await settled(carousel);
     await expect(status).toHaveTextContent('1 of 3');
   },
 };

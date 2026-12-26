@@ -20,6 +20,7 @@
     "@tanstack/react-router": "^1.170.32",
     "motion": "^14.14.0",
     "react": "19.2.8",
+    "react-aria": "3.53.1",
     "react-aria-components": "^1.22.1",
     "react-dom": "19.2.8"
   },

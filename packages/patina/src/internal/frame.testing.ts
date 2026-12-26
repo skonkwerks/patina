@@ -14,8 +14,9 @@ export const nextFrame = (view: Window = window) =>
   });
 
 /**
- * Two frames, past the frame in which React Aria gives the focus back to a closed dialog's
- * opener.
+ * Two frames: past the frame for which something was scheduled, and the one the browser draws
+ * after it, by which what that frame did is laid out, such as the focus React Aria gives back to a
+ * closed dialog's opener, or the scroll a picture's change of scale sets.
  */
 export const nextFrames = async (view: Window = window) => {
   await nextFrame(view);

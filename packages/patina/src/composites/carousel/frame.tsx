@@ -1,6 +1,7 @@
 import {
   animate,
   motion,
+  useDragControls,
   useMotionValue,
   useReducedMotion,
 } from 'motion/react';
@@ -17,6 +18,7 @@ import { dragBounds, stripPosition, swipeIndex, turnStart } from './rules.js';
 import type { CarouselItem } from './state.js';
 import { carouselStyles } from './styles.js';
 import type { CarouselShape, CarouselSlideState } from './types.js';
+import { CAROUSEL_OWN_DRAG } from './types.js';
 
 /**
  * The spring a turn and a drag that springs back move with: quick, and settling after a slight
@@ -62,9 +64,11 @@ type FrameProps<T extends CarouselItem> = {
  * drag of a picture or a link inside a slide is cancelled, since it would end the strip's. A drag
  * or a swipe that starts on something in a slide that takes presses (a slide that opens its
  * picture, a link) does not press it as well: the press is cancelled as the drag starts, and the
- * click a mouse drag ends with is stopped at the strip. The frame's width is measured by a
- * `ResizeObserver`, which reports it after layout without the page being made to lay out again,
- * and the strip stays hidden until the first measure has placed it.
+ * click a mouse drag ends with is stopped at the strip. A press on a text field in a slide, or
+ * inside a slide's element marked `CAROUSEL_OWN_DRAG` (such as a zoomed picture that pans), starts
+ * no drag of the strip. The frame's width is measured by a `ResizeObserver`, which reports it
+ * after layout without the page being made to lay out again, and the strip stays hidden until the
+ * first measure has placed it.
  */
 const C = <T extends CarouselItem>({
   items,
@@ -82,6 +86,9 @@ const C = <T extends CarouselItem>({
   const [width, setWidth] = useState(0);
   const x = useMotionValue(0);
   const opacity = useMotionValue(0);
+  // The strip's drag is started here, not by Motion's own listener, so a press that a slide's
+  // element keeps for itself (`CAROUSEL_OWN_DRAG`) starts none.
+  const dragControls = useDragControls();
   // The slide the strip was last placed for, and its place, so the next placement knows whether
   // the slide changed (a spring, from the new slide's neighbor when it is many places away) or only
   // its place or the width (a jump). It records what the strip, which React does not render,
@@ -154,13 +161,30 @@ const C = <T extends CarouselItem>({
           className={styles.strip()}
           style={{ x, opacity }}
           drag={isDraggable ? 'x' : false}
+          dragListener={false}
+          dragControls={dragControls}
           dragConstraints={dragBounds(index, count, width, isRightToLeft)}
           dragElastic={END_GIVE}
           dragMomentum={false}
           // A picture or a link would otherwise start the browser's own drag, which ends this one.
           onDragStartCapture={(event) => event.preventDefault()}
-          onPointerDownCapture={() => {
+          // In the capture phase, before anything in the slide handles the press and stops it: a
+          // drag that starts on a control in a slide turns the carousel as one elsewhere does.
+          onPointerDownCapture={(event) => {
             wasDragged.current = false;
+            const target = event.target;
+            const isOwnDrag =
+              target instanceof Element &&
+              target.closest(`[${CAROUSEL_OWN_DRAG}]`) !== null;
+            // A press on a text field in a slide selects its text, as Motion's own listener left
+            // it to: an input, a select, a text area, or editable text starts no drag.
+            const isTextInput =
+              target instanceof HTMLElement &&
+              (['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName) ||
+                target.isContentEditable);
+            if (isDraggable && !isOwnDrag && !isTextInput) {
+              dragControls.start(event);
+            }
           }}
           onDragStart={(event) => {
             wasDragged.current = true;

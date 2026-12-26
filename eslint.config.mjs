@@ -139,6 +139,7 @@ const ariaImports = (extra = []) => {
     'react',
     'react-dom',
     'react-aria-components',
+    'react-aria',
     'tailwind-variants',
     '@tabler/icons-react',
     'motion',
@@ -157,7 +158,7 @@ const ariaImports = (extra = []) => {
           // Any package other than these; relative imports stay inside the package.
           regex: `^(?!\\.)(?!(${allowed.map((name) => name.replace('/', '\\/')).join('|')})(/.*)?$)`,
           message:
-            '@skonkwerks/patina imports only React, React DOM, React Aria Components, tailwind-variants, Tabler icons, Motion, Immer and its own files. See CONTRIBUTING.md.',
+            '@skonkwerks/patina imports only React, React DOM, React Aria Components, React Aria, tailwind-variants, Tabler icons, Motion, Immer and its own files. See CONTRIBUTING.md.',
         },
       ],
       paths: [noReactFC],

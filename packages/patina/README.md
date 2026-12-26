@@ -41,16 +41,16 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `Breadcrumbs`, `NavigationTree`, `Tabs`, `Disclosure`, `Separator`, `ThemeMode` and `CommandPalette`.
 - **Overlays:** `Dialog`, `DialogModal`, `AlertDialog`, `Confirmation` (an alert dialog's content, inside a dialog of its own), `Stepper`, `Popover` and `Tooltip`.
 - **Status:** `Alert`, `ToastRegion` (with `showToast`), `Chip`, `Count`, `StateDetails`, `EmptyState`, `LoadStatus`, `LoadFailure`, `Spinner` (with `SpinnerProvider` for a spinner of your own), `PendingStatus`, `ProgressBar`, `Meter` and `Gauge`.
-- **Media and files:** `MediaViewer`, `MediaViewerDialog`, `MediaStrip`, `Carousel`, `ImageOverlay`, `IconMark`, `PanScroll`, `DropZone`, `DropTarget`, and the `useDragAndDrop` and `useFileDrop` hooks.
+- **Media and files:** `MediaViewer`, `MediaViewerDialog`, `MediaStrip`, `Carousel`, `ZoomablePicture`, `ImageOverlay`, `IconMark`, `PanScroll`, `DropZone`, `DropTarget`, and the `useDragAndDrop` and `useFileDrop` hooks.
 
 `TokenField` wraps React Aria's TokenField, which React Aria marks alpha. Until React Aria marks it stable, `TokenField` and the types it re-exports may change with any React Aria minor version that Patina's peer range allows.
 
 ## Install
 
-Patina takes React and React DOM, React Aria Components, Tailwind CSS, Tabler icons and Motion from your app, so the app has one copy of each: React 19.2.0, React Aria Components 1.22.1, Tailwind CSS 4.3.3, Tabler icons 3.52.0 and Motion 14.14.0, or a later version with the same major number. Install Patina with them, and the Tailwind plugin for React Aria's states:
+Patina takes React and React DOM, React Aria Components and React Aria, Tailwind CSS, Tabler icons and Motion from your app, so the app has one copy of each: React 19.2.0, React Aria Components 1.22.1, Tailwind CSS 4.3.3, Tabler icons 3.52.0 and Motion 14.14.0, or a later version with the same major number. React Aria is the version your React Aria Components pins (3.53.1 for 1.22.1; `npm ls react-aria` shows it), so the two stay one copy. Install Patina with them, and the Tailwind plugin for React Aria's states:
 
 ```sh
-npm install @skonkwerks/patina react react-dom react-aria-components @tabler/icons-react motion tailwindcss
+npm install @skonkwerks/patina react react-dom react-aria-components react-aria@3.53.1 @tabler/icons-react motion tailwindcss
 npm install --save-dev tailwindcss-react-aria-components
 ```
 

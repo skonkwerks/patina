@@ -57,6 +57,26 @@ export type Messages = {
     /** Why the arrow to the page after cannot be pressed: "This is the last page". */
     lastPageReason: string;
   };
+  /** `ZoomablePicture`'s controls. */
+  zoomablePicture: {
+    /** One step in: "Zoom in". */
+    zoomInLabel: string;
+    /** One step out: "Zoom out". */
+    zoomOutLabel: string;
+    /** The whole picture in its room: "Fit". */
+    fitLabel: string;
+    /** The picture at its own size: "Actual size". */
+    actualSizeLabel: string;
+    /** Why Zoom in cannot be pressed at the largest size: "This is the largest size". */
+    largestReason: string;
+    /**
+     * Why Zoom out and Fit cannot be pressed while the whole picture is shown: "The whole picture
+     * is shown".
+     */
+    fittedReason: string;
+    /** Why Actual size cannot be pressed at the actual size: "This is the actual size". */
+    actualSizeReason: string;
+  };
 };
 
 /** The words an app gives in place of Patina's: any group, and in it any of its words. */
@@ -101,6 +121,15 @@ export const englishMessages: Messages = {
     firstPageReason: 'This is the first page',
     lastPageReason: 'This is the last page',
   },
+  zoomablePicture: {
+    zoomInLabel: 'Zoom in',
+    zoomOutLabel: 'Zoom out',
+    fitLabel: 'Fit',
+    actualSizeLabel: 'Actual size',
+    largestReason: 'This is the largest size',
+    fittedReason: 'The whole picture is shown',
+    actualSizeReason: 'This is the actual size',
+  },
 };
 
 /** The words in force where a component stands: Patina's English, with every override above it. */
@@ -136,4 +165,5 @@ export const overrideMessages = (
     given?.collectionPreferences,
   ),
   pagination: overrideGroup(base.pagination, given?.pagination),
+  zoomablePicture: overrideGroup(base.zoomablePicture, given?.zoomablePicture),
 });
