@@ -71,6 +71,23 @@ export const Default: Story = {
   },
 };
 
+/** A step reached from the keyboard draws the shared focus ring: its color, width and offset. */
+export const FocusRing: Story = {
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.tab();
+    const file = canvas.getByRole('button', { name: 'Choose a file' });
+    await expect(file).toHaveFocus();
+    const ring = canvasElement.ownerDocument.createElement('div');
+    ring.className = 'outline-focus-ring';
+    canvasElement.append(ring);
+    const style = getComputedStyle(file);
+    await expect(style.outlineColor).toBe(getComputedStyle(ring).outlineColor);
+    await expect(style.outlineWidth).toBe('2px');
+    await expect(style.outlineOffset).toBe('2px');
+    ring.remove();
+  },
+};
+
 /** A step that cannot be moved to yet says why, on hover and focus; pressing it moves nowhere. */
 export const WithDisabledReason: Story = {
   args: {

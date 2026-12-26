@@ -76,6 +76,7 @@ export * from './composites/thememode/index.js';
 export * from './composites/zoomablepicture/index.js';
 export * from './count/index.js';
 export * from './emptystate/index.js';
+export * from './focusring/index.js';
 export * from './header/index.js';
 export * from './iconmark/index.js';
 export * from './imageoverlay/index.js';

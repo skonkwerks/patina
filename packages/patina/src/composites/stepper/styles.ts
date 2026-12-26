@@ -16,8 +16,10 @@ export const stepperStyles = tv({
  */
 export const stepStyles = tv({
   extend: focusRing,
+  // The step's own classes are the top-level `base`, not a slot named `base`: such a slot drops
+  // the extended ring's base, and the step would lose the shared focus ring.
+  base: 'text-overlay-foreground-muted inline-flex cursor-pointer items-center gap-2 rounded-sm text-sm transition-colors select-none',
   slots: {
-    base: 'text-overlay-foreground-muted inline-flex cursor-pointer items-center gap-2 rounded-sm text-sm transition-colors select-none',
     number:
       'border-overlay-border flex size-6 shrink-0 items-center justify-center rounded-full border text-xs',
   },
