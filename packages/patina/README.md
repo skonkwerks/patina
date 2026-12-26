@@ -35,7 +35,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Text and numbers:** `TextField`, `TextArea`, `TextDropArea`, `NumberField`, `SearchField`, `TokenField`.
 - **Choices:** `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`, `Select`, `ComboBox`, `MultiSelect`, `ListBox`, `TagGroup`, `Slider`.
 - **Dates and times:** `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`.
-- **Colors:** `ColorPicker`, `ColorArea`, `ColorWheel`, `ColorSlider`, `ColorField`, `ColorSwatch`, `ColorSwatchPicker`.
+- **Colors:** `ColorPicker`, `ColorArea`, `ColorWheel`, `ColorSlider`, `ColorField`, `ColorSwatch`, `ColorSwatchPicker`, `ColorLabelPicker`.
 - **Forms:** `Form`, which lays out the fields, the outcome of the last write and the actions, and checks every field on submit, and `InfoButton`, the help control beside a field's label.
 - **Collections:** `Table`, `GridList` (with `GridListRow` and `GridListTile`), `Tree`, `TextFilter`, `Pagination`, `CollectionPreferences`, the `useCollection` hook that searches, sorts and pages a table's rows, `PropertyList`, `RowTile` and `InlineMetadata`.
 - **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `Breadcrumbs`, `NavigationTree`, `Tabs`, `Disclosure`, `Separator`, `ThemeMode` and `CommandPalette`.
