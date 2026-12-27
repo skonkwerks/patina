@@ -23,6 +23,7 @@ export type ZoomablePictureProps = {
    * The picture's own size in pixels, the full one's: what the actual size and every scale follow.
    */
   width: number;
+  /** The picture's own height in pixels, the full one's, with `width`. */
   height: number;
   /**
    * The full-size picture, once the app has it (up to 16,384 pixels on its long edge): shown over

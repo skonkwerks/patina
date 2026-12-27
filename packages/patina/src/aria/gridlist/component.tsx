@@ -91,6 +91,10 @@ export type GridListProps<T extends object> = Omit<
     | {
         /** While the first load is in flight, the list shows `pendingText` instead of the empty state. */
         isPending: boolean;
+        /**
+         * What the list says while `isPending`, such as "Loading files", with the spinner in place
+         * of the empty state.
+         */
         pendingText: string;
       }
   ) &

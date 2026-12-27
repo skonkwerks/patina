@@ -30,6 +30,10 @@ export type MenuItemProps = Omit<
   AriaMenuItemProps,
   'className' | 'children'
 > & {
+  /**
+   * The item's label. An item whose children are not plain text gives `textValue`, which typeahead
+   * reads.
+   */
   children: ReactNode;
   /** The item destroys something: red text, as the destructive button is. */
   isDestructive?: boolean;

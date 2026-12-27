@@ -45,6 +45,10 @@ export type ListBoxItemProps = Omit<
   AriaListBoxItemProps,
   'className' | 'children'
 > & {
+  /**
+   * The option's label. An option whose children are not plain text gives `textValue`, which
+   * typeahead and a select's trigger read.
+   */
   children: ReactNode;
 };
 

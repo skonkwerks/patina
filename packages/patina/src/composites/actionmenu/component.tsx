@@ -11,6 +11,7 @@ export type ActionMenuProps = {
   'aria-label': string;
   /** A write started from the menu is running: the spinner stands in place of the dots, and the menu does not open. */
   isPending?: boolean;
+  /** The control cannot be pressed, and the menu does not open. */
   isDisabled?: boolean;
   /**
    * Called with the id of the item that was chosen, and with the menu's control. The control is

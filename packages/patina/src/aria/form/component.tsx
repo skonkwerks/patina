@@ -36,6 +36,7 @@ export type FormProps = Omit<AriaFormProps, 'onSubmit' | 'className'> & {
    * own: the message announces itself, as an error `Alert` does.
    */
   errorText?: ReactNode;
+  /** Layout only: the form's place and width in its parent. */
   className?: string;
 };
 

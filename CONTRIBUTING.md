@@ -154,6 +154,7 @@ Every button-like component (`Button`, `IconButton`, `LinkButton`, `Toggle`, `Ic
   - Words that are the same in every app have an English default in `Messages`, replaced app-wide through `I18nProvider`, and per use through the component's own prop where it has one (`Pagination`'s labels and reasons, `CollectionPreferences`' name and title) or another `I18nProvider` around it. Words about the app's own data, such as an empty state's title, have none.
 - **Slots (ReactNode props)** are named by meaning, and plural for groups: `actions`, `badges`, `media`, `endContent`, `headerContent`, `info` (the info control beside a field's label or a `Header`'s title), `errorText` (the outcome of the last write, directly above the action row: its failure, or that a request whose answer was lost is kept; in a `Form`, a `Confirmation` and an `AlertDialog`).
 - **Errors in a collection:** `error`, a ReactNode the app renders.
+- **Every public prop is documented:** a doc comment on each prop of an exported props type, saying what it does and, where they matter, its default and how it works with the other props, so an editor's hover explains it without the source. A prop inherited from React Aria is not restated, unless Patina narrows or renames it, and a union's marker of the other form (`prop?: undefined`, or `prop?: false` beside the form that takes it) needs none.
 
 ### Styles
 

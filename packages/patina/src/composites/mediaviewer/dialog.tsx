@@ -23,6 +23,10 @@ export type MediaViewerDialogProps<T extends CarouselItem> =
        * trigger's.
        */
       isOpen?: boolean;
+      /**
+       * Called with `false` when the dialog closes itself (Escape, the scrim, its close control),
+       * for a dialog opened from state; inside a `DialogTrigger`, the trigger's own is called.
+       */
       onOpenChange?: (isOpen: boolean) => void;
       /**
        * While true, nothing closes the dialog, for a hold other than a write started from one of

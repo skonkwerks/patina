@@ -11,7 +11,10 @@ export const tabListStyles = tv({
 export type TabListProps<T extends object> = Omit<
   AriaTabListProps<T>,
   'className'
-> & { className?: string };
+> & {
+  /** Layout only: the list's place over its panels. */
+  className?: string;
+};
 
 export const TabList = <T extends object>({
   className,

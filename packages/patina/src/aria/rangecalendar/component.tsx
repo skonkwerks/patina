@@ -133,6 +133,7 @@ export type RangeCalendarProps<T extends DateValue> = Omit<
 > & {
   /** The error to show under the calendar; also marks the chosen range invalid. */
   errorMessage?: string;
+  /** Layout only: the calendar's place in its parent. */
   className?: string;
 };
 

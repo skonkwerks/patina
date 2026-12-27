@@ -90,6 +90,7 @@ export type ColumnProps = Omit<
   AriaColumnProps,
   'className' | 'children' | 'style'
 > & {
+  /** The column's heading text, which names its cells. */
   children: string;
   /** `end` for a column of numbers, so their digits line up. */
   align?: Align;

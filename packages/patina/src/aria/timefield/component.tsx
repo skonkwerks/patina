@@ -35,6 +35,7 @@ export type TimeFieldProps<T extends TimeValue> = Omit<
     label?: string;
     /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
+    /** Layout only: the field's place and width in its parent. */
     className?: string;
   };
 

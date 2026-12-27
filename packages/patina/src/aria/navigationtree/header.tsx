@@ -8,6 +8,7 @@ export const navigationTreeHeaderStyles = tv({
 });
 
 export type NavigationTreeHeaderProps = {
+  /** The group's name. */
   children: ReactNode;
   /** Visually hidden on the collapsed rail; it still names its group. */
   isHidden?: boolean;

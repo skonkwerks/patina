@@ -47,7 +47,9 @@ export type NumberFieldProps = Omit<AriaNumberFieldProps, 'className'> &
      * without one shows a value: its faint edge alone does not mark where an empty box stands.
      */
     label?: string;
+    /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
+    /** Layout only: the field's place and width in its parent. */
     className?: string;
   };
 

@@ -9,6 +9,7 @@ type PageFrameProps = {
    * with this page.
    */
   breadcrumbs: ReactNode;
+  /** The page's content, under its header and its notice. */
   children: ReactNode;
   /**
    * What is said under the page's heading about the page itself, such as a failed refresh of what

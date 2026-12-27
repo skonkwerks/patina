@@ -21,6 +21,7 @@ export type RadioProps = Omit<RadioFieldProps, 'className' | 'children'> & {
   children: string;
   /** What choosing it means, under its name. */
   description?: string;
+  /** Layout only: the choice's place in its group. */
   className?: string;
 };
 

@@ -66,6 +66,10 @@ export type DialogCloseOptions = {
 
 /** What a dialog's content is given: React Aria's `close`, which also takes how the write ended. */
 export type DialogRenderProps = {
+  /**
+   * Closes the dialog: React Aria's `close`, given `{ isOpenerRemoved: true }` when the write
+   * removed the control that opened it.
+   */
   close: (options?: DialogCloseOptions) => void;
 };
 
@@ -80,6 +84,10 @@ export type DialogProps = Omit<AriaDialogProps, 'className' | 'children'> & {
   headerContent?: ReactNode;
   /** Controls beside the close control, before it, such as a viewer's Full screen. */
   headerActions?: ReactNode;
+  /**
+   * Layout only: the dialog's content inside its modal; the modal's width is `DialogModal`'s
+   * `className`.
+   */
   className?: string;
   /**
    * The content, or a function given `close` for content that closes the dialog itself, with

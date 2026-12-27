@@ -25,6 +25,7 @@ export const dropTargetStyles = tv({
 });
 
 export type DropTargetProps = Omit<DropZoneProps, 'className'> & {
+  /** Layout only: the drop surface's place and size around what it holds. */
   className?: string;
 };
 

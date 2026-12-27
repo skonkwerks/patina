@@ -9,6 +9,7 @@ import { type ToggleStyleProps, toggleStyles } from './styles.js';
 
 export type ToggleProps = Omit<AriaToggleButtonProps, 'className'> &
   ToggleStyleProps & {
+    /** The toggle's label: its words, with an icon beside them where it helps. */
     children: ReactNode;
   };
 

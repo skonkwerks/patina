@@ -50,6 +50,7 @@ export type MultiSelectProps = (
     clearLabel: string;
     /** Why Clear cannot be pressed while nothing is chosen, such as "Nothing is chosen". */
     clearDisabledReason: string;
+    /** The choices, in the order the list shows them. */
     options: readonly MultiSelectOption[];
     /**
      * The chosen options' ids, as React Aria's `Selection`. The object `onSelectionChange` gives is
@@ -60,9 +61,14 @@ export type MultiSelectProps = (
      * read as every option's id.
      */
     selectedKeys: Selection;
+    /**
+     * Called with the chosen options' ids, never `'all'`: select all gives every option's id, or
+     * under a search those it shows, added to the earlier choice.
+     */
     onSelectionChange: (keys: Selection) => void;
     /** Whether the choice is locked, such as while a write that uses it is pending. */
     isDisabled?: boolean;
+    /** Layout only: the field's place and width in its parent. */
     className?: string;
   };
 

@@ -125,6 +125,10 @@ export type TableProps = Omit<AriaTableProps, 'className'> & {
     | {
         /** While the first read is on its way, the body shows `pendingText` instead of the empty state. */
         isPending: boolean;
+        /**
+         * What the table says while `isPending`, such as "Loading jobs", with the spinner in place
+         * of the empty state.
+         */
         pendingText: string;
       }
   ) &

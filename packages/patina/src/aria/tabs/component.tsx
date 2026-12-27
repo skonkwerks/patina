@@ -8,6 +8,7 @@ export const tabsStyles = tv({ base: 'flex min-w-0 flex-col gap-4' });
 
 /** React Aria's props, with `className` for layout only. */
 export type TabsProps = Omit<AriaTabsProps, 'className'> & {
+  /** Layout only: the tabs' place and size in their parent. */
   className?: string;
 };
 

@@ -20,6 +20,7 @@ export type InlineMetadataProps = {
    * such as a chart's legend of figures; the pipe between them stays muted.
    */
   isMuted?: boolean;
+  /** Layout only: the line's place in its parent. */
   className?: string;
 };
 

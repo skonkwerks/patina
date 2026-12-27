@@ -11,7 +11,10 @@ const styles = disclosureStyles();
 export type DisclosurePanelProps = Omit<
   AriaDisclosurePanelProps,
   'className'
-> & { children: ReactNode };
+> & {
+  /** What the disclosure shows while it is open. */
+  children: ReactNode;
+};
 
 /** The disclosure's content, which animates its height unless motion is reduced. */
 export const DisclosurePanel = ({

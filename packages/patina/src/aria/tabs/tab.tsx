@@ -20,7 +20,10 @@ export const tabStyles = tv({
   },
 });
 
-export type TabProps = Omit<AriaTabProps, 'className'> & { className?: string };
+export type TabProps = Omit<AriaTabProps, 'className'> & {
+  /** Layout only: the tab's place in its list. */
+  className?: string;
+};
 
 export const Tab = ({ className, ...props }: TabProps) => (
   <AriaTab

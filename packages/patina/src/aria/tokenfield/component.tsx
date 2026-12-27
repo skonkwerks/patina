@@ -43,6 +43,7 @@ export type TokenFieldProps<V extends TokenFieldValue = TokenFieldValue> = Omit<
     children: TokenInputProps<V>['children'];
     /** React 19 ref prop: the editable area, such as for a popover of suggestions anchored to it. */
     inputRef?: Ref<HTMLDivElement>;
+    /** Layout only: the field's place and width in its parent. */
     className?: string;
   };
 

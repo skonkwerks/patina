@@ -21,6 +21,7 @@ export type I18nProviderProps = {
    * The app's words in place of Patina's English, in that language: any group, any of its words.
    */
   messages?: MessagesOverrides;
+  /** The app, or the part of it in that language. */
   children: ReactNode;
 };
 

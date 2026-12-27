@@ -27,14 +27,22 @@ export const textAreaInputStyles = tv({
 export type TextAreaFieldProps = Omit<AriaTextFieldProps, 'className'> &
   FieldHeaderProps &
   ValidationDependenciesProps & {
+    /** The visible label above the field, which names it. */
     label: string;
+    /**
+     * React ref to the text area itself, for a caller that moves the focus into it or reads its
+     * selection.
+     */
     inputRef?: Ref<HTMLTextAreaElement>;
     /** Actions at the end of the label row, such as a link that fills in a template. */
     labelActions?: ReactNode;
+    /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
     /** An example value, never a label or an instruction. */
     placeholder?: string;
+    /** How many lines of text the field shows before it scrolls; 6 when absent. */
     rows?: number;
+    /** Layout only: the field's place and width in its parent. */
     className?: string;
   };
 

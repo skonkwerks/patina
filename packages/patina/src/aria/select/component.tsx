@@ -61,9 +61,13 @@ export type SelectProps<T extends object> = Omit<
      * the label; formatted by the caller from the vocabulary, such as "(4)".
      */
     count?: string;
+    /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
+    /** The choices, each drawn by `children` as one option. */
     items: Iterable<T>;
+    /** Draws one option, a `ListBoxItem`, for each of `items`. */
     children: (item: T) => ReactNode;
+    /** Layout only: the field's place and width in its parent. */
     className?: string;
   } & FieldPendingProps;
 

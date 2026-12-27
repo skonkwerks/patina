@@ -45,7 +45,10 @@ const giveFocus = (opener: EventTarget | null) => {
   }
 };
 
-export type SidePanelProviderProps = { children: ReactNode };
+export type SidePanelProviderProps = {
+  /** The shell and its pages, with the `SidePanel` among them. */
+  children: ReactNode;
+};
 
 /**
  * The side panel's state, above the shell and its pages: what the panel shows, the control the

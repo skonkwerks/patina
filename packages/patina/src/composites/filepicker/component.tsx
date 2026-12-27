@@ -5,7 +5,9 @@ import { FileTrigger } from '../../aria/filetrigger/index.js';
 export type FilePickerProps = {
   /** MIME types or extensions the picker offers; what is accepted is the receiver's check. */
   acceptedFileTypes?: readonly string[];
+  /** Whether the person may choose several files (the default) or one. */
   allowsMultiple?: boolean;
+  /** Called with the chosen files; choosing none calls nothing. */
   onFiles: (files: File[]) => void;
   /**
    * The picker does not open, while its child stays in place. For a child disabled by a reason
@@ -14,6 +16,10 @@ export type FilePickerProps = {
    * child, which would remount the child and drop its focus.
    */
   isDisabled?: boolean;
+  /**
+   * The one pressable child that opens the picker, such as a `Button` or a split button's main
+   * action.
+   */
   children: ReactNode;
 };
 

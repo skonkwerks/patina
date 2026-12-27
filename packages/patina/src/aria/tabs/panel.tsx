@@ -16,6 +16,7 @@ export const tabPanelStyles = tv({
 });
 
 export type TabPanelProps = Omit<AriaTabPanelProps, 'className'> & {
+  /** Layout only: the panel's size and spacing. */
   className?: string;
 };
 

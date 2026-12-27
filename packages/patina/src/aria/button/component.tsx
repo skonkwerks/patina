@@ -6,6 +6,7 @@ import { type ButtonStyleProps, buttonStyles } from './styles.js';
 
 export type ButtonProps = Omit<AriaButtonProps, 'className'> &
   ButtonStyleProps & {
+    /** Layout only: the button's place in its parent, such as a margin. */
     className?: string;
     /**
      * Why the button cannot be pressed now. While it is given, the button is disabled, stays

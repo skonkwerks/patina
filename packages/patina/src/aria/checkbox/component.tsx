@@ -22,10 +22,22 @@ export type CheckboxProps = Omit<
   CheckboxFieldProps,
   'className' | 'children'
 > & {
+  /**
+   * The visible label beside the box. It names what is checked and never changes with the state.
+   */
   children: string;
+  /**
+   * What checking it means, in a sentence, under the label: the checkbox's description, read with
+   * it.
+   */
   description?: string;
-  /** Shown under the checkbox when it is invalid, such as a required acknowledgement left unchecked. */
+  /**
+   * The error to show under the checkbox; also marks it invalid from the first render, in place
+   * of React Aria's own checks (`isRequired`, `validate`), so give it once the error is the case,
+   * such as after a submit with a required acknowledgement left unchecked.
+   */
   errorMessage?: string;
+  /** Layout only: the checkbox's place in its parent. */
   className?: string;
 };
 

@@ -7,7 +7,9 @@ export const navigationTreeSectionStyles = tv({
 });
 
 export type NavigationTreeSectionProps = {
+  /** The section's key, unique among every key in the tree, its items' included. */
   id: string;
+  /** The section's header (`NavigationTreeHeader`) and its items. */
   children: ReactNode;
 };
 

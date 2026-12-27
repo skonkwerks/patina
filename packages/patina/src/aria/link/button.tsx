@@ -7,6 +7,7 @@ import { type ButtonStyleProps, buttonStyles } from '../button/index.js';
 
 export type LinkButtonProps = Omit<AriaLinkProps, 'className'> &
   ButtonStyleProps & {
+    /** Layout only: the link's place in its parent, such as a margin. */
     className?: string;
   };
 

@@ -28,6 +28,7 @@ export const disclosureStyles = tv({
 });
 
 export type DisclosureProps = Omit<AriaDisclosureProps, 'className'> & {
+  /** The disclosure's header (`DisclosureHeader`) and its panel (`DisclosurePanel`). */
   children: ReactNode;
 };
 

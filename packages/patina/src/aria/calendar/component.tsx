@@ -20,6 +20,7 @@ export type CalendarProps<
 > = Omit<AriaCalendarProps<T, M>, 'className' | 'children' | 'render'> & {
   /** The error to show under the calendar; also marks the chosen day invalid. */
   errorMessage?: string;
+  /** Layout only: the calendar's place in its parent. */
   className?: string;
 };
 

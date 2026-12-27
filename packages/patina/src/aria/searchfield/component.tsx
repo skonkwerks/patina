@@ -55,6 +55,7 @@ export type SearchFieldProps = Omit<
     label?: string;
     /** An example value, never a label or an instruction. */
     placeholder?: string;
+    /** Layout only: the field's place and width in its parent. */
     className?: string;
   };
 

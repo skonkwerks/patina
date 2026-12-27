@@ -94,6 +94,7 @@ export type ComboBoxProps<
     valuePlaceholder?: string;
     /** The options: `ListBoxItem`s and `ListBoxSection`s, or a function that renders one for each of `items` or `defaultItems`. */
     children: ReactNode | ((item: T) => ReactNode);
+    /** Layout only: the field's place and width in its parent. */
     className?: string;
   } & FieldPendingProps;
 

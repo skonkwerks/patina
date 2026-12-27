@@ -12,6 +12,7 @@ export type PropertyListItem = Readonly<{
 }>;
 
 export type PropertyListProps = {
+  /** The properties, in order: each a label and its value. */
   items: readonly PropertyListItem[];
   /** What a property with no value shows, such as "None", so an empty value is said rather than left blank. */
   emptyValue: string;

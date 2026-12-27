@@ -47,12 +47,14 @@ export type SliderProps = Omit<
   'children' | 'className' | 'orientation'
 > &
   FieldHeaderProps & {
+    /** The visible label, which names the slider; one without it carries `aria-label` instead. */
     label?: string;
     /**
      * Shows the current value at the end of the label row (React Aria's `SliderOutput`), formatted
      * for the user's locale with `formatOptions` (for example a percent or a unit).
      */
     hasValueOutput?: boolean;
+    /** Layout only: the field's place and width in its parent. */
     className?: string;
   };
 

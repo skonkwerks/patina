@@ -60,6 +60,7 @@ export const tagRemoveStyles = tv({
 });
 
 export type TagProps = Omit<AriaTagProps, 'className' | 'children'> & {
+  /** The tag's words, which name it. */
   children: ReactNode;
 };
 

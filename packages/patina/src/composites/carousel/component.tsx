@@ -20,8 +20,19 @@ import type {
  * or, without one, the name itself (`aria-label`, such as "Photos of the house").
  */
 export type CarouselName =
-  | { 'aria-label': string; 'aria-labelledby'?: undefined }
-  | { 'aria-label'?: undefined; 'aria-labelledby': string };
+  | {
+      /**
+       * The name itself, for a carousel with no visible label to stand under, such as "Photos of
+       * the house".
+       */
+      'aria-label': string;
+      'aria-labelledby'?: undefined;
+    }
+  | {
+      'aria-label'?: undefined;
+      /** The id of the visible label the carousel stands under, such as its section's heading. */
+      'aria-labelledby': string;
+    };
 
 /** Everything a `Carousel` takes but its name. */
 export type CarouselBaseProps<T extends CarouselItem> = {
@@ -95,6 +106,10 @@ export type CarouselBaseProps<T extends CarouselItem> = {
 export type CarouselPending =
   | { isPending?: false; pendingText?: string }
   | {
+      /**
+       * A write started from the slide shown is on its way: the carousel holds still on it, as this
+       * type's doc says.
+       */
       isPending: boolean;
       /**
        * Why Previous and Next cannot be pressed meanwhile, such as "Wait until the photo is

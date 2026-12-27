@@ -7,9 +7,13 @@ import { createContext, type ReactNode } from 'react';
  * draws.
  */
 export type SpinnerGlyphProps = Readonly<{
+  /** The spinner's classes: its size, its turning, and standing still for less motion. */
   className: string;
+  /** `img` when the spinner stands on its own and is named; none when it is decoration. */
   role: 'img' | undefined;
+  /** The spinner's name when it stands on its own; none when it is decoration. */
   'aria-label': string | undefined;
+  /** `true` when the spinner is decoration beside words that already say so. */
   'aria-hidden': true | undefined;
 }>;
 

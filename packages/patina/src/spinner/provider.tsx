@@ -5,6 +5,7 @@ import { type RenderSpinnerGlyph, SpinnerGlyphContext } from './context.js';
 export type SpinnerProviderProps = {
   /** Draws the app's spinner (`RenderSpinnerGlyph`), such as `(props) => <BrandSpinner {...props} />`. */
   renderGlyph: RenderSpinnerGlyph;
+  /** The app: every spinner under it draws the glyph. */
   children: ReactNode;
 };
 

@@ -30,9 +30,11 @@ export type RadioGroupProps = Omit<
   FieldHeaderProps & {
     /** The visible label; a group under a heading that names it carries `aria-label` instead. */
     label?: string;
+    /** The error to show under the choices; also marks the group invalid. */
     errorMessage?: string;
     /** The choices, each a `Radio` with the `value` the group holds when it is chosen. */
     children: ReactNode;
+    /** Layout only: the group's place and width in its parent. */
     className?: string;
   };
 

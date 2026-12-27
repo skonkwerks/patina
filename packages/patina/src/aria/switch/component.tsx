@@ -34,7 +34,12 @@ export const switchStyles = tv({
 export type SwitchProps = Omit<SwitchFieldProps, 'className' | 'children'> & {
   /** The visible label. It names what is on and never changes with the state. */
   children: string;
+  /**
+   * What turning it on does, in a sentence, under the label: the switch's description, read with
+   * it. While `isPending`, `pendingText` stands in its place.
+   */
   description?: string;
+  /** Layout only: the switch's place in its parent. */
   className?: string;
 } & (
     | { isPending?: false; pendingText?: undefined }

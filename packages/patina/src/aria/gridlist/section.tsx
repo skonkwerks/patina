@@ -46,6 +46,7 @@ export type GridListSectionProps<T extends object> = Omit<
   tags?: ReactNode;
   /** `grid` in a `GridList` with `layout='grid'`, so the section's items share the list's columns. */
   layout?: 'stack' | 'grid';
+  /** The section's items: `GridListItem`s, or the rows and tiles built on them. */
   children: ReactNode;
 };
 

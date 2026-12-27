@@ -18,8 +18,14 @@ export type DropZoneProps = {
   chooseLabel: string;
   /** MIME types or extensions the picker offers; a drop is not limited by it. */
   acceptedFileTypes?: readonly string[];
+  /**
+   * Whether the zone takes several files (the default) or one: a drop of several where it takes one
+   * is reported as `too-many`.
+   */
   allowsMultiple?: boolean;
+  /** The zone takes no drop and its button cannot be pressed. */
   isDisabled?: boolean;
+  /** Called with the files dropped on the zone or chosen through its button. */
   onFiles: (files: File[]) => void;
   /**
    * A drop that gave no files: `no-files` when it held none (text, a link), `too-many` when it held
@@ -32,6 +38,7 @@ export type DropZoneProps = {
    * gives the focus back to the zone, such as when the person dismisses a drop's failure.
    */
   ref?: Ref<HTMLButtonElement>;
+  /** Layout only: the zone's place and size in its parent. */
   className?: string;
 };
 

@@ -1,7 +1,12 @@
 import { countStyles } from './styles.js';
 
 export type CountProps = {
+  /** The count as the caller formats it from the vocabulary, such as "(3)". */
   text: string;
+  /**
+   * Its size and color beside the text it follows, such as a heading's muted count a size smaller
+   * than the title, and its place.
+   */
   className?: string;
 };
 

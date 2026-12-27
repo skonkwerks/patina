@@ -26,6 +26,7 @@ export type SidebarProps = {
   footer?: ReactNode;
   /** Whether the sidebar is the collapsed rail. The app holds it, and remembers it if it wants to. */
   isCollapsed: boolean;
+  /** Called with whether the sidebar is now the rail, when the person collapses or expands it. */
   onCollapsedChange: (isCollapsed: boolean) => void;
   /** The collapse toggle's name while the sidebar is open, such as "Collapse sidebar". */
   collapseLabel: string;

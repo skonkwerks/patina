@@ -43,6 +43,7 @@ export const gridListItemStyles = tv({
 export type GridListItemProps = Omit<AriaGridListItemProps, 'className'> & {
   /** Layout only. */
   className?: string;
+  /** React 19 ref prop: the item's element, such as for a caller that scrolls to it. */
   ref?: Ref<HTMLDivElement>;
 };
 

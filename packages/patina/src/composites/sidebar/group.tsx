@@ -7,6 +7,7 @@ import {
 import { useSidebar } from './context.js';
 
 export type SidebarGroupProps = {
+  /** The group's key, unique among every key in the sidebar's tree, its items' included. */
   id: string;
   /** The group's name, over its items; on the rail it is visually hidden and still names the group. */
   title: string;
