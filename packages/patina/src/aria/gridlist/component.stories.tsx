@@ -203,6 +203,37 @@ export const Empty: Story = {
   render: (args) => <GridList {...args}>{[]}</GridList>,
 };
 
+/**
+ * A list laid out as a grid of tiles, empty: the empty state spans the list, not the first of its
+ * columns.
+ */
+export const TilesEmpty: Story = {
+  args: Empty.args,
+  render: (args) => (
+    <GridList {...args} layout='grid' className='grid grid-cols-3 gap-3 p-3'>
+      {[]}
+    </GridList>
+  ),
+  play: async ({ canvas }) => {
+    const list = canvas.getByRole('grid');
+    // React Aria's empty row and cell are `display: contents`, so the empty state is the item the
+    // list lays out.
+    const emptyState = within(list).getByRole('gridcell').firstElementChild;
+    if (emptyState === null) {
+      throw new Error('The empty row holds no empty state.');
+    }
+    const style = getComputedStyle(list);
+    const contentWidth =
+      list.clientWidth -
+      Number.parseFloat(style.paddingLeft) -
+      Number.parseFloat(style.paddingRight);
+    await expect(emptyState.getBoundingClientRect().width).toBeCloseTo(
+      contentWidth,
+      0,
+    );
+  },
+};
+
 /** The first read is on its way. */
 export const Pending: Story = {
   render: (args) => (

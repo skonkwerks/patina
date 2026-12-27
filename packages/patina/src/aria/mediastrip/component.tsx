@@ -8,11 +8,12 @@ import { rowDropHooks } from './rowdrop.js';
 /**
  * The strip's grid: wrapping square tiles (`vertical`), or one row that scrolls sideways
  * (`horizontal`). An empty strip shows its empty state across the whole frame, not in the first
- * cell. Rows are sized by their tiles, so a strip bounded in height scrolls instead of squeezing
- * its rows. The horizontal row takes `PanScroll`'s target classes, so the mouse can drag it.
+ * cell, as every grid list does (`gridListStyles`). Rows are sized by their tiles, so a strip
+ * bounded in height scrolls instead of squeezing its rows. The horizontal row takes `PanScroll`'s
+ * target classes, so the mouse can drag it.
  */
 export const mediaStripStyles = tv({
-  base: 'grid gap-3 p-3 data-[empty]:block',
+  base: 'grid gap-3 p-3',
   variants: {
     orientation: {
       vertical: 'auto-rows-max grid-cols-[repeat(auto-fill,minmax(8rem,1fr))]',

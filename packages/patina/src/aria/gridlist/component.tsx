@@ -25,7 +25,9 @@ export const gridListFrameStyles = tv({
  */
 export const gridListStyles = tv({
   extend: focusRing,
-  base: 'bg-surface rounded-lg p-0',
+  // Empty, the list is a block whatever layout `className` gives its items, so the empty state,
+  // which React Aria draws in one row, spans the list rather than one column of a grid of tiles.
+  base: 'bg-surface rounded-lg p-0 data-[empty]:block',
   variants: {
     // A list that takes files has a dashed frame while it takes them. The frame is two pixels
     // whether or not the drop is enabled, so enabling it never moves the items.
