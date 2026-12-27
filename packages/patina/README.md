@@ -179,6 +179,19 @@ A word that depends on a number is a function of it, so your app words it as its
 
 The date components (`DateField`, `TimeField`, `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`) take and give `@internationalized/date` values, which they only pass through. An app that passes them a value builds it with `@internationalized/date` (`parseDate`, `today`) and installs that package itself, as React Aria's documentation says. Patina doesn't depend on it.
 
+## A strict Content Security Policy
+
+At run time React Aria adds style elements of its own to the page, which a policy that allows only the app's own stylesheets (`style-src 'self'`) refuses:
+
+- **Once, when the first pressable control renders:** a rule that turns off double-tap zoom on pressable controls, so a tap on a touch screen acts at once.
+- **On iOS, while a modal or a modal popover is open** (a dialog, a select's list, a menu, a date picker's calendar): a rule that keeps a scroll inside it from scrolling the page behind it.
+
+The browser refuses each and logs it. With a mouse nothing is lost; on a touch screen a tap may act late, and on iOS the page may scroll behind a modal or a popover. A development server that sends no policy shows none of this, so it first shows in the built app.
+
+Under a strict policy, give React Aria a nonce: a new random value in each response, named in `style-src` (`style-src 'self' 'nonce-<value>'`) and carried by a meta element React Aria reads, `<meta property="csp-nonce" nonce="<value>">`. React Aria reads the element's `nonce` (or its `content`) and puts it on every style element it adds.
+
+Patina's own animations (the carousel's turn and the pan's glide, with Motion) add no style element. They, React Aria and React set styles on the elements themselves through the DOM, which a policy does not refuse. A page rendered on the server writes those as `style` attributes, which such a policy does refuse unless it allows them alone (`style-src-attr 'unsafe-inline'`); `'unsafe-inline'` in `style-src` beside a nonce is ignored.
+
 ## Seeing the components
 
 Every component appears in the repository's Storybook, which shows its states in light and dark and runs the accessibility check on each story. [Working on Patina](https://github.com/skonkwerks/patina/blob/main/CONTRIBUTING.md) says how to run it.
