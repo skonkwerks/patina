@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import type { Selection } from 'react-aria-components';
-import { expect, waitFor, within } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 
 import {
   contrastRatio,
@@ -141,6 +141,56 @@ export const CheckboxesShowUnchecked: Story = {
     await expect(design).toHaveAttribute('aria-selected', 'true');
     await expect(getComputedStyle(checkOf(design)).backgroundColor).not.toBe(
       'rgba(0, 0, 0, 0)',
+    );
+  },
+};
+
+/** Every selection `SelectAllUnderASearch` hands on, so its play can check what React Aria gave. */
+const selectionChanges = fn<(keys: Selection) => void>();
+
+/**
+ * Select all under a search chooses only what the search shows, added to the earlier choice: an
+ * option the search hides is never chosen, and the list never hands React Aria's `'all'` on.
+ */
+export const SelectAllUnderASearch: Story = {
+  args: { selectedKeys: new Set<string>(['design']) },
+  render: function Render(args) {
+    const [selected, setSelected] = useState<Selection>(args.selectedKeys);
+    return (
+      <MultiSelect
+        {...args}
+        selectedKeys={selected}
+        summary={summarize(selected)}
+        onSelectionChange={(keys) => {
+          selectionChanges(keys);
+          setSelected(keys);
+        }}
+      />
+    );
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    selectionChanges.mockClear();
+    const document = canvasElement.ownerDocument;
+    const page = within(document.body);
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: /Tags/ }),
+    );
+    await userEvent.type(
+      await page.findByRole('searchbox', { name: 'Search tags' }),
+      'ar',
+    );
+    const marketing = await page.findByRole('option', { name: 'Marketing' });
+    await expect(page.getAllByRole('option')).toHaveLength(2);
+    // React Aria's select all is Command-A on a Mac and Control-A elsewhere.
+    const modifier = /Mac/.test(document.defaultView?.navigator.platform ?? '')
+      ? 'Meta'
+      : 'Control';
+    marketing.focus();
+    await userEvent.keyboard(`{${modifier}>}a{/${modifier}}`);
+    await expect(selectionChanges).toHaveBeenCalledTimes(1);
+    await expect(selectionChanges).not.toHaveBeenCalledWith('all');
+    await expect(selectionChanges).toHaveBeenCalledWith(
+      new Set(['design', 'marketing', 'research']),
     );
   },
 };

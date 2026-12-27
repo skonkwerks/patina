@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { expect } from 'storybook/test';
 
 import { Radio, RadioGroup } from './index.js';
 
@@ -48,6 +49,13 @@ export const WithDescriptions: Story = {
 
 export const WithError: Story = {
   args: { errorMessage: 'Choose who can see this.' },
+  play: async ({ canvas }) => {
+    const group = canvas.getByRole('radiogroup', { name: 'Visibility' });
+    await expect(group).toHaveAttribute('data-invalid', 'true');
+    await expect(group).toHaveAccessibleDescription(
+      expect.stringContaining('Choose who can see this.'),
+    );
+  },
 };
 
 export const Required: Story = { args: { isRequired: true } };

@@ -547,7 +547,12 @@ export const Pending: Story = {
 
 /** The first read failed: the app's notice above, and an empty body that claims nothing. */
 export const Failed: Story = {
+  args: Empty.args,
   render: (args) => <InvoiceTable {...args} rows={[]} error={errorNotice} />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('alert')).toBeInTheDocument();
+    await expect(canvas.queryByText('No invoices yet')).not.toBeInTheDocument();
+  },
 };
 
 /** A refresh failed: the notice above, and the rows already read stay on screen. */

@@ -1,6 +1,6 @@
 # Working on Patina
 
-This repository holds `@skonkwerks/patina`, in `packages/patina`; the Storybook that shows its components, in `apps/storybook`; the showcase site, a sample app and a gallery built from it, in `apps/showcase`; and the color theme those two apps share, in `packages/theme`. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
+This repository holds `@skonkwerks/patina`, in `packages/patina`; the Storybook that shows its components, in `apps/storybook`; the showcase site, a sample app and a gallery built from it, in `apps/showcase`; and the color theme those two apps share, in `packages/theme`. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, testing a component, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
 
 ## Commands
 
@@ -34,6 +34,10 @@ pnpm check:package    # pack packages/patina, check the tarball, and install it 
 ## Viewing the components
 
 Each component family keeps its stories next to it (`*.stories.tsx`). A few pieces are shown in the stories of the component they serve: `RowTile` in `GridListRow`'s, the side panel in `AppShell`'s, and drag and drop in `GridList`'s. `pnpm storybook` opens Storybook at http://localhost:6006, with a light and dark switch in the toolbar. The Accessibility panel shows each story's axe check.
+
+## Testing a component
+
+Every story is a test: `pnpm test` renders it in Chromium and runs its axe check. A component that does anything beyond React Aria's own (a reason that keeps a disabled control focusable, a pending state that refuses presses, a selection it never hands on as `'all'`, a focus it gives back, a state shown only after a read that succeeded) has a story whose `play` function checks it, as the person meets it: by role and name, through the keyboard and the pointer. A Tab simulated in a story moves the focus by the page's own order, not by a React Aria collection's, which keeps one Tab stop and moves inside itself by the arrows, so a story checks a collection's focus where React Aria puts it, not by counting Tabs. Each check can fail: a story that passes with the behavior broken checks nothing, so a story for a fix is run against the code before it, and a story for behavior that already works is run with that behavior broken on purpose (the line that does it taken out), then put back; and a story waits for what it checks (`waitFor`) rather than for time. A decision with no DOM, such as a page range or a reducer, is a unit spec beside its module (`*.spec.ts`).
 
 ## Trying a change in an app
 

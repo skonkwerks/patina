@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconSearch, IconX } from '@tabler/icons-react';
+import { expect, fn, within } from 'storybook/test';
 
 import { IconButton } from '../iconbutton/index.js';
 import { Button } from './index.js';
@@ -139,12 +140,29 @@ export const Disabled: Story = {
   args: { variant: 'solid', tone: 'primary', isDisabled: true },
 };
 
-/** Disabled with a reason: stays focusable and says why on hover and focus. */
+/**
+ * Disabled with a reason: stays focusable and says why on hover and focus, is reported disabled,
+ * and a press or Enter does nothing.
+ */
 export const DisabledWithReason: Story = {
   args: {
     variant: 'solid',
     tone: 'primary',
     disabledReason: 'Fill in a name before saving.',
+    onPress: fn(),
+  },
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const save = canvas.getByRole('button', { name: 'Save changes' });
+    await userEvent.tab();
+    await expect(save).toHaveFocus();
+    await expect(save).toHaveAttribute('aria-disabled', 'true');
+    await expect(await page.findByRole('tooltip')).toHaveTextContent(
+      'Fill in a name before saving.',
+    );
+    await userEvent.keyboard('{Enter}');
+    await userEvent.click(save);
+    await expect(args.onPress).not.toHaveBeenCalled();
   },
 };
 

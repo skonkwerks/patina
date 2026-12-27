@@ -91,6 +91,26 @@ export const WithHeaderContent: Story = {
 /** Not dismissable: Escape and a press on the scrim do nothing; only the close control or Cancel closes it. */
 export const NotDismissable: Story = {
   render: (args) => <OpenDialog {...args} isDismissable={false} />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
+    const dialog = await page.findByRole('dialog', { name: 'Rename project' });
+    await userEvent.keyboard('{Escape}');
+    await expect(dialog).toBeInTheDocument();
+    // A press on the scrim, outside the dialog's box.
+    await userEvent.pointer({
+      target: canvasElement.ownerDocument.body,
+      coords: { clientX: 4, clientY: 4 },
+      keys: '[MouseLeft]',
+    });
+    await expect(dialog).toBeInTheDocument();
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Close' }),
+    );
+    await waitFor(() =>
+      expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
+  },
 };
 
 /** A dialog whose Rename runs for two seconds, during which nothing dismisses it. */

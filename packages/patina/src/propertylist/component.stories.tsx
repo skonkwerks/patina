@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 
 import { Chip } from '../chip/index.js';
 import { PropertyList } from './index.js';
@@ -36,7 +37,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** Label beside value; an empty value shows `emptyValue`. */
-export const Horizontal: Story = {};
+export const Horizontal: Story = {
+  play: async ({ canvas }) => {
+    const term = canvas.getByText('Description').closest('dt');
+    if (term === null) {
+      throw new Error('The label stands in no term.');
+    }
+    await expect(term.nextElementSibling).toHaveTextContent('None');
+    await expect(canvas.getAllByText('None')).toHaveLength(1);
+  },
+};
 
 /** Label above value, for a narrow detail panel. */
 export const Stacked: Story = {

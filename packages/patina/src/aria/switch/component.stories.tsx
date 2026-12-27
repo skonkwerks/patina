@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { expect } from 'storybook/test';
 
 import { Switch } from './index.js';
 
@@ -56,6 +57,17 @@ export const Pending: Story = {
     defaultSelected: true,
     description: 'Use the dark theme on this device.',
   },
+  play: async ({ canvas, userEvent }) => {
+    const toggle = canvas.getByRole('switch', { name: 'Dark mode' });
+    await expect(toggle).toHaveAccessibleDescription('Saving');
+    // Shown where the description stands, not only said, as without a description.
+    await expect(canvas.getByText('Saving')).not.toHaveClass('sr-only');
+    await expect(toggle).toBeChecked();
+    await userEvent.click(toggle);
+    await expect(toggle).toBeChecked();
+    await userEvent.keyboard(' ');
+    await expect(toggle).toBeChecked();
+  },
 };
 
 /**
@@ -67,5 +79,10 @@ export const PendingWithoutDescription: Story = {
     isPending: true,
     pendingText: 'Saving',
     defaultSelected: true,
+  },
+  play: async ({ canvas }) => {
+    const toggle = canvas.getByRole('switch', { name: 'Dark mode' });
+    await expect(toggle).toHaveAccessibleDescription('Saving');
+    await expect(canvas.getByText('Saving')).toHaveClass('sr-only');
   },
 };
