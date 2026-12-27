@@ -82,6 +82,8 @@ type Story = StoryObj<typeof meta>;
  * status's, and a button's text under the pointer, a hovered row's, a sortable table heading's.
  */
 export const ReachesFourAndAHalfToOne: Story = {
+  // It draws both modes itself, so it runs in the light run alone (`BOTH_MODES_TAG`).
+  tags: ['both-modes'],
   play: async ({ canvasElement }) => {
     const cells = [
       ...canvasElement.querySelectorAll<HTMLElement>('[data-pair]'),

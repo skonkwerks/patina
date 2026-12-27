@@ -91,6 +91,8 @@ const keyboardFocusedOption = (cell: HTMLElement) => {
  * soft tint of the layer.
  */
 export const ReachesThreeToOne: Story = {
+  // It draws both modes itself, so it runs in the light run alone (`BOTH_MODES_TAG`).
+  tags: ['both-modes'],
   play: async ({ canvasElement }) => {
     const cells = [
       ...canvasElement.querySelectorAll<HTMLElement>('[data-layer]'),
@@ -127,6 +129,8 @@ export const ReachesThreeToOne: Story = {
  * keyboard's, so no ring is drawn.
  */
 export const PointerShowsTheFillAlone: Story = {
+  // It draws both modes itself, so it runs in the light run alone (`BOTH_MODES_TAG`).
+  tags: ['both-modes'],
   play: async ({ canvasElement, userEvent }) => {
     const cell = canvasElement.querySelector<HTMLElement>(
       '[data-layer="light menu"]',

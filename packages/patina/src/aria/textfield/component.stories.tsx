@@ -61,9 +61,9 @@ export const Disabled: Story = {
 
 /**
  * A read-only field above an editable one, each labeled for what it is: the read-only box is
- * shaded, with a faint edge, the arrow pointer and no caret (and, in the dark mode, quieter text),
- * so it does not read as a place to type, and its value stays readable, to be read, selected and
- * copied.
+ * shaded, with a faint edge, the arrow pointer and no caret (and, in the dark mode, where the
+ * theme's shade is slight, quieter text), so it does not read as a place to type, and its value
+ * stays readable, to be read, selected and copied.
  */
 export const ReadOnly: Story = {
   args: { label: 'Read-only', isReadOnly: true, defaultValue: 'Patina' },
@@ -87,30 +87,11 @@ export const ReadOnly: Story = {
     await expect(editable.cursor).not.toBe('default');
     await expect(readOnly.caret).toBe(TRANSPARENT);
     await expect(editable.caret).not.toBe(TRANSPARENT);
-  },
-};
-
-/**
- * The same pair in the dark mode, where the theme's shade is slight: the read-only value is also
- * quieter than the editable one (`input-readonly-foreground`), and still readable.
- */
-export const ReadOnlyInDarkMode: Story = {
-  args: { label: 'Read-only', isReadOnly: true, defaultValue: 'Patina' },
-  render: (args) => (
-    <div className='dark bg-surface flex flex-col gap-4 p-4'>
-      <TextField {...args} />
-      <TextField label='Editable, for comparison' defaultValue='Patina' />
-    </div>
-  ),
-  play: async ({ canvas }) => {
-    const readOnly = fieldBoxLook(
-      canvas.getByRole('textbox', { name: 'Read-only' }),
-    );
-    const editable = fieldBoxLook(
-      canvas.getByRole('textbox', { name: 'Editable, for comparison' }),
-    );
-    await expect(readOnly.text).not.toBe(editable.text);
-    await expect(readOnly.textContrast).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+    // The story runs in each mode; in the dark one (the `dark` class an app sets on `<html>`) the
+    // read-only value is also quieter than the editable one (`input-readonly-foreground`).
+    if (document.documentElement.classList.contains('dark')) {
+      await expect(readOnly.text).not.toBe(editable.text);
+    }
   },
 };
 

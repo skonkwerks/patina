@@ -199,6 +199,8 @@ const opacities = (box: HTMLElement) =>
  * React Aria disables, are drawn disabled; an editable field's are not.
  */
 export const LookReadOnly: Story = {
+  // It draws both modes itself, so it runs in the light run alone (`BOTH_MODES_TAG`).
+  tags: ['both-modes'],
   play: async ({ canvas }) => {
     for (const mode of modes) {
       for (const { name, locate } of fields) {

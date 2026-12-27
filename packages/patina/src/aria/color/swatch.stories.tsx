@@ -65,6 +65,8 @@ export const Sizes: Story = {
  * reaches 3:1 against the surface in the light and the dark mode.
  */
 export const WhiteAndBlack: Story = {
+  // It draws both modes itself, so it runs in the light run alone (`BOTH_MODES_TAG`).
+  tags: ['both-modes'],
   render: () => (
     <div className='flex flex-col gap-2'>
       {(['light', 'dark'] as const).map((mode) => (

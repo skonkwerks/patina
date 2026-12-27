@@ -124,6 +124,8 @@ type Story = StoryObj<typeof meta>;
  * of the theme: the non-text contrast an interface component needs.
  */
 export const ReachesThreeToOne: Story = {
+  // It draws both modes itself, so it runs in the light run alone (`BOTH_MODES_TAG`).
+  tags: ['both-modes'],
   play: async ({ canvasElement }) => {
     const cells = [
       ...canvasElement.querySelectorAll<HTMLElement>('[data-layer]'),

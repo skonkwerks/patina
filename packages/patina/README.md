@@ -20,7 +20,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 
 ## What it gives you
 
-- **Accessible by construction.** Every interactive component is a React Aria component or is built from them, so keyboard use, focus management and screen reader support come with it. Every story in the component gallery is tested in a browser with the axe accessibility check.
+- **Accessible by construction.** Every interactive component is a React Aria component or is built from them, so keyboard use, focus management and screen reader support come with it. Every story in the component gallery is tested in a browser with the axe accessibility check, in the light theme and the dark.
 - **Your colors.** The components draw only a small set of color tokens (`surface`, `primary`, `error` and their kin) that your theme defines once per mode. Light, dark, or a brand of your own is your choice, and the contrast each token must reach is written down.
 - **One vocabulary.** Every button-like component takes the same `variant`, `tone`, `size` and `radius`, and the controls share one compact scale, made for dashboards and tools: a button is 28, 32 or 36 pixels tall, and a field matches the default 32.
 - **The details handled.** A button that can't be pressed says why (`disabledReason`), a pending one shows a spinner (`isPending`), and every field with its label above it draws the same header: the label, an optional info control beside it, the description, and the error under the control.

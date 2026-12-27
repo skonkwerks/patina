@@ -23,7 +23,7 @@ pnpm lint:es          # ESLint, the full pass, including the dependency rule
 pnpm lint:fix         # fix import order and braces in the React workspaces, then format
 pnpm format           # Prettier, on the project's file types
 pnpm format:check     # report files Prettier would change, without changing them
-pnpm test             # unit specs, and every story in Chromium with the axe accessibility check
+pnpm test             # unit specs, and every story in Chromium with the axe check, light and dark
 pnpm build            # compile packages/patina into its dist/ (JavaScript and type definitions)
 pnpm build:showcase   # build the showcase site into apps/showcase/dist, a static site
 pnpm check:package    # pack packages/patina, check the tarball, and install it into a throwaway app
