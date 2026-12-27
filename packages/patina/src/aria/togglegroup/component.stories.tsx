@@ -113,6 +113,100 @@ export const Controlled: Story = {
   },
 };
 
+/**
+ * A group with its own label and description, as a setting that takes effect at once has: the
+ * shared field header above it, as a `RadioGroup`'s, the label naming it and the description
+ * describing it.
+ */
+export const WithLabel: Story = {
+  args: {
+    'aria-label': undefined,
+    label: 'View',
+    description: 'How the list shows its items.',
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('radiogroup', {
+        name: 'View',
+        description: 'How the list shows its items.',
+      }),
+    ).toBeInTheDocument();
+  },
+};
+
+/**
+ * A group whose description comes and goes, as a setting's may: with none it has no header at
+ * all, and with it the header stands above it, while the toggles stay the same elements.
+ */
+const DescriptionThatComesAndGoes = () => {
+  const [hasDescription, setHasDescription] = useState(false);
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <ToggleGroup
+        aria-label='View'
+        description={
+          hasDescription ? 'How the list shows its items.' : undefined
+        }
+        defaultSelectedKeys={['list']}
+      >
+        <Toggle id='list'>List</Toggle>
+        <Toggle id='grid'>Grid</Toggle>
+      </ToggleGroup>
+      <Button onPress={() => setHasDescription((shown) => !shown)}>
+        Toggle the description
+      </Button>
+    </div>
+  );
+};
+
+/**
+ * Its header's parts come and go while the toggles stay the same elements, so a choice made in an
+ * uncontrolled group, and the toggle that holds the focus, are kept.
+ */
+export const HeaderComesAndGoes: Story = {
+  render: () => <DescriptionThatComesAndGoes />,
+  play: async ({ canvas, userEvent }) => {
+    const grid = canvas.getByRole('radio', { name: 'Grid' });
+    await userEvent.click(grid);
+    await expect(grid).toBeChecked();
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Toggle the description' }),
+    );
+    await expect(
+      canvas.getByRole('radiogroup', {
+        name: 'View',
+        description: 'How the list shows its items.',
+      }),
+    ).toBeInTheDocument();
+    await expect(canvas.getByRole('radio', { name: 'Grid' })).toBe(grid);
+    await expect(grid).toBeChecked();
+  },
+};
+
+/** With a label, the caller's `aria-labelledby` is read after it, as a React Aria field's is. */
+export const LabelAndLabelledBy: Story = {
+  render: () => (
+    <div className='flex flex-col items-start gap-2'>
+      <span id='for-whom' className='text-canvas-foreground-muted text-sm'>
+        for the team
+      </span>
+      <ToggleGroup
+        label='View'
+        aria-labelledby='for-whom'
+        defaultSelectedKeys={['list']}
+      >
+        <Toggle id='list'>List</Toggle>
+        <Toggle id='grid'>Grid</Toggle>
+      </ToggleGroup>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('radiogroup', { name: 'View for the team' }),
+    ).toBeInTheDocument();
+  },
+};
+
 /** The group sets one size for all its toggles: `sm` 28px, `md` 32px (the default), `lg` 36px. */
 export const Sizes: Story = {
   render: (args) => (
@@ -121,7 +215,8 @@ export const Sizes: Story = {
         <ToggleGroup
           key={size}
           {...args}
-          aria-label={`View, size `}
+          label={undefined}
+          aria-label={`View, size ${size}`}
           size={size}
         />
       ))}
