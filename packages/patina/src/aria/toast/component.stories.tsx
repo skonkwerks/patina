@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../button/index.js';
-import { showToast, ToastRegion } from './index.js';
+import { showToast, toastQueue, ToastRegion } from './index.js';
 
 const meta = {
   title: 'Aria/Toast',
@@ -46,6 +47,16 @@ export const Default: Story = {
       <ToastRegion {...args} />
     </>
   ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    toastQueue.clear();
+    await userEvent.click(canvas.getByRole('button', { name: 'Show four' }));
+    // At most three show at once; the fourth waits its turn.
+    await waitFor(() =>
+      expect(page.getAllByRole('alertdialog')).toHaveLength(3),
+    );
+    toastQueue.clear();
+  },
 };
 
 /** The region moved through `className`, as an app with a side panel at the right would. */

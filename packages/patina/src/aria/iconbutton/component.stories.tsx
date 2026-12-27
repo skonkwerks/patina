@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconSearch, IconX } from '@tabler/icons-react';
+import { expect, fn, within } from 'storybook/test';
 
 import { IconButton } from './index.js';
 
@@ -64,7 +65,15 @@ export const Variants: Story = {
 };
 
 /** Shows its name as a tooltip on hover and focus, for an icon that may not say enough alone. */
-export const WithTooltip: Story = { args: { hasTooltip: true } };
+export const WithTooltip: Story = {
+  args: { hasTooltip: true },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Search' })).toHaveFocus();
+    await expect(await page.findByRole('tooltip')).toHaveTextContent('Search');
+  },
+};
 
 /** Pending: the spinner stands in place of the icon, in the same square. */
 export const Pending: Story = { args: { isPending: true } };
@@ -74,5 +83,20 @@ export const Disabled: Story = { args: { isDisabled: true } };
 
 /** Disabled with a reason: stays focusable and says why on hover and focus. */
 export const DisabledWithReason: Story = {
-  args: { disabledReason: 'Type at least two letters to search.' },
+  args: {
+    disabledReason: 'Type at least two letters to search.',
+    onPress: fn(),
+  },
+  play: async ({ args, canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const search = canvas.getByRole('button', { name: 'Search' });
+    await userEvent.tab();
+    await expect(search).toHaveFocus();
+    await expect(search).toHaveAttribute('aria-disabled', 'true');
+    await expect(await page.findByRole('tooltip')).toHaveTextContent(
+      'Type at least two letters to search.',
+    );
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onPress).not.toHaveBeenCalled();
+  },
 };

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { expect } from 'storybook/test';
 
 import { NumberField } from './index.js';
 
@@ -51,6 +52,13 @@ export const Percent: Story = {
 
 export const WithError: Story = {
   args: { errorMessage: 'Not enough in stock.' },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('textbox', { name: 'Quantity' });
+    await expect(field).toHaveAttribute('aria-invalid', 'true');
+    await expect(field).toHaveAccessibleDescription(
+      expect.stringContaining('Not enough in stock.'),
+    );
+  },
 };
 
 export const Disabled: Story = { args: { isDisabled: true } };
