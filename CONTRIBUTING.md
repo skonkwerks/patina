@@ -1,6 +1,6 @@
 # Working on Patina
 
-This repository holds `@skonkwerks/patina`, in `packages/patina`; the Storybook that shows its components, in `apps/storybook`; the showcase site, a sample app and a gallery built from it, in `apps/showcase`; and the color theme those two apps share, in `packages/theme`. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, testing a component, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
+This repository holds `@skonkwerks/patina`, in `packages/patina`; the Storybook that shows its components, in `apps/storybook`; the showcase site, a sample app and a gallery built from it, in `apps/showcase`; and the color theme those two apps share, in `packages/theme`. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, publishing the showcase site, testing a component, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
 
 ## Commands
 
@@ -30,6 +30,10 @@ pnpm check:package    # pack packages/patina, check the tarball, and install it 
 ```
 
 `pnpm check`, `pnpm lint`, `pnpm lint:es`, `pnpm format:check`, `pnpm test`, `pnpm build:showcase` and `pnpm check:package` are the checks a change must pass. The maintainers run them together with `just ci-local`, which also checks that their shared guidelines are linked into the checkout (`just setup` links them), so it runs only where those guidelines are.
+
+## Publishing the showcase site
+
+The showcase site is published as a Cloudflare Worker that serves the static build and runs no code of its own. `wrangler.json`, at the root, says what is published: the Worker's name, and the build in `apps/showcase/dist`. Each path that is not a file gets `index.html`, so the site's router draws the page for a link opened directly. Cloudflare's build connects to the repository and runs from its root, on every push to `main`: `pnpm build:showcase`, then `npx wrangler deploy`. The Worker's name in Cloudflare matches the one in `wrangler.json`, or the build fails. The site has one address, its own domain, attached to the Worker in Cloudflare's dashboard; a deploy leaves it alone, because `wrangler.json` names no routes. `wrangler.json` turns off the account's `workers.dev` address, which a deploy otherwise turns on, and the public link Cloudflare gives each version, which a new Worker otherwise starts with.
 
 ## Viewing the components
 
