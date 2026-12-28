@@ -11,6 +11,24 @@ import { SearchField } from '../../aria/searchfield/index.js';
 import { useOpenShortcut } from './shortcut.js';
 import { commandPaletteStyles } from './styles.js';
 
+/**
+ * Who filters the commands as the person types: the palette, by their text, or the app, which holds
+ * the search's text and passes the commands it found.
+ */
+type CommandPaletteSearch =
+  | {
+      /**
+       * The search field's text, held by the app, which then filters and orders the commands
+       * itself, such as through a search index that forgives a typo or knows another name: the
+       * palette shows the commands it is given, in their order, and filters none. Without it the
+       * palette filters them by their text.
+       */
+      inputValue: string;
+      /** Called with the search field's new text as the person types or clears it. */
+      onInputChange: (value: string) => void;
+    }
+  | { inputValue?: undefined; onInputChange?: undefined };
+
 export type CommandPaletteProps<T extends object> = Omit<
   AriaMenuProps<T>,
   | 'className'
@@ -40,16 +58,17 @@ export type CommandPaletteProps<T extends object> = Omit<
    * shortcut an application claims is its own choice.
    */
   shortcutKey?: string;
-};
+} & CommandPaletteSearch;
 
 /**
  * A command palette: a search field over a list of commands in a modal, React Aria's `Autocomplete`
- * around a `Menu`. Typing filters the commands (by their text, ignoring case and accents), the
- * arrow keys move through what is left while the focus stays in the field, and Enter or a press runs
- * a command (its `onAction`, or the palette's) and closes the palette. Escape clears the search
- * first, as every search field does, and closes the palette once it is empty; the focus then
- * returns to where it was. The commands are `MenuItem`s, which may be grouped by `MenuSeparator`s;
- * a command that cannot apply now is left out of them, not disabled.
+ * around a `Menu`. Typing filters the commands (by their text, ignoring case and accents, or, when
+ * the app holds the search's text, as the app finds them), the arrow keys move through what is
+ * left while the focus stays in the field, and Enter or a press runs a command (its `onAction`, or
+ * the palette's) and closes the palette. Escape clears the search first, as every search field
+ * does, and closes the palette once it is empty; the focus then returns to where it was. The
+ * commands are `MenuItem`s, which may be grouped by `MenuSeparator`s; a command that cannot apply
+ * now is left out of them, not disabled.
  */
 export const CommandPalette = <T extends object>({
   isOpen,
@@ -60,6 +79,8 @@ export const CommandPalette = <T extends object>({
   placeholder,
   emptyText,
   shortcutKey,
+  inputValue,
+  onInputChange,
   ...menu
 }: CommandPaletteProps<T>) => {
   const { contains } = useFilter({ sensitivity: 'base' });
@@ -73,7 +94,12 @@ export const CommandPalette = <T extends object>({
     >
       <Dialog title={title} closeLabel={closeLabel}>
         {({ close }) => (
-          <Autocomplete filter={contains}>
+          <Autocomplete
+            // Without a filter, React Aria leaves the commands as they are given: the app's own.
+            {...(inputValue === undefined
+              ? { filter: contains }
+              : { inputValue, onInputChange })}
+          >
             <SearchField
               autoFocus
               aria-label={searchLabel}

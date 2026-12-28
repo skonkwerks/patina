@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 import { Header } from '@skonkwerks/patina';
 
+import { sectionId } from '../../lib/gallery.js';
+
 const FRAME = 'flex flex-wrap items-start gap-4 rounded-lg border p-6';
 // Components that stand on the page's background alone (a trail, tabs, disclosures, a section's
 // header) keep the canvas colors wherever they are put, so they are framed on it.
@@ -11,7 +13,7 @@ const ON_SURFACE = 'bg-surface text-surface-foreground border-surface-border';
 /**
  * One example on a gallery page: a section's header naming what it shows, an optional line saying
  * what to try, and the live components, on a surface or, with `isOnCanvas`, on the page's
- * background.
+ * background. The section's id comes from its title, so the site's search links to it.
  */
 export const Example = ({
   title,
@@ -28,7 +30,7 @@ export const Example = ({
   isOnCanvas?: boolean;
   children: ReactNode;
 }) => (
-  <section className='flex flex-col gap-3'>
+  <section id={sectionId(title)} className='flex scroll-mt-6 flex-col gap-3'>
     <Header variant='section' title={title} description={description} />
     {hint !== undefined && (
       <p className='text-canvas-foreground-muted text-sm'>{hint}</p>

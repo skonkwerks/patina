@@ -456,3 +456,83 @@ export const ShortcutOverAMenu: Story = {
     await expect(menu).toBeInTheDocument();
   },
 };
+
+/** Commands and the other words that find them, in the order the app ranks them. */
+const RANKED_COMMANDS = [
+  { id: 'new-folder', name: 'New folder', words: ['create', 'directory'] },
+  { id: 'new-file', name: 'New file', words: ['create', 'document'] },
+  { id: 'archive', name: 'Archive', words: ['hide', 'store'] },
+] as const;
+
+/**
+ * A palette whose app holds the search's text and finds the commands itself: by a word of their
+ * name or one of their other words, starting with what is typed, in its own order.
+ */
+const AppSearchPalette = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const term = search.trim().toLowerCase();
+  const found = RANKED_COMMANDS.filter((command) =>
+    [...command.name.toLowerCase().split(' '), ...command.words].some((word) =>
+      word.startsWith(term),
+    ),
+  );
+  return (
+    <DialogTrigger isOpen={isOpen} onOpenChange={setIsOpen}>
+      <Button>Commands</Button>
+      <CommandPalette
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        title='Commands'
+        closeLabel='Close'
+        searchLabel='Search commands'
+        emptyText='No matching commands'
+        inputValue={search}
+        onInputChange={setSearch}
+        items={found}
+      >
+        {(command) => <MenuItem id={command.id}>{command.name}</MenuItem>}
+      </CommandPalette>
+    </DialogTrigger>
+  );
+};
+
+/**
+ * The app holds the search's text and passes the commands it found, as a search index would: the
+ * palette shows them in the app's order and filters none, so a command found by another word
+ * stays though its text does not hold what is typed.
+ */
+export const AppSearch: Story = {
+  render: () => <AppSearchPalette />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Commands' }));
+    const dialog = await page.findByRole('dialog', { name: 'Commands' });
+    const search = within(dialog).getByRole('searchbox');
+    await waitFor(async () => {
+      await expect(search).toHaveFocus();
+    });
+    const shown = () =>
+      within(dialog)
+        .queryAllByRole('menuitem')
+        .map((item) => item.textContent);
+
+    // Neither command's text holds "create"; both stay, in the app's order.
+    await userEvent.keyboard('create');
+    await waitFor(async () => {
+      await expect(shown()).toEqual(['New folder', 'New file']);
+    });
+    // The first the app found is the active one, which Enter would run.
+    await waitFor(async () => {
+      await expect(activeOption(search)).toBe(
+        within(dialog).getByRole('menuitem', { name: 'New folder' }),
+      );
+    });
+
+    await userEvent.clear(search);
+    await userEvent.keyboard('zebra');
+    await expect(
+      await within(dialog).findByText('No matching commands'),
+    ).toBeVisible();
+  },
+};

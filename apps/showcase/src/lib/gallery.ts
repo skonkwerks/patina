@@ -69,3 +69,13 @@ export const galleryGroups = [
 
 /** The address of one gallery page. */
 export type GalleryHref = (typeof galleryGroups)[number]['href'];
+
+/**
+ * A gallery section's id, from its title, for a link to it (`/components/people#avatar-groups`):
+ * lowercase, each run of other characters one hyphen.
+ */
+export const sectionId = (title: string) =>
+  title
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, '-')
+    .replaceAll(/^-|-$/g, '');
