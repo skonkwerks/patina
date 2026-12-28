@@ -27,6 +27,7 @@
     "build:showcase": "pnpm --filter @skonkwerks/showcase run build"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.6",

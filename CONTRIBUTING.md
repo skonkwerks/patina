@@ -1,6 +1,6 @@
 # Working on Patina
 
-This repository holds `@skonkwerks/patina`, in `packages/patina`; the Storybook that shows its components, in `apps/storybook`; the showcase site, a sample app and a gallery built from it, in `apps/showcase`; and the color theme those two apps share, in `packages/theme`. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, publishing the showcase site, testing a component, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
+This repository holds `@skonkwerks/patina`, in `packages/patina`; the Storybook that shows its components, in `apps/storybook`; the showcase site, a sample app and a gallery built from it, in `apps/showcase`; and the color theme those two apps share, in `packages/theme`. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, releasing the package, publishing the showcase site, testing a component, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
 
 ## Commands
 
@@ -30,6 +30,13 @@ pnpm check:package    # pack packages/patina, check the tarball, and install it 
 ```
 
 `pnpm check`, `pnpm lint`, `pnpm lint:es`, `pnpm format:check`, `pnpm test`, `pnpm build:showcase` and `pnpm check:package` are the checks a change must pass. The maintainers run them together with `just ci-local`, which also checks that their shared guidelines are linked into the checkout (`just setup` links them), so it runs only where those guidelines are.
+
+## Releasing
+
+The package is published to npm as `@skonkwerks/patina`, and every release raises its version, following [semantic versioning](https://semver.org). Below 1.0, where semantic versioning lets anything change, it follows npm's caret ranges (`^0.1.0` takes 0.1.1 but not 0.2.0): a release that breaks an app's use of it raises the minor version (0.1 to 0.2), and one that adds or fixes raises the patch (0.1.0 to 0.1.1). [Changesets](https://changesets.dev) keeps the account.
+
+- **A changeset with each change to the package.** A commit that changes what an app gets from the package (a component, a prop, a look, a token, a fix) adds a changeset: `pnpm changeset` asks how far it moves the version and for one line for the changelog, and writes a small file in `.changeset/`, which the commit includes. The line is public, in the repository and in the published package: it says what changed for an app, in the naming spec's words. A commit to the showcase, Storybook or the tooling alone needs none, and nothing makes a commit wait for a release.
+- **A release, when the maintainers choose, published from `main` alone.** A changeset reaches `main` with the commit it belongs to; one on a branch that is never merged counts for nothing. `just version`, on a branch made from `main` with everything committed (`main` moves only by a commit), runs the full check, then turns the changesets waiting in `.changeset/` into the next version: it raises the version in `packages/patina/package.json`, writes the changelog's entries in `packages/patina/CHANGELOG.md`, and removes the changesets. That change is reviewed and committed like any other, and brought onto `main`. `just publish`, on `main` with everything committed and logged in to npm, runs the full check again, publishes the version (packing builds `dist/` first), and tags the commit `@skonkwerks/patina@<version>`; `git push --follow-tags` sends the commit and the tag to GitHub.
 
 ## Publishing the showcase site
 

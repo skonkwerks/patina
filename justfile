@@ -35,3 +35,31 @@ ci-local: check-guidelines
     pnpm test
     pnpm build:showcase
     pnpm check:package
+
+# Turns the changesets waiting in .changeset/ into the package's next version, after the full check, on a branch made from main (main moves only by a commit): `changeset version` raises the version in packages/patina/package.json and writes the changelog's entries, which are reviewed and committed there and brought onto main; `just publish` then publishes it.
+version: on-release-branch ci-local
+    pnpm changeset version
+
+# Publishes the package's version to npm when npm does not have it yet, after the full check, and tags the commit `@skonkwerks/patina@<version>`: on main with everything committed, logged in to npm (`npm login`, and a one-time code when the account has one); `git push --follow-tags` then sends the tag.
+publish: on-clean-main ci-local
+    pnpm changeset publish
+
+# Fails unless the checkout is a branch other than main that holds all of main, with everything committed, before `version` runs the full check.
+[private]
+on-release-branch:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || ! git merge-base --is-ancestor main HEAD || [ -n "$(git status --porcelain)" ]; then
+      echo "Version on a branch made from main, with everything committed: main moves only by a commit." >&2
+      exit 1
+    fi
+
+# Fails unless the checkout is on main with everything committed: a release is published from main alone, and this runs before the full check.
+[private]
+on-clean-main:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ "$(git rev-parse --abbrev-ref HEAD)" != main ] || [ -n "$(git status --porcelain)" ]; then
+      echo "Publish from main with everything committed." >&2
+      exit 1
+    fi

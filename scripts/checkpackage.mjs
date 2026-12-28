@@ -4,10 +4,10 @@
 // 1. Packs the package with `pnpm pack`, whose prepack script builds dist/. dist/ is removed first,
 //    so the tarball can hold only the build that packing ran.
 // 2. Lists the tarball. It fails on a file that must not ship (the source, a story, a spec, a story
-//    helper, or anything beyond the build, the stylesheet, the README, the license and the
-//    manifest), on a file missing (every exports target, patina.css, README.md, LICENSE), and on a
-//    shipped module or declaration file whose relative import names a .ts or .tsx file, which does
-//    not ship.
+//    helper, or anything beyond the build, the stylesheet, the README, the changelog, the license
+//    and the manifest), on a file missing (every exports target, patina.css, README.md,
+//    CHANGELOG.md, LICENSE), and on a shipped module or declaration file whose relative import
+//    names a .ts or .tsx file, which does not ship.
 // 3. Installs the tarball with its peer dependencies into a throwaway app in the system's temporary
 //    folder, outside the workspace so that nothing resolves through it, at the versions the
 //    workspace has installed, from the pnpm store where it holds them and the registry otherwise
@@ -40,7 +40,13 @@ const packageDir = path.join(import.meta.dirname, '..', 'packages', 'patina');
 const PACKAGE_NAME = '@skonkwerks/patina';
 
 /** The files outside dist/ that ship; each one must be in the tarball. */
-const SHIPPED_FILES = ['package.json', 'README.md', 'LICENSE', 'patina.css'];
+const SHIPPED_FILES = [
+  'package.json',
+  'README.md',
+  'CHANGELOG.md',
+  'LICENSE',
+  'patina.css',
+];
 /** What the build writes into dist/: the modules, their declarations and their source maps. */
 const BUILD_OUTPUT = /^dist\/.+\.(?:js|js\.map|d\.ts)$/u;
 /** Files for Patina's own development, which never ship, whatever folder they are in. */
