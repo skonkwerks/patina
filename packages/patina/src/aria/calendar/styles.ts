@@ -15,7 +15,9 @@ import { focusRing } from '../../internal/focus.js';
  */
 export const calendarStyles = tv({
   slots: {
-    root: 'flex w-fit max-w-full flex-col gap-2',
+    // `relative`: React Aria's visually hidden parts inside are placed against it, not
+    // the page, which they would stretch below the window from their place in a scrolled page.
+    root: 'relative flex w-fit max-w-full flex-col gap-2',
     // Months wrap onto the next line where the width runs out; nothing clips, so the focus ring
     // of a day at the edge stays whole.
     months: 'flex flex-wrap gap-6',

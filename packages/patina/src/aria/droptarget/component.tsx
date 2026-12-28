@@ -11,7 +11,9 @@ import { focusRing } from '../../internal/focus.js';
  * hold, as during a keyboard drag onto it.
  */
 export const dropTargetStyles = tv({
-  base: 'rounded outline-offset-2',
+  // `relative`: React Aria's visually hidden parts inside are placed against it, not
+  // the page, which they would stretch below the window from their place in a scrolled page.
+  base: 'relative rounded outline-offset-2',
   variants: {
     isFocusVisible: {
       true: focusRing({ isFocusVisible: true }),

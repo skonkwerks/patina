@@ -13,7 +13,9 @@ import { focusRing } from '../../internal/focus.js';
  */
 export const dropZoneStyles = tv({
   slots: {
-    root: 'border-surface-border bg-surface flex flex-col items-center justify-center gap-2 rounded-lg border-2 p-6 text-center transition-colors',
+    // `relative`: React Aria's visually hidden parts inside are placed against it, not
+    // the page, which they would stretch below the window from their place in a scrolled page.
+    root: 'border-surface-border bg-surface relative flex flex-col items-center justify-center gap-2 rounded-lg border-2 p-6 text-center transition-colors',
     icon: 'text-surface-foreground-muted h-6 w-6',
     title: 'text-surface-foreground text-sm font-medium',
     description: 'text-surface-foreground-muted text-xs',

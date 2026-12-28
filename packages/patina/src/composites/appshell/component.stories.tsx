@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
 
+import { Button } from '../../aria/button/index.js';
 import { showToast, toastQueue } from '../../aria/toast/index.js';
 import { announcerCleared } from '../../internal/liveannouncer.testing.js';
+import { AppShell } from './component.js';
 import { Shell } from './demo.testing.js';
 
 const meta = {
@@ -16,6 +18,30 @@ type Story = StoryObj<typeof meta>;
 
 /** The shell: the sidebar, the page, and the side panel, which an Edit or the help control opens. */
 export const Default: Story = {};
+
+/**
+ * Visually hidden text at the end of a page far longer than the shell scrolls inside the main
+ * area, never stretching the window: the window's own scroll stays its height.
+ */
+export const HiddenTextStaysInTheMainArea: Story = {
+  render: () => (
+    <div className='h-[34rem]'>
+      <AppShell sidebar={<nav aria-label='Places' />} panelCloseLabel='Close'>
+        <div className='h-[200rem]'>A long page</div>
+        {/* A page's control at its end, as a real page has, so the keyboard reaches the scroll. */}
+        <Button>Done</Button>
+        <span className='sr-only'>The end of the page</span>
+      </AppShell>
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.getByText('The end of the page')).toBeInTheDocument();
+    const page = canvasElement.ownerDocument;
+    await expect(page.documentElement.scrollHeight).toBeLessThanOrEqual(
+      page.defaultView?.innerHeight ?? 0,
+    );
+  },
+};
 
 /** Opening moves the focus to the panel's close control; Escape closes it and returns the focus. */
 export const OpensAndCloses: Story = {
