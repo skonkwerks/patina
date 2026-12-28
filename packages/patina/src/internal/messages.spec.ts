@@ -26,6 +26,12 @@ describe('overrideMessages', () => {
     expect(words.pagination.nextLabel).toBe('Next page');
   });
 
+  it('says the theme mode in use and the next one in English', () => {
+    expect(englishMessages.themeMode.modeText('Dark', 'System')).toBe(
+      'Dark, next: System',
+    );
+  });
+
   it('counts matches in English, its digits grouped', () => {
     expect(englishMessages.collection.countText(1)).toBe('1 match');
     expect(englishMessages.collection.countText(0)).toBe('0 matches');

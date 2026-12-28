@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke-width="2.1" stroke-linecap="round">
+  <!-- Patina's mark, drawn for 16 pixels: thicker strokes and no break, in the theme's text color for each mode. -->
+  <style>
+    path { stroke: #4c4f69; }
+    @media (prefers-color-scheme: dark) { path { stroke: #cdd6f4; } }
+  </style>
+  <path d="M2.62 14.65V6.72A5.38 5.38 0 0 1 13.38 6.72A5.38 5.38 0 0 1 8 12.1" />
+  <path d="M5.7 14.65V6.72A2.3 2.3 0 0 1 10.3 6.72A2.3 2.3 0 0 1 8 9.02" />
+</svg>

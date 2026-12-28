@@ -10,7 +10,7 @@ const HomePage = () => (
   <Page
     breadcrumbs={<Trail crumbs={[]} />}
     title='Patina'
-    description='Accessible React components, styled with Tailwind CSS'
+    description='React components built on React Aria, styled with Tailwind CSS'
   >
     <div className='flex flex-col gap-14 pb-14'>
       <Hero />

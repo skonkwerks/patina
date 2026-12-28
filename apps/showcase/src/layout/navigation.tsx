@@ -9,7 +9,6 @@ import {
   IconLayoutDashboard,
   IconLayoutNavbar,
   IconListDetails,
-  IconPalette,
   IconPhoto,
   IconSelect,
   IconSettings,
@@ -29,6 +28,8 @@ import {
   ThemeMode,
 } from '@skonkwerks/patina';
 
+import { PatinaMark } from '../components/brand/mark.js';
+import { PatinaWordmark } from '../components/brand/wordmark.js';
 import { useStoredPreference } from '../hooks/storedpreference.js';
 import { useThemeMode } from '../hooks/theme.js';
 import { galleryGroups } from '../lib/gallery.js';
@@ -72,14 +73,18 @@ export const Navigation = () => {
       header={
         <SidebarHeader
           brand={
-            <Link href='/' className='flex items-center gap-2 font-semibold'>
-              <IconPalette aria-hidden className='size-7' />
-              Patina
+            <Link
+              href='/'
+              aria-label='Patina'
+              className='flex items-center gap-2.5'
+            >
+              <PatinaMark className='text-surface-foreground h-7 w-auto' />
+              <PatinaWordmark className='text-surface-foreground h-5 w-auto' />
             </Link>
           }
           mark={
             <Link href='/' aria-label='Patina'>
-              <IconPalette aria-hidden className='size-7' />
+              <PatinaMark className='text-surface-foreground h-7 w-auto' />
             </Link>
           }
         />

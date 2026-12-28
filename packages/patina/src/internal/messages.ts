@@ -57,6 +57,14 @@ export type Messages = {
     /** Why the arrow to the page after cannot be pressed: "This is the last page". */
     lastPageReason: string;
   };
+  /** `ThemeMode`. */
+  themeMode: {
+    /**
+     * The button's description: the mode in use, then the one a press moves to, which its icon
+     * shows, each in the app's words for it: "Dark, next: System".
+     */
+    modeText: (current: string, next: string) => string;
+  };
   /** `ZoomablePicture`'s controls. */
   zoomablePicture: {
     /** One step in: "Zoom in". */
@@ -121,6 +129,9 @@ export const englishMessages: Messages = {
     firstPageReason: 'This is the first page',
     lastPageReason: 'This is the last page',
   },
+  themeMode: {
+    modeText: (current, next) => `${current}, next: ${next}`,
+  },
   zoomablePicture: {
     zoomInLabel: 'Zoom in',
     zoomOutLabel: 'Zoom out',
@@ -165,5 +176,6 @@ export const overrideMessages = (
     given?.collectionPreferences,
   ),
   pagination: overrideGroup(base.pagination, given?.pagination),
+  themeMode: overrideGroup(base.themeMode, given?.themeMode),
   zoomablePicture: overrideGroup(base.zoomablePicture, given?.zoomablePicture),
 });

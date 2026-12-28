@@ -36,23 +36,31 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** The icon the button shows: Tabler names each icon in its class. */
+const shownIcon = (button: HTMLElement) =>
+  button.querySelector('svg')?.getAttribute('class') ?? '';
+
 /**
- * Each press moves to the next mode: system, light, dark, then system again. The name stays
- * "Theme"; the mode in use is the button's description.
+ * Each press moves to the next mode: system, light, dark, then system again. The icon shows where
+ * the next press goes, so it is never the mode in use. The name stays "Theme"; the description
+ * says the mode in use and the next one, as the icon does.
  */
 export const CyclesByPress: Story = {
   play: async ({ args, canvas, userEvent }) => {
     const theme = canvas.getByRole('button', { name: 'Theme' });
-    await expect(theme).toHaveAccessibleDescription('System');
+    await expect(theme).toHaveAccessibleDescription('System, next: Light');
+    await expect(shownIcon(theme)).toContain('tabler-icon-sun');
     await userEvent.click(theme);
     await expect(args.onModeChange).toHaveBeenLastCalledWith('light');
-    await expect(theme).toHaveAccessibleDescription('Light');
+    await expect(theme).toHaveAccessibleDescription('Light, next: Dark');
+    await expect(shownIcon(theme)).toContain('tabler-icon-moon');
     await userEvent.click(theme);
-    await expect(theme).toHaveAccessibleDescription('Dark');
+    await expect(theme).toHaveAccessibleDescription('Dark, next: System');
+    await expect(shownIcon(theme)).toContain('tabler-icon-device-desktop');
     await userEvent.click(theme);
     await expect(args.onModeChange).toHaveBeenLastCalledWith('system');
     await expect(theme).toHaveAccessibleName('Theme');
-    await expect(theme).toHaveAccessibleDescription('System');
+    await expect(theme).toHaveAccessibleDescription('System, next: Light');
   },
 };
 
@@ -72,7 +80,7 @@ export const CyclesByKeyboard: Story = {
     await expect(args.onModeChange).toHaveBeenLastCalledWith('light');
     await userEvent.keyboard(' ');
     await expect(args.onModeChange).toHaveBeenLastCalledWith('dark');
-    await expect(theme).toHaveAccessibleDescription('Dark');
+    await expect(theme).toHaveAccessibleDescription('Dark, next: System');
     pressTab(document);
     await expect(theme).not.toHaveFocus();
   },

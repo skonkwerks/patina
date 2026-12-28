@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { INSTALL_COMMANDS } from './install.js';
+import { INSTALL_COMMAND_LINE, INSTALL_COMMANDS } from './install.js';
 
 const read = (path: string) =>
   readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -43,5 +43,12 @@ describe('INSTALL_COMMANDS', () => {
     const pin = devPin('react-aria');
     expect(typeof pin).toBe('string');
     expect(INSTALL_COMMANDS[0]).toContain(` react-aria@${String(pin)} `);
+  });
+});
+
+describe('INSTALL_COMMAND_LINE', () => {
+  it('is every command on one line, each run only once the one before it succeeded', () => {
+    expect(INSTALL_COMMAND_LINE).not.toMatch(/\n/);
+    expect(INSTALL_COMMAND_LINE.split(' && ')).toEqual([...INSTALL_COMMANDS]);
   });
 });

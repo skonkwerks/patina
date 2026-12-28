@@ -8,3 +8,9 @@ export const INSTALL_COMMANDS = [
   'npm install @skonkwerks/patina react react-dom react-aria-components react-aria@3.54.0 @tabler/icons-react motion tailwindcss',
   'npm install --save-dev tailwindcss-react-aria-components',
 ] as const;
+
+/**
+ * The commands as one shell command, as the copy button gives them: joined by `&&`, so a paste waits
+ * at the prompt for Enter, and the second runs only once the first has succeeded.
+ */
+export const INSTALL_COMMAND_LINE = INSTALL_COMMANDS.join(' && ');

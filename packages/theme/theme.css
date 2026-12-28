@@ -57,14 +57,25 @@
   --color-focus-ring: var(--patina-clr-focus-ring);
   --color-scrim: var(--patina-clr-scrim);
 
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
+  --font-sans: var(--patina-font-system);
   --font-mono:
     ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
 @layer base {
+  :root {
+    /* The system's own sans-serif stack, named once: the theme's text font, and the fallback an
+       app puts behind a typeface of its own. */
+    --patina-font-system:
+      ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+    /* The browser's own parts, such as the scrollbars, follow the page's mode. */
+    color-scheme: light;
+  }
+  :root.dark {
+    color-scheme: dark;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--color-canvas);

@@ -2,10 +2,19 @@
 @plugin 'tailwindcss-react-aria-components';
 @import '@skonkwerks/patina/patina.css';
 @import '@skonkwerks/theme/theme.css';
+/* Inter, served from the site itself: one variable font per alphabet, so a page loads only the
+   alphabets its text uses. Upright only; the site sets no text in italic. */
+@import '@fontsource-variable/inter';
 
 /* patina.css scans the package's build (dist/), which an app installs. The site renders Patina's
    source, so it scans that here and needs no build. */
 @source '../../../packages/patina/src';
+
+/* The site's text is set in Inter, ahead of the theme's system stack, which stays as the fallback
+   while the font loads or where it cannot. */
+@theme inline {
+  --font-sans: 'Inter Variable', var(--patina-font-system);
+}
 
 /* The shell fills the height it is given, so the page gives it the window's: the shell's main area
    scrolls, and the sidebar and the side panel stay in view. */
