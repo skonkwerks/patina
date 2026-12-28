@@ -48,6 +48,7 @@ export * from './aria/tokenfield/index.js';
 export * from './aria/toolbar/index.js';
 export * from './aria/tooltip/index.js';
 export * from './aria/tree/index.js';
+export * from './avatar/index.js';
 export * from './chip/index.js';
 export * from './composites/actionmenu/index.js';
 export * from './composites/alert/index.js';

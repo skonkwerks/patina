@@ -20,6 +20,7 @@ import { Route as ComponentsFormsRouteImport } from './routes/components/forms';
 import { Route as ComponentsMediaRouteImport } from './routes/components/media';
 import { Route as ComponentsNavigationRouteImport } from './routes/components/navigation';
 import { Route as ComponentsOverlaysRouteImport } from './routes/components/overlays';
+import { Route as ComponentsPeopleRouteImport } from './routes/components/people';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
 import { Route as TrackerIndexRouteImport } from './routes/tracker/index';
@@ -82,6 +83,11 @@ const ComponentsOverlaysRoute = ComponentsOverlaysRouteImport.update({
   path: '/components/overlays',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsPeopleRoute = ComponentsPeopleRouteImport.update({
+  id: '/components/people',
+  path: '/components/people',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsStatusRoute = ComponentsStatusRouteImport.update({
   id: '/components/status',
   path: '/components/status',
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/components/media': typeof ComponentsMediaRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
+  '/components/people': typeof ComponentsPeopleRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
@@ -144,6 +151,7 @@ export interface FileRoutesByTo {
   '/components/media': typeof ComponentsMediaRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
+  '/components/people': typeof ComponentsPeopleRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/components/media': typeof ComponentsMediaRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
+  '/components/people': typeof ComponentsPeopleRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/components/media'
     | '/components/navigation'
     | '/components/overlays'
+    | '/components/people'
     | '/components/status'
     | '/components/text'
     | '/tracker/settings'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/components/media'
     | '/components/navigation'
     | '/components/overlays'
+    | '/components/people'
     | '/components/status'
     | '/components/text'
     | '/tracker/settings'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/components/media'
     | '/components/navigation'
     | '/components/overlays'
+    | '/components/people'
     | '/components/status'
     | '/components/text'
     | '/tracker/settings'
@@ -243,6 +255,7 @@ export interface RootRouteChildren {
   ComponentsMediaRoute: typeof ComponentsMediaRoute;
   ComponentsNavigationRoute: typeof ComponentsNavigationRoute;
   ComponentsOverlaysRoute: typeof ComponentsOverlaysRoute;
+  ComponentsPeopleRoute: typeof ComponentsPeopleRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
   TrackerSettingsRoute: typeof TrackerSettingsRoute;
@@ -331,6 +344,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsOverlaysRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/people': {
+      id: '/components/people';
+      path: '/components/people';
+      fullPath: '/components/people';
+      preLoaderRoute: typeof ComponentsPeopleRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/status': {
       id: '/components/status';
       path: '/components/status';
@@ -387,6 +407,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsMediaRoute: ComponentsMediaRoute,
   ComponentsNavigationRoute: ComponentsNavigationRoute,
   ComponentsOverlaysRoute: ComponentsOverlaysRoute,
+  ComponentsPeopleRoute: ComponentsPeopleRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
   ComponentsTextRoute: ComponentsTextRoute,
   TrackerSettingsRoute: TrackerSettingsRoute,

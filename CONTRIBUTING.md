@@ -76,7 +76,7 @@ The package's source is sorted into tiers by what a component imports. The paths
 ```
 src/
 ├─ internal/      helpers every tier uses (focus ring, disabled look, field looks, field header, the choice marks); never exported
-├─ <family>/      core components: no React Aria, no wrapper inside (spinner/, count/, emptystate/, …)
+├─ <family>/      core components: no React Aria component, no wrapper inside (spinner/, count/, avatar/, …)
 ├─ aria/          React Aria wrappers: a component whose root is a React Aria component
 └─ composites/    components that combine several others into one arrangement
 ```

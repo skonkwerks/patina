@@ -41,6 +41,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `Breadcrumbs`, `NavigationTree`, `Tabs`, `Disclosure`, `Separator`, `ThemeMode` and `CommandPalette`.
 - **Overlays:** `Dialog`, `DialogModal`, `AlertDialog`, `Confirmation` (an alert dialog's content, inside a dialog of its own, or a question in place of other content inside a dialog that goes on), `Stepper`, `Popover` and `Tooltip`.
 - **Status:** `Alert`, `ToastRegion` (with `showToast`), `Chip`, `Count`, `StateDetails`, `EmptyState`, `LoadStatus`, `LoadFailure`, `Spinner` (with `SpinnerProvider` for a spinner of your own), `PendingStatus`, `ProgressBar`, `Meter` and `Gauge`.
+- **People:** `Avatar`, a person's picture, initials or icon with a dot for presence (in a shape as well as a color), and `AvatarGroup`.
 - **Media and files:** `MediaViewer`, `MediaViewerDialog`, `MediaStrip`, `Carousel`, `ZoomablePicture`, `ImageOverlay`, `IconMark`, `PanScroll`, `DropZone`, `DropTarget`, and the `useDragAndDrop` and `useFileDrop` hooks.
 
 `TokenField` wraps React Aria's TokenField, which React Aria marks alpha. Until React Aria marks it stable, `TokenField` and the types it re-exports may change with any React Aria minor version that Patina's peer range allows.

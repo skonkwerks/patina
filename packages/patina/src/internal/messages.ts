@@ -7,6 +7,11 @@ import { createContext, use } from 'react';
  * function of it, so the app words it as its language needs.
  */
 export type Messages = {
+  /** `AvatarGroup`. */
+  avatarGroup: {
+    /** The name of the avatar that stands for the ones not shown, by their number: "4 more". */
+    moreLabel: (count: number) => string;
+  };
   /** `useCollection`, for the table, its `TextFilter` and its `Pagination`. */
   collection: {
     /** The no-match state's title, when a search matches no row: "No matches". */
@@ -94,6 +99,10 @@ export type MessagesOverrides = {
 
 /** Patina's own words, in English. */
 export const englishMessages: Messages = {
+  avatarGroup: {
+    moreLabel: (count) =>
+      `${new Intl.NumberFormat('en-US').format(count)} more`,
+  },
   collection: {
     noMatchTitle: 'No matches',
     noMatchDescription: 'Nothing matches the search.',
@@ -170,6 +179,7 @@ export const overrideMessages = (
   base: Messages,
   given: MessagesOverrides | undefined,
 ): Messages => ({
+  avatarGroup: overrideGroup(base.avatarGroup, given?.avatarGroup),
   collection: overrideGroup(base.collection, given?.collection),
   collectionPreferences: overrideGroup(
     base.collectionPreferences,

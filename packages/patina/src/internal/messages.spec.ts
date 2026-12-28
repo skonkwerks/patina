@@ -32,6 +32,11 @@ describe('overrideMessages', () => {
     );
   });
 
+  it('names the avatars a group does not show in English, digits grouped', () => {
+    expect(englishMessages.avatarGroup.moreLabel(4)).toBe('4 more');
+    expect(englishMessages.avatarGroup.moreLabel(1200)).toBe('1,200 more');
+  });
+
   it('counts matches in English, its digits grouped', () => {
     expect(englishMessages.collection.countText(1)).toBe('1 match');
     expect(englishMessages.collection.countText(0)).toBe('0 matches');

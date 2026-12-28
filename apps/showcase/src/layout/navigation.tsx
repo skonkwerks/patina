@@ -15,6 +15,7 @@ import {
   IconStack2,
   IconTable,
   IconTextSize,
+  IconUsers,
 } from '@tabler/icons-react';
 import { useRouterState } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
@@ -48,6 +49,7 @@ const galleryIcons: Record<(typeof galleryGroups)[number]['href'], ReactNode> =
     '/components/navigation': <IconLayoutNavbar aria-hidden />,
     '/components/overlays': <IconAppWindow aria-hidden />,
     '/components/status': <IconInfoCircle aria-hidden />,
+    '/components/people': <IconUsers aria-hidden />,
     '/components/media': <IconPhoto aria-hidden />,
   };
 
