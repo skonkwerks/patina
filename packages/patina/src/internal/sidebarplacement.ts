@@ -11,11 +11,7 @@ export type SidebarPlacement =
       /** The Menu tab, the shell's own, after the app's tabs. */
       menuTab: ReactNode;
     }>
-  | Readonly<{
-      kind: 'menu';
-      /** Closes the menu, which the sidebar does once the page has changed. */
-      close: () => void;
-    }>;
+  | Readonly<{ kind: 'menu' }>;
 
 /** Set by `AppShell` around the sidebar it shows as its tabs or its menu; none in the column. */
 export const SidebarPlacementContext = createContext<SidebarPlacement | null>(

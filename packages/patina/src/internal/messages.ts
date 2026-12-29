@@ -13,6 +13,11 @@ export type Messages = {
     menuLabel: string;
     /** The name of the menu's close control: "Close". */
     menuCloseLabel: string;
+    /**
+     * Said after the Menu button's word while the page shown is one only the menu leads to, as its
+     * mark: "current page".
+     */
+    menuCurrentText: string;
   };
   /** `AvatarGroup`. */
   avatarGroup: {
@@ -114,6 +119,7 @@ export const englishMessages: Messages = {
   appShell: {
     menuLabel: 'Menu',
     menuCloseLabel: 'Close',
+    menuCurrentText: 'current page',
   },
   avatarGroup: {
     moreLabel: (count) =>

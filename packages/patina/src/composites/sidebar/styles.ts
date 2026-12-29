@@ -48,7 +48,8 @@ export const sidebarStyles = tv({
 export const sidebarTabsStyles = tv({
   slots: {
     root: 'min-w-0 flex-1',
-    list: 'flex',
+    // A group, so the Menu button can tell that no link of the bar is the current page.
+    list: 'group/tabs flex',
     item: 'flex min-w-0 flex-1',
     icon: 'relative inline-flex shrink-0 [&>svg]:size-6',
     label: 'max-w-full truncate',
@@ -56,14 +57,21 @@ export const sidebarTabsStyles = tv({
 });
 
 /**
- * One tab: an icon over its short name, the whole tab pressable, in the primary color while its
- * destination is the current page or holds it. Shared by `SidebarItem` and `AppShell`'s Menu tab.
+ * One place of the bottom bar: an icon over its short name, the whole of it pressable. While its
+ * destination is the current page or holds it, it is marked by a bar along its top edge, in the
+ * primary color, as the column marks its current item, and its text takes the primary color too:
+ * a shape, so the mark is not the color's alone. Shared by `SidebarItem` and `AppShell`'s Menu
+ * button.
  */
 export const sidebarTabStyles = tv({
   extend: focusRing,
-  base: 'text-surface-foreground-muted flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-md px-1 pt-1.5 pb-1 text-xs leading-tight font-medium',
+  base: "text-surface-foreground-muted before:bg-primary relative flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-md px-1 pt-1.5 pb-1 text-xs leading-tight font-medium before:absolute before:inset-x-1/4 before:top-0 before:h-0.5 before:rounded-full before:opacity-0 before:content-['']",
   variants: {
-    isCurrent: { true: 'text-primary' },
+    isCurrent: { true: 'text-primary before:opacity-100' },
+    // The Menu button, marked too while the page shown is one no link of the bar leads to.
+    isMenu: {
+      true: 'group-not-has-[a[aria-current]]/tabs:text-primary group-not-has-[a[aria-current]]/tabs:before:opacity-100',
+    },
   },
   // The ring inside the tab's edge, so the bar's edge and the next tab never cut it.
   compoundVariants: [{ isFocusVisible: true, class: '-outline-offset-2' }],

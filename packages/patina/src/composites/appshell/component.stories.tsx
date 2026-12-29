@@ -361,10 +361,15 @@ export const PhoneTabBar: Story = {
     await expect(
       tabBar.getByRole('link', { name: 'Projects' }),
     ).toHaveAttribute('aria-current', 'page');
-    // The current tab is drawn apart from the others, not by its state alone.
+    // The current tab is drawn apart from the others: its color, and a mark that is not the color
+    // alone (the bar along its top edge).
     const colorOf = (name: string) =>
       getComputedStyle(tabBar.getByRole('link', { name })).color;
+    const markOf = (name: string) =>
+      getComputedStyle(tabBar.getByRole('link', { name }), '::before').opacity;
     await expect(colorOf('Projects')).not.toBe(colorOf('Jobs (3)'));
+    await expect(markOf('Projects')).toBe('1');
+    await expect(markOf('Jobs (3)')).toBe('0');
     await expect(canvas.getByText('Studio')).toBeVisible();
     await expect(
       canvas.queryByRole('button', { name: 'Search' }),
@@ -377,12 +382,16 @@ export const PhoneTabBar: Story = {
       tabBar.getByRole('link', { name: 'Jobs (3)' }),
     ).toHaveAttribute('aria-current', 'page');
     await expect(colorOf('Jobs (3)')).not.toBe(colorOf('Projects'));
+    await expect(markOf('Jobs (3)')).toBe('1');
+    await expect(markOf('Projects')).toBe('0');
   },
 };
 
 /**
- * The Menu tab opens the sidebar's places in a sheet, Settings among them; choosing one goes there,
- * closes the sheet, and gives the focus back to the Menu tab.
+ * The Menu button opens the sidebar's places in a sheet, Settings among them; choosing one goes
+ * there, and the sheet closes once the page has changed, giving the focus back to the Menu button,
+ * which is then marked, as Settings has no link of its own in the bar. Choosing the page already
+ * shown closes the sheet too.
  */
 export const PhoneMenu: Story = {
   globals: PHONE,
@@ -390,6 +399,15 @@ export const PhoneMenu: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body);
     const menu = canvas.getByRole('button', { name: 'Menu' });
+    const bar = within(canvas.getByRole('navigation', { name: 'Main' }));
+    const colorOf = (element: Element) => getComputedStyle(element).color;
+    const nodes = bar.getByRole('link', { name: 'Nodes' });
+    const markOf = (element: Element) =>
+      getComputedStyle(element, '::before').opacity;
+    // On Projects, a page with its own link in the bar, Menu is not marked.
+    await expect(colorOf(menu)).toBe(colorOf(nodes));
+    await expect(markOf(menu)).toBe('0');
+    await expect(menu).toHaveAccessibleName('Menu');
     await userEvent.click(menu);
     const sheet = await page.findByRole('dialog', { name: 'Menu' });
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
@@ -406,6 +424,11 @@ export const PhoneMenu: Story = {
       canvas.getByRole('heading', { name: 'Settings', level: 1 }),
     ).toBeVisible();
     await waitFor(() => expect(menu).toHaveFocus());
+    // Settings is reached only through the menu, so Menu is marked, by its shape and in words.
+    await expect(colorOf(menu)).not.toBe(colorOf(nodes));
+    await expect(markOf(menu)).toBe('1');
+    // Read as "Menu, current page" (the browser may put a space before the comma).
+    await expect(menu).toHaveAccessibleName(/^Menu ?, current page$/);
     // The page already shown, chosen in the menu, changes no page and closes the menu too.
     await userEvent.click(menu);
     const again = await page.findByRole('dialog', { name: 'Menu' });

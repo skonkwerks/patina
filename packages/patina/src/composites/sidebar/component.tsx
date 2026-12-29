@@ -2,7 +2,7 @@ import {
   IconLayoutSidebarLeftCollapse,
   IconLayoutSidebarLeftExpand,
 } from '@tabler/icons-react';
-import { type ReactNode, use, useEffect, useId, useState } from 'react';
+import { type ReactNode, use, useId } from 'react';
 
 import { IconButton } from '../../aria/iconbutton/index.js';
 import { NavigationTree } from '../../aria/navigationtree/index.js';
@@ -18,7 +18,7 @@ export type SidebarProps = {
   'aria-label': string;
   /**
    * The path of the page shown; the item whose `href` matches it is the current page, and on a
-   * phone the menu closes when it changes. For a router that loads a page before showing it, the
+   * phone the menu is open only while it is the page the menu was opened on. For a router that loads a page before showing it, the
    * page it has resolved, not the one it is loading (in TanStack Router, `resolvedLocation`).
    */
   selectedRoute?: string;
@@ -67,15 +67,6 @@ export const Sidebar = ({
 }: SidebarProps) => {
   const id = useId();
   const placement = use(SidebarPlacementContext);
-  // In the menu, the page changing means the person has gone where they meant to: the menu closes
-  // then, as the page shown changes, whether a link in it or the browser's Back changed it. An
-  // effect, because the page changes in the app's router, outside the menu's events.
-  const [routeAtOpening] = useState(selectedRoute);
-  useEffect(() => {
-    if (placement?.kind === 'menu' && selectedRoute !== routeAtOpening) {
-      placement.close();
-    }
-  }, [placement, selectedRoute, routeAtOpening]);
   if (placement?.kind === 'tabs') {
     const tabs = sidebarTabsStyles();
     // The tab bar: the items marked as tabs, then the shell's Menu tab; no header, no footer.

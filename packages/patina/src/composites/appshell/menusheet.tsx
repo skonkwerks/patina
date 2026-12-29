@@ -18,9 +18,9 @@ type MenuSheetProps = {
 /**
  * The menu on a phone: the whole sidebar in a dialog, which on a phone is a sheet that slides up
  * from the bottom. It closes from its close control, from Escape, when swiped down, once a link
- * followed in it has changed the page (the sidebar closes it then, `close`), when the link chosen
- * is the page already shown, and when the window widens until the sidebar stands beside the page
- * again (the shell takes the tab bar, and the menu with it, away). React Aria gives the focus back
+ * followed in it has changed the page (its Menu button is open only on the page it was opened on),
+ * when the link chosen is the page already shown, and when the window widens until the sidebar
+ * stands beside the page again (the shell takes the bottom bar, and the menu with it, away). React Aria gives the focus back
  * to the Menu tab.
  *
  * Taken away while open, as when the window widens, it gives the focus it held to the page's
@@ -36,8 +36,7 @@ const C = ({
   children,
 }: MenuSheetProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const close = () => onOpenChange(false);
-  const closeFromOutside = useEffectEvent(close);
+  const closeFromOutside = useEffectEvent(() => onOpenChange(false));
   useEffect(() => {
     const menu = ref.current;
     if (!isOpen || menu === null) {
@@ -82,7 +81,7 @@ const C = ({
     <DialogModal isOpen={isOpen} onOpenChange={onOpenChange}>
       <Dialog title={label} closeLabel={closeLabel}>
         <div ref={ref}>
-          <SidebarPlacementContext value={{ kind: 'menu', close }}>
+          <SidebarPlacementContext value={{ kind: 'menu' }}>
             {children}
           </SidebarPlacementContext>
         </div>
