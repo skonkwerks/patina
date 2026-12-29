@@ -5,6 +5,8 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+import { agentGuide } from './agentguide.js';
+
 export default defineConfig({
   resolve: {
     // Patina's source, as Storybook renders it, so the site needs no build of the package and shows
@@ -31,5 +33,6 @@ export default defineConfig({
     // hot updates rely on it to redraw a route's components.
     react(),
     tailwindcss(),
+    agentGuide(),
   ],
 });

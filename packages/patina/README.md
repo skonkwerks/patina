@@ -100,6 +100,14 @@ Your app builds with Tailwind CSS 4 already set up, through its Vite plugin or i
    } from '@skonkwerks/patina';
    ```
 
+## With a coding agent
+
+[reactpatina.com/llms.txt](https://reactpatina.com/llms.txt) tells a coding agent how to use Patina: the rules to follow, this guide, and a Markdown page for each kind of component with working code. Point your agent to it from your app's `AGENTS.md`:
+
+```md
+Build the interface with `@skonkwerks/patina`. Read https://reactpatina.com/llms.txt before adding or changing a component.
+```
+
 ## Themes
 
 Every color a component draws is one of the tokens [`patina.css`](https://github.com/skonkwerks/patina/blob/main/packages/patina/patina.css) lists, each with what it is for and the contrast it must reach. `theme.css` maps them to `--patina-clr-*` variables, which take each mode's value from the theme's `--patina-light-*` and `--patina-dark-*`. Five themes are built in, each in `@skonkwerks/patina/themes/`:
