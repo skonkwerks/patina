@@ -613,3 +613,64 @@ export const WaitsForItsCommand: Story = {
     );
   },
 };
+
+/** A palette of more commands than its list shows at once. */
+const LongPalette = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button onPress={() => setIsOpen(true)}>Commands</Button>
+      <CommandPalette
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        title='Commands'
+        closeLabel='Close'
+        searchLabel='Search commands'
+        emptyText='No matching commands'
+      >
+        {Array.from({ length: 30 }, (_, index) => (
+          <Command
+            key={index}
+            id={`command-${String(index + 1)}`}
+            name={`Command ${String(index + 1)}`}
+            icon={<IconUser aria-hidden className={ICON} />}
+          />
+        ))}
+      </CommandPalette>
+    </>
+  );
+};
+
+/**
+ * A press on the scrollbar Patina draws over the commands leaves the focus in the search field,
+ * which still filters them.
+ */
+export const ScrollbarKeepsTheSearch: Story = {
+  render: () => <LongPalette />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Commands' }));
+    const palette = await page.findByRole('dialog', { name: 'Commands' });
+    const search = within(palette).getByRole('searchbox', {
+      name: 'Search commands',
+    });
+    await waitFor(() => expect(search).toHaveFocus());
+    const list = within(palette).getByRole('menu', { name: 'Commands' });
+    const bars = list.parentElement?.querySelector('[data-scroll-bars]');
+    const thumb = bars?.firstElementChild?.firstElementChild;
+    if (!(thumb instanceof HTMLElement)) {
+      throw new Error('the list has no scrollbar');
+    }
+    await userEvent.hover(list);
+    await waitFor(() => expect(bars).toHaveAttribute('data-shown'));
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: thumb },
+      { keys: '[/MouseLeft]' },
+    ]);
+    await expect(search).toHaveFocus();
+    await userEvent.keyboard('30');
+    await waitFor(() =>
+      expect(within(palette).getAllByRole('menuitem')).toHaveLength(1),
+    );
+  },
+};

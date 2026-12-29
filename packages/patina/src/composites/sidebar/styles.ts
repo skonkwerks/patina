@@ -12,7 +12,9 @@ import { focusRing } from '../../internal/focus.js';
 export const sidebarStyles = tv({
   slots: {
     root: 'bg-surface border-surface-border text-surface-foreground flex min-h-0 shrink-0 flex-col overflow-hidden border-e transition-[width] duration-200 motion-reduce:transition-none',
-    tree: 'min-h-0 flex-1 overflow-y-auto',
+    // Its scrollbar is Patina's (`ScrollBars`), over its end edge, where an open sidebar keeps a
+    // gutter; the rail's icons stand clear of it in their own room.
+    tree: 'scrollbar-drawn min-h-0 flex-1 overflow-y-auto',
     footer: 'border-surface-border flex shrink-0 items-center border-t py-2',
     footerContent: 'flex min-w-0 items-center',
     toggleIcon: 'size-4',
@@ -26,6 +28,7 @@ export const sidebarStyles = tv({
       },
       false: {
         root: 'w-56',
+        tree: 'drawn-scrollbars:pe-3',
         footer: 'justify-between gap-2 px-3',
         footerContent: 'flex-1 gap-2',
       },

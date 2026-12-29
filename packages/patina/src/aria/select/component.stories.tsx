@@ -270,3 +270,36 @@ export const LongListScrollsByRow: Story = {
     await expect(list.scrollTop).toBeLessThanOrEqual(rowHeight * 2);
   },
 };
+
+/**
+ * A press on the scrollbar Patina draws over a long list leaves the focus on the list's focused
+ * option, so the arrow keys go on from it.
+ */
+export const ScrollbarKeepsTheFocus: Story = {
+  args: { items: manyRegions },
+  play: async ({ canvas, canvasElement, userEvent }: Context) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button'));
+    const list = await page.findByRole('listbox');
+    await userEvent.keyboard('{ArrowDown}');
+    const focused = canvasElement.ownerDocument.activeElement;
+    await expect(focused?.getAttribute('role')).toBe('option');
+    const bars = list.parentElement?.querySelector('[data-scroll-bars]');
+    const thumb = bars?.firstElementChild?.firstElementChild;
+    if (!(thumb instanceof HTMLElement)) {
+      throw new Error('the list has no scrollbar');
+    }
+    await userEvent.hover(list);
+    await waitFor(() => expect(bars).toHaveAttribute('data-shown'));
+    // The list keeps its rows, and the focused option's ring, out of the bars' track.
+    const track = thumb.parentElement?.getBoundingClientRect();
+    await expect(focused?.getBoundingClientRect().right).toBeLessThanOrEqual(
+      track?.left ?? 0,
+    );
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: thumb },
+      { keys: '[/MouseLeft]' },
+    ]);
+    await expect(focused).toHaveFocus();
+  },
+};

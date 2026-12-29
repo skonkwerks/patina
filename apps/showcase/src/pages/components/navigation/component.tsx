@@ -18,6 +18,7 @@ import { GalleryPage } from '../gallerypage.js';
 import ActivityHeader from './activityheader.js';
 import GalleryNavigation from './gallerynavigation.js';
 import Palette from './palette.js';
+import YearRail from './yearrail.js';
 
 const NavigationPage = () => (
   <GalleryPage group='/components/navigation'>
@@ -147,6 +148,13 @@ const NavigationPage = () => (
       hint='Press Commands, type a few letters, and press Enter to run the command.'
     >
       <Palette />
+    </Example>
+    <Example
+      title='Scroll area'
+      description='A rail of years beside a timeline'
+      hint='Move the pointer over the years, or scroll them: a thin scrollbar shows, and hides again.'
+    >
+      <YearRail />
     </Example>
   </GalleryPage>
 );

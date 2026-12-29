@@ -1,5 +1,5 @@
 import { IconChevronDown } from '@tabler/icons-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import {
   Button,
   FieldError,
@@ -17,6 +17,7 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
+import { ScrollBars } from '../../scrollbars/bars.js';
 import { FieldPending, type FieldPendingProps } from '../form/pending.js';
 import { Popover } from '../popover/index.js';
 
@@ -35,7 +36,8 @@ export const selectStyles = tv({
     // in view by scrolling the list, one row at a time, where a scrolling popover jumped a page;
     // and React Aria sets the popover's `max-height` inline, which a class on the popover cannot
     // lower, so the list carries the 18rem cap.
-    listBox: 'max-h-72 min-h-0 flex-1 overflow-auto p-1 outline-0',
+    listBox:
+      'scrollbar-drawn drawn-scrollbars:pe-3 max-h-72 min-h-0 flex-1 overflow-auto p-1 outline-0',
   },
 });
 
@@ -99,6 +101,7 @@ export const Select = <T extends object>({
   ...rest
 }: SelectProps<T>) => {
   const styles = selectStyles();
+  const [list, setList] = useState<HTMLDivElement | null>(null);
   // React Aria finds a field's description element only when the field mounts, so the pending
   // words, which come and go after that, describe the trigger through `aria-describedby`, which
   // React Aria adds after the description and the error.
@@ -156,9 +159,10 @@ export const Select = <T extends object>({
             </Button>
             <FieldError className={parts.error()}>{errorMessage}</FieldError>
             <Popover className={styles.popover()}>
-              <ListBox items={items} className={styles.listBox()}>
+              <ListBox ref={setList} items={items} className={styles.listBox()}>
                 {children}
               </ListBox>
+              <ScrollBars scroller={list} layer='overlay' />
             </Popover>
           </>
         );

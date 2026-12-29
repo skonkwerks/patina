@@ -114,6 +114,20 @@
  * second offset by half the tile. A `MediaStrip` with `hasCheckerboard` draws it in its tiles'
  * frames, and an app's own frames take it as the class `checkerboard`.
  */
+/* A scroller whose scrollbar Patina draws: it hides the browser's own where Patina draws one (the
+   `drawn-scrollbars` variant's media), and scrolls vertically alone. `isolation` keeps a sticky
+   child's stacking inside it, under the drawn bars. */
+@utility scrollbar-drawn {
+  isolation: isolate;
+  overflow-x: hidden;
+  @variant drawn-scrollbars {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
 @utility checkerboard {
   background-color: var(--color-canvas);
   background-image:
@@ -151,6 +165,12 @@
    shell's column, the page's gutter and actions, a header's description. `TABLET_UP` in
    src/internal/phone.ts is the same width, for the parts that render differently there. */
 @custom-variant tablet (@media (width >= 48rem));
+/* Where Patina draws its own scrollbar for a small scroll area (`ScrollBars`, `ScrollArea`): with a
+   fine pointer that hovers, outside forced colors. Elsewhere, on a phone, a tablet or a touch screen,
+   and in forced colors, the browser's own scrollbar stays, already a thin overlay on a touch system
+   and in the system's colors when forced. */
+@custom-variant drawn-scrollbars (@media (hover: hover) and (pointer: fine) and (forced-colors: none));
+
 @custom-variant drop-before-target (&:is(.drop-before[data-drop-target] + *, .drop-before[data-drop-target] + [role=row]:not([data-key]) + *));
 @custom-variant drop-after-target (&:has(+ .drop-after[data-drop-target]));
 

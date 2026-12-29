@@ -141,3 +141,39 @@ export const TabOrder: Story = {
     await expect(mode).toHaveFocus();
   },
 };
+
+/**
+ * In a window too short for its items, the sidebar's list scrolls under the scrollbar Patina
+ * draws, shown while the pointer is over it, and the footer stays in view below it.
+ */
+export const ShortWindow: Story = {
+  decorators: [
+    (Story) => (
+      <div className='flex h-64'>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const nav = canvas.getByRole('navigation', { name: 'Main' });
+    const tree = within(nav).getByRole('treegrid');
+    const bars = nav.querySelector('[data-scroll-bars]');
+    await expect(tree.scrollHeight).toBeGreaterThan(tree.clientHeight);
+    await userEvent.hover(tree);
+    await waitFor(() => expect(bars).toHaveAttribute('data-shown'));
+    // The bars lie over the list's own box.
+    const barsBox = bars?.getBoundingClientRect();
+    const treeBox = tree.getBoundingClientRect();
+    await expect(barsBox?.top).toBeCloseTo(treeBox.top, 0);
+    await expect(barsBox?.height).toBeCloseTo(treeBox.height, 0);
+    // The list keeps its rows out of the bars' track.
+    const track = bars?.firstElementChild?.getBoundingClientRect();
+    const row = within(tree).getAllByRole('row')[0]?.getBoundingClientRect();
+    await expect(row?.right).toBeLessThanOrEqual(track?.left ?? 0);
+    const collapse = canvas.getByRole('button', { name: 'Collapse sidebar' });
+    const frame = canvasElement.firstElementChild?.getBoundingClientRect();
+    await expect(collapse.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      frame?.bottom ?? 0,
+    );
+  },
+};

@@ -1,10 +1,12 @@
-import { type ReactNode, use } from 'react';
+import { type ReactNode, type Ref, use } from 'react';
 import { ComboBoxStateContext, ListBox } from 'react-aria-components';
 
 import { listBoxEmptyStyles } from '../listbox/index.js';
 
 type Props<T extends object> = {
   className: string;
+  /** The list's element, for the scrollbar Patina draws over it. */
+  listRef: Ref<HTMLDivElement>;
   noMatchesLabel: string;
   /** Given while the options are read. */
   pendingText: string | undefined;
@@ -21,6 +23,7 @@ type Props<T extends object> = {
  */
 const C = <T extends object>({
   className,
+  listRef,
   noMatchesLabel,
   pendingText,
   children,
@@ -34,6 +37,7 @@ const C = <T extends object>({
   }
   return (
     <ListBox
+      ref={listRef}
       className={className}
       renderEmptyState={
         emptyText === undefined

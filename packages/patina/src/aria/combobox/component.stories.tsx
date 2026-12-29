@@ -463,3 +463,37 @@ export const Controlled: Story = {
     );
   },
 };
+
+/** Enough regions to overflow the list. */
+const manyRegions: Option[] = Array.from({ length: 40 }, (_, index) => ({
+  id: `region-${String(index + 1)}`,
+  name: `Region ${String(index + 1)}`,
+}));
+
+/**
+ * A press on the scrollbar Patina draws over a long list leaves the list open and the focus in
+ * the input, as a press on the browser's own scrollbar does.
+ */
+export const ScrollbarKeepsTheListOpen: Story = {
+  args: { defaultItems: manyRegions },
+  play: async ({ canvas, canvasElement, userEvent }: StoryContext) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const input = canvas.getByRole('combobox', { name: 'Region' });
+    await userEvent.click(input);
+    await userEvent.keyboard('{ArrowDown}');
+    const list = await page.findByRole('listbox');
+    const bars = list.parentElement?.querySelector('[data-scroll-bars]');
+    const thumb = bars?.firstElementChild?.firstElementChild;
+    if (!(thumb instanceof HTMLElement)) {
+      throw new Error('the list has no scrollbar');
+    }
+    await userEvent.hover(list);
+    await waitFor(() => expect(bars).toHaveAttribute('data-shown'));
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: thumb },
+      { keys: '[/MouseLeft]' },
+    ]);
+    await expect(page.getByRole('listbox')).toBeInTheDocument();
+    await expect(input).toHaveFocus();
+  },
+};

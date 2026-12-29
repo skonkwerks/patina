@@ -19,6 +19,7 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
+import { ScrollBars } from '../../scrollbars/bars.js';
 import {
   multiSelectListBoxStyles,
   multiSelectStyles,
@@ -99,6 +100,7 @@ export const MultiSelect = ({
   'aria-label': ariaLabel,
 }: MultiSelectProps) => {
   const [query, setQuery] = useState('');
+  const [list, setList] = useState<HTMLDivElement | null>(null);
   const labelId = useId();
   const nameId = useId();
   const summaryId = useId();
@@ -168,6 +170,7 @@ export const MultiSelect = ({
               autoFocus
             />
             <ListBox
+              ref={setList}
               aria-label={name}
               selectionMode='multiple'
               // Escape closes the popover, keeping the choice; by default the list would clear it first.
@@ -185,6 +188,7 @@ export const MultiSelect = ({
                 <ListBoxItem id={option.id}>{option.label}</ListBoxItem>
               )}
             </ListBox>
+            <ScrollBars scroller={list} layer='overlay' />
             <Button
               variant='ghost'
               size='sm'

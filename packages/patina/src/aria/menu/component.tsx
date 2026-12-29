@@ -1,4 +1,4 @@
-import { use } from 'react';
+import { use, useState } from 'react';
 import {
   Menu as AriaMenu,
   MenuTrigger,
@@ -7,6 +7,7 @@ import {
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 
+import { ScrollBars } from '../../scrollbars/bars.js';
 import { Popover } from '../popover/index.js';
 import type { SubmenuProps } from './submenu.js';
 
@@ -27,7 +28,7 @@ export const menuStyles = tv({
     // The menu scrolls inside the popover, under the `max-height` React Aria gives the popover for
     // the room below its trigger, so a long menu never runs past it, and React Aria keeps the
     // focused item in view by scrolling the menu.
-    menu: 'min-h-0 flex-1 overflow-auto p-1 outline-0',
+    menu: 'scrollbar-drawn drawn-scrollbars:pe-3 min-h-0 flex-1 overflow-auto p-1 outline-0',
   },
 });
 
@@ -62,13 +63,15 @@ export const Menu = <T extends object>({
   // that is `undefined`); check it on every upgrade: the story "Context Menu" fails if it changes.
   const opensAtPoint = use(RootMenuTriggerStateContext)?.point != null;
   const styles = menuStyles();
+  const [menu, setMenu] = useState<HTMLDivElement | null>(null);
   return (
     <Popover
       placement={opensAtPoint ? undefined : placement}
       offset={opensAtPoint ? undefined : MENU_OFFSET_PX}
       className={styles.popover()}
     >
-      <AriaMenu {...props} className={styles.menu()} />
+      <AriaMenu {...props} ref={setMenu} className={styles.menu()} />
+      <ScrollBars scroller={menu} layer='overlay' />
     </Popover>
   );
 };

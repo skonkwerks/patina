@@ -25,5 +25,5 @@ export const multiSelectTriggerStyles = tv({
  */
 export const multiSelectListBoxStyles = tv({
   extend: focusRing,
-  base: 'max-h-64 overflow-auto rounded',
+  base: 'scrollbar-drawn drawn-scrollbars:pe-3 max-h-64 overflow-auto rounded',
 });

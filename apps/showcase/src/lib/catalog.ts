@@ -482,6 +482,18 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Navigation tree',
   },
   {
+    name: 'ScrollArea',
+    aliases: [
+      'scrollbar',
+      'scroll bar',
+      'overlay scrollbar',
+      'scroll view',
+      'scroller',
+    ],
+    page: '/components/navigation',
+    section: 'Scroll area',
+  },
+  {
     name: 'Separator',
     aliases: ['divider', 'horizontal rule', 'hr', 'rule'],
     page: '/components/navigation',

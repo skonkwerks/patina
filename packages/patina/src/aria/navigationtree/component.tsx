@@ -1,3 +1,4 @@
+import type { Ref } from 'react';
 import {
   NavigationTree as AriaNavigationTree,
   type NavigationTreeProps as AriaNavigationTreeProps,
@@ -12,6 +13,8 @@ export type NavigationTreeProps<T extends object> = Omit<
 > & {
   /** Layout only. */
   className?: string;
+  /** The tree's element, such as for the scrollbar Patina draws over it. */
+  ref?: Ref<HTMLDivElement>;
 };
 
 /**
@@ -22,10 +25,12 @@ export type NavigationTreeProps<T extends object> = Omit<
  */
 export const NavigationTree = <T extends object>({
   className,
+  ref,
   ...props
 }: NavigationTreeProps<T>) => (
   <AriaNavigationTree
     {...props}
+    ref={ref}
     className={navigationTreeStyles({ className })}
   />
 );

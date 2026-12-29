@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import {
   Menu as AriaMenu,
   type MenuProps as AriaMenuProps,
   SubmenuTrigger,
 } from 'react-aria-components';
 
+import { ScrollBars } from '../../scrollbars/bars.js';
 import { Popover } from '../popover/index.js';
 import { menuStyles } from './component.js';
 
@@ -27,13 +29,15 @@ export type SubmenuProps<T extends object> = Omit<
  */
 export const Submenu = <T extends object>(props: SubmenuProps<T>) => {
   const styles = menuStyles();
+  const [menu, setMenu] = useState<HTMLDivElement | null>(null);
   return (
     <Popover
       offset={SUBMENU_OFFSET_PX}
       crossOffset={SUBMENU_CROSS_OFFSET_PX}
       className={styles.popover()}
     >
-      <AriaMenu {...props} className={styles.menu()} />
+      <AriaMenu {...props} ref={setMenu} className={styles.menu()} />
+      <ScrollBars scroller={menu} layer='overlay' />
     </Popover>
   );
 };

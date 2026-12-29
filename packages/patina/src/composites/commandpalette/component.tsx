@@ -10,6 +10,7 @@ import {
 import { Dialog, DialogModal } from '../../aria/dialog/index.js';
 import { SearchField } from '../../aria/searchfield/index.js';
 import { MenuPendingContext } from '../../internal/menupending.js';
+import { ScrollBars } from '../../scrollbars/bars.js';
 import { useOpenShortcut } from './shortcut.js';
 import { commandPaletteStyles } from './styles.js';
 
@@ -102,6 +103,7 @@ export const CommandPalette = <T extends object>({
   // The command whose promise is pending: the palette holds open, as a dialog does while a write
   // started from it is pending, shows the spinner on that command, and takes no other.
   const [runningKey, setRunningKey] = useState<Key | null>(null);
+  const [list, setList] = useState<HTMLDivElement | null>(null);
   useOpenShortcut(shortcutKey, () => onOpenChange(true));
   const styles = commandPaletteStyles();
   return (
@@ -124,36 +126,40 @@ export const CommandPalette = <T extends object>({
               aria-label={searchLabel}
               placeholder={placeholder}
             />
-            <MenuPendingContext value={runningKey}>
-              <AriaMenu
-                {...menu}
-                aria-label={title}
-                // A command runs and the palette closes, as a menu closes when one of its items runs,
-                // but only once the command has run: React Aria's menu would close it at once, and,
-                // inside a `DialogTrigger`, close the trigger's state itself.
-                shouldCloseOnSelect={false}
-                onAction={(key) => {
-                  if (runningKey !== null) {
-                    return;
-                  }
-                  const ran = onAction?.(key);
-                  if (ran instanceof Promise) {
-                    setRunningKey(key);
-                    const settle = () => {
-                      setRunningKey(null);
+            <div className={styles.listFrame()}>
+              <MenuPendingContext value={runningKey}>
+                <AriaMenu
+                  ref={setList}
+                  {...menu}
+                  aria-label={title}
+                  // A command runs and the palette closes, as a menu closes when one of its items runs,
+                  // but only once the command has run: React Aria's menu would close it at once, and,
+                  // inside a `DialogTrigger`, close the trigger's state itself.
+                  shouldCloseOnSelect={false}
+                  onAction={(key) => {
+                    if (runningKey !== null) {
+                      return;
+                    }
+                    const ran = onAction?.(key);
+                    if (ran instanceof Promise) {
+                      setRunningKey(key);
+                      const settle = () => {
+                        setRunningKey(null);
+                        close();
+                      };
+                      ran.then(settle, settle);
+                    } else {
                       close();
-                    };
-                    ran.then(settle, settle);
-                  } else {
-                    close();
-                  }
-                }}
-                renderEmptyState={() => (
-                  <p className={styles.empty()}>{emptyText}</p>
-                )}
-                className={styles.menu()}
-              />
-            </MenuPendingContext>
+                    }
+                  }}
+                  renderEmptyState={() => (
+                    <p className={styles.empty()}>{emptyText}</p>
+                  )}
+                  className={styles.menu()}
+                />
+              </MenuPendingContext>
+              <ScrollBars scroller={list} layer='overlay' />
+            </div>
           </Autocomplete>
         )}
       </Dialog>

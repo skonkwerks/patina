@@ -2,7 +2,7 @@ import {
   IconLayoutSidebarLeftCollapse,
   IconLayoutSidebarLeftExpand,
 } from '@tabler/icons-react';
-import { type ReactNode, use, useId } from 'react';
+import { type ReactNode, use, useId, useState } from 'react';
 
 import { IconButton } from '../../aria/iconbutton/index.js';
 import { NavigationTree } from '../../aria/navigationtree/index.js';
@@ -10,6 +10,7 @@ import {
   SidebarPlacementContext,
   SidebarRouteContext,
 } from '../../internal/sidebarplacement.js';
+import { ScrollBars } from '../../scrollbars/bars.js';
 import { SidebarContext } from './context.js';
 import { sidebarStyles, sidebarTabsStyles } from './styles.js';
 
@@ -67,6 +68,7 @@ export const Sidebar = ({
 }: SidebarProps) => {
   const id = useId();
   const placement = use(SidebarPlacementContext);
+  const [tree, setTree] = useState<HTMLDivElement | null>(null);
   if (placement?.kind === 'tabs') {
     const tabs = sidebarTabsStyles();
     // The tab bar: the items marked as tabs, then the shell's Menu tab; no header, no footer.
@@ -95,12 +97,14 @@ export const Sidebar = ({
         {/* In the menu the brand is the top bar's, and the menu has its own title. */}
         {!isInMenu && header}
         <NavigationTree
+          ref={setTree}
           aria-label={label}
           selectedRoute={selectedRoute}
           className={styles.tree()}
         >
           {children}
         </NavigationTree>
+        <ScrollBars scroller={tree} />
         <div className={styles.footer()}>
           {footer !== undefined && (
             <div className={styles.footerContent()}>{footer}</div>

@@ -87,4 +87,5 @@ export * from './page/index.js';
 export * from './panscroll/index.js';
 export * from './propertylist/index.js';
 export * from './rowtile/index.js';
+export * from './scrollbars/index.js';
 export * from './spinner/index.js';
