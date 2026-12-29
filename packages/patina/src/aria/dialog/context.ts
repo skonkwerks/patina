@@ -11,7 +11,11 @@ export const DismissDisabledContext = createContext(false);
  */
 export const useIsDismissDisabled = (): boolean => use(DismissDisabledContext);
 
-/** Where the open dialog stands; `DialogModal` provides it, and `Dialog` lays out its header and body by it. */
-export const DialogPlacementContext = createContext<'center' | 'right'>(
-  'center',
-);
+/**
+ * Where the open dialog stands, `DialogModal`'s `placement`, or `sheet` on a phone, where every
+ * modal dialog is a sheet; `DialogModal` provides it, and `Dialog` lays out its header and body by
+ * it.
+ */
+export const DialogPlacementContext = createContext<
+  'center' | 'right' | 'sheet'
+>('center');

@@ -37,7 +37,7 @@ export type TokenFieldProps<V extends TokenFieldValue = TokenFieldValue> = Omit<
      * shows a value: its faint edge alone does not mark where an empty box stands.
      */
     label?: string;
-    /** An example value, never a label or an instruction. */
+    /** A short hint, never a label: an example value. */
     placeholder?: string;
     /** Renders each token of the value, usually as a `Token` holding the segment's text. */
     children: TokenInputProps<V>['children'];

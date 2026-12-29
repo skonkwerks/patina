@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconInfoCircle } from '@tabler/icons-react';
-import { useState } from 'react';
+import { type ReactNode, useState, useSyncExternalStore } from 'react';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { ActionMenu } from '../../composites/actionmenu/index.js';
 import { Header } from '../../header/index.js';
 import { nextFrames } from '../../internal/frame.testing.js';
 import { announcerCleared } from '../../internal/liveannouncer.testing.js';
+import { PhoneLayoutContext, usePhoneLayout } from '../../internal/phone.js';
 import { Button } from '../button/index.js';
 import { IconButton } from '../iconbutton/index.js';
 import { MenuItem } from '../menu/index.js';
@@ -63,6 +64,139 @@ const OpenDialog = ({
 
 export const Default: Story = {
   render: (args) => <OpenDialog {...args} />,
+};
+
+/** Inside an app laid out for a phone, as `AppShell`'s `hasPhoneLayout` provides it. */
+const InPhoneLayout = ({ children }: { children: ReactNode }) => {
+  const phone = usePhoneLayout(true);
+  return <PhoneLayoutContext value={phone}>{children}</PhoneLayoutContext>;
+};
+
+/**
+ * A phone `KeepsItsShapeWhenTurned` turns while a dialog is open: upright, it lays out for a
+ * phone; turned, for a tablet, as an iPhone across 48rem does.
+ */
+const turnable = { isUpright: true, listeners: new Set<() => void>() };
+const turn = () => {
+  turnable.isUpright = !turnable.isUpright;
+  for (const listener of turnable.listeners) {
+    listener();
+  }
+};
+const TurningPhone = ({ children }: { children: ReactNode }) => {
+  const isUpright = useSyncExternalStore(
+    (listener) => {
+      turnable.listeners.add(listener);
+      return () => turnable.listeners.delete(listener);
+    },
+    () => turnable.isUpright,
+  );
+  return (
+    <PhoneLayoutContext value={{ isEnabled: true, isPhone: isUpright }}>
+      {children}
+    </PhoneLayoutContext>
+  );
+};
+
+/** A dialog with a field to type in, and Cancel. */
+const RenameDialog = (args: DialogProps) => (
+  <DialogTrigger>
+    <Button variant='solid' tone='primary'>
+      Open dialog
+    </Button>
+    <DialogModal>
+      <Dialog {...args}>
+        <TextField label='Name' />
+        <div className='flex justify-end gap-2'>
+          <DialogCancel>Cancel</DialogCancel>
+        </div>
+      </Dialog>
+    </DialogModal>
+  </DialogTrigger>
+);
+
+/**
+ * A dialog keeps the shape it opened in until it closes: opened as a sheet on an upright phone, it
+ * stays the same dialog when the phone is turned, with what the person typed and the focus where
+ * they were; opened again on the turned phone, it is centered, narrower than the window.
+ */
+export const KeepsItsShapeWhenTurned: Story = {
+  beforeEach: () => {
+    turnable.isUpright = true;
+  },
+  render: (args) => (
+    <TurningPhone>
+      <RenameDialog {...args} />
+    </TurningPhone>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
+    const dialog = await page.findByRole('dialog', { name: 'Rename project' });
+    await waitFor(() => expect(dialog.closest('[inert]')).toBeNull());
+    const field = within(dialog).getByRole('textbox', { name: 'Name' });
+    await userEvent.click(field);
+    await userEvent.type(field, 'Atlas');
+    turn();
+    await nextFrames(view);
+    await expect(page.getByRole('dialog', { name: 'Rename project' })).toBe(
+      dialog,
+    );
+    await expect(field).toHaveValue('Atlas');
+    await expect(field).toHaveFocus();
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Cancel' }),
+    );
+    await waitFor(() =>
+      expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
+    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
+    const centered = await page.findByRole('dialog', {
+      name: 'Rename project',
+    });
+    await expect(centered.getBoundingClientRect().width).toBeLessThan(
+      view.innerWidth,
+    );
+  },
+};
+
+/**
+ * On a phone, in an app laid out for one, a dialog is a sheet: it rises from the window's bottom
+ * edge, the window's full width, and stays in view; closing it gives the focus back to its opener.
+ */
+export const SheetOnAPhone: Story = {
+  globals: { viewport: { value: 'mobile2', isRotated: false } },
+  render: (args) => (
+    <InPhoneLayout>
+      <OpenDialog {...args} />
+    </InPhoneLayout>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const view = canvasElement.ownerDocument.defaultView;
+    const opener = canvas.getByRole('button', { name: 'Open dialog' });
+    await userEvent.click(opener);
+    const dialog = await page.findByRole('dialog', { name: 'Rename project' });
+    // Once it has slid up: as wide as the window, and wholly in view.
+    await waitFor(async () => {
+      const box = dialog.getBoundingClientRect();
+      await expect(Math.round(box.width)).toBe(view?.innerWidth);
+      await expect(box.top).toBeGreaterThan(0);
+      await expect(box.bottom).toBeLessThanOrEqual(view?.innerHeight ?? 0);
+    });
+    // Inert until it has slid up (`SheetFocusGate`), then it takes the focus and presses.
+    await waitFor(() => expect(dialog.closest('[inert]')).toBeNull());
+    // Cancel closes it. (Escape does too, as React Aria's sheet has it, though a key that
+    // user-event simulates does not reach the sheet: Playwright's real key press checks it.)
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Cancel' }),
+    );
+    await waitFor(() =>
+      expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
+    await waitFor(() => expect(opener).toHaveFocus());
+  },
 };
 
 export const WithDescription: Story = {

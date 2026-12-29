@@ -7,6 +7,13 @@ import { createContext, use } from 'react';
  * function of it, so the app words it as its language needs.
  */
 export type Messages = {
+  /** `AppShell`'s menu on a phone. */
+  appShell: {
+    /** The word on the tab that opens the menu, and the menu's title: "Menu". */
+    menuLabel: string;
+    /** The name of the menu's close control: "Close". */
+    menuCloseLabel: string;
+  };
   /** `AvatarGroup`. */
   avatarGroup: {
     /** The name of the avatar that stands for the ones not shown, by their number: "4 more". */
@@ -48,6 +55,11 @@ export type Messages = {
      * changed".
      */
     nothingChangedReason: string;
+  };
+  /** A `MenuItem`, such as a `CommandPalette`'s command. */
+  menu: {
+    /** The name of the spinner on an item whose command is running: "Running". */
+    runningLabel: string;
   };
   /** `Pagination`. */
   pagination: {
@@ -99,6 +111,10 @@ export type MessagesOverrides = {
 
 /** Patina's own words, in English. */
 export const englishMessages: Messages = {
+  appShell: {
+    menuLabel: 'Menu',
+    menuCloseLabel: 'Close',
+  },
   avatarGroup: {
     moreLabel: (count) =>
       `${new Intl.NumberFormat('en-US').format(count)} more`,
@@ -130,6 +146,9 @@ export const englishMessages: Messages = {
     cancelLabel: 'Cancel',
     saveLabel: 'Save',
     nothingChangedReason: 'Nothing has changed',
+  },
+  menu: {
+    runningLabel: 'Running',
   },
   pagination: {
     previousLabel: 'Previous page',
@@ -179,12 +198,14 @@ export const overrideMessages = (
   base: Messages,
   given: MessagesOverrides | undefined,
 ): Messages => ({
+  appShell: overrideGroup(base.appShell, given?.appShell),
   avatarGroup: overrideGroup(base.avatarGroup, given?.avatarGroup),
   collection: overrideGroup(base.collection, given?.collection),
   collectionPreferences: overrideGroup(
     base.collectionPreferences,
     given?.collectionPreferences,
   ),
+  menu: overrideGroup(base.menu, given?.menu),
   pagination: overrideGroup(base.pagination, given?.pagination),
   themeMode: overrideGroup(base.themeMode, given?.themeMode),
   zoomablePicture: overrideGroup(base.zoomablePicture, given?.zoomablePicture),

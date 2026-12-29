@@ -37,7 +37,6 @@ import { useStoredPreference } from '../hooks/storedpreference.js';
 import { useThemeMode, useThemeName } from '../hooks/theme.js';
 import { galleryGroups } from '../lib/gallery.js';
 import { isBoolean } from '../lib/preference.js';
-import { ComponentSearch } from './search.js';
 
 /** Each gallery page's icon, by its address. */
 const galleryIcons: Record<(typeof galleryGroups)[number]['href'], ReactNode> =
@@ -56,13 +55,13 @@ const galleryIcons: Record<(typeof galleryGroups)[number]['href'], ReactNode> =
     '/components/media': <IconPhoto aria-hidden />,
   };
 
-/**
- * The site's sidebar: the brand and the search for a component, the sample app's pages, then the
- * gallery's, with the theme mode at its foot.
- */
+/** The site's sidebar: the sample app's pages, then the gallery's, with the theme mode at its foot. */
 export const Navigation = () => {
+  // The page shown: the router's resolved location, which moves once the new page has loaded and
+  // rendered, not when a navigation starts. The sidebar marks it, and on a phone closes its menu
+  // when it changes, after the router has put the page's scroll positions back.
   const pathname = useRouterState({
-    select: (state) => state.location.pathname,
+    select: (state) => (state.resolvedLocation ?? state.location).pathname,
   });
   const [isCollapsed, setIsCollapsed] = useStoredPreference(
     'patina.sidebar.collapsed',
@@ -80,26 +79,23 @@ export const Navigation = () => {
       collapseLabel='Collapse sidebar'
       expandLabel='Expand sidebar'
       header={
-        <>
-          <SidebarHeader
-            brand={
-              <Link
-                href='/'
-                aria-label='Patina'
-                className='flex items-center gap-2.5'
-              >
-                <PatinaMark className='text-surface-foreground h-7 w-auto' />
-                <PatinaWordmark className='text-surface-foreground h-5 w-auto' />
-              </Link>
-            }
-            mark={
-              <Link href='/' aria-label='Patina'>
-                <PatinaMark className='text-surface-foreground h-7 w-auto' />
-              </Link>
-            }
-          />
-          <ComponentSearch />
-        </>
+        <SidebarHeader
+          brand={
+            <Link
+              href='/'
+              aria-label='Patina'
+              className='flex items-center gap-2.5'
+            >
+              <PatinaMark className='text-surface-foreground h-7 w-auto' />
+              <PatinaWordmark className='text-surface-foreground h-5 w-auto' />
+            </Link>
+          }
+          mark={
+            <Link href='/' aria-label='Patina'>
+              <PatinaMark className='text-surface-foreground h-7 w-auto' />
+            </Link>
+          }
+        />
       }
       footer={
         <>
@@ -122,13 +118,20 @@ export const Navigation = () => {
       }
     >
       <SidebarGroup id='site' title='Patina'>
-        <SidebarItem href='/' icon={<IconHome aria-hidden />} label='Home' />
+        <SidebarItem
+          href='/'
+          icon={<IconHome aria-hidden />}
+          label='Home'
+          isTab
+        />
       </SidebarGroup>
       <SidebarGroup id='sample' title='Sample app'>
         <SidebarItem
           href='/tracker'
           icon={<IconLayoutDashboard aria-hidden />}
           label='Overview'
+          isTab
+          tabLabel='Sample app'
         />
         <SidebarItem
           href='/tracker/projects'
@@ -147,6 +150,8 @@ export const Navigation = () => {
           href='/components'
           icon={<IconStack2 aria-hidden />}
           label='All components'
+          isTab
+          tabLabel='Components'
         />
         {galleryGroups.map((group) => (
           <SidebarItem

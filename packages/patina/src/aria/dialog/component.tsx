@@ -4,6 +4,7 @@ import {
   Dialog as AriaDialog,
   type DialogProps as AriaDialogProps,
   Heading,
+  SheetContent,
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 
@@ -46,9 +47,34 @@ export const dialogStyles = tv({
         header: 'border-overlay-border border-b p-5',
         body: 'overflow-y-auto p-5',
       },
+      // A sheet on a phone: under the grab handle, the dialog scrolls inside the sheet once the
+      // sheet is fully up (React Aria's `data-expanded`), and keeps clear of the home indicator
+      // and, while it is open, the keyboard.
+      sheet: {
+        dialog:
+          'box-border h-full gap-4 overflow-hidden px-5 pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px)+var(--sheet-scroll-padding-y,0px))] group-data-[expanded]/sheet:overflow-y-auto',
+      },
     },
   },
   defaultVariants: { placement: 'center' },
+});
+
+/**
+ * The sheet a modal dialog is on a phone: the overlay that holds it, the page dimmed behind it (the
+ * dimming follows the sheet as it slides, through the `patina-sheet-backdrop` animation the
+ * stylesheet defines), and the sheet, the window's width with rounded top corners, as tall as its
+ * dialog up to near the window's top. The grab handle at its top says it can be swiped down.
+ */
+export const dialogSheetStyles = tv({
+  slots: {
+    overlay: 'group/sheet z-50',
+    backdrop: "data-[stack-index='0']:bg-scrim",
+    sheet:
+      // Its box is its content's: React Aria pads it far past the window's bottom so it seems to
+      // continue as it is swiped, and that padding must not count against its height.
+      'bg-overlay border-overlay-border text-overlay-foreground box-content max-h-[calc(100%-2rem)] w-full overflow-clip rounded-t-3xl border-x border-t shadow-xl outline-0 will-change-transform',
+    handle: 'bg-overlay-foreground/25 mx-auto h-1.5 w-10 shrink-0 rounded-full',
+  },
 });
 
 /** Connects a modal to its opener so React Aria owns focus restoration and trigger semantics. */
@@ -128,7 +154,10 @@ export const Dialog = ({
   ...rest
 }: DialogProps) => {
   const isDismissDisabled = use(DismissDisabledContext);
-  const styles = dialogStyles({ placement: use(DialogPlacementContext) });
+  const placement = use(DialogPlacementContext);
+  const styles = dialogStyles({ placement });
+  // On a phone the dialog is the sheet's content, React Aria's dialog that the sheet slides by.
+  const Root = placement === 'sheet' ? SheetContent : AriaDialog;
   // What the write did, recorded by its `close` and read once as the dialog leaves; nothing
   // renders from it, and a new opening mounts a new dialog.
   const isOpenerRemoved = useRef(false);
@@ -141,9 +170,12 @@ export const Dialog = ({
     [],
   );
   return (
-    <AriaDialog {...rest} className={styles.dialog({ className })}>
+    <Root {...rest} className={styles.dialog({ className })}>
       {(renderProps) => (
         <>
+          {placement === 'sheet' && (
+            <div aria-hidden className={dialogSheetStyles().handle()} />
+          )}
           <div className={styles.header()}>
             <div className={styles.heading()}>
               <div className={styles.titleRow()}>
@@ -181,6 +213,6 @@ export const Dialog = ({
           </div>
         </>
       )}
-    </AriaDialog>
+    </Root>
   );
 };

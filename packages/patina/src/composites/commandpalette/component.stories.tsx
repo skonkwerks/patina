@@ -23,6 +23,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from '../../aria/menu/index.js';
+import { nextFrames } from '../../internal/frame.testing.js';
 import { CommandPalette } from './index.js';
 
 /** A command: its icon beside its name, which is also the text the search matches. */
@@ -534,5 +535,81 @@ export const AppSearch: Story = {
     await expect(
       await within(dialog).findByText('No matching commands'),
     ).toBeVisible();
+  },
+};
+
+/**
+ * The navigation a command started, which `WaitsForItsCommand` finishes when it chooses, as a
+ * router finishes once the new page has rendered.
+ */
+const pending = { finish: () => {} };
+
+/** A palette whose commands return a promise, opened from a control, which counts the runs. */
+const WaitingPalette = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [runs, setRuns] = useState(0);
+  return (
+    <>
+      <Button onPress={() => setIsOpen(true)}>Commands</Button>
+      <p>{`Commands run: ${String(runs)}`}</p>
+      <CommandPalette
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        title='Commands'
+        closeLabel='Close'
+        searchLabel='Search commands'
+        emptyText='No matching commands'
+        onAction={() => {
+          setRuns((count) => count + 1);
+          return new Promise<void>((resolve) => {
+            pending.finish = resolve;
+          });
+        }}
+      >
+        <Command
+          id='open-settings'
+          name='Open settings'
+          icon={<IconUser aria-hidden className={ICON} />}
+        />
+        <Command
+          id='open-profile'
+          name='Open profile'
+          icon={<IconUser aria-hidden className={ICON} />}
+        />
+      </CommandPalette>
+    </>
+  );
+};
+
+/**
+ * A command that returns a promise, such as a navigation's, holds the palette open until it
+ * settles: the command shows the pending spinner, Escape does nothing, and another command does
+ * not run. The palette closes once it settles: on a phone, its sheet slides away only once the
+ * router has rendered the new page.
+ */
+export const WaitsForItsCommand: Story = {
+  render: () => <WaitingPalette />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Commands' }));
+    const palette = await page.findByRole('dialog', { name: 'Commands' });
+    const settings = within(palette).getByRole('menuitem', {
+      name: /Open settings/,
+    });
+    await userEvent.click(settings);
+    await expect(
+      await within(settings).findByRole('img', { name: 'Running' }),
+    ).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await userEvent.click(
+      within(palette).getByRole('menuitem', { name: 'Open profile' }),
+    );
+    await nextFrames(canvasElement.ownerDocument.defaultView ?? window);
+    await expect(palette).toBeInTheDocument();
+    await expect(canvas.getByText('Commands run: 1')).toBeVisible();
+    pending.finish();
+    await waitFor(() =>
+      expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
   },
 };

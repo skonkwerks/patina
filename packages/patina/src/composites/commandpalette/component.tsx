@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import {
   Autocomplete,
+  type Key,
   Menu as AriaMenu,
   type MenuProps as AriaMenuProps,
   useFilter,
@@ -8,6 +10,7 @@ import {
 import { Dialog, DialogModal } from '../../aria/dialog/index.js';
 import { menuStyles } from '../../aria/menu/index.js';
 import { SearchField } from '../../aria/searchfield/index.js';
+import { MenuPendingContext } from '../../internal/menupending.js';
 import { useOpenShortcut } from './shortcut.js';
 import { commandPaletteStyles } from './styles.js';
 
@@ -33,11 +36,22 @@ export type CommandPaletteProps<T extends object> = Omit<
   AriaMenuProps<T>,
   | 'className'
   | 'style'
+  | 'onAction'
   | 'onClose'
+  | 'shouldCloseOnSelect'
   | 'renderEmptyState'
   | 'aria-label'
   | 'aria-labelledby'
 > & {
+  /**
+   * Runs a command, given its key. The palette closes once the command has run; when it returns a
+   * promise, such as a navigation's (`navigate()` in TanStack Router), the palette holds open until
+   * the promise settles, as a dialog does while a write started from it is pending: nothing
+   * dismisses it, the command shows the pending spinner, and no other command runs. On a phone that matters: the palette is a sheet, and a router that puts
+   * every scrolled element's position back once the new page renders would set a sheet closing as
+   * the navigation starts back up, leaving it stuck over the page.
+   */
+  onAction?: (key: Key) => void | Promise<unknown>;
   /** Whether the palette is open; it is opened from state, by its shortcut or by a control. */
   isOpen: boolean;
   /** Called with `true` when the shortcut opens it, and with `false` when it closes. */
@@ -48,7 +62,7 @@ export type CommandPaletteProps<T extends object> = Omit<
   closeLabel: string;
   /** Accessible name of the search field, such as "Search commands". */
   searchLabel: string;
-  /** An example value for the search field, never a label or an instruction. */
+  /** A short hint in the search field, never a label: what it covers, such as "Search commands". */
   placeholder?: string;
   /** What the list says when the search matches no command, such as "No matching commands". */
   emptyText: string;
@@ -65,7 +79,8 @@ export type CommandPaletteProps<T extends object> = Omit<
  * around a `Menu`. Typing filters the commands (by their text, ignoring case and accents, or, when
  * the app holds the search's text, as the app finds them), the arrow keys move through what is
  * left while the focus stays in the field, and Enter or a press runs a command (its `onAction`, or
- * the palette's) and closes the palette. Escape clears the search first, as every search field
+ * the palette's) and closes the palette, once the palette's `onAction` has settled when it returns
+ * a promise. Escape clears the search first, as every search field
  * does, and closes the palette once it is empty; the focus then returns to where it was. The
  * commands are `MenuItem`s, which may be grouped by `MenuSeparator`s; a command that cannot apply
  * now is left out of them, not disabled.
@@ -81,15 +96,20 @@ export const CommandPalette = <T extends object>({
   shortcutKey,
   inputValue,
   onInputChange,
+  onAction,
   ...menu
 }: CommandPaletteProps<T>) => {
   const { contains } = useFilter({ sensitivity: 'base' });
+  // The command whose promise is pending: the palette holds open, as a dialog does while a write
+  // started from it is pending, shows the spinner on that command, and takes no other.
+  const [runningKey, setRunningKey] = useState<Key | null>(null);
   useOpenShortcut(shortcutKey, () => onOpenChange(true));
   const styles = commandPaletteStyles();
   return (
     <DialogModal
       isOpen={isOpen}
       onOpenChange={onOpenChange}
+      isDismissDisabled={runningKey !== null}
       className={styles.modal()}
     >
       <Dialog title={title} closeLabel={closeLabel}>
@@ -105,18 +125,36 @@ export const CommandPalette = <T extends object>({
               aria-label={searchLabel}
               placeholder={placeholder}
             />
-            <AriaMenu
-              {...menu}
-              aria-label={title}
-              // A command runs and the palette closes, as a menu closes when one of its items runs.
-              // Inside a `DialogTrigger` React Aria's menu would close the trigger's state itself;
-              // a palette opened from state alone, by its shortcut, closes only through this.
-              onClose={close}
-              renderEmptyState={() => (
-                <p className={styles.empty()}>{emptyText}</p>
-              )}
-              className={menuStyles().menu({ className: styles.menu() })}
-            />
+            <MenuPendingContext value={runningKey}>
+              <AriaMenu
+                {...menu}
+                aria-label={title}
+                // A command runs and the palette closes, as a menu closes when one of its items runs,
+                // but only once the command has run: React Aria's menu would close it at once, and,
+                // inside a `DialogTrigger`, close the trigger's state itself.
+                shouldCloseOnSelect={false}
+                onAction={(key) => {
+                  if (runningKey !== null) {
+                    return;
+                  }
+                  const ran = onAction?.(key);
+                  if (ran instanceof Promise) {
+                    setRunningKey(key);
+                    const settle = () => {
+                      setRunningKey(null);
+                      close();
+                    };
+                    ran.then(settle, settle);
+                  } else {
+                    close();
+                  }
+                }}
+                renderEmptyState={() => (
+                  <p className={styles.empty()}>{emptyText}</p>
+                )}
+                className={menuStyles().menu({ className: styles.menu() })}
+              />
+            </MenuPendingContext>
           </Autocomplete>
         )}
       </Dialog>

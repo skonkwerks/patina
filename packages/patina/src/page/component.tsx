@@ -1,6 +1,8 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, use } from 'react';
 
 import { Header, type HeaderProps } from '../header/index.js';
+import { PageActionsContext } from '../internal/pageactions.js';
+import { PhoneLayoutContext } from '../internal/phone.js';
 import { pageStyles } from './styles.js';
 
 type PageFrameProps = {
@@ -37,15 +39,27 @@ export type PageProps = PageFrameProps &
 
 /**
  * The one page frame: the trail on top, then the page's `Header`, its notice, and its content.
+ * Opposite the trail stand the app's controls the shell gives every page (`AppShell`'s
+ * `pageActions`), such as a search; in an app laid out for a phone, from a tablet's width up only.
  * A page never builds its own heading or repeats the gutter; a variation of layout belongs here.
  */
 export const Page = ({ breadcrumbs, children, notice, ...rest }: PageProps) => {
+  const pageActions = use(PageActionsContext);
+  const { isEnabled: hasPhoneLayout } = use(PhoneLayoutContext);
+  const firstRow = (styles: ReturnType<typeof pageStyles>) => (
+    <div className={styles.firstRow()}>
+      <div className={styles.trail()}>{breadcrumbs}</div>
+      {pageActions !== null && pageActions !== undefined && (
+        <div className={styles.pageActions()}>{pageActions}</div>
+      )}
+    </div>
+  );
   if (rest.layout === 'welcome') {
     const { layout, ...header } = rest;
-    const styles = pageStyles({ layout });
+    const styles = pageStyles({ layout, hasPhoneLayout });
     return (
       <div className={styles.root()}>
-        <div className={styles.frame()}>{breadcrumbs}</div>
+        <div className={styles.frame()}>{firstRow(styles)}</div>
         <div className={styles.welcomeBody()}>
           <div className={styles.welcomeColumn()}>
             <Header {...header} variant='page' />
@@ -57,12 +71,12 @@ export const Page = ({ breadcrumbs, children, notice, ...rest }: PageProps) => {
     );
   }
   const { layout, fill = false, ...header } = rest;
-  const styles = pageStyles({ layout, isFilling: fill });
+  const styles = pageStyles({ layout, isFilling: fill, hasPhoneLayout });
   return (
     <div className={styles.root()}>
       <div className={styles.frame()}>
         <div className={styles.column()}>
-          {breadcrumbs}
+          {firstRow(styles)}
           <Header {...header} variant='page' />
           {notice}
           {children}

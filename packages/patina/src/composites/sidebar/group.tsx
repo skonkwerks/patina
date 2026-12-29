@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, use } from 'react';
 
 import {
   NavigationTreeHeader,
   NavigationTreeSection,
 } from '../../aria/navigationtree/index.js';
+import { SidebarPlacementContext } from '../../internal/sidebarplacement.js';
 import { useSidebar } from './context.js';
 
 export type SidebarGroupProps = {
@@ -17,10 +18,14 @@ export type SidebarGroupProps = {
 
 /**
  * A named group of the sidebar's items. A group after the first is set off by a line, which stays
- * on the rail, where the name is hidden, so the groups still read as groups there.
+ * on the rail, where the name is hidden, so the groups still read as groups there. In a phone's
+ * tab bar the groups fall away, and their tabs stand in one row.
  */
 export const SidebarGroup = ({ id, title, children }: SidebarGroupProps) => {
   const { isCollapsed } = useSidebar();
+  if (use(SidebarPlacementContext)?.kind === 'tabs') {
+    return children;
+  }
   return (
     <NavigationTreeSection id={id}>
       <NavigationTreeHeader isHidden={isCollapsed}>

@@ -4,8 +4,9 @@ import { expect, waitFor, within } from 'storybook/test';
 import { Button } from '../../aria/button/index.js';
 import { showToast, toastQueue } from '../../aria/toast/index.js';
 import { announcerCleared } from '../../internal/liveannouncer.testing.js';
+import { TABLET_UP } from '../../internal/phone.js';
 import { AppShell } from './component.js';
-import { Shell } from './demo.testing.js';
+import { PhoneShell, Shell } from './demo.testing.js';
 
 const meta = {
   title: 'Composites/AppShell',
@@ -332,5 +333,197 @@ export const NotificationsClearThePanel: Story = {
     } finally {
       toastQueue.close(key);
     }
+  },
+};
+
+/** A phone's width: the viewport Storybook names `mobile2` (414 by 896 pixels). */
+const PHONE = { viewport: { value: 'mobile2', isRotated: false } };
+
+/**
+ * On a phone the sidebar leaves the row for a tab bar at the bottom: the app's main places as tabs,
+ * the current one marked, and the Menu last. The top bar holds the brand; the page actions, a
+ * search here, are left out. Pressing a tab goes to its place.
+ */
+export const PhoneTabBar: Story = {
+  globals: PHONE,
+  render: () => <PhoneShell />,
+  play: async ({ canvas, userEvent }) => {
+    // One navigation shows: the tab bar's. The column the sidebar takes from a tablet up is hidden.
+    const navs = canvas.getAllByRole('navigation', { name: 'Main' });
+    await expect(navs).toHaveLength(1);
+    const tabBar = within(navs[0] ?? document.body);
+    const tabs = tabBar.getAllByRole('link');
+    await expect(tabs).toHaveLength(3);
+    for (const [index, name] of ['Projects', 'Jobs (3)', 'Nodes'].entries()) {
+      await expect(tabs[index]).toHaveAccessibleName(name);
+    }
+    await expect(tabBar.getByRole('button', { name: 'Menu' })).toBeVisible();
+    await expect(
+      tabBar.getByRole('link', { name: 'Projects' }),
+    ).toHaveAttribute('aria-current', 'page');
+    // The current tab is drawn apart from the others, not by its state alone.
+    const colorOf = (name: string) =>
+      getComputedStyle(tabBar.getByRole('link', { name })).color;
+    await expect(colorOf('Projects')).not.toBe(colorOf('Jobs (3)'));
+    await expect(canvas.getByText('Studio')).toBeVisible();
+    await expect(
+      canvas.queryByRole('button', { name: 'Search' }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(tabBar.getByRole('link', { name: 'Jobs (3)' }));
+    await expect(
+      await canvas.findByRole('heading', { name: 'Jobs', level: 1 }),
+    ).toBeVisible();
+    await expect(
+      tabBar.getByRole('link', { name: 'Jobs (3)' }),
+    ).toHaveAttribute('aria-current', 'page');
+    await expect(colorOf('Jobs (3)')).not.toBe(colorOf('Projects'));
+  },
+};
+
+/**
+ * The Menu tab opens the sidebar's places in a sheet, Settings among them; choosing one goes there,
+ * closes the sheet, and gives the focus back to the Menu tab.
+ */
+export const PhoneMenu: Story = {
+  globals: PHONE,
+  render: () => <PhoneShell />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const menu = canvas.getByRole('button', { name: 'Menu' });
+    await userEvent.click(menu);
+    const sheet = await page.findByRole('dialog', { name: 'Menu' });
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    const settings = await within(sheet).findByRole('link', {
+      name: 'Settings',
+    });
+    // Inert until it has slid up (`SheetFocusGate`), then it takes the focus and presses.
+    await waitFor(() => expect(sheet.closest('[inert]')).toBeNull());
+    await userEvent.click(settings);
+    await waitFor(() =>
+      expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
+    await expect(
+      canvas.getByRole('heading', { name: 'Settings', level: 1 }),
+    ).toBeVisible();
+    await waitFor(() => expect(menu).toHaveFocus());
+    // The page already shown, chosen in the menu, changes no page and closes the menu too.
+    await userEvent.click(menu);
+    const again = await page.findByRole('dialog', { name: 'Menu' });
+    await waitFor(() => expect(again.closest('[inert]')).toBeNull());
+    await userEvent.click(
+      within(again).getByRole('link', { name: 'Settings' }),
+    );
+    await waitFor(() =>
+      expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
+    await waitFor(() => expect(menu).toHaveFocus());
+  },
+};
+
+/** From a tablet's width up, the page actions stand in the page's first row; no tab bar shows. */
+export const PageActionsFromATablet: Story = {
+  render: () => <PhoneShell />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Search' })).toBeVisible();
+    await expect(
+      canvas.queryByRole('button', { name: 'Menu' }),
+    ).not.toBeInTheDocument();
+    await expect(
+      canvas.getAllByRole('navigation', { name: 'Main' }),
+    ).toHaveLength(1);
+  },
+};
+
+/**
+ * An app without the phone layout, as an owner tool is: at a phone's width the sidebar stays a
+ * column beside the page, with no tab bar or top bar, the page actions stay in reach, and a dialog
+ * opens centered, narrower than the window.
+ */
+export const NoPhoneLayout: Story = {
+  globals: PHONE,
+  render: () => <PhoneShell hasPhoneLayout={false} />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const column = canvas.getByRole('navigation', { name: 'Main' });
+    await expect(column).toBeVisible();
+    await expect(
+      within(column).getByRole('link', { name: 'Settings' }),
+    ).toBeVisible();
+    await expect(
+      canvas.queryByRole('button', { name: 'Menu' }),
+    ).not.toBeInTheDocument();
+    await expect(canvas.queryByText('Studio')).not.toBeInTheDocument();
+    await expect(canvas.getByRole('button', { name: 'Search' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Rename' }));
+    const dialog = await page.findByRole('dialog', { name: 'Rename' });
+    await expect(dialog.getBoundingClientRect().width).toBeLessThan(
+      canvasElement.ownerDocument.defaultView?.innerWidth ?? 0,
+    );
+  },
+};
+
+/**
+ * A window the story widens and narrows again: the browser's own `matchMedia`, but for the tablet's
+ * width, which answers as the story says and tells its listeners when the story changes it. The
+ * story's viewport stays a phone's, so this turns the shell's classification alone.
+ */
+const widening = { isWide: false, listeners: new Set<() => void>() };
+const setWide = (isWide: boolean) => {
+  widening.isWide = isWide;
+  for (const listener of widening.listeners) {
+    listener();
+  }
+};
+const stubTabletQuery = () => {
+  const real = window.matchMedia.bind(window);
+  window.matchMedia = (query: string) => {
+    if (query !== TABLET_UP) {
+      return real(query);
+    }
+    // A query that always matches, or never does, with its listeners kept here.
+    const list = real(
+      widening.isWide ? '(min-width: 0px)' : '(max-width: 0px)',
+    );
+    Object.defineProperty(list, 'addEventListener', {
+      value: (_type: string, listener: () => void) =>
+        widening.listeners.add(listener),
+    });
+    Object.defineProperty(list, 'removeEventListener', {
+      value: (_type: string, listener: () => void) =>
+        widening.listeners.delete(listener),
+    });
+    return list;
+  };
+  return () => {
+    window.matchMedia = real;
+    widening.isWide = false;
+    widening.listeners.clear();
+  };
+};
+
+/**
+ * Widening the window with the menu open takes the tab bar away and closes the menu, giving its
+ * focus to the page's heading; narrowing again brings the tab bar back with the menu closed.
+ */
+export const MenuClosesWhenWidened: Story = {
+  globals: PHONE,
+  beforeEach: stubTabletQuery,
+  render: () => <PhoneShell />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Menu' }));
+    const sheet = await page.findByRole('dialog', { name: 'Menu' });
+    await waitFor(() => expect(sheet.closest('[inert]')).toBeNull());
+    setWide(true);
+    await waitFor(() =>
+      expect(page.queryByRole('dialog')).not.toBeInTheDocument(),
+    );
+    await expect(
+      canvas.getByRole('heading', { name: 'Projects', level: 1 }),
+    ).toHaveFocus();
+    setWide(false);
+    const menu = await canvas.findByRole('button', { name: 'Menu' });
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.queryByRole('dialog')).not.toBeInTheDocument();
   },
 };

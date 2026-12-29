@@ -2,8 +2,9 @@ import { tv } from 'tailwind-variants';
 
 /**
  * The one heading grammar for pages and sections: the title with its count, the info control and
- * badges beside it, the actions at the right, and one line of description under the title. The
- * `page` and `section` looks differ only here.
+ * badges beside it, the actions at the right, and one line of description under the title (on a
+ * phone, in an app laid out for one, as many as it needs). The `page` and `section` looks differ
+ * only here.
  */
 export const headerStyles = tv({
   slots: {
@@ -20,10 +21,11 @@ export const headerStyles = tv({
     count: 'text-canvas-foreground-muted font-normal',
     info: 'flex items-center',
     badges: 'ms-1 flex shrink-0 items-center gap-1',
-    // One line, cut with an ellipsis where the actions leave the title's column narrow. No hover
-    // `title` holds the rest: nothing is available on hover only, out of reach of keyboard and
-    // touch.
-    description: 'text-canvas-foreground-muted truncate text-sm',
+    // One line, cut with an ellipsis where the actions leave the title's column narrow; on a phone,
+    // in an app laid out for one, where the column is narrow everywhere, it wraps from a tablet's
+    // width down, so nothing of it is lost. No hover `title` holds the rest: nothing is available
+    // on hover only, out of reach of keyboard and touch.
+    description: 'text-canvas-foreground-muted text-sm',
     actions: 'flex shrink-0 flex-wrap items-center gap-2',
   },
   variants: {
@@ -36,6 +38,10 @@ export const headerStyles = tv({
         main: 'grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-3',
       },
     },
+    hasPhoneLayout: {
+      true: { description: 'tablet:truncate' },
+      false: { description: 'truncate' },
+    },
   },
-  defaultVariants: { variant: 'page' },
+  defaultVariants: { variant: 'page', hasPhoneLayout: false },
 });

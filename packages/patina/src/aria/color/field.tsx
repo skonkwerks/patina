@@ -35,7 +35,7 @@ export type ColorFieldProps = Omit<AriaColorFieldProps, 'className'> &
     label?: string;
     /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
-    /** An example value, never a label or an instruction. */
+    /** A short hint, never a label: an example value. */
     placeholder?: string;
     /** Layout only: the field's place and width in its parent. */
     className?: string;

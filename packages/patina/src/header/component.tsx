@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, use } from 'react';
 
 import { Count } from '../count/index.js';
+import { PhoneLayoutContext } from '../internal/phone.js';
 import { PAGE_HEADING_ATTRIBUTE } from './focus.js';
 import { headerStyles } from './styles.js';
 
@@ -60,7 +61,12 @@ export const Header = ({
   actions,
 }: HeaderProps) => {
   const Heading = HEADING_TAGS[level];
-  const styles = headerStyles({ variant, hasMedia: media !== undefined });
+  const { isEnabled: hasPhoneLayout } = use(PhoneLayoutContext);
+  const styles = headerStyles({
+    variant,
+    hasMedia: media !== undefined,
+    hasPhoneLayout,
+  });
   const isPageHeading = variant === 'page';
   return (
     <header className={styles.root()}>

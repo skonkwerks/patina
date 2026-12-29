@@ -83,7 +83,7 @@ export type ComboBoxProps<
     label?: string;
     /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
-    /** An example value, never a label or an instruction. */
+    /** A short hint, never a label: an example value. */
     placeholder?: string;
     /**
      * What the list says when the typed text matches no option, such as "No regions match", so a

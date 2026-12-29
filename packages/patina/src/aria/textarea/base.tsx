@@ -38,7 +38,7 @@ export type TextAreaFieldProps = Omit<AriaTextFieldProps, 'className'> &
     labelActions?: ReactNode;
     /** The error to show under the field; also marks the field invalid. */
     errorMessage?: string;
-    /** An example value, never a label or an instruction. */
+    /** A short hint, never a label: an example value. */
     placeholder?: string;
     /** How many lines of text the field shows before it scrolls; 6 when absent. */
     rows?: number;

@@ -147,8 +147,27 @@
  *   during a keyboard drag. Items carry `data-key`; indicator rows never do.
  * - `drop-after-target`: the last item, when the "after" indicator after it is the target.
  */
+/* From a tablet's width up (48rem), for the parts of an app laid out for a phone below it: the
+   shell's column, the page's gutter and actions, a header's description. `TABLET_UP` in
+   src/internal/phone.ts is the same width, for the parts that render differently there. */
+@custom-variant tablet (@media (width >= 48rem));
 @custom-variant drop-before-target (&:is(.drop-before[data-drop-target] + *, .drop-before[data-drop-target] + [role=row]:not([data-key]) + *));
 @custom-variant drop-after-target (&:has(+ .drop-after[data-drop-target]));
+
+/*
+ * The page dimming behind a dialog's sheet on a phone (`dialogSheetStyles`' backdrop): React Aria's
+ * `Sheet` plays it by the sheet's own movement as it slides up, is swiped and slides away, so the
+ * dimming follows the finger.
+ */
+@keyframes patina-sheet-backdrop {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
 
 @layer base {
   /* An element with a border width and no border color draws a surface line. */

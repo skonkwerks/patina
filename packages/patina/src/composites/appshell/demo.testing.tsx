@@ -1,4 +1,11 @@
+import {
+  IconFolder,
+  IconListCheck,
+  IconServer2,
+  IconSettings,
+} from '@tabler/icons-react';
 import { useState } from 'react';
+import { RouterProvider } from 'react-aria-components';
 
 import {
   Breadcrumb,
@@ -6,13 +13,21 @@ import {
   Breadcrumbs,
 } from '../../aria/breadcrumbs/index.js';
 import { Button } from '../../aria/button/index.js';
+import {
+  Dialog,
+  DialogCancel,
+  DialogModal,
+  DialogTrigger,
+} from '../../aria/dialog/index.js';
 import { GridList } from '../../aria/gridlist/index.js';
 import { Switch } from '../../aria/switch/index.js';
+import { TextField } from '../../aria/textfield/index.js';
 import { ToastRegion } from '../../aria/toast/index.js';
 import { Page } from '../../page/index.js';
 import { GridListRow } from '../gridlistrow/index.js';
 import { InfoButton } from '../infobutton/index.js';
 import { DemoSidebar } from '../sidebar/demo.testing.js';
+import { Sidebar, SidebarGroup, SidebarItem } from '../sidebar/index.js';
 import { useCloseSidePanelWhenGone, useSidePanel } from '../sidepanel/index.js';
 import { EditForm, type Project } from './editform.testing.js';
 import { AppShell } from './index.js';
@@ -151,3 +166,100 @@ export const Shell = ({ refetchMs = 0 }: { refetchMs?: number }) => (
     </AppShell>
   </div>
 );
+
+/** Each place of the phone demo, by its route. */
+const PLACES: Readonly<Record<string, string>> = {
+  '/projects': 'Projects',
+  '/jobs': 'Jobs',
+  '/nodes': 'Nodes',
+  '/settings': 'Settings',
+};
+
+/**
+ * The shell as a phone shows it (`hasPhoneLayout`, unless turned off for an owner tool), with the
+ * route held above it, as an app's router holds it, since the shell draws the sidebar in more than
+ * one place: the column (from a tablet's width up), the tab bar, and the Menu. All projects (the
+ * tab "Projects"), Jobs (with its count) and Nodes are tabs; Settings is in the Menu alone. The page actions are a
+ * search, which a phone leaves out, and the page has a dialog to open.
+ */
+export const PhoneShell = ({
+  hasPhoneLayout = true,
+}: {
+  hasPhoneLayout?: boolean;
+}) => {
+  const [route, setRoute] = useState('/projects');
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const place = PLACES[route] ?? 'Projects';
+  return (
+    <div className='h-dvh'>
+      <RouterProvider navigate={setRoute}>
+        <AppShell
+          hasPhoneLayout={hasPhoneLayout}
+          topBar={<span className='font-semibold'>Studio</span>}
+          pageActions={<Button size='sm'>Search</Button>}
+          panelCloseLabel='Close'
+          sidebar={
+            <Sidebar
+              aria-label='Main'
+              selectedRoute={route}
+              isCollapsed={isCollapsed}
+              onCollapsedChange={setIsCollapsed}
+              collapseLabel='Collapse sidebar'
+              expandLabel='Expand sidebar'
+            >
+              <SidebarGroup id='workspace' title='Workspace'>
+                <SidebarItem
+                  href='/projects'
+                  icon={<IconFolder aria-hidden />}
+                  label='All projects'
+                  tabLabel='Projects'
+                  isTab
+                />
+                <SidebarItem
+                  href='/jobs'
+                  icon={<IconListCheck aria-hidden />}
+                  label='Jobs'
+                  count='(3)'
+                  isTab
+                />
+                <SidebarItem
+                  href='/nodes'
+                  icon={<IconServer2 aria-hidden />}
+                  label='Nodes'
+                  isTab
+                />
+                <SidebarItem
+                  href='/settings'
+                  icon={<IconSettings aria-hidden />}
+                  label='Settings'
+                />
+              </SidebarGroup>
+            </Sidebar>
+          }
+        >
+          <Page
+            title={place}
+            breadcrumbs={
+              <Breadcrumbs aria-label='Breadcrumbs'>
+                <Breadcrumb>
+                  <BreadcrumbLink>{place}</BreadcrumbLink>
+                </Breadcrumb>
+              </Breadcrumbs>
+            }
+          >
+            <p className='text-sm'>The {place.toLowerCase()} page.</p>
+            <DialogTrigger>
+              <Button>Rename</Button>
+              <DialogModal>
+                <Dialog title='Rename' closeLabel='Close'>
+                  <TextField label='Name' />
+                  <DialogCancel>Cancel</DialogCancel>
+                </Dialog>
+              </DialogModal>
+            </DialogTrigger>
+          </Page>
+        </AppShell>
+      </RouterProvider>
+    </div>
+  );
+};
