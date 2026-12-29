@@ -1,12 +1,14 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useId } from 'react';
 
 import { SeriesKey } from './serieskey.js';
 import type { cartesianChartStyles } from './styles.js';
+import { SubItems } from './subitems.js';
 import type { CartesianChartTooltip } from './types.js';
 import {
   type ValueFormats,
   type ValueRow,
   type ValueWords,
+  writtenDetail,
   writtenValue,
 } from './values.js';
 
@@ -42,6 +44,7 @@ export const TooltipContent = ({
     /** The pinned tooltip's close button, beside the heading. */
     close?: ReactNode;
   }>) => {
+  const id = useId();
   const items = rows.map((row) => row.item);
   const footer = options?.footer?.({ x, items });
   return (
@@ -56,24 +59,36 @@ export const TooltipContent = ({
         options.body({ x, items })
       ) : (
         <div className={styles.tooltipRows()}>
-          {rows.map(({ item, model }) => {
+          {rows.map(({ key, item, model }, index) => {
+            const nameId = `${id}-${String(index)}`;
             const point = options?.point?.({ item });
+            const description =
+              point?.description ?? writtenDetail(item, formats, words);
             return (
-              <div key={model.key} className={styles.tooltipRow()}>
+              <div key={key} className={styles.tooltipRow()}>
                 <SeriesKey series={model} className={styles.tooltipKey()} />
-                <span className={styles.tooltipName()}>
+                <span id={nameId} className={styles.tooltipName()}>
                   {point?.key ?? model.name}
                 </span>{' '}
                 <span className={styles.tooltipValue()}>
                   {point?.value ?? writtenValue(item, formats, words)}
                 </span>
-                {point?.description !== undefined && (
+                {description !== undefined && (
                   <>
                     {' '}
                     <span className={styles.tooltipDescription()}>
-                      {point.description}
+                      {description}
                     </span>
                   </>
+                )}
+                {point?.subItems !== undefined && point.subItems.length > 0 && (
+                  <SubItems
+                    items={point.subItems}
+                    isExpandable={point.isExpandable ?? false}
+                    label={words.partsLabel}
+                    nameId={nameId}
+                    styles={styles}
+                  />
                 )}
               </div>
             );

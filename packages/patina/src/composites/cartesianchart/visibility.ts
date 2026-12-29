@@ -6,7 +6,8 @@ import type { SeriesModel } from './model.js';
  * Which series the chart shows: the app's `visibleSeries` while it gives them, or else the chart's
  * own, every legend item but those the reader hid. The chart keeps the series hidden, not those
  * shown, so a series that comes later shows. A series linked to another shows and hides with its
- * leader. `toggle` shows or hides one legend item and tells the app the series shown after it.
+ * leader. `show` shows the series it is asked for and hides the rest, `toggle` shows or hides one;
+ * each tells the app the series shown after it.
  */
 export const useVisibleSeries = (
   models: readonly SeriesModel[],
@@ -27,22 +28,16 @@ export const useVisibleSeries = (
     };
   }, [models, visibleSeries, hidden]);
 
-  const toggle = (key: string, isShown: boolean) => {
+  const show = (wanted: (key: string) => boolean) => {
+    const keys = legendItems.map((model) => model.key);
     if (visibleSeries === undefined) {
-      const next = new Set(hidden);
-      if (isShown) {
-        next.delete(key);
-      } else {
-        next.add(key);
-      }
-      setHidden(next);
+      setHidden(new Set(keys.filter((key) => !wanted(key))));
     }
-    onVisibleSeriesChange?.(
-      legendItems
-        .map((model) => model.key)
-        .filter((each) => (each === key ? isShown : visible.has(each))),
-    );
+    onVisibleSeriesChange?.(keys.filter(wanted));
   };
 
-  return { legendItems, visible, shown, toggle };
+  const toggle = (key: string, isShown: boolean) =>
+    show((each) => (each === key ? isShown : visible.has(each)));
+
+  return { legendItems, visible, shown, show, toggle };
 };

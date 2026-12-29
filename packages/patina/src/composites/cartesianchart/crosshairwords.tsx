@@ -1,4 +1,5 @@
 import type { RefObject } from 'react';
+import { createPortal } from 'react-dom';
 
 import type { Messages } from '../../internal/messages.js';
 import type { ChartFormatters } from './formatters.js';
@@ -6,6 +7,7 @@ import type { ChartGeometry } from './geometry.js';
 import type { SeriesModel } from './model.js';
 import { PinnedTooltip } from './pinnedtooltip.js';
 import { Readout } from './readout.js';
+import type { VisibleSpan } from './scrollspan.js';
 import type { cartesianChartStyles } from './styles.js';
 import { Tooltip } from './tooltip.js';
 import type { CartesianChartTooltip } from './types.js';
@@ -18,11 +20,19 @@ type CrosshairWordsProps = Readonly<{
   pinned: number | undefined;
   crosshair: number | undefined;
   spokenAt: number | undefined;
+  /** The range being chosen to zoom into, written, which the words say in place of the values. */
+  rangeText: string | undefined;
   /** The mark the pinned tooltip stands beside, and what closes it. */
   anchorRef: RefObject<HTMLDivElement | null>;
   onUnpin: () => void;
   geometry: ChartGeometry;
   width: number;
+  height: number;
+  span: VisibleSpan;
+  /** Whether the plot scrolls sideways. */
+  isScrollable: boolean;
+  /** The part of a scrolling plot in view, which its tooltip stands in. */
+  tooltipLayer: HTMLElement | null;
   shown: readonly SeriesModel[];
   options: CartesianChartTooltip | undefined;
   formatters: ChartFormatters;
@@ -40,10 +50,15 @@ export const CrosshairWords = ({
   pinned,
   crosshair,
   spokenAt,
+  rangeText,
   anchorRef,
   onUnpin,
   geometry,
   width,
+  height,
+  span,
+  isScrollable,
+  tooltipLayer,
   shown,
   options,
   formatters,
@@ -52,18 +67,49 @@ export const CrosshairWords = ({
 }: CrosshairWordsProps) => {
   const content = { options, formats: formatters, words: messages, styles };
   const rowsAt = (x: number) => valuesAt(shown, x, geometry.positions);
+  const { isInverted } = geometry;
+  const placement = isScrollable ? 'middle' : (options?.placement ?? 'middle');
+  const pinnedPlacement =
+    placement === 'outside'
+      ? isInverted
+        ? 'end'
+        : 'bottom'
+      : isInverted
+        ? 'bottom end'
+        : 'end top';
+  // In a layer over the part in view, the crosshair's place is measured from that part's start.
+  const isInLayer = tooltipLayer !== null && !isInverted;
+  const tooltip = (hasTooltips || rangeText !== undefined) &&
+    pinned === undefined &&
+    crosshair !== undefined && (
+      <Tooltip
+        {...content}
+        x={crosshair}
+        rows={rowsAt(crosshair)}
+        text={rangeText}
+        at={geometry.x.at(crosshair) - (isInLayer ? span.from : 0)}
+        length={isInverted ? height : isInLayer ? span.to - span.from : width}
+        placement={placement}
+        isInverted={isInverted}
+      />
+    );
   return (
     <>
       {hasTooltips && pinned !== undefined && (
         <>
           <div
             ref={anchorRef}
-            className={styles.pinnedAnchor()}
-            style={{ left: geometry.x.at(pinned) }}
+            className={styles.pinnedAnchor({ isInverted: geometry.isInverted })}
+            style={
+              geometry.isInverted
+                ? { top: geometry.x.at(pinned) }
+                : { left: geometry.x.at(pinned) }
+            }
           />
           <PinnedTooltip
             {...content}
             anchorRef={anchorRef}
+            placement={pinnedPlacement}
             onClose={onUnpin}
             closeLabel={messages.closeLabel}
             x={pinned}
@@ -71,19 +117,12 @@ export const CrosshairWords = ({
           />
         </>
       )}
-      {hasTooltips && pinned === undefined && crosshair !== undefined && (
-        <Tooltip
-          {...content}
-          x={crosshair}
-          rows={rowsAt(crosshair)}
-          at={geometry.x.at(crosshair)}
-          plotWidth={width}
-        />
-      )}
+      {tooltipLayer === null ? tooltip : createPortal(tooltip, tooltipLayer)}
       <Readout
         {...content}
         x={spokenAt}
         rows={spokenAt === undefined ? [] : rowsAt(spokenAt)}
+        text={spokenAt === undefined ? undefined : rangeText}
       />
     </>
   );

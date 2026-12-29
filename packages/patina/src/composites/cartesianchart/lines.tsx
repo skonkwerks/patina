@@ -7,6 +7,7 @@ import {
   RING_WIDTH,
   zoned,
 } from './marks.js';
+import { placedPoints } from './stack.js';
 import type { cartesianChartStyles } from './styles.js';
 
 type Styles = ReturnType<typeof cartesianChartStyles>;
@@ -16,7 +17,7 @@ type Styles = ReturnType<typeof cartesianChartStyles>;
  * line cannot show, with no value on either side of it.
  */
 export const Lines = (props: MarksProps & Readonly<{ styles: Styles }>) => {
-  const { geometry, drawn, opacityOf, styles } = props;
+  const { geometry, drawn, opacityOf, clip, styles } = props;
   const { x, y } = geometry;
   return drawn
     .filter((series) => series.kind === 'line' || series.kind === 'area')
@@ -25,7 +26,8 @@ export const Lines = (props: MarksProps & Readonly<{ styles: Styles }>) => {
         {zoned(series, props, (color, dash) => (
           <>
             <path
-              d={linePath(series.points, x, y, series.curve)}
+              clipPath={clip}
+              d={linePath(placedPoints(series), x, y, series.curve)}
               fill='none'
               stroke={color}
               strokeWidth={LINE_WIDTH}
@@ -33,17 +35,19 @@ export const Lines = (props: MarksProps & Readonly<{ styles: Styles }>) => {
               strokeLinejoin='round'
               strokeDasharray={dashArray(dash, LINE_WIDTH)}
             />
-            {isolatedPoints(series.points, x, y).map((point) => (
-              <circle
-                key={point.x}
-                cx={x.at(point.x)}
-                cy={y.at(point.y ?? 0)}
-                r={DOT_RADIUS + RING_WIDTH / 2}
-                fill={color}
-                strokeWidth={RING_WIDTH}
-                className={styles.ring()}
-              />
-            ))}
+            {isolatedPoints(placedPoints(series), x, y)
+              .filter((point) => geometry.isInView(point.x))
+              .map((point) => (
+                <circle
+                  key={point.x}
+                  cx={x.at(point.x)}
+                  cy={y.at(point.y ?? 0)}
+                  r={DOT_RADIUS + RING_WIDTH / 2}
+                  fill={color}
+                  strokeWidth={RING_WIDTH}
+                  className={styles.ring()}
+                />
+              ))}
           </>
         ))}
       </g>

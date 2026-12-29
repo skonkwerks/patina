@@ -1,27 +1,38 @@
-import { useId, useMemo, useRef, useState } from 'react';
+import {
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useLocale } from 'react-aria-components';
 
 import { useMessages } from '../../internal/messages.js';
+import { LEAST_TO_ZOOM } from './crosshair.js';
+import { ChartDrawing } from './drawing.js';
+import { ChartFilters } from './filters.js';
 import { ChartFooter } from './footer.js';
 import { chartFormatters } from './formatters.js';
 import { chartGeometry } from './geometry.js';
 import { useKeepFocus } from './keepfocus.js';
 import { toModel } from './model.js';
-import { PlotArea } from './plotarea.js';
 import { usePlotSize } from './plotsize.js';
+import { stackSeries } from './stack.js';
 import { cartesianChartStyles } from './styles.js';
 import { ChartTable } from './table.js';
 import type { CartesianChartProps } from './types.js';
 import { chartView } from './view.js';
 import { useVisibleSeries } from './visibility.js';
-import { XAxisLabels } from './xaxislabels.js';
-import { YAxisLabels } from './yaxislabels.js';
+import { useZoom } from './zoom.js';
+import { ZoomWords } from './zoomwords.js';
 
 /**
  * A chart of series along an x axis (time, numbers or categories) against a y axis: lines, areas,
- * columns and bands, with thresholds, after the interface of Cloudscape's `CartesianChart`, so an
- * app can move between the two with little change. Patina draws it in SVG from its own tokens,
- * the series in the chart palette's colors, with d3 for its math alone.
+ * columns, bands, scatters and bubbles, with error bars and thresholds, after the interface of
+ * Cloudscape's `CartesianChart`, so an app can move between the two with little change. Patina
+ * draws it in SVG from its own tokens, the series in the chart palette's colors, with d3 for its
+ * math alone.
  *
  * A crosshair follows the pointer to the nearest x, with a tooltip of every series' value there;
  * from the keyboard, Tab reaches the plot and the arrow keys move the crosshair from one x to the
@@ -40,17 +51,27 @@ export const CartesianChart = ({
   series,
   xAxis,
   yAxis,
+  sizeAxis,
   tooltip,
   hasTooltip = true,
+  stacking,
+  isInverted = false,
   hasLegend = true,
   legendTitle,
+  legendActions,
   hasTableView = true,
   filter,
   visibleSeries,
   onVisibleSeriesChange,
+  isZoomable = false,
+  hasZoomControls = true,
+  zoomRange,
+  onZoomRangeChange,
   chartHeight = 240,
   isFullHeight = false,
   chartMinHeight = 80,
+  chartMinWidth,
+  verticalAxisTitlePlacement = 'top',
   hasBaselineEmphasis = false,
   isPending = false,
   pendingText,
@@ -61,6 +82,7 @@ export const CartesianChart = ({
   'aria-description': ariaDescription,
   layer = 'surface',
   className,
+  ref,
 }: CartesianChartProps) => {
   const { locale, direction } = useLocale();
   const isRightToLeft = direction === 'rtl';
@@ -69,31 +91,78 @@ export const CartesianChart = ({
 
   const rootRef = useRef<HTMLDivElement>(null);
   const models = useMemo(() => toModel(series), [series]);
-  const { legendItems, visible, shown, toggle } = useVisibleSeries(
-    models,
-    visibleSeries,
-    onVisibleSeriesChange,
+  const {
+    legendItems,
+    visible,
+    shown: visibleModels,
+    show,
+    toggle,
+  } = useVisibleSeries(models, visibleSeries, onVisibleSeriesChange);
+  const isFirstOnTop = yAxis?.reversedStacks ?? true;
+  const shownModels = useMemo(
+    () =>
+      stacking === 'normal'
+        ? stackSeries(visibleModels, isFirstOnTop)
+        : visibleModels,
+    [stacking, visibleModels, isFirstOnTop],
   );
   const [highlighted, setHighlighted] = useState<string | undefined>(undefined);
   const [isTableShown, setIsTableShown] = useState(false);
 
   const [plotRef, size] = usePlotSize();
   const width = Math.floor(size.width);
+  const zoom = useZoom({ isZoomable, zoomRange, onZoomRangeChange });
   const height = isFullHeight
     ? Math.max(chartMinHeight, Math.floor(size.height))
     : chartHeight;
 
   const geometry = useMemo(
-    () => chartGeometry({ shown, xAxis, yAxis, width, height, isRightToLeft }),
-    [shown, xAxis, yAxis, width, height, isRightToLeft],
+    () =>
+      chartGeometry({
+        isInverted,
+        shown: shownModels,
+        xAxis,
+        yAxis,
+        zoom: zoom.span,
+        width,
+        height,
+        isRightToLeft,
+      }),
+    [
+      isInverted,
+      shownModels,
+      xAxis,
+      yAxis,
+      zoom.span,
+      width,
+      height,
+      isRightToLeft,
+    ],
+  );
+  // An x threshold out of the stretch in view is neither drawn nor named.
+  const shown = useMemo(
+    () =>
+      shownModels.filter(
+        (model) =>
+          model.kind !== 'x-threshold' || geometry.isInView(model.value),
+      ),
+    [shownModels, geometry],
   );
   const formatters = useMemo(
-    () => chartFormatters(locale, geometry, xAxis, yAxis),
-    [locale, geometry, xAxis, yAxis],
+    () =>
+      chartFormatters(
+        locale,
+        geometry,
+        xAxis,
+        yAxis,
+        sizeAxis,
+        messages.detailText,
+      ),
+    [locale, geometry, xAxis, yAxis, sizeAxis, messages.detailText],
   );
   const view = chartView({
     models,
-    shown,
+    shown: shownModels,
     legendItems,
     positions: geometry.positions,
     width,
@@ -103,17 +172,49 @@ export const CartesianChart = ({
     emptyState,
     hasTooltip,
     hasLegend,
+    hasLegendActions: Boolean(legendActions),
+    isZoomable,
+    hasZoomControls,
     hasTableView,
     isTableShown,
   });
-  const { isDrawn, isTableView, hasFooter, hasLegendShown } = view;
+  const { isTableView, hasFooter, hasLegendShown } = view;
+  const canChooseRange =
+    isZoomable &&
+    view.isInteractive &&
+    geometry.positions.length >= LEAST_TO_ZOOM;
+  useImperativeHandle(ref, () => ({
+    setVisibleSeries: (wanted) => show((key) => wanted.includes(key)),
+    showAllSeries: () => show(() => true),
+    enterZoomMode: () => {
+      if (canChooseRange) {
+        setIsTableShown(false);
+        zoom.enter();
+      }
+    },
+    exitZoomMode: zoom.exit,
+    resetZoom: zoom.reset,
+  }));
+  // The plot takes the focus once it stands: the table may have been in its place.
+  const isChoosingInPlot = zoom.isChoosing && !isTableView;
+  useEffect(() => {
+    if (isChoosingInPlot) {
+      plotRef.current?.focus({ preventScroll: true });
+    }
+  }, [isChoosingInPlot, plotRef]);
   const keepFocus = useKeepFocus(
     rootRef,
     [view.isInteractive, hasFooter, hasLegendShown, isTableView].join(),
   );
   const styles = useMemo(
-    () => cartesianChartStyles({ layer, isPending, isTableView }),
-    [layer, isPending, isTableView],
+    () =>
+      cartesianChartStyles({
+        layer,
+        isPending,
+        isTableView,
+        isScrollable: chartMinWidth !== undefined,
+      }),
+    [layer, isPending, isTableView, chartMinWidth],
   );
 
   return (
@@ -124,72 +225,49 @@ export const CartesianChart = ({
       {...keepFocus}
       className={styles.root({ isFullHeight, className })}
     >
-      {/* A falsy slot, such as `isShown && <Picker />`, is none, as a falsy `error` is. */}
-      {filter?.additionalFilters ? (
-        <div className={styles.filters()}>{filter.additionalFilters}</div>
-      ) : undefined}
+      <ChartFilters
+        filter={filter}
+        legendItems={legendItems}
+        visible={visible}
+        onVisibleChange={(keys) => show((key) => keys.includes(key))}
+        messages={messages}
+        styles={styles}
+      />
       {view.hasData && view.failure !== undefined && (
         <div className={styles.notice()}>{view.failure}</div>
       )}
-      <div className={styles.drawing({ isFullHeight })}>
-        {yAxis?.title !== undefined && (
-          <div className={styles.yTitle()}>{yAxis.title}</div>
-        )}
-        <div className={styles.frame({ isFullHeight })}>
-          {isDrawn ? (
-            <YAxisLabels
-              scale={geometry.y}
-              ticks={geometry.yTicks}
-              format={formatters.yTick}
-              height={height}
-              styles={styles}
-            />
-          ) : (
-            <div />
-          )}
-          <PlotArea
-            plotRef={plotRef}
-            view={view}
-            geometry={geometry}
-            shown={shown}
-            width={width}
-            height={height}
-            sizeStyle={
-              isFullHeight ? { minHeight: chartMinHeight } : { height }
-            }
-            isRightToLeft={isRightToLeft}
-            // A hidden series has nothing to stand out with, so pointing at it dims nothing.
-            highlighted={
-              highlighted !== undefined && visible.has(highlighted)
-                ? highlighted
-                : undefined
-            }
-            hasBaselineEmphasis={hasBaselineEmphasis}
-            hasTooltip={hasTooltip}
-            tooltip={tooltip}
-            formatters={formatters}
-            messages={messages}
-            aria-label={ariaLabel}
-            aria-labelledby={ariaLabelledby}
-            aria-description={ariaDescription}
-            idPrefix={idPrefix}
-            styles={styles}
-          />
-          {isDrawn ? (
-            <XAxisLabels
-              scale={geometry.x}
-              ticks={geometry.xTicks}
-              format={formatters.xTick}
-              width={width}
-              styles={styles}
-            />
-          ) : (
-            <div className={styles.xLabels()} />
-          )}
-        </div>
-        {xAxis?.title !== undefined && (
-          <div className={styles.xTitle()}>{xAxis.title}</div>
-        )}
+      <ChartDrawing
+        plotRef={plotRef}
+        view={view}
+        geometry={geometry}
+        shown={shown}
+        width={width}
+        height={height}
+        xTitle={xAxis?.title}
+        yTitle={yAxis?.title}
+        titlePlacement={verticalAxisTitlePlacement}
+        isFullHeight={isFullHeight}
+        chartMinHeight={chartMinHeight}
+        chartMinWidth={chartMinWidth}
+        isRightToLeft={isRightToLeft}
+        // A hidden series has nothing to stand out with, so pointing at it dims nothing.
+        highlighted={
+          highlighted !== undefined && visible.has(highlighted)
+            ? highlighted
+            : undefined
+        }
+        hasBaselineEmphasis={hasBaselineEmphasis}
+        hasTooltip={hasTooltip}
+        tooltip={tooltip}
+        zoom={zoom}
+        formatters={formatters}
+        messages={messages}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-description={ariaDescription}
+        idPrefix={idPrefix}
+        styles={styles}
+      >
         {isTableView && (
           <ChartTable
             shown={shown}
@@ -208,7 +286,15 @@ export const CartesianChart = ({
             styles={styles}
           />
         )}
-      </div>
+      </ChartDrawing>
+      {isZoomable && (
+        <ZoomWords
+          event={zoom.lastEvent}
+          messages={messages}
+          xFull={formatters.xFull}
+          className={styles.live()}
+        />
+      )}
       {hasFooter && (
         <ChartFooter
           legendItems={hasLegendShown ? legendItems : undefined}
@@ -216,9 +302,21 @@ export const CartesianChart = ({
           onToggle={toggle}
           onHighlight={setHighlighted}
           legendTitle={legendTitle}
+          legendActions={legendActions}
+          zoom={view.hasZoomControlsShown ? zoom : undefined}
+          zoomDisabledReason={
+            isTableView
+              ? messages.zoomTableReason
+              : canChooseRange
+                ? undefined
+                : messages.zoomNarrowReason
+          }
           hasTableView={hasTableView}
           isTableShown={isTableShown}
-          onTableShownChange={setIsTableShown}
+          onTableShownChange={(isTable) => {
+            zoom.exit();
+            setIsTableShown(isTable);
+          }}
           messages={messages}
           layer={layer}
           styles={styles}

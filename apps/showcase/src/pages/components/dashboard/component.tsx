@@ -3,8 +3,11 @@ import { GalleryPage } from '../gallerypage.js';
 import FigureTrends from './figuretrends.js';
 import LeadFigure from './leadfigure.js';
 import PartsOfAWhole from './partsofawhole.js';
+import Ranking from './ranking.js';
+import StackedTrend from './stackedtrend.js';
 import Stages from './stages.js';
 import StatGrid from './statgrid.js';
+import ThreeMeasures from './threemeasures.js';
 import Trend from './trend.js';
 
 const DashboardPage = () => (
@@ -25,9 +28,28 @@ const DashboardPage = () => (
     <Example
       title='Trend over a time range'
       description='Two lines against a target over the range chosen in the chart’s filter row, the hour still in progress dashed'
-      hint='Choose a shorter range: the chart keeps only its hours. The sample’s clock stands at 8 PM UTC on December 1, 2026. In the chart, the arrow keys move the crosshair and Enter pins the tooltip.'
+      hint='Choose a shorter range: the chart keeps only its hours. The sample’s clock stands at 8 PM UTC on December 1, 2026. In the chart, the arrow keys move the crosshair and Enter pins the tooltip. Drag across it to zoom, or use its Zoom button.'
     >
       <Trend />
+    </Example>
+    <Example
+      title='Parts over time'
+      description='Each day’s orders by channel, stacked to the day’s whole'
+      hint='Choose the channels shown from the list or from the legend: they are one choice.'
+    >
+      <StackedTrend />
+    </Example>
+    <Example
+      title='Ranking'
+      description='Horizontal bars with room for long names, each with its likely range'
+    >
+      <Ranking />
+    </Example>
+    <Example
+      title='Three measures at once'
+      description='Bubbles placed by price and rating, their areas the sales'
+    >
+      <ThreeMeasures />
     </Example>
     <Example
       title='Figures with their trends'

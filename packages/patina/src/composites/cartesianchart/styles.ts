@@ -19,20 +19,32 @@ export const cartesianChartStyles = tv({
       focusVisibleRing(),
       'flex min-w-0 flex-col gap-3 rounded-md text-sm',
     ],
-    // The app's filters, at the chart's top: a row that wraps, its controls level at their foot.
+    // The filters, at the chart's top: a row that wraps, its controls level at their foot.
     filters: 'flex min-w-0 flex-wrap items-end gap-3',
     // A failed refresh's notice, above the drawing as last read.
     notice: 'min-w-0',
     // The axes' titles, the plot and its labels; the table view lies over them, in the same box.
     drawing: 'relative flex min-w-0 flex-col gap-3',
-    frame: 'grid min-w-0 grid-cols-[auto_minmax(0,1fr)]',
+    // The side axis' labels take at most half the width, and are cut there, so a long name always
+    // leaves a plot.
+    frame: 'grid min-w-0 grid-cols-[fit-content(50%)_minmax(0,1fr)]',
+    frameBox: 'relative min-w-0 flex-1',
+    tooltipLayer: 'pointer-events-none absolute z-20',
+    // The side axis' title turned along it, beside the drawing.
+    sideTitled: 'flex min-w-0 items-center gap-1',
+    sideTitle:
+      'shrink-0 rotate-180 text-center text-xs font-medium [writing-mode:vertical-rl]',
+    seriesFilter: 'w-56 max-w-full',
+    // Where the keyboard's crosshair stands, which a plot that scrolls brings into view.
+    scrollMark: 'pointer-events-none absolute inset-y-0 w-px scroll-mx-24',
     yTitle: '-mb-1 text-xs font-medium',
+    sideAxis: 'min-w-0',
     yLabels: 'relative grid min-w-6',
     // Every label, invisible and one under the other, gives the column the width of the widest.
     ySizer:
       'invisible h-0 overflow-hidden pe-2 text-xs whitespace-nowrap tabular-nums',
     yLabel:
-      'absolute end-0 -translate-y-1/2 pe-2 text-xs leading-none whitespace-nowrap tabular-nums [unicode-bidi:plaintext]',
+      'absolute end-0 max-w-full -translate-y-1/2 truncate pe-2 text-xs leading-4 tabular-nums [unicode-bidi:plaintext]',
     plot: [focusRing.base, 'relative min-w-0 rounded-sm'],
     svg: 'block overflow-visible',
     // The crosshair's own drawing, over the plot's.
@@ -53,7 +65,7 @@ export const cartesianChartStyles = tv({
     state: 'absolute inset-0 flex items-center justify-center p-4 text-center',
     tooltip: [
       popoverStyles(),
-      'pointer-events-none absolute top-2 z-10 flex flex-col gap-2 p-3 text-sm',
+      'pointer-events-none absolute z-10 flex flex-col gap-2 p-3 text-sm',
     ],
     tooltipHeader: 'flex items-start justify-between gap-2 font-medium',
     tooltipTitle: 'min-w-0 py-0.5',
@@ -66,6 +78,17 @@ export const cartesianChartStyles = tv({
       'text-end font-semibold tabular-nums [unicode-bidi:plaintext]',
     tooltipDescription:
       'text-overlay-foreground-muted col-start-2 col-end-4 text-xs',
+    // A value's parts, and the control they may stand behind.
+    subItems: 'col-start-2 col-end-4 mt-1 flex flex-col gap-1 text-xs',
+    subItem: 'flex justify-between gap-2',
+    subItemValue: 'tabular-nums [unicode-bidi:plaintext]',
+    subItemsDisclosure: 'group/parts col-start-2 col-end-4',
+    subItemsTrigger: [
+      focusVisibleRing(),
+      'text-overlay-foreground-muted -ms-1 mt-1 inline-flex items-center gap-0.5 rounded-sm pe-1 text-xs',
+    ],
+    subItemsChevron:
+      'size-3.5 transition-transform group-data-[expanded]/parts:rotate-90 motion-reduce:transition-none rtl:-scale-x-100',
     tooltipFooter:
       'border-overlay-border text-overlay-foreground-muted border-t pt-2 text-xs',
     // The row under the drawing: the legend, and the table view's button at its end.
@@ -75,8 +98,11 @@ export const cartesianChartStyles = tv({
     legendItems: 'flex flex-wrap gap-x-4 gap-y-1',
     legendKey: 'shrink-0',
     live: 'sr-only',
-    // The choice of the chart or its table, at the end of the legend's row.
-    viewChoice: 'ms-auto',
+    // The range being chosen, a wash of the layer's own text with a line at each end.
+    zoomBand: 'pointer-events-none absolute border-current/60 bg-current/10',
+    // The zoom's controls, the app's actions, then the choice of the chart or its table, at the end
+    // of the legend's row.
+    footerEnd: 'ms-auto flex flex-wrap items-center gap-2',
     viewIcon: '-ms-0.5 me-1.5 size-4',
     // The pinned tooltip: the tooltip's look, on a popover the focus moves into.
     pinned: 'max-w-[calc(100vw-2rem)] p-3 text-sm',
@@ -84,7 +110,7 @@ export const cartesianChartStyles = tv({
     pinnedClose: '-me-1.5 -mt-1',
     pinnedCloseIcon: 'size-4',
     // The pinned tooltip's mark: the crosshair's line, which the popover stands beside.
-    pinnedAnchor: 'pointer-events-none absolute top-0 bottom-0 w-px',
+    pinnedAnchor: 'pointer-events-none absolute',
     table: 'absolute inset-0',
     tableValue: 'tabular-nums [unicode-bidi:plaintext]',
     // The table is a surface whatever layer the chart stands on, as Patina's tables are.
@@ -96,6 +122,7 @@ export const cartesianChartStyles = tv({
         root: 'text-canvas-foreground',
         svg: 'text-canvas-foreground-muted',
         yTitle: 'text-canvas-foreground-muted',
+        sideTitle: 'text-canvas-foreground-muted',
         yLabel: 'text-canvas-foreground-muted',
         xLabel: 'text-canvas-foreground-muted',
         xTitle: 'text-canvas-foreground-muted',
@@ -112,6 +139,7 @@ export const cartesianChartStyles = tv({
         root: 'text-surface-foreground',
         svg: 'text-surface-foreground-muted',
         yTitle: 'text-surface-foreground-muted',
+        sideTitle: 'text-surface-foreground-muted',
         yLabel: 'text-surface-foreground-muted',
         xLabel: 'text-surface-foreground-muted',
         xTitle: 'text-surface-foreground-muted',
@@ -128,6 +156,7 @@ export const cartesianChartStyles = tv({
         root: 'text-overlay-foreground',
         svg: 'text-overlay-foreground-muted',
         yTitle: 'text-overlay-foreground-muted',
+        sideTitle: 'text-overlay-foreground-muted',
         yLabel: 'text-overlay-foreground-muted',
         xLabel: 'text-overlay-foreground-muted',
         xTitle: 'text-overlay-foreground-muted',
@@ -145,19 +174,52 @@ export const cartesianChartStyles = tv({
       true: { plot: 'outline-2' },
       false: { plot: 'outline-0' },
     },
+    isInverted: {
+      true: {
+        pinnedAnchor: 'inset-x-0 h-px',
+        zoomBand: 'inset-x-0 border-y',
+      },
+      false: {
+        pinnedAnchor: 'inset-y-0 w-px',
+        zoomBand: 'inset-y-0 border-x',
+      },
+    },
+    isChoosing: { true: { plot: 'cursor-crosshair' } },
     isPending: { true: { svg: 'opacity-50 transition-opacity' } },
     // A hidden series' key fades in the legend; its name is struck through (`legendItemStyles`).
     isHidden: { true: { legendKey: 'opacity-40' } },
     // While the table shows, the drawing keeps its place under it, unseen and out of reach, so the
     // chart keeps its size and the drawing is back at once.
     isTableView: {
-      true: { yTitle: 'invisible', frame: 'invisible', xTitle: 'invisible' },
+      true: {
+        yTitle: 'invisible',
+        sideTitle: 'invisible',
+        frame: 'invisible',
+        xTitle: 'invisible',
+      },
+    },
+    // A plot with a least width scrolls sideways under its side axis, which stays in view.
+    isScrollable: {
+      true: {
+        frame: 'overflow-x-auto pe-1 pt-4 pb-1',
+        sideAxis: 'sticky start-0 z-10',
+      },
+    },
+    align: {
+      start: { filters: '' },
+      end: { filters: 'justify-end' },
+    },
+    placement: {
+      middle: { tooltip: 'top-2' },
+      outside: { tooltip: '' },
     },
     isFullHeight: {
       true: {
         root: 'h-full',
+        sideTitled: 'min-h-0 flex-1',
         drawing: 'min-h-0 flex-1',
-        frame: 'min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto]',
+        frameBox: 'h-full min-h-0',
+        frame: 'h-full min-h-0 grid-rows-[minmax(0,1fr)_auto]',
       },
     },
     width: {
@@ -166,7 +228,17 @@ export const cartesianChartStyles = tv({
       lg: { tooltip: 'w-96 max-w-[calc(100%-1rem)]', pinned: 'w-96' },
     },
   },
-  defaultVariants: { layer: 'surface', width: 'md' },
+  compoundVariants: [
+    { isScrollable: true, layer: 'canvas', class: { sideAxis: 'bg-canvas' } },
+    { isScrollable: true, layer: 'surface', class: { sideAxis: 'bg-surface' } },
+    { isScrollable: true, layer: 'overlay', class: { sideAxis: 'bg-overlay' } },
+  ],
+  defaultVariants: {
+    layer: 'surface',
+    width: 'md',
+    placement: 'middle',
+    align: 'end',
+  },
 });
 
 /**

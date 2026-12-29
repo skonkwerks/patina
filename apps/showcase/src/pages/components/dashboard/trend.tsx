@@ -78,6 +78,7 @@ const C = () => {
         ),
       }}
       series={series}
+      isZoomable
       emptyState='No orders packed in this range'
       xAxis={{
         type: 'datetime',

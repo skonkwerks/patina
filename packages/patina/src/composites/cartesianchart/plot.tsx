@@ -1,10 +1,12 @@
 import { memo } from 'react';
 
+import { ErrorBars } from './errorbars.js';
 import { Fills } from './fills.js';
-import type { ChartGeometry } from './geometry.js';
+import { type ChartGeometry, INVERT } from './geometry.js';
 import { Lines } from './lines.js';
 import { DIMMED } from './marks.js';
 import type { SeriesModel } from './model.js';
+import { Points } from './points.js';
 import type { cartesianChartStyles } from './styles.js';
 import { Thresholds } from './thresholds.js';
 
@@ -32,9 +34,11 @@ const isThreshold = (series: SeriesModel) =>
 
 /**
  * The plot, drawn in SVG from back to front: the grid, the fills (bands, areas, columns), the
- * thresholds, then the lines and the dots of points a line cannot show. The crosshair is drawn
- * over it on its own, so a move of the crosshair redraws none of this. The drawing is hidden from
- * assistive technology: the chart's name, its live readout and its table say it in words.
+ * thresholds, the lines and the dots of points a line cannot show, the scatters' and bubbles'
+ * points, then the error bars. While the chart is zoomed, a line or a wash that runs past the
+ * stretch chosen ends there. The crosshair is drawn over it on its own, so a move of the crosshair
+ * redraws none of this. The drawing is hidden from assistive technology: the chart's name, its live
+ * readout and its table say it in words.
  */
 const PlotDrawing = ({
   geometry,
@@ -48,11 +52,16 @@ const PlotDrawing = ({
   idPrefix,
   styles,
 }: PlotProps) => {
-  const { x, y, yTicks, baseline } = geometry;
+  const { isInverted, along, x, y, yTicks, baseline } = geometry;
   const opacityOf = (series: SeriesModel) =>
     highlighted === undefined || highlighted === series.legendKey ? 1 : DIMMED;
   const drawn = shown.filter((series) => !isThreshold(series));
-  const marks = { geometry, drawn, width, height, opacityOf, idPrefix };
+  const clipId = `${idPrefix}-zoom`;
+  const fillsId = `${idPrefix}-fills`;
+  const { zoom } = geometry;
+  const clip = zoom === undefined ? undefined : `url(#${clipId})`;
+  const zoomEnds = zoom === undefined ? [] : [x.at(zoom.from), x.at(zoom.to)];
+  const marks = { geometry, drawn, opacityOf, clip, idPrefix };
 
   // A linear y axis whose foot stands above zero says so, with a break in its foot at the start,
   // so a small difference never reads as a large one.
@@ -61,57 +70,76 @@ const PlotDrawing = ({
 
   return (
     <svg aria-hidden width={width} height={height} className={styles.svg()}>
-      {yTicks.map((tick) => (
-        <line
-          key={tick}
-          x1={0}
-          x2={width}
-          y1={Math.round(y.at(tick)) + 0.5}
-          y2={Math.round(y.at(tick)) + 0.5}
-          className={styles.grid()}
-        />
-      ))}
-      {isBroken && (
-        <g
-          transform={`translate(${String(x.at(x.domain[0]))},${String(height)})`}
-        >
-          <rect
-            x={-4}
-            y={-4}
-            width={8}
-            height={8}
-            className={styles.breakFill()}
+      <g transform={isInverted ? INVERT : undefined}>
+        {yTicks.map((tick) => (
+          <line
+            key={tick}
+            x1={0}
+            x2={along}
+            y1={Math.round(y.at(tick)) + 0.5}
+            y2={Math.round(y.at(tick)) + 0.5}
+            className={styles.grid()}
           />
-          <path
-            d='M-5,3L-1,-3M1,3L5,-3'
-            strokeWidth={1.25}
-            strokeLinecap='round'
+        ))}
+        {isBroken && (
+          <g
+            transform={`translate(${String(x.at(x.domain[0]))},${String(y.at(yStart))})`}
+          >
+            <rect
+              x={-4}
+              y={-4}
+              width={8}
+              height={8}
+              className={styles.breakFill()}
+            />
+            <path
+              d='M-5,3L-1,-3M1,3L5,-3'
+              strokeWidth={1.25}
+              strokeLinecap='round'
+              className={styles.reference()}
+            />
+          </g>
+        )}
+        {hasBaselineEmphasis && (
+          <line
+            x1={0}
+            x2={along}
+            y1={baseline}
+            y2={baseline}
+            strokeWidth={1}
             className={styles.reference()}
           />
+        )}
+        {zoom !== undefined && (
+          <clipPath id={clipId}>
+            {/* The stretch chosen, as tall as the plot, with room for a line along its edge. */}
+            <rect
+              x={Math.min(...zoomEnds)}
+              y={-2}
+              width={Math.max(...zoomEnds) - Math.min(...zoomEnds)}
+              height={geometry.across + 4}
+            />
+          </clipPath>
+        )}
+        <clipPath id={fillsId}>
+          {/* A stack stands from zero, which may lie below the axis' foot. */}
+          <rect x={-along} y={0} width={along * 3} height={geometry.across} />
+        </clipPath>
+        <g clipPath={`url(#${fillsId})`}>
+          <Fills {...marks} />
         </g>
-      )}
-      {hasBaselineEmphasis && (
-        <line
-          x1={0}
-          x2={width}
-          y1={baseline}
-          y2={baseline}
-          strokeWidth={1}
-          className={styles.reference()}
+        <Thresholds
+          geometry={geometry}
+          thresholds={shown.filter(isThreshold)}
+          opacityOf={opacityOf}
+          formatY={formatY}
+          thresholdText={thresholdText}
+          styles={styles}
         />
-      )}
-      <Fills {...marks} />
-      <Thresholds
-        geometry={geometry}
-        thresholds={shown.filter(isThreshold)}
-        width={width}
-        height={height}
-        opacityOf={opacityOf}
-        formatY={formatY}
-        thresholdText={thresholdText}
-        styles={styles}
-      />
-      <Lines {...marks} styles={styles} />
+        <Lines {...marks} styles={styles} />
+        <Points {...marks} styles={styles} />
+        <ErrorBars {...marks} styles={styles} />
+      </g>
     </svg>
   );
 };

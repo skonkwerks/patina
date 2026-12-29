@@ -9,7 +9,12 @@ import type { ChartFormatters } from './formatters.js';
 import type { SeriesModel } from './model.js';
 import type { cartesianChartStyles } from './styles.js';
 import type { CartesianChartTooltip } from './types.js';
-import { marksAt, valueAt, type ValueWords, writtenValue } from './values.js';
+import {
+  valuesAt,
+  type ValueWords,
+  writtenDetail,
+  writtenValue,
+} from './values.js';
 
 type Styles = ReturnType<typeof cartesianChartStyles>;
 
@@ -38,7 +43,7 @@ type ChartTableProps = Readonly<{
  * chart stands.
  */
 export const ChartTable = ({
-  shown,
+  shown: shownModels,
   positions,
   xLabel,
   formatters,
@@ -48,6 +53,8 @@ export const ChartTable = ({
   'aria-labelledby': ariaLabelledby,
   styles,
 }: ChartTableProps) => {
+  // An error bar has no column: its range stands under its series' value.
+  const shown = shownModels.filter((model) => model.kind !== 'errorbar');
   // A series' column id, which the x column's (`x`) can never be, whatever the series is named.
   const columnId = (model: SeriesModel) => `series-${model.key}`;
   return (
@@ -73,24 +80,40 @@ export const ChartTable = ({
             <Row key={x} id={x}>
               <Cell>{formatters.xFull(x)}</Cell>
               {shown.map((model) => {
-                if (
-                  model.kind === 'x-threshold' &&
-                  !marksAt(model, x, positions)
-                ) {
-                  return <Cell key={columnId(model)} align='end' />;
-                }
-                const item = valueAt(model, x);
-                const point = tooltip?.point?.({ item });
+                const items = valuesAt([model], x, positions);
                 return (
                   <Cell key={columnId(model)} align='end'>
-                    <span className={styles.tableValue()}>
-                      {point?.value ?? writtenValue(item, formatters, words)}
-                    </span>
-                    {point?.description !== undefined && (
-                      <span className={styles.tableDescription()}>
-                        {point.description}
-                      </span>
-                    )}
+                    {/* An x threshold says its place once, in the row it stands nearest. */}
+                    {items.length === 0 &&
+                      model.kind !== 'x-threshold' &&
+                      words.noValueText}
+                    {items.map(({ key, item }) => {
+                      const point = tooltip?.point?.({ item });
+                      const description =
+                        point?.description ??
+                        writtenDetail(item, formatters, words);
+                      return (
+                        <div key={key}>
+                          <span className={styles.tableValue()}>
+                            {point?.value ??
+                              writtenValue(item, formatters, words)}
+                          </span>
+                          {description !== undefined && (
+                            <span className={styles.tableDescription()}>
+                              {description}
+                            </span>
+                          )}
+                          {point?.subItems?.map((part) => (
+                            <span
+                              key={part.id}
+                              className={styles.tableDescription()}
+                            >
+                              {part.key} {part.value}
+                            </span>
+                          ))}
+                        </div>
+                      );
+                    })}
                   </Cell>
                 );
               })}

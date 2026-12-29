@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { I18nProvider } from 'react-aria-components';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/component.js';
+import { Dialog, DialogModal, DialogTrigger } from '../../aria/dialog/index.js';
 import { Link } from '../../aria/link/component.js';
 import {
   type RelativeTimeOption,
@@ -12,7 +13,12 @@ import {
   TimeRangePicker,
 } from '../timerangepicker/index.js';
 import { CartesianChart } from './index.js';
-import type { CartesianChartPoint, CartesianChartProps } from './types.js';
+import type {
+  CartesianChartPoint,
+  CartesianChartProps,
+  CartesianChartRef,
+  CartesianChartZoomRange,
+} from './types.js';
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -275,7 +281,7 @@ export const LegendToggles: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'p50' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Target' }));
     await expect(
-      canvas.getByText('Every series is hidden. Show one from the legend.'),
+      canvas.getByText('Every series is hidden. Show one to see the chart.'),
     ).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'p50' }));
     await waitFor(() => expect(linePaths(canvasElement)).toHaveLength(1));
@@ -455,6 +461,862 @@ export const Categories: Story = {
   },
 };
 
+/**
+ * Stacked columns: each x a whole and its parts, the first series on top, in one column. The
+ * tooltip still says each series' own value, and hiding a series closes its room in the stack.
+ */
+export const Stacked: Story = {
+  args: {
+    stacking: 'normal',
+    series: [
+      { type: 'column', name: 'Failed', data: [2, 1, 4] },
+      { type: 'column', name: 'Retried', data: [5, 3, 6] },
+      { type: 'column', name: 'Served', data: [20, 28, 24] },
+    ],
+    xAxis: { type: 'category', categories: ['Mon', 'Tue', 'Wed'] },
+    yAxis: { title: 'Requests' },
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const columns = () =>
+      [...canvasElement.querySelectorAll('svg path[fill^="var"]')].map((path) =>
+        path.getBoundingClientRect(),
+      );
+    await waitFor(() => expect(columns()).toHaveLength(9));
+    const [failed, , , retried] = columns();
+    const above = present(failed, 'first Failed column');
+    const under = present(retried, 'first Retried column');
+    await expect(above.left).toBe(under.left);
+    await expect(above.bottom).toBeLessThan(under.top);
+
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    plot.focus();
+    const readout = present(
+      plot.querySelector<HTMLElement>('[aria-live]'),
+      'readout',
+    );
+    await waitFor(() =>
+      expect(readout).toHaveTextContent(/Failed.*4.*Retried.*6.*Served.*24/),
+    );
+    await userEvent.click(canvas.getByRole('button', { name: 'Retried' }));
+    await waitFor(() => expect(columns()).toHaveLength(6));
+  },
+};
+
+/** Stacked areas: each stands on the one under it, its line at the running total. */
+export const StackedAreas: Story = {
+  args: {
+    stacking: 'normal',
+    series: [
+      { type: 'area', name: 'Failed', data: [2, 1, 4, 3], fillOpacity: 0.6 },
+      { type: 'area', name: 'Retried', data: [5, 3, 6, 4] },
+      { type: 'area', name: 'Served', data: [20, 28, 24, 30] },
+    ],
+    xAxis: { type: 'category', categories: ['Mon', 'Tue', 'Wed', 'Thu'] },
+    yAxis: { title: 'Requests' },
+  },
+  play: async ({ canvasElement }) => {
+    const areas = () => [
+      ...canvasElement.querySelectorAll<SVGPathElement>(
+        'svg path[fill-opacity]',
+      ),
+    ];
+    await waitFor(() => expect(areas()).toHaveLength(3));
+    const [failed, retried, served] = areas().map((area) => ({
+      box: area.getBoundingClientRect(),
+      opacity: area.getAttribute('fill-opacity'),
+    }));
+    // The first stands on the second, which stands on the third.
+    await expect(failed?.box.top).toBeLessThan(retried?.box.top ?? 0);
+    await expect(retried?.box.top).toBeLessThan(served?.box.top ?? 0);
+    await expect(failed?.opacity).toBe('0.6');
+    await expect(retried?.opacity).toBe('0.3');
+  },
+};
+
+/**
+ * Horizontal bars: the categories down the side, the first at the top, and the values along the
+ * foot. The up and down arrows move the crosshair from one category to the next, and a target
+ * stands upright, named beside its line.
+ */
+export const Inverted: Story = {
+  args: {
+    isInverted: true,
+    series: [
+      { type: 'column', name: 'Requests', data: [42, 31, 12] },
+      { type: 'y-threshold', name: 'Target', value: 35 },
+    ],
+    xAxis: {
+      type: 'category',
+      title: 'Endpoint',
+      categories: ['Search the catalog', 'Place an order', 'Export a report'],
+    },
+    yAxis: { title: 'Requests' },
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const bars = () =>
+      [...canvasElement.querySelectorAll('svg path[fill^="var"]')].map((path) =>
+        path.getBoundingClientRect(),
+      );
+    await waitFor(() => expect(bars()).toHaveLength(3));
+    const [search, order] = bars();
+    const first = present(search, 'first bar');
+    const second = present(order, 'second bar');
+    await expect(first.width).toBeGreaterThan(second.width);
+    await expect(first.left).toBe(second.left);
+    await expect(first.bottom).toBeLessThan(second.top);
+
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    const readout = present(
+      plot.querySelector<HTMLElement>('[aria-live]'),
+      'readout',
+    );
+    plot.focus();
+    await waitFor(() => expect(readout).toHaveTextContent('Export a report'));
+    await userEvent.keyboard('{ArrowUp}');
+    await waitFor(() => expect(readout).toHaveTextContent('Place an order'));
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect(readout).toHaveTextContent('Export a report'));
+  },
+};
+
+/** Horizontal bars where the page runs right to left: they grow from the right. */
+export const InvertedRightToLeft: Story = {
+  ...Inverted,
+  decorators: [
+    (Story) => (
+      <I18nProvider locale='ar-EG'>
+        <div dir='rtl'>
+          <Story />
+        </div>
+      </I18nProvider>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const bars = () =>
+      [...canvasElement.querySelectorAll('svg path[fill^="var"]')].map((path) =>
+        path.getBoundingClientRect(),
+      );
+    await waitFor(() => expect(bars()).toHaveLength(3));
+    const [search, order] = bars();
+    await expect(present(search, 'first bar').right).toBeCloseTo(
+      present(order, 'second bar').right,
+      1,
+    );
+  },
+};
+
+/** Separate points, each series in its own shape; two points at one x have a row each. */
+export const Scatter: Story = {
+  args: {
+    series: [
+      {
+        type: 'scatter',
+        name: 'Search',
+        data: [
+          { x: 1, y: 20 },
+          { x: 3, y: 35 },
+          { x: 3, y: 48 },
+        ],
+      },
+      {
+        type: 'scatter',
+        name: 'Export',
+        marker: { symbol: 'diamond' },
+        data: [
+          { x: 2, y: 70 },
+          { x: 4, y: 90 },
+        ],
+      },
+    ],
+    xAxis: { type: 'linear', title: 'Items' },
+    yAxis: { title: 'Response time' },
+  },
+  play: async ({ canvas }) => {
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    const readout = present(
+      plot.querySelector<HTMLElement>('[aria-live]'),
+      'readout',
+    );
+    // A series' own shape is its second sign, on the plot and in the legend.
+    await waitFor(() => {
+      const shapes = [...plot.querySelectorAll('svg path')]
+        .slice(-5)
+        .map((path) => path.getAttribute('d'));
+      return expect([shapes.length, new Set(shapes).size]).toEqual([5, 2]);
+    });
+    plot.focus();
+    await waitFor(() => expect(readout).toHaveTextContent(/^4\s*Export 90$/));
+    await userEvent.keyboard('{ArrowLeft}');
+    await waitFor(() =>
+      expect(readout).toHaveTextContent(/^3\s*Search 35\s*Search 48$/),
+    );
+  },
+};
+
+/** Bubbles: a circle's area is its size, four times the size twice the width. */
+export const Bubble: Story = {
+  args: {
+    series: [
+      {
+        type: 'bubble',
+        name: 'Regions',
+        data: [
+          { x: 10, y: 120, size: 1000 },
+          { x: 20, y: 200, size: 4000 },
+          { x: 35, y: 160, size: 2500 },
+        ],
+      },
+    ],
+    sizeAxis: { title: 'Orders' },
+    xAxis: { type: 'linear', title: 'Stores' },
+    yAxis: { title: 'Response time' },
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    const circles = () => [
+      ...canvasElement.querySelectorAll<SVGCircleElement>(
+        'svg circle[fill-opacity]',
+      ),
+    ];
+    await waitFor(() => expect(circles()).toHaveLength(3));
+    const radii = circles().map((circle) => circle.r.baseVal.value);
+    // The largest is drawn first, under the others.
+    await expect(radii[0]).toBeCloseTo((radii[2] ?? 0) * 2, 3);
+    // The plot settles to its width once the y axis' labels have taken theirs.
+    await waitFor(() => {
+      const box = plot.getBoundingClientRect();
+      const isWhole = circles().every((circle) => {
+        const { left, right, top, bottom } = circle.getBoundingClientRect();
+        return (
+          left >= box.left - 1 &&
+          right <= box.right + 1 &&
+          top >= box.top - 1 &&
+          bottom <= box.bottom + 1
+        );
+      });
+      return expect(isWhole).toBe(true);
+    });
+    plot.focus();
+    await waitFor(() =>
+      expect(plot.querySelector('[aria-live]')).toHaveTextContent(
+        /Regions 160 Orders 2,500/,
+      ),
+    );
+  },
+};
+
+/**
+ * Error bars on grouped columns, each over the column it is linked to. The range is said under its
+ * series' value, and goes when the series is hidden.
+ */
+export const ErrorBar: Story = {
+  args: {
+    series: [
+      { type: 'column', name: 'Before', data: [40, 52] },
+      {
+        type: 'errorbar',
+        name: '95% interval',
+        linkedTo: ':previous',
+        data: [
+          { low: 34, high: 47 },
+          { low: 45, high: 60 },
+        ],
+      },
+      { type: 'column', name: 'After', data: [28, 33] },
+      {
+        type: 'errorbar',
+        linkedTo: 'After',
+        data: [
+          { low: 22, high: 35 },
+          { low: 29, high: 38 },
+        ],
+      },
+    ],
+    xAxis: { type: 'category', categories: ['Search', 'Export'] },
+    yAxis: { title: 'Response time' },
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const bars = () => [...canvasElement.querySelectorAll('[data-errorbar]')];
+    await waitFor(() => expect(bars()).toHaveLength(4));
+    const middleOf = (element: Element | undefined) => {
+      const box = present(element, 'mark').getBoundingClientRect();
+      return (box.left + box.right) / 2;
+    };
+    const columns = [
+      ...canvasElement.querySelectorAll('svg path[fill^="var"]'),
+    ];
+    await expect(middleOf(bars()[0])).toBeCloseTo(middleOf(columns[0]), 0);
+    await expect(middleOf(bars()[2])).toBeCloseTo(middleOf(columns[2]), 0);
+
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    plot.focus();
+    await waitFor(() =>
+      expect(plot.querySelector('[aria-live]')).toHaveTextContent(
+        /Before 52 95% interval 45 – 60\s*After 33 29 – 38/,
+      ),
+    );
+    await expect(canvas.queryByRole('button', { name: /interval/ })).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'After' }));
+    await waitFor(() => expect(bars()).toHaveLength(2));
+  },
+};
+
+/** The app's controls in the legend's row, and the chart's own methods, asked for from one. */
+export const LegendActionsAndMethods: Story = {
+  render: function Render(args) {
+    const chart = useRef<CartesianChartRef>(null);
+    return (
+      <CartesianChart
+        {...args}
+        ref={chart}
+        legendActions={
+          <>
+            <Button
+              size='sm'
+              variant='outline'
+              onPress={() => chart.current?.setVisibleSeries(['p95'])}
+            >
+              Only p95
+            </Button>
+            <Button
+              size='sm'
+              variant='outline'
+              onPress={() => chart.current?.showAllSeries()}
+            >
+              Show all
+            </Button>
+          </>
+        }
+      />
+    );
+  },
+  play: async ({ canvas }) => {
+    const p50Item = canvas.getByRole('button', { name: 'p50' });
+    await userEvent.click(canvas.getByRole('button', { name: 'Only p95' }));
+    await expect(p50Item).toHaveAttribute('aria-pressed', 'false');
+    await expect(canvas.getByRole('button', { name: 'p95' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await userEvent.click(canvas.getByRole('button', { name: 'Show all' }));
+    await expect(p50Item).toHaveAttribute('aria-pressed', 'true');
+  },
+};
+
+/** The series filter: the legend's choice as a list, the two always the same. */
+export const SeriesFilterInRow: Story = {
+  args: { filter: { seriesFilter: true } },
+  play: async ({ canvas, canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole('button', { name: /^Series / });
+    await expect(trigger).toHaveTextContent('3 of 3 series');
+    // At the row's end, over the plot's.
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    await waitFor(() =>
+      expect(trigger.getBoundingClientRect().right).toBeCloseTo(
+        plot.getBoundingClientRect().right,
+        0,
+      ),
+    );
+    await userEvent.click(trigger);
+    await userEvent.click(page.getByRole('option', { name: 'p50' }));
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(page.queryByRole('listbox')).toBeNull());
+    await expect(trigger).toHaveTextContent('2 of 3 series');
+    await expect(canvas.getByRole('button', { name: 'p50' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+  },
+};
+
+/**
+ * A least width: in a narrow container the plot scrolls sideways under its side axis, which stays,
+ * and the keyboard brings its crosshair into view.
+ */
+export const LeastWidth: Story = {
+  args: { chartMinWidth: 900 },
+  decorators: [
+    (Story) => (
+      <div className='w-80'>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, canvasElement }) => {
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    const frame = present(plot.parentElement, 'frame');
+    await waitFor(() => expect(plot.clientWidth).toBe(900));
+    await expect(frame.scrollWidth).toBeGreaterThan(frame.clientWidth);
+    await expect(frame.scrollLeft).toBe(0);
+    plot.focus({ preventScroll: true });
+    await waitFor(() => expect(frame.scrollLeft).toBeGreaterThan(400));
+    const axis = present(frame.firstElementChild, 'side axis');
+    await expect(axis.getBoundingClientRect().left).toBeCloseTo(
+      frame.getBoundingClientRect().left,
+      0,
+    );
+    await userEvent.keyboard('{Home}');
+    await waitFor(() => expect(frame.scrollLeft).toBeLessThan(100));
+    // The tooltip stands whole in the part in view, wherever the crosshair is.
+    await waitFor(() => {
+      const tooltip = present(
+        canvasElement.querySelector<HTMLElement>('[inert]'),
+        'tooltip',
+      ).getBoundingClientRect();
+      const view = frame.getBoundingClientRect();
+      return expect(
+        tooltip.left >= axis.getBoundingClientRect().right &&
+          tooltip.right <= view.right,
+      ).toBe(true);
+    });
+  },
+};
+
+/**
+ * A plot that scrolls, pointed at before it ever has: the tooltip stands clear of the crosshair and
+ * of the side axis, whose labels are drawn after the plot is first measured.
+ */
+export const LeastWidthUnderPointer: Story = {
+  args: { chartMinWidth: 900 },
+  play: async ({ canvas, canvasElement }) => {
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    const frame = present(plot.parentElement, 'frame');
+    await waitFor(() => expect(plot.querySelector('svg path')).toBeVisible());
+    const box = plot.getBoundingClientRect();
+    await userEvent.pointer({
+      target: plot,
+      coords: { clientX: box.left + 210, clientY: box.top + 100 },
+    });
+    await expect(frame.scrollLeft).toBe(0);
+    await waitFor(() => {
+      const tooltip = present(
+        canvasElement.querySelector<HTMLElement>('[inert]'),
+        'tooltip',
+      ).getBoundingClientRect();
+      const crosshair = present(
+        [...plot.querySelectorAll('svg')].at(-1)?.querySelector('line'),
+        'crosshair',
+      ).getBoundingClientRect();
+      return expect(tooltip.left).toBeGreaterThan(crosshair.right);
+    });
+  },
+};
+
+/**
+ * The tooltip past the plot's foot, where it covers no data, each value with its parts behind a
+ * control that can be pressed once a press pins the tooltip. The side axis' title is turned along
+ * it.
+ */
+export const TooltipOutsideWithParts: Story = {
+  args: {
+    verticalAxisTitlePlacement: 'side',
+    tooltip: {
+      placement: 'outside',
+      point: ({ item }) => ({
+        subItems: [
+          { id: 'network', key: 'Network', value: '12 ms' },
+          { id: 'server', key: 'Server', value: `${String(item.y)} ms` },
+        ],
+        isExpandable: true,
+      }),
+    },
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    // The title is turned along the axis, beside the plot.
+    const title = canvas.getByText('Response time').getBoundingClientRect();
+    await expect(title.height).toBeGreaterThan(title.width);
+    await expect(title.right).toBeLessThan(plot.getBoundingClientRect().left);
+    plot.focus();
+    const following = await waitFor(() =>
+      present(plot.querySelector<HTMLElement>('[inert]'), 'tooltip'),
+    );
+    await expect(following.getBoundingClientRect().top).toBeGreaterThan(
+      plot.getBoundingClientRect().bottom,
+    );
+    await userEvent.keyboard('{Enter}');
+    const dialog = within(await page.findByRole('dialog'));
+    const [details] = dialog.getAllByRole('button', { name: /^Details/ });
+    const control = present(details, 'Details');
+    await expect(control).toHaveAccessibleName('Details p50');
+    await expect(control).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(control);
+    await expect(control).toHaveAttribute('aria-expanded', 'true');
+    await expect(dialog.getAllByText('Network')[0]).toBeVisible();
+  },
+};
+
+/** The words the chart says to a screen reader about its zoom. */
+const zoomWords = (canvasElement: HTMLElement) =>
+  present(
+    [...canvasElement.querySelectorAll<HTMLElement>('[role=status]')].at(-1),
+    'zoom words',
+  );
+
+/**
+ * Zoom from the keyboard: the Zoom button moves the focus to the plot, where Enter sets each end of
+ * the range at the crosshair. The y axis fits what is in view, the table shows the same range, and
+ * Reset zoom shows it all, and keeps the focus.
+ */
+export const Zoomable: Story = {
+  args: { isZoomable: true, onZoomRangeChange: fn() },
+  play: async ({ args, canvas, canvasElement }) => {
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    const zoom = canvas.getByRole('button', { name: 'Zoom' });
+    const reset = canvas.getByRole('button', { name: 'Reset zoom' });
+    const words = zoomWords(canvasElement);
+    await expect(reset).toHaveAttribute('aria-disabled', 'true');
+
+    zoom.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(plot).toHaveFocus();
+    await expect(zoom).toHaveAttribute('aria-pressed', 'true');
+    await expect(words).toHaveTextContent(/^Choose where the range starts/);
+    await userEvent.keyboard('{Escape}');
+    await expect(zoom).toHaveAttribute('aria-pressed', 'false');
+    await expect(words).toHaveTextContent('Zoom canceled');
+    await expect(args.onZoomRangeChange).not.toHaveBeenCalled();
+
+    await userEvent.click(zoom);
+    await userEvent.keyboard('{Home}{ArrowRight}{ArrowRight}{Enter}');
+    await expect(words).toHaveTextContent(/^The range starts at .*2:00 AM/);
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
+    await expect(plot.querySelector('[aria-live]')).toHaveTextContent(
+      /2:00 AM.* – .*5:00 AM/,
+    );
+    await expect(canvasElement.querySelector('[data-zoomband]')).toBeVisible();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onZoomRangeChange).toHaveBeenLastCalledWith({
+      x: { startValue: START + 2 * HOUR, endValue: START + 5 * HOUR },
+    });
+    await expect(words).toHaveTextContent(/^Zoomed to .*2:00 AM.*5:00 AM/);
+    await expect(canvasElement.querySelector('[data-zoomband]')).toBeNull();
+    await expect(plot).toHaveFocus();
+
+    await userEvent.click(canvas.getByRole('radio', { name: 'Table' }));
+    await expect(
+      within(canvas.getByRole('grid')).getAllByRole('row'),
+    ).toHaveLength(5);
+    // It says why it cannot be pressed, and stays in reach.
+    await expect(zoom).toHaveAttribute('aria-disabled', 'true');
+
+    await userEvent.click(reset);
+    await expect(args.onZoomRangeChange).toHaveBeenLastCalledWith(null);
+    await expect(reset).toHaveFocus();
+    await expect(
+      within(canvas.getByRole('grid')).getAllByRole('row').length,
+    ).toBeGreaterThan(20);
+  },
+};
+
+/** A drag across the plot zooms, and pins no tooltip; a line runs on to the plot's edges. */
+export const ZoomByDrag: Story = {
+  args: { isZoomable: true, onZoomRangeChange: fn() },
+  play: async ({ args, canvas, canvasElement }) => {
+    // One pointer throughout, so its release is of the press before it.
+    const user = userEvent.setup();
+    const page = within(canvasElement.ownerDocument.body);
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    await waitFor(() => expect(plot.querySelector('svg path')).toBeVisible());
+    const box = plot.getBoundingClientRect();
+    const at = (share: number) => ({
+      target: plot,
+      coords: {
+        clientX: box.left + box.width * share,
+        clientY: box.top + box.height / 2,
+      },
+    });
+    await user.pointer([
+      { ...at(0.25), keys: '[MouseLeft>]' },
+      at(0.4),
+      at(0.5),
+    ]);
+    await expect(canvasElement.querySelector('[data-zoomband]')).toBeVisible();
+    await user.pointer({ ...at(0.5), keys: '[/MouseLeft]' });
+    await expect(args.onZoomRangeChange).toHaveBeenCalledTimes(1);
+    await expect(canvasElement.querySelector('[data-zoomband]')).toBeNull();
+    await expect(page.queryByRole('dialog')).toBeNull();
+    await expect(plot.querySelector('clipPath rect')).toHaveAttribute(
+      'width',
+      String(Math.floor(box.width)),
+    );
+    // A press that is no drag still pins.
+    await user.pointer({ ...at(0.5), keys: '[MouseLeft]' });
+    await expect(await page.findByRole('dialog')).toBeVisible();
+  },
+};
+
+/** A controlled zoom, its columns whole, with the app's own control through the chart's methods. */
+export const ZoomControlled: Story = {
+  args: {
+    isZoomable: true,
+    hasZoomControls: false,
+    series: [{ type: 'column', name: 'Requests', data: [90, 12, 18, 15, 80] }],
+    xAxis: {
+      type: 'category',
+      categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    },
+    yAxis: { title: 'Requests' },
+  },
+  render: function Render(args) {
+    const chart = useRef<CartesianChartRef>(null);
+    const [range, setRange] = useState<CartesianChartZoomRange | null>({
+      x: { startValue: 1, endValue: 3 },
+    });
+    return (
+      <CartesianChart
+        {...args}
+        ref={chart}
+        zoomRange={range}
+        onZoomRangeChange={setRange}
+        legendActions={
+          <>
+            <Button size='sm' onPress={() => chart.current?.resetZoom()}>
+              Whole week
+            </Button>
+            <Button
+              size='sm'
+              onPress={() =>
+                setRange({ x: { startValue: 1.2, endValue: 1.8 } })
+              }
+            >
+              Nothing
+            </Button>
+          </>
+        }
+      />
+    );
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('button', { name: 'Zoom' })).toBeNull();
+    await waitFor(() => expect(canvas.getByText('Tue')).toBeVisible());
+    await expect(canvas.queryByText('Mon')).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'Nothing' }));
+    await expect(canvas.getByText(/^No data in this range/)).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Whole week' }));
+    await expect(await canvas.findByText('Mon')).toBeVisible();
+  },
+};
+
+/** Two size axes: each series' sizes are measured, and named, on its own. */
+export const BubblesOnTwoSizeAxes: Story = {
+  args: {
+    series: [
+      {
+        type: 'bubble',
+        name: 'Orders',
+        sizeAxis: 'orders',
+        data: [{ x: 1, y: 10, size: 5000 }],
+      },
+      {
+        type: 'bubble',
+        name: 'Returns',
+        sizeAxis: 'returns',
+        data: [{ x: 1, y: 40, size: 12 }],
+      },
+    ],
+    sizeAxis: [
+      { id: 'orders', title: 'Sent' },
+      { id: 'returns', title: 'Sent back' },
+    ],
+    xAxis: { type: 'linear' },
+    yAxis: { title: 'Days' },
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    await waitFor(() => {
+      const radii = [
+        ...canvasElement.querySelectorAll<SVGCircleElement>(
+          'svg circle[fill-opacity]',
+        ),
+      ].map((circle) => circle.r.baseVal.value);
+      return expect(radii).toEqual([28, 28]);
+    });
+    plot.focus();
+    await waitFor(() =>
+      expect(plot.querySelector('[aria-live]')).toHaveTextContent(
+        /Orders 10 Sent 5,000\s*Returns 40 Sent back 12/,
+      ),
+    );
+  },
+};
+
+/** A drag across a pinned tooltip's text selects it: it is not a drag on the plot. */
+export const DragInPinnedTooltip: Story = {
+  args: { isZoomable: true, onZoomRangeChange: fn() },
+  play: async ({ args, canvas, canvasElement }) => {
+    const user = userEvent.setup();
+    const page = within(canvasElement.ownerDocument.body);
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    plot.focus();
+    await user.keyboard('{Enter}');
+    const dialog = await page.findByRole('dialog');
+    const box = dialog.getBoundingClientRect();
+    const target = within(dialog).getByText('p50');
+    const at = (x: number) => ({
+      target,
+      coords: { clientX: box.left + x, clientY: box.top + 50 },
+    });
+    await user.pointer([
+      { ...at(20), keys: '[MouseLeft>]' },
+      at(80),
+      at(140),
+      { ...at(140), keys: '[/MouseLeft]' },
+    ]);
+    await expect(args.onZoomRangeChange).not.toHaveBeenCalled();
+    await expect(dialog).toBeVisible();
+  },
+};
+
+/**
+ * Horizontal bars wider than their container: the tooltip stands in the part in view, and long
+ * names are cut at half the width, so the plot keeps the rest.
+ */
+export const InvertedLeastWidth: Story = {
+  args: {
+    isInverted: true,
+    chartMinWidth: 800,
+    series: [{ type: 'column', name: 'Requests', data: [42, 31] }],
+    xAxis: {
+      type: 'category',
+      categories: [
+        'Search the whole catalog by name, by maker and by price',
+        'Place an order',
+      ],
+    },
+    yAxis: { title: 'Requests' },
+  },
+  decorators: LeastWidth.decorators ?? [],
+  play: async ({ canvas, canvasElement }) => {
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    const frame = present(plot.parentElement, 'frame').getBoundingClientRect();
+    await waitFor(() => expect(plot.clientWidth).toBe(800));
+    await expect(plot.getBoundingClientRect().left - frame.left).toBeLessThan(
+      frame.width / 2 + 1,
+    );
+    plot.focus({ preventScroll: true });
+    await waitFor(() => {
+      const tooltip = present(
+        canvasElement.querySelector<HTMLElement>('[inert]'),
+        'tooltip',
+      ).getBoundingClientRect();
+      return expect(
+        tooltip.left >= frame.left && tooltip.right <= frame.right,
+      ).toBe(true);
+    });
+  },
+};
+
+/** Past an inverted plot's end the page has no room here, so the tooltip stands on the plot. */
+export const InvertedTooltipOutside: Story = {
+  args: { ...Inverted.args, tooltip: { placement: 'outside' } },
+  decorators: [
+    (Story) => (
+      <div className='ms-auto w-full'>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, canvasElement }) => {
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    plot.focus();
+    await waitFor(() => {
+      const tooltip = present(
+        plot.querySelector<HTMLElement>('[inert]'),
+        'tooltip',
+      ).getBoundingClientRect();
+      return expect(tooltip.right).toBeLessThanOrEqual(
+        canvasElement.ownerDocument.documentElement.clientWidth,
+      );
+    });
+  },
+};
+
+/** A stack on an axis that starts above zero ends at the plot's foot. */
+export const StackAboveZero: Story = {
+  args: {
+    ...StackedAreas.args,
+    series: [
+      { type: 'column', name: 'Retried', data: [30, 40] },
+      { type: 'column', name: 'Served', data: [60, 70] },
+    ],
+    xAxis: { type: 'category', categories: ['Mon', 'Tue'] },
+    yAxis: { title: 'Requests', min: 50 },
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    const columns = () => [
+      ...canvasElement.querySelectorAll('svg path[fill^="var"]'),
+    ];
+    await waitFor(() => expect(columns()).toHaveLength(4));
+    const served = present(columns()[2], 'a column on the axis');
+    const { left, width } = served.getBoundingClientRect();
+    const foot = plot.getBoundingClientRect().bottom;
+    const isDrawnAt = (y: number) =>
+      canvasElement.ownerDocument
+        .elementsFromPoint(left + width / 2, y)
+        .includes(served);
+    await expect(isDrawnAt(foot - 5)).toBe(true);
+    await expect(isDrawnAt(foot + 5)).toBe(false);
+  },
+};
+
+/**
+ * In a dialog, Escape leaves the zoom mode and the dialog stays; `enterZoomMode` from the table
+ * view shows the chart and puts the focus on it.
+ */
+export const ZoomInDialog: Story = {
+  args: { isZoomable: true },
+  render: function Render(args) {
+    const chart = useRef<CartesianChartRef>(null);
+    return (
+      <DialogTrigger>
+        <Button>Open</Button>
+        <DialogModal className='max-w-3xl'>
+          <Dialog title='Response time' closeLabel='Close'>
+            <CartesianChart
+              {...args}
+              ref={chart}
+              legendActions={
+                <Button
+                  size='sm'
+                  variant='outline'
+                  onPress={() => chart.current?.enterZoomMode()}
+                >
+                  Choose a range
+                </Button>
+              }
+            />
+          </Dialog>
+        </DialogModal>
+      </DialogTrigger>
+    );
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
+    const page = within(canvasElement.ownerDocument.body);
+    const dialog = await page.findByRole('dialog');
+    const inside = within(dialog);
+    const plot = await inside.findByRole('application');
+    await userEvent.click(inside.getByRole('radio', { name: 'Table' }));
+    await userEvent.click(
+      inside.getByRole('button', { name: 'Choose a range' }),
+    );
+    await waitFor(() => expect(plot).toHaveFocus());
+    const zoom = inside.getByRole('button', { name: 'Zoom' });
+    await expect(zoom).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.keyboard('{Enter}{Enter}');
+    await expect(
+      inside.getByText(/^The range needs two different ends/),
+    ).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await expect(zoom).toHaveAttribute('aria-pressed', 'false');
+    await expect(dialog).toBeInTheDocument();
+  },
+};
+
 /** The story's clock: a day after the samples end, so the last 12 hours hold none of them. */
 const SAMPLE_NOW = START + 2 * DAY;
 const SLOT_RANGES: readonly RelativeTimeOption[] = [
@@ -522,6 +1384,11 @@ export const FilterSlot: Story = {
     const plot = canvas.getByRole('application', { name: 'Response time' });
     const root = present(plot.closest('[tabindex="-1"]'), 'chart root');
     await expect(root).toContainElement(trigger);
+    // At the row's end unless the app asks for its start (`FilterAtStart`).
+    await expect(
+      root.getBoundingClientRect().right -
+        trigger.getBoundingClientRect().right,
+    ).toBeLessThan(2);
     await expect(trigger.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       plot.getBoundingClientRect().top,
     );
@@ -564,6 +1431,22 @@ export const FilterSlot: Story = {
     await expect(
       canvas.getByRole('grid', { name: 'Response time' }),
     ).toBeVisible();
+  },
+};
+
+/** The app's controls from the row's start (`filter.align`). */
+export const FilterAtStart: Story = {
+  args: {
+    filter: { additionalFilters: <Button>Refresh</Button>, align: 'start' },
+  },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Refresh' });
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    await waitFor(() =>
+      expect(button.getBoundingClientRect().left).toBeLessThan(
+        plot.getBoundingClientRect().left,
+      ),
+    );
   },
 };
 

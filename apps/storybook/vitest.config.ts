@@ -43,7 +43,26 @@ const storyRun = (theme: StoryTheme) => ({
   },
 });
 
+/**
+ * What the components import, prepared before the first story runs. Left to find them itself, Vite
+ * now and then finds one only once stories are running, and then reloads the pages under them, which
+ * fails the run. `>` names a dependency of the package's own, which this app cannot resolve by
+ * itself.
+ */
+const COMPONENT_DEPENDENCIES = [
+  '@skonkwerks/patina > @internationalized/date',
+  '@skonkwerks/patina > d3-scale',
+  '@skonkwerks/patina > d3-shape',
+  '@skonkwerks/patina > immer',
+  '@skonkwerks/patina > tailwind-variants',
+  '@tabler/icons-react',
+  'motion/react',
+  'react-aria',
+  'react-aria-components',
+];
+
 export default defineConfig({
+  optimizeDeps: { include: COMPONENT_DEPENDENCIES },
   test: {
     projects: STORY_THEME_NAMES.map(storyRun),
   },

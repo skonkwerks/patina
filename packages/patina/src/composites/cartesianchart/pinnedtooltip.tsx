@@ -1,6 +1,6 @@
 import { IconX } from '@tabler/icons-react';
 import { type RefObject, useId } from 'react';
-import { Dialog as AriaDialog } from 'react-aria-components';
+import { Dialog as AriaDialog, type PopoverProps } from 'react-aria-components';
 
 import { IconButton } from '../../aria/iconbutton/component.js';
 import { Popover } from '../../aria/popover/component.js';
@@ -11,6 +11,8 @@ type PinnedTooltipProps = TooltipContentProps &
   Readonly<{
     /** The mark at the crosshair the tooltip stands beside. */
     anchorRef: RefObject<HTMLDivElement | null>;
+    /** The side of the crosshair it stands on. */
+    placement: PopoverProps['placement'];
     onClose: () => void;
     closeLabel: string;
   }>;
@@ -24,6 +26,7 @@ type PinnedTooltipProps = TooltipContentProps &
  */
 export const PinnedTooltip = ({
   anchorRef,
+  placement,
   onClose,
   closeLabel,
   ...content
@@ -38,7 +41,7 @@ export const PinnedTooltip = ({
           onClose();
         }
       }}
-      placement='end top'
+      placement={placement}
       offset={TOOLTIP_GAP}
       className={content.styles.pinned({
         width: content.options?.width ?? 'md',

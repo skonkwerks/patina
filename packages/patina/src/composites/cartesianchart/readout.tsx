@@ -6,6 +6,7 @@ import {
   type ValueFormats,
   type ValueRow,
   type ValueWords,
+  writtenDetail,
   writtenValue,
 } from './values.js';
 
@@ -13,6 +14,8 @@ type ReadoutProps = Readonly<{
   /** The x the keyboard moved the crosshair to, whose values it says; none before a move. */
   x: number | undefined;
   rows: readonly ValueRow[];
+  /** What it says in place of the values, while the reader chooses a range to zoom into. */
+  text?: string | undefined;
   options: CartesianChartTooltip | undefined;
   formats: ValueFormats;
   words: ValueWords;
@@ -35,6 +38,7 @@ const wordsOf = (node: ReactNode) =>
 export const Readout = ({
   x,
   rows,
+  text,
   options,
   formats,
   words,
@@ -43,17 +47,24 @@ export const Readout = ({
   const items = rows.map((row) => row.item);
   return (
     <div aria-live='polite' aria-atomic='true' className={styles.live()}>
-      {x !== undefined && (
+      {text !== undefined && <p>{text}</p>}
+      {text === undefined && x !== undefined && (
         <>
           <p>{wordsOf(options?.header?.({ x, items })) ?? formats.xFull(x)}</p>
-          {rows.map(({ item, model }) => {
+          {rows.map(({ key, item, model }) => {
             const point = options?.point?.({ item });
-            const description = wordsOf(point?.description);
+            const description =
+              wordsOf(point?.description) ??
+              writtenDetail(item, formats, words);
             return (
-              <p key={model.key}>
+              <p key={key}>
                 {wordsOf(point?.key) ?? model.name}{' '}
                 {wordsOf(point?.value) ?? writtenValue(item, formats, words)}
                 {description !== undefined && ` ${description}`}
+                {point?.subItems?.map(
+                  (part) =>
+                    ` ${wordsOf(part.key) ?? ''} ${wordsOf(part.value) ?? ''}`,
+                )}
               </p>
             );
           })}

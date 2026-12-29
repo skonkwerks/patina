@@ -4,8 +4,14 @@ import {
   timeTickFormat,
   timeValueFormat,
 } from '../../internal/chart/format.js';
+import type { Messages } from '../../internal/messages.js';
 import type { ChartGeometry } from './geometry.js';
-import type { CartesianChartXAxis, CartesianChartYAxis } from './types.js';
+import type {
+  CartesianChartProps,
+  CartesianChartSizeAxis,
+  CartesianChartXAxis,
+  CartesianChartYAxis,
+} from './types.js';
 
 type Format = (value: number) => string;
 
@@ -16,6 +22,8 @@ export type ChartFormatters = Readonly<{
   xFull: Format;
   yTick: Format;
   yFull: Format;
+  /** A bubble's size with what it is, on the size axis its series names: "Orders 1,204". */
+  sizeFull: (axisId: string | undefined, size: number) => string;
 }>;
 
 /**
@@ -27,11 +35,23 @@ export const chartFormatters = (
   geometry: ChartGeometry,
   xAxis: CartesianChartXAxis | undefined,
   yAxis: CartesianChartYAxis | undefined,
+  sizeAxis: CartesianChartProps['sizeAxis'],
+  detailText: Messages['chart']['detailText'],
 ): ChartFormatters => {
   const timeZone = xAxis?.timeZone ?? 'UTC';
   const categories = xAxis?.categories ?? [];
   const categoryName = (value: number) => categories[value] ?? String(value);
+  const sizeAxes: readonly CartesianChartSizeAxis[] =
+    sizeAxis === undefined ? [] : 'title' in sizeAxis ? [sizeAxis] : sizeAxis;
   return {
+    sizeFull: (axisId, size) => {
+      const axis =
+        axisId === undefined
+          ? sizeAxes[0]
+          : sizeAxes.find(({ id }) => id === axisId);
+      const written = (axis?.valueFormatter ?? numberValueFormat(locale))(size);
+      return axis === undefined ? written : detailText(axis.title, written);
+    },
     xTick:
       xAxis?.valueFormatter ??
       (xAxis?.type === 'datetime'

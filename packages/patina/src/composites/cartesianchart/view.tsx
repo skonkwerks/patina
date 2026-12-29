@@ -16,6 +16,9 @@ type ViewInput = Readonly<{
   emptyState: ReactNode;
   hasTooltip: boolean;
   hasLegend: boolean;
+  hasLegendActions: boolean;
+  isZoomable: boolean;
+  hasZoomControls: boolean;
   hasTableView: boolean;
   isTableShown: boolean;
 }>;
@@ -35,6 +38,7 @@ export type ChartView = Readonly<{
   isInteractive: boolean;
   plotRole: 'application' | 'img' | undefined;
   hasLegendShown: boolean;
+  hasZoomControlsShown: boolean;
   /** Whether the row under the drawing stands: the legend, the choice of the chart or its table. */
   hasFooter: boolean;
 }>;
@@ -43,8 +47,9 @@ export type ChartView = Readonly<{
  * What the chart shows. With data, a failure stands above the drawing, which stays as last read;
  * without, a state stands in the plot's place: the failure, the pending words, or the empty state.
  * The plot's role does not wait for its first measure, so it is named from the first render: an
- * application the keyboard moves through while it has a tooltip, a picture of the data while it
- * has none, and nothing in a state or with every series hidden, whose words stand in its place.
+ * application the keyboard moves through while it has a tooltip or can be zoomed, a picture of the
+ * data while it can do neither, and nothing in a state or with every series hidden, whose words
+ * stand in its place.
  */
 export const chartView = ({
   models,
@@ -58,6 +63,9 @@ export const chartView = ({
   emptyState,
   hasTooltip,
   hasLegend,
+  hasLegendActions,
+  isZoomable,
+  hasZoomControls,
   hasTableView,
   isTableShown,
 }: ViewInput): ChartView => {
@@ -73,7 +81,9 @@ export const chartView = ({
         emptyState
       )));
   const isAllHidden = hasData && shown.length === 0;
-  const isInteractive = hasTooltip && hasData && positions.length > 0;
+  const isInteractive =
+    (hasTooltip || isZoomable) && hasData && positions.length > 0;
+  const hasZoomControlsShown = isZoomable && hasZoomControls;
   const hasLegendShown = hasLegend && legendItems.length > 1;
   return {
     hasData,
@@ -90,6 +100,12 @@ export const chartView = ({
           ? 'application'
           : 'img',
     hasLegendShown,
-    hasFooter: hasData && (hasLegendShown || hasTableView),
+    hasZoomControlsShown,
+    hasFooter:
+      hasData &&
+      (hasLegendShown ||
+        hasLegendActions ||
+        hasZoomControlsShown ||
+        hasTableView),
   };
 };

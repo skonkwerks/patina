@@ -1,4 +1,10 @@
-import { type CSSProperties, type RefObject, useId, useRef } from 'react';
+import {
+  type CSSProperties,
+  type RefObject,
+  useEffect,
+  useId,
+  useRef,
+} from 'react';
 
 import type { Messages } from '../../internal/messages.js';
 import { useCrosshair } from './crosshair.js';
@@ -8,11 +14,14 @@ import type { ChartFormatters } from './formatters.js';
 import type { ChartGeometry } from './geometry.js';
 import type { SeriesModel } from './model.js';
 import { Plot } from './plot.js';
+import type { VisibleSpan } from './scrollspan.js';
 import type { cartesianChartStyles } from './styles.js';
 import type { CartesianChartTooltip } from './types.js';
 import type { ChartView } from './view.js';
+import type { Zoom } from './zoom.js';
+import { ZoomBand } from './zoomband.js';
 
-type PlotAreaProps = Readonly<{
+export type PlotAreaProps = Readonly<{
   /** The plot's box, which the chart measures. */
   plotRef: RefObject<HTMLDivElement | null>;
   view: ChartView;
@@ -22,12 +31,18 @@ type PlotAreaProps = Readonly<{
   height: number;
   /** The plot's height, or its least height when it takes its container's. */
   sizeStyle: CSSProperties;
+  /** The stretch of the plot in view, and whether the plot scrolls sideways. */
+  span: VisibleSpan;
+  isScrollable: boolean;
+  /** Where the tooltip that follows the crosshair stands in a plot that scrolls: over it. */
+  tooltipLayer: HTMLElement | null;
   isRightToLeft: boolean;
   /** The legend key of the series that stands out, if it is shown. */
   highlighted: string | undefined;
   hasBaselineEmphasis: boolean;
   hasTooltip: boolean;
   tooltip: CartesianChartTooltip | undefined;
+  zoom: Zoom;
   formatters: ChartFormatters;
   messages: Messages['chart'];
   /** The chart's name and summary, which the plot carries while it has a role. */
@@ -52,11 +67,15 @@ export const PlotArea = ({
   width,
   height,
   sizeStyle,
+  span,
+  isScrollable,
+  tooltipLayer,
   isRightToLeft,
   highlighted,
   hasBaselineEmphasis,
   hasTooltip,
   tooltip,
+  zoom,
   formatters,
   messages,
   'aria-label': ariaLabel,
@@ -67,12 +86,52 @@ export const PlotArea = ({
 }: PlotAreaProps) => {
   const descriptionId = `${useId()}-description`;
   const anchorRef = useRef<HTMLDivElement>(null);
-  const { crosshair, pinned, unpin, spokenAt, isFocusVisible, plotProps } =
-    useCrosshair({
-      positions: geometry.positions,
-      scale: geometry.x,
-      isRightToLeft,
-    });
+  const {
+    crosshair,
+    choosing,
+    pinned,
+    unpin,
+    spokenAt,
+    isFocusVisible,
+    plotProps,
+  } = useCrosshair({
+    positions: geometry.positions,
+    scale: geometry.x,
+    isRightToLeft,
+    isInverted: geometry.isInverted,
+    hasTooltip,
+    zoom,
+  });
+  const rangeText = (() => {
+    if (choosing === undefined) {
+      return undefined;
+    }
+    const [from, to] = [choosing.from, choosing.to]
+      .sort((a, b) => a - b)
+      .map(formatters.xFull);
+    return from === to || from === undefined || to === undefined
+      ? from
+      : messages.rangeText(from, to);
+  })();
+  // A finger's drag along the x axis chooses a range; across it, it still scrolls the page. A plot
+  // that scrolls sideways keeps its scroll.
+  const touchAction =
+    zoom.isZoomable && !isScrollable
+      ? geometry.isInverted
+        ? 'pan-x pinch-zoom'
+        : 'pan-y pinch-zoom'
+      : undefined;
+  const scrollMarkRef = useRef<HTMLDivElement>(null);
+  // The keyboard's crosshair is brought into view, as the focus is, and again when the plot takes a
+  // new width under it; the pointer's already is.
+  useEffect(() => {
+    if (spokenAt !== undefined) {
+      scrollMarkRef.current?.scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest',
+      });
+    }
+  }, [spokenAt, width]);
   const { isDrawn, isInteractive, plotRole, state, isAllHidden } = view;
   return (
     <div
@@ -91,8 +150,9 @@ export const PlotArea = ({
       }
       className={styles.plot({
         isFocusVisible: isInteractive && isFocusVisible,
+        isChoosing: zoom.isChoosing,
       })}
-      style={sizeStyle}
+      style={{ ...sizeStyle, touchAction }}
     >
       {isDrawn && (
         <Plot
@@ -108,7 +168,15 @@ export const PlotArea = ({
           styles={styles}
         />
       )}
-      {isDrawn && hasTooltip && (
+      {isDrawn && choosing !== undefined && (
+        <ZoomBand
+          geometry={geometry}
+          from={choosing.from}
+          to={choosing.to}
+          styles={styles}
+        />
+      )}
+      {isDrawn && (hasTooltip || choosing !== undefined) && (
         <CrosshairMark
           geometry={geometry}
           shown={shown}
@@ -119,17 +187,30 @@ export const PlotArea = ({
           styles={styles}
         />
       )}
+      {isScrollable && spokenAt !== undefined && !geometry.isInverted && (
+        <div
+          ref={scrollMarkRef}
+          className={styles.scrollMark()}
+          style={{ left: geometry.x.at(spokenAt) }}
+        />
+      )}
       {state !== undefined && <div className={styles.state()}>{state}</div>}
       {isAllHidden && (
         <div className={styles.state()}>{messages.allHiddenText}</div>
       )}
+      {isDrawn &&
+        geometry.zoom !== undefined &&
+        geometry.positions.length === 0 && (
+          <div className={styles.state()}>{messages.emptyRangeText}</div>
+        )}
       {ariaDescription !== undefined && (
         <span id={descriptionId} hidden>
           {ariaDescription}
         </span>
       )}
       <CrosshairWords
-        hasTooltips={isInteractive && isDrawn}
+        hasTooltips={hasTooltip && isInteractive && isDrawn}
+        rangeText={rangeText}
         pinned={pinned}
         crosshair={crosshair}
         spokenAt={spokenAt}
@@ -137,6 +218,10 @@ export const PlotArea = ({
         onUnpin={unpin}
         geometry={geometry}
         width={width}
+        height={height}
+        span={span}
+        isScrollable={isScrollable}
+        tooltipLayer={tooltipLayer}
         shown={shown}
         options={tooltip}
         formatters={formatters}

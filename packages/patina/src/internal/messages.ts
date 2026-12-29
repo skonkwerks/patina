@@ -36,11 +36,63 @@ export type Messages = {
     rangeText: (low: string, high: string) => string;
     /** A y threshold's label at its end, its name and its value written: "Target 800 ms". */
     thresholdText: (name: string, value: string) => string;
+    /**
+     * A line under a value in the tooltip, what it is and its value written: a bubble's size,
+     * "Orders 1,204", or an error bar's range, "95% interval 180 ms – 420 ms".
+     */
+    detailText: (name: string, value: string) => string;
+    /** The control that shows a tooltip row's parts: "Details". */
+    partsLabel: string;
+    /** The filter that chooses the series shown: "Series". */
+    seriesFilterLabel: string;
+    /** How many series that filter shows: "2 of 5 series". */
+    seriesFilterText: (shown: number, total: number) => string;
+    /** The search field in that filter: "Search series". */
+    seriesSearchLabel: string;
+    /** What its list says when the search matches none: "No series match". */
+    seriesNoMatchesText: string;
+    /** The button in it that hides every series: "Clear". */
+    seriesClearLabel: string;
+    /** Why that button cannot be pressed while none is shown: "No series is shown". */
+    seriesClearReason: string;
+    /** The toggle for choosing a range to zoom into: "Zoom". */
+    zoomLabel: string;
+    /** Why that toggle cannot be pressed while the table shows: "Show the chart to zoom". */
+    zoomTableReason: string;
+    /** Why it cannot while the plot has no range to narrow: "There is no narrower range". */
+    zoomNarrowReason: string;
+    /** The button that shows the full range again: "Reset zoom". */
+    resetZoomLabel: string;
+    /** Why that button cannot be pressed while the chart is not zoomed: "The full range is shown". */
+    resetZoomReason: string;
+    /**
+     * Said to a screen reader as the reader starts choosing a range: "Choose where the range
+     * starts. Press Enter to set it."
+     */
+    zoomEnteredText: string;
+    /** Said once its first end is set, written: "The range starts at 6:00 AM. Choose its other end." */
+    zoomStartedText: (start: string) => string;
+    /**
+     * Said when the other end is set where the first is: "The range needs two different ends.
+     * Choose its other end."
+     */
+    zoomRepeatedText: string;
+    /** Said once the chart is zoomed, both ends written: "Zoomed to 6:00 AM – 9:00 AM". */
+    zoomedText: (start: string, end: string) => string;
+    /** Said when the reader stops choosing a range: "Zoom canceled". */
+    zoomCanceledText: string;
+    /** Said when the full range is shown again: "The full range is shown". */
+    zoomResetText: string;
+    /**
+     * In the plot while the range it is zoomed into holds no value: "No data in this range. Reset
+     * the zoom to see all of it."
+     */
+    emptyRangeText: string;
     /** The close button's name on a pinned tooltip: "Close". */
     closeLabel: string;
     /**
-     * In the drawing's place while the legend hides every series: "Every series is hidden. Show
-     * one from the legend."
+     * In the drawing's place while every series is hidden: "Every series is hidden. Show one to see
+     * the chart."
      */
     allHiddenText: string;
     /** The name of the choice between the drawing and the table: "View". */
@@ -210,8 +262,31 @@ export const englishMessages: Messages = {
     noValueText: 'No data',
     rangeText: (low, high) => `${low} – ${high}`,
     thresholdText: (name, value) => `${name} ${value}`,
+    detailText: (name, value) => `${name} ${value}`,
+    partsLabel: 'Details',
+    seriesFilterLabel: 'Series',
+    seriesFilterText: (shown, total) =>
+      `${String(shown)} of ${String(total)} series`,
+    seriesSearchLabel: 'Search series',
+    seriesNoMatchesText: 'No series match',
+    seriesClearLabel: 'Clear',
+    seriesClearReason: 'No series is shown',
+    zoomLabel: 'Zoom',
+    zoomTableReason: 'Show the chart to zoom',
+    zoomNarrowReason: 'There is no narrower range',
+    resetZoomLabel: 'Reset zoom',
+    resetZoomReason: 'The full range is shown',
+    zoomEnteredText: 'Choose where the range starts. Press Enter to set it.',
+    zoomStartedText: (start) =>
+      `The range starts at ${start}. Choose its other end.`,
+    zoomRepeatedText:
+      'The range needs two different ends. Choose its other end.',
+    zoomedText: (start, end) => `Zoomed to ${start} – ${end}`,
+    zoomCanceledText: 'Zoom canceled',
+    zoomResetText: 'The full range is shown',
+    emptyRangeText: 'No data in this range. Reset the zoom to see all of it.',
     closeLabel: 'Close',
-    allHiddenText: 'Every series is hidden. Show one from the legend.',
+    allHiddenText: 'Every series is hidden. Show one to see the chart.',
     viewLabel: 'View',
     chartLabel: 'Chart',
     tableLabel: 'Table',

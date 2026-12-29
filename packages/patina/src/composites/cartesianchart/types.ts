@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 
 import type { DashStyle } from '../../internal/chart/dash.js';
 import type { TimeZone } from '../../internal/chart/scale.js';
@@ -80,6 +80,10 @@ export type CartesianChartAreaSeries = BaseSeries &
     type: 'area' | 'areaspline';
     data: readonly CartesianChartPoint[];
     dashStyle?: DashStyle;
+    /**
+     * How solid the fill is, from 0 (clear) to 1: a light wash unless given, stronger when stacked.
+     */
+    fillOpacity?: number;
   }>;
 
 /** A column from the y axis' zero at each point, beside the other column series'. */
@@ -96,6 +100,54 @@ export type CartesianChartColumnSeries = BaseSeries &
 export type CartesianChartAreaRangeSeries = BaseSeries &
   Linkable &
   Readonly<{ type: 'arearange'; data: readonly CartesianChartRangePoint[] }>;
+
+/** The shape of a scatter's marks. */
+export type CartesianChartMarkerSymbol =
+  'circle' | 'diamond' | 'square' | 'triangle' | 'triangle-down';
+
+/**
+ * Separate points with no line through them, such as each request's size against its time. Points
+ * may share an x; the tooltip then has a row for each.
+ */
+export type CartesianChartScatterSeries = BaseSeries &
+  Linkable &
+  Readonly<{
+    type: 'scatter';
+    data: readonly CartesianChartPoint[];
+    /** The marks' shape, a circle unless given: a second sign, beside color, of which series. */
+    marker?: Readonly<{ symbol?: CartesianChartMarkerSymbol }>;
+  }>;
+
+/** Points with a third value, `size`, which each circle's area shows. */
+export type CartesianChartBubbleSeries = BaseSeries &
+  Linkable &
+  Readonly<{
+    type: 'bubble';
+    data: readonly Readonly<{ x?: number; y: number | null; size: number }>[];
+    /** The `id` of the size axis its sizes are measured on, when the chart has several. */
+    sizeAxis?: string;
+  }>;
+
+/**
+ * The range a value may fall in, such as a confidence interval, as a capped line over the series
+ * it is linked to. It has no legend item and no row of its own: it is shown and hidden with its
+ * series, and the tooltip says it under that series' value.
+ */
+export type CartesianChartErrorBarSeries = Readonly<{
+  type: 'errorbar';
+  id?: string;
+  /** What the range is, said before it in the tooltip, such as "95% interval". */
+  name?: string;
+  /** Any CSS color; the layer's quieter text color unless given. */
+  color?: string;
+  data: readonly CartesianChartRangePoint[];
+  /**
+   * The `id` (or name) of its series, or `':previous'` for the one before it. One that names no
+   * series is not drawn. Where a scatter has several points at one x, its ranges there go to them
+   * in order.
+   */
+  linkedTo: string;
+}>;
 
 /**
  * A labeled line across the plot at one value: `y-threshold` across, such as a target, and
@@ -114,7 +166,20 @@ export type CartesianChartSeries =
   | CartesianChartAreaSeries
   | CartesianChartColumnSeries
   | CartesianChartAreaRangeSeries
+  | CartesianChartScatterSeries
+  | CartesianChartBubbleSeries
+  | CartesianChartErrorBarSeries
   | CartesianChartThresholdSeries;
+
+/** What bubbles' sizes measure, which the tooltip says under each value. */
+export type CartesianChartSizeAxis = Readonly<{
+  /** What a bubble series' `sizeAxis` names it by, when the chart has several. */
+  id?: string;
+  /** What a size is, such as "Orders". */
+  title: string;
+  /** How a size is written; the locale's number format unless given. */
+  valueFormatter?: (value: number) => string;
+}>;
 
 type BaseAxis = Readonly<{
   /** The axis' name, such as "Response time"; the y axis' stands above it. */
@@ -157,6 +222,11 @@ export type CartesianChartYAxis = BaseAxis &
      * target of one minute and values of hours both stand clear of the floor.
      */
     type?: 'linear' | 'logarithmic';
+    /**
+     * Whether a stack stands with the first series on top, in the legend's order (`true` by
+     * default, as in Highcharts), or with it at the foot.
+     */
+    reversedStacks?: boolean;
   }>;
 
 /** A series' value at the tooltip's x, as the tooltip's renderers receive it. */
@@ -167,7 +237,15 @@ export type CartesianChartTooltipItem = Readonly<{
   /** A range's values, or `null` at a gap. */
   low?: number | null;
   high?: number | null;
-  series: CartesianChartSeries;
+  /** A bubble's size. */
+  size?: number;
+  /** The ranges of the error bars linked to the series, at this x. */
+  errorRanges?: readonly Readonly<{
+    low: number;
+    high: number;
+    series: CartesianChartErrorBarSeries;
+  }>[];
+  series: Exclude<CartesianChartSeries, CartesianChartErrorBarSeries>;
 }>;
 
 /** What the tooltip shows for one series: its name, its value, and a line under them. */
@@ -175,11 +253,29 @@ export type CartesianChartTooltipPoint = Readonly<{
   key?: ReactNode;
   value?: ReactNode;
   description?: ReactNode;
+  /** The value's parts, under it, such as a total's shares. */
+  subItems?: readonly Readonly<{
+    id: string;
+    key: ReactNode;
+    value: ReactNode;
+  }>[];
+  /**
+   * Whether the parts stand behind a control, closed at first; it can be pressed once the tooltip
+   * is pinned.
+   */
+  isExpandable?: boolean;
 }>;
 
 export type CartesianChartTooltip = Readonly<{
   /** How wide the tooltip is: `sm`, `md` (the default) or `lg`. */
   width?: 'sm' | 'md' | 'lg';
+  /**
+   * Where the tooltip stands: `middle` (the default), over the plot beside the crosshair, or
+   * `outside`, past the plot's foot (past its end when inverted), where it covers no data. It stays
+   * in the `middle` in a chart that scrolls (`chartMinWidth`), and past the end of an inverted
+   * chart when the page has no room there.
+   */
+  placement?: 'middle' | 'outside';
   /** One series' row, such as its value with the bucket's count under it. */
   point?: (
     props: Readonly<{ item: CartesianChartTooltipItem }>,
@@ -214,17 +310,64 @@ export type CartesianChartNameProps =
       'aria-labelledby': string;
     };
 
-/** The chart's filters: Cloudscape's `filter`, with its slot for the app's own. */
+/** The chart's filters, after Cloudscape's `filter`. */
 export type CartesianChartFilter = Readonly<{
-  /** Controls in a row at the chart's top, such as a `TimeRangePicker`. */
+  /**
+   * Whether a list that can be searched chooses the series shown, first in the row: the legend's
+   * choice, for a chart with many series.
+   */
+  seriesFilter?: boolean;
+  /** The app's controls, such as a `TimeRangePicker`. */
   additionalFilters?: ReactNode;
+  /**
+   * Where the row's controls stand: at its `end` (the default), the right where the page reads left
+   * to right, or from its `start`.
+   */
+  align?: 'start' | 'end';
+}>;
+
+/** What an app can ask of the chart through its `ref`. */
+export type CartesianChartRef = Readonly<{
+  /**
+   * Shows these series, by `id` (or name), and hides the rest. A controlled chart asks for them
+   * through `onVisibleSeriesChange`.
+   */
+  setVisibleSeries: (visibleSeries: readonly string[]) => void;
+  /** Shows every series, such as from a button beside words that nothing matches. */
+  showAllSeries: () => void;
+  /** Starts choosing the range to zoom into, with the focus on the plot, in an `isZoomable` chart. */
+  enterZoomMode: () => void;
+  /** Stops choosing one; a range the chart is already zoomed into stays. */
+  exitZoomMode: () => void;
+  /** Shows the full range. A controlled chart asks for it (`null`) through `onZoomRangeChange`. */
+  resetZoom: () => void;
+}>;
+
+/** The stretch of the x axis a chart is zoomed into: on a time axis, milliseconds since 1970. */
+export type CartesianChartZoomRange = Readonly<{
+  x?: Readonly<{ startValue: number; endValue: number }>;
 }>;
 
 export type CartesianChartProps = Readonly<{
+  ref?: Ref<CartesianChartRef>;
   /** The series, in the order the legend lists them and the palette colors them. */
   series: readonly CartesianChartSeries[];
   xAxis?: CartesianChartXAxis;
   yAxis?: CartesianChartYAxis;
+  /** What the bubbles' sizes measure: one axis, or several that bubble series name by `id`. */
+  sizeAxis?: CartesianChartSizeAxis | readonly CartesianChartSizeAxis[];
+  /**
+   * `normal` stacks the areas on each other and the columns on each other, so each x shows a whole
+   * and its parts. The tooltip and the table still show each series' own value. Side by side
+   * unless given.
+   */
+  stacking?: 'normal';
+  /**
+   * Whether the x axis runs down the chart's side and the y axis along its foot, so columns lie as
+   * horizontal bars: for categories with long names, or a ranking. The first x is at the top. Give
+   * a chart of many categories the `chartHeight` they need.
+   */
+  isInverted?: boolean;
   tooltip?: CartesianChartTooltip;
   /** Whether the tooltip and crosshair follow the pointer and the focus; `true` by default. */
   hasTooltip?: boolean;
@@ -235,6 +378,8 @@ export type CartesianChartProps = Readonly<{
   hasLegend?: boolean;
   /** The legend's visible name, above its items. */
   legendTitle?: string;
+  /** Controls at the end of the legend's row, such as a button that exports the data. */
+  legendActions?: ReactNode;
   /**
    * Whether a choice of Chart and Table at the end of the legend's row offers the chart's data as
    * a table, in the drawing's place: a row for each x, a column for each series shown, in the
@@ -255,6 +400,23 @@ export type CartesianChartProps = Readonly<{
    */
   visibleSeries?: readonly string[];
   onVisibleSeriesChange?: (visibleSeries: string[]) => void;
+  /**
+   * Whether the reader can zoom into a range of the x axis: by a drag across the plot, or with the
+   * Zoom button, then a press (or Enter, where the arrow keys moved the crosshair) at each end. The
+   * y axis fits what is in view, and the table shows the same range.
+   */
+  isZoomable?: boolean;
+  /**
+   * Whether the Zoom and Reset zoom buttons stand in the legend's row; `true` by default. Without
+   * them, give the reader controls of your own that call the `ref`'s methods.
+   */
+  hasZoomControls?: boolean;
+  /**
+   * The range the chart is zoomed into, `null` for the full range. With it, the zoom is
+   * controlled, and `onZoomRangeChange` says what the reader asks for.
+   */
+  zoomRange?: CartesianChartZoomRange | null;
+  onZoomRangeChange?: (zoomRange: CartesianChartZoomRange | null) => void;
   /** The plot's height in pixels, without the axes and the legend: 240 by default. */
   chartHeight?: number;
   /**
@@ -264,6 +426,16 @@ export type CartesianChartProps = Readonly<{
   isFullHeight?: boolean;
   /** The least height of the plot when it takes its container's, in pixels: 80 by default. */
   chartMinHeight?: number;
+  /**
+   * The least width of the plot, in pixels: in a narrower container the plot scrolls sideways, its
+   * side axis staying in view, instead of crowding its marks.
+   */
+  chartMinWidth?: number;
+  /**
+   * Where the title of the axis up the chart's side stands: `top` (the default), above it and read
+   * level, or `side`, turned along it.
+   */
+  verticalAxisTitlePlacement?: 'top' | 'side';
   /** Whether a line marks the y axis' zero more strongly than the grid. */
   hasBaselineEmphasis?: boolean;
   /**

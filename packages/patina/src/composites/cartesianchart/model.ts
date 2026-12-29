@@ -4,7 +4,9 @@ import type {
   PlotPoint,
   PlotRangePoint,
 } from '../../internal/chart/paths.js';
+import type { StackSpan } from './stack.js';
 import type {
+  CartesianChartMarkerSymbol,
   CartesianChartPoint,
   CartesianChartRangePoint,
   CartesianChartSeries,
@@ -26,11 +28,36 @@ export type SeriesModel = Readonly<{
   key: string;
   name: string;
   color: string;
-  kind: 'line' | 'area' | 'column' | 'range' | 'x-threshold' | 'y-threshold';
+  kind:
+    | 'line'
+    | 'area'
+    | 'column'
+    | 'range'
+    | 'scatter'
+    | 'bubble'
+    | 'errorbar'
+    | 'x-threshold'
+    | 'y-threshold';
+  /** A scatter's marks' shape. */
+  symbol: CartesianChartMarkerSymbol;
+  /** An area's own fill, from 0 to 1. */
+  fillOpacity: number | undefined;
   curve: Curve;
   dash: DashStyle;
-  points: readonly PlotPoint[];
+  /** Its points, a bubble's with their sizes. */
+  points: readonly (PlotPoint & Readonly<{ size?: number }>)[];
   range: readonly PlotRangePoint[];
+  /**
+   * Where it stands in the chart's stack, when it is stacked: a column point for point, an area at
+   * every x of its stack.
+   */
+  stack?: readonly StackSpan[];
+  /** An error bar's range moved up with its stacked series, when it is. */
+  placedRange?: readonly PlotRangePoint[];
+  /** The key of the series it is linked to, if any. */
+  leaderKey: string | undefined;
+  /** The error bars linked to it. */
+  errors: readonly SeriesModel[];
   /** A threshold's value. */
   value: number;
   zones: readonly ZoneModel[];
@@ -41,9 +68,13 @@ export type SeriesModel = Readonly<{
   source: CartesianChartSeries;
 }>;
 
-/** A series' key: its `id`, or its name when it has none. */
-export const seriesKey = (series: CartesianChartSeries) =>
-  series.id ?? series.name;
+/**
+ * A series' key: its `id`, or its name when it has none. An error bar's is never its name, which
+ * says what its range is, so several may share it.
+ */
+export const seriesKey = (series: CartesianChartSeries, index: number) =>
+  series.id ??
+  (series.type === 'errorbar' ? `errorbar-${String(index)}` : series.name);
 
 const toPoint = (point: CartesianChartPoint, index: number): PlotPoint => {
   if (point === null) {
@@ -101,10 +132,18 @@ export const toModel = (
     if (!('linkedTo' in options) || options.linkedTo === undefined) {
       return undefined;
     }
+    // An error bar leads nothing, so the series before one is the one it stands on.
     const target =
       options.linkedTo === ':previous'
-        ? index - 1
-        : keys.indexOf(options.linkedTo);
+        ? series.reduce(
+            (last, each, at) =>
+              at < index && each.type !== 'errorbar' ? at : last,
+            -1,
+          )
+        : series.findIndex(
+            (each, at) =>
+              each.type !== 'errorbar' && keys[at] === options.linkedTo,
+          );
     return target >= 0 && target !== index ? target : undefined;
   });
   const rootOf = (index: number) => {
@@ -125,6 +164,7 @@ export const toModel = (
     const kind = kindOf(options);
     if (
       leaderOf[index] !== undefined ||
+      kind === 'errorbar' ||
       kind === 'x-threshold' ||
       kind === 'y-threshold'
     ) {
@@ -142,15 +182,27 @@ export const toModel = (
       ownColors.set(index, options.color);
     }
   });
-  return series.map((options, index) => {
+  const models = series.map((options, index): SeriesModel => {
     const kind = kindOf(options);
     const isThreshold = kind === 'x-threshold' || kind === 'y-threshold';
     const root = rootOf(index);
-    const key = keys[index] ?? options.name;
+    const key = keys[index] ?? seriesKey(options, index);
+    const leader = leaderOf[index];
+    const isRange = options.type === 'arearange' || options.type === 'errorbar';
     return {
       key,
-      name: options.name,
-      color: options.color ?? ownColors.get(root) ?? 'currentColor',
+      name: options.name ?? '',
+      symbol:
+        (options.type === 'scatter' ? options.marker?.symbol : undefined) ??
+        'circle',
+      fillOpacity: 'fillOpacity' in options ? options.fillOpacity : undefined,
+      leaderKey: leader === undefined ? undefined : keys[leader],
+      errors: [],
+      // An error bar in its series' color would be lost on its column.
+      color:
+        options.type === 'errorbar'
+          ? (options.color ?? 'currentColor')
+          : (options.color ?? ownColors.get(root) ?? 'currentColor'),
       kind,
       curve:
         options.type === 'spline' || options.type === 'areaspline'
@@ -164,10 +216,12 @@ export const toModel = (
             ? 'Dash'
             : 'Solid',
       points:
-        options.type === 'arearange' || isThreshold || !('data' in options)
-          ? []
-          : options.data.map(toPoint),
-      range: options.type === 'arearange' ? options.data.map(toRangePoint) : [],
+        options.type === 'bubble'
+          ? options.data.map(({ x, y, size }, at) => ({ x: x ?? at, y, size }))
+          : isRange || isThreshold || !('data' in options)
+            ? []
+            : options.data.map(toPoint),
+      range: isRange ? options.data.map(toRangePoint) : [],
       value: 'value' in options ? options.value : 0,
       zones:
         'zones' in options && options.zones !== undefined
@@ -182,4 +236,14 @@ export const toModel = (
       source: options,
     };
   });
+  // An error bar whose series is not in the chart says nothing, so it is left out.
+  const errors = models.filter(
+    (model) => model.kind === 'errorbar' && model.leaderKey !== undefined,
+  );
+  return models
+    .filter((model) => model.kind !== 'errorbar' || errors.includes(model))
+    .map((model) => ({
+      ...model,
+      errors: errors.filter((each) => each.leaderKey === model.key),
+    }));
 };
