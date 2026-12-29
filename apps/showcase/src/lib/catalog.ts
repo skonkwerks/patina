@@ -100,7 +100,7 @@ export const catalog: readonly CatalogEntry[] = [
     page: '/components/actions',
     section: 'Links and files',
   },
-  // Choices
+  // Selectors
   {
     name: 'Checkbox',
     parts: ['CheckboxGroup'],

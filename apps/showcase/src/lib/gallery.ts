@@ -12,7 +12,7 @@ export const galleryGroups = [
   },
   {
     href: '/components/choices',
-    title: 'Choices',
+    title: 'Selectors',
     description:
       'Checkboxes, radio groups, switches, selects, combo boxes, sliders',
   },
