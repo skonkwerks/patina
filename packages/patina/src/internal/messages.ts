@@ -24,6 +24,36 @@ export type Messages = {
     /** The name of the avatar that stands for the ones not shown, by their number: "4 more". */
     moreLabel: (count: number) => string;
   };
+  /** `CartesianChart`. */
+  chart: {
+    /** What assistive technology calls the chart's plot, after its name: "chart". */
+    roleDescription: string;
+    /** The legend's name, when it has no visible title: "Legend". */
+    legendLabel: string;
+    /** A series' value at a gap, in the tooltip and the table: "No data". */
+    noValueText: string;
+    /** A band's value, its low and high, each already written: "180 ms – 420 ms". */
+    rangeText: (low: string, high: string) => string;
+    /** A y threshold's label at its end, its name and its value written: "Target 800 ms". */
+    thresholdText: (name: string, value: string) => string;
+    /** The close button's name on a pinned tooltip: "Close". */
+    closeLabel: string;
+    /**
+     * In the drawing's place while the legend hides every series: "Every series is hidden. Show
+     * one from the legend."
+     */
+    allHiddenText: string;
+    /** The name of the choice between the drawing and the table: "View". */
+    viewLabel: string;
+    /** The choice that shows the drawing: "Chart". */
+    chartLabel: string;
+    /** The choice that shows the chart's data as a table: "Table". */
+    tableLabel: string;
+    /** The table's first column's heading, for a time axis with no title: "Time". */
+    timeColumnLabel: string;
+    /** The table's first column's heading, for any other axis with no title: "Category". */
+    categoryColumnLabel: string;
+  };
   /** `useCollection`, for the table, its `TextFilter` and its `Pagination`. */
   collection: {
     /** The no-match state's title, when a search matches no row: "No matches". */
@@ -130,6 +160,20 @@ export const englishMessages: Messages = {
     moreLabel: (count) =>
       `${new Intl.NumberFormat('en-US').format(count)} more`,
   },
+  chart: {
+    roleDescription: 'chart',
+    legendLabel: 'Legend',
+    noValueText: 'No data',
+    rangeText: (low, high) => `${low} – ${high}`,
+    thresholdText: (name, value) => `${name} ${value}`,
+    closeLabel: 'Close',
+    allHiddenText: 'Every series is hidden. Show one from the legend.',
+    viewLabel: 'View',
+    chartLabel: 'Chart',
+    tableLabel: 'Table',
+    timeColumnLabel: 'Time',
+    categoryColumnLabel: 'Category',
+  },
   collection: {
     noMatchTitle: 'No matches',
     noMatchDescription: 'Nothing matches the search.',
@@ -214,6 +258,7 @@ export const overrideMessages = (
 ): Messages => ({
   appShell: overrideGroup(base.appShell, given?.appShell),
   avatarGroup: overrideGroup(base.avatarGroup, given?.avatarGroup),
+  chart: overrideGroup(base.chart, given?.chart),
   collection: overrideGroup(base.collection, given?.collection),
   collectionPreferences: overrideGroup(
     base.collectionPreferences,

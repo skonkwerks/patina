@@ -1,9 +1,11 @@
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import FigureTrends from './figuretrends.js';
 import LeadFigure from './leadfigure.js';
 import PartsOfAWhole from './partsofawhole.js';
 import Stages from './stages.js';
 import StatGrid from './statgrid.js';
+import Trend from './trend.js';
 
 const DashboardPage = () => (
   <GalleryPage group='/components/dashboard'>
@@ -19,6 +21,19 @@ const DashboardPage = () => (
       description='The number that matters most, with the rest beside it'
     >
       <LeadFigure />
+    </Example>
+    <Example
+      title='Trend over a day'
+      description='Two lines against a target, the hour still in progress dashed'
+      hint='Tab into the chart and move with the arrow keys; Enter pins the tooltip. The Table view shows the same numbers.'
+    >
+      <Trend />
+    </Example>
+    <Example
+      title='Figures with their trends'
+      description='Each figure over the week that led to it, its latest value marked'
+    >
+      <FigureTrends />
     </Example>
     <Example
       title='Parts of a whole'

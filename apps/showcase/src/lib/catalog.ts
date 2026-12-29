@@ -662,6 +662,28 @@ export const catalog: readonly CatalogEntry[] = [
     page: '/components/dashboard',
     section: 'Parts of a whole',
   },
+  {
+    name: 'CartesianChart',
+    aliases: [
+      'chart',
+      'line chart',
+      'area chart',
+      'bar chart',
+      'column chart',
+      'time series',
+      'graph',
+      'plot',
+      'threshold',
+    ],
+    page: '/components/dashboard',
+    section: 'Trend over a day',
+  },
+  {
+    name: 'Sparkline',
+    aliases: ['spark line', 'trend line', 'mini chart', 'micro chart', 'trend'],
+    page: '/components/dashboard',
+    section: 'Figures with their trends',
+  },
   // People
   {
     name: 'Avatar',

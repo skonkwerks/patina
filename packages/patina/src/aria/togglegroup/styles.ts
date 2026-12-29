@@ -26,7 +26,7 @@ export const toggleStyles = tv({
      */
     isInGroup: {
       true: [
-        'group-data-[orientation=horizontal]/segments:-ml-px group-data-[orientation=horizontal]/segments:first:ml-0 group-data-[orientation=horizontal]/segments:first:rounded-l-md group-data-[orientation=horizontal]/segments:last:rounded-r-md',
+        'group-data-[orientation=horizontal]/segments:-ms-px group-data-[orientation=horizontal]/segments:first:ms-0 group-data-[orientation=horizontal]/segments:first:rounded-s-md group-data-[orientation=horizontal]/segments:last:rounded-e-md',
         'group-data-[orientation=vertical]/segments:-mt-px group-data-[orientation=vertical]/segments:first:mt-0 group-data-[orientation=vertical]/segments:first:rounded-t-md group-data-[orientation=vertical]/segments:last:rounded-b-md',
       ],
       false: 'rounded-md',

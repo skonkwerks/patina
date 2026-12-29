@@ -3,7 +3,10 @@ import { expect } from 'storybook/test';
 
 import { BUILT_IN_THEMES } from '../composites/themepicker/index.js';
 import {
+  CHART_PALETTE,
+  colorDistance,
   contrastRatio,
+  lightnessAndChroma,
   NON_TEXT_CONTRAST,
   paintedColor,
   TEXT_CONTRAST,
@@ -11,6 +14,18 @@ import {
 
 /** The built-in themes, as `data-patina-theme` names them (`themes/` in the package). */
 const THEMES = BUILT_IN_THEMES.map((theme) => theme.id);
+
+/** The chart palette, in its series order. */
+const CHART_TOKENS = [
+  'chart-1',
+  'chart-2',
+  'chart-3',
+  'chart-4',
+  'chart-5',
+  'chart-6',
+  'chart-7',
+  'chart-8',
+] as const;
 
 /**
  * Every color token a theme sets, each of which it must give. The borders, the tints and the scrim
@@ -62,6 +77,7 @@ const TOKENS = [
   'error-tint',
   'scrim',
   'focus-ring',
+  ...CHART_TOKENS,
 ] as const;
 
 type Token = (typeof TOKENS)[number];
@@ -216,6 +232,18 @@ const Themes = () => (
       </div>
     ))}
     <Nested />
+    {/* A theme of an app's own that gives no chart palette, which takes the default's. */}
+    <div data-patina-theme='own'>
+      {(['light', 'dark'] as const).map((mode) => (
+        <div
+          key={mode}
+          data-default-palette={mode}
+          className={mode === 'dark' ? 'dark' : undefined}
+        >
+          <Probes />
+        </div>
+      ))}
+    </div>
   </div>
 );
 
@@ -227,11 +255,88 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Each token's color as `scope` paints it, so a value given as `color-mix()` reads as drawn. */
+const paintedIn =
+  (scope: HTMLElement, name: string) =>
+  (token: Token): string => {
+    const probe = scope.querySelector<HTMLElement>(`[data-token="${token}"]`);
+    if (probe === null) {
+      throw new Error(`${name}: no probe for ${token}`);
+    }
+    return paintedColor(getComputedStyle(probe).color);
+  };
+
+/**
+ * A chart palette in one mode keeps the contract: each hue within the mode's lightness band and
+ * over the chroma floor, and each pair of neighbors far enough apart for readers with protanopia
+ * or deuteranopia and for every reader.
+ */
+const meetPaletteRules = async (
+  name: string,
+  mode: 'light' | 'dark',
+  color: (token: Token) => string,
+) => {
+  const [low, high] = CHART_PALETTE.lightness[mode];
+  const palette = CHART_TOKENS.map((token) => ({ token, value: color(token) }));
+  for (const { token, value } of palette) {
+    const { lightness, chroma } = lightnessAndChroma(value);
+    await expect(
+      lightness,
+      `${name}: ${token} lightness`,
+    ).toBeGreaterThanOrEqual(low);
+    await expect(lightness, `${name}: ${token} lightness`).toBeLessThanOrEqual(
+      high,
+    );
+    await expect(chroma, `${name}: ${token} chroma`).toBeGreaterThanOrEqual(
+      CHART_PALETTE.chroma,
+    );
+  }
+  for (const [index, { token, value }] of palette.entries()) {
+    const next = palette[index + 1];
+    if (next === undefined) {
+      continue;
+    }
+    const pair = `${name}: ${token} and ${next.token}`;
+    for (const dichromacy of ['protanopia', 'deuteranopia'] as const) {
+      await expect(
+        colorDistance(value, next.value, dichromacy),
+        `${pair}, ${dichromacy}`,
+      ).toBeGreaterThanOrEqual(CHART_PALETTE.dichromatDistance);
+    }
+    await expect(colorDistance(value, next.value), pair).toBeGreaterThanOrEqual(
+      CHART_PALETTE.distance,
+    );
+  }
+};
+
+/**
+ * The chart palette of one built-in theme in one mode: the theme gives each hue itself, and the
+ * palette keeps the contract.
+ */
+const meetChartRules = async (
+  scope: HTMLElement,
+  name: string,
+  color: (token: Token) => string,
+) => {
+  const mode = scope.classList.contains('dark') ? 'dark' : 'light';
+  // A chart token the theme lacks falls back to the default palette, so the theme's value is read.
+  for (const token of CHART_TOKENS) {
+    await expect(
+      getComputedStyle(scope).getPropertyValue(`--patina-${mode}-${token}`),
+      `${name}: its own ${token}`,
+    ).not.toBe('');
+  }
+  await meetPaletteRules(name, mode, color);
+};
+
 /**
  * Every built-in theme meets the token contract in both modes: each text reaches 4.5:1 on its fill
  * and its hover, and as an action's or a status's color on a layer; a control's edge and the focus
  * ring reach 3:1 on every layer, and the ring on a selected row (primary at 10% and 12% on the
- * surface). The story's own colors are the themes', not the one Storybook draws in.
+ * surface). Each gives its own chart palette, and the palette keeps to the contract's lightness
+ * band and chroma floor, with each pair of neighbors apart for readers with protanopia or
+ * deuteranopia and for every reader. The story's own colors are the themes', not the one
+ * Storybook draws in.
  */
 export const MeetTheContract: Story = {
   // It draws both modes itself, so it runs in the light run alone (`BOTH_MODES_TAG`).
@@ -243,16 +348,7 @@ export const MeetTheContract: Story = {
     await expect(scopes).toHaveLength(THEMES.length * 2);
     for (const scope of scopes) {
       const name = scope.dataset.scope ?? '';
-      // Each token as painted, so a value given as `color-mix()` reads as the color it draws.
-      const color = (token: Token) => {
-        const probe = scope.querySelector<HTMLElement>(
-          `[data-token="${token}"]`,
-        );
-        if (probe === null) {
-          throw new Error(`${name}: no probe for ${token}`);
-        }
-        return paintedColor(getComputedStyle(probe).color);
-      };
+      const color = paintedIn(scope, name);
       // A token the theme lacks inherits the scope's undrawn color; each must be the theme's own.
       for (const token of TOKENS) {
         await expect(color(token), `${name}: ${token}`).not.toBe(UNDRAWN);
@@ -271,6 +367,7 @@ export const MeetTheContract: Story = {
           ).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
         }
       }
+      await meetChartRules(scope, name, color);
       for (const share of [0.1, 0.12]) {
         const selected = paintedColor(
           color('surface'),
@@ -312,6 +409,25 @@ const definedThemes = () =>
           : null;
       return match?.[1] === undefined ? [] : [match[1]];
     });
+
+/**
+ * The default chart palette, which a theme of an app's own takes when it gives none, keeps the
+ * same contract in both modes.
+ */
+export const KeepTheDefaultPalette: Story = {
+  tags: ['both-modes'],
+  play: async ({ canvasElement }) => {
+    const scopes = [
+      ...canvasElement.querySelectorAll<HTMLElement>('[data-default-palette]'),
+    ];
+    await expect(scopes).toHaveLength(2);
+    for (const scope of scopes) {
+      const mode = scope.dataset.defaultPalette === 'dark' ? 'dark' : 'light';
+      const name = `the default, ${mode}`;
+      await meetPaletteRules(name, mode, paintedIn(scope, name));
+    }
+  },
+};
 
 /**
  * `BUILT_IN_THEMES` names every theme the package ships, and no other, so no theme ships without

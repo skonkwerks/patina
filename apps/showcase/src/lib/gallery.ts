@@ -57,7 +57,7 @@ export const galleryGroups = [
   {
     href: '/components/dashboard',
     title: 'Dashboard',
-    description: 'Stats, stages and the parts of a whole',
+    description: 'Stats, trends, stages and the parts of a whole',
   },
   {
     href: '/components/people',

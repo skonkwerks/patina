@@ -112,9 +112,10 @@ The package imports only:
 - `motion` (peer dependency, imported from `motion/react`), for motion that is part of a component's behavior, such as `PanScroll`'s glide
 - `tailwind-variants`
 - `immer` (a dependency, not a peer: an internal detail), for the updates in Patina's reducers, such as the side panel's
+- `d3-scale` and `d3-shape` (dependencies, not peers: an internal detail), for a chart's math alone: its scales and ticks, and the paths of its lines and areas. React draws the chart; d3 never touches the page, and no d3 type is part of Patina's public types
 - the package's own files
 
-Nothing else, including no other icon or animation library. Two things enforce the rule:
+Nothing else, including no other icon, animation or chart library. Two things enforce the rule:
 
 1. **pnpm's strict resolution.** `package.json` lists only those dependencies, so any other import fails to resolve.
 2. **ESLint.** A `no-restricted-imports` rule in the root `eslint.config.mjs` reports any other import in `src/`. Stories may also import Storybook's types.

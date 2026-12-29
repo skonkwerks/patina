@@ -21,9 +21,10 @@ export type ColorLabel = Readonly<{
    */
   name: string;
   /**
-   * The label's color, as CSS: the app's own category hue as a theme variable, such as
-   * `var(--color-label-red)` (a label is a category, so never a status tone such as the error
-   * color), or a fixed color, such as `#e5484d`. It is drawn as it is given, never parsed, so
+   * The label's color, as CSS: the app's own category hue as a variable its CSS sets, such as
+   * `var(--label-red)` (a label is a category, so never a status tone such as the error color), or
+   * a fixed color, such as `#e5484d`. Not a Tailwind theme name (`--color-*`): Tailwind writes one
+   * out only for a class that uses it. It is drawn as it is given, never parsed, so
    * whatever the browser reads draws.
    */
   color: string;

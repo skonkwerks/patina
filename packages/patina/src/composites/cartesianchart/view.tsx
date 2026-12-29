@@ -1,0 +1,95 @@
+import type { ReactNode } from 'react';
+
+import { PendingStatus } from '../../spinner/pendingstatus.js';
+import type { SeriesModel } from './model.js';
+import { hasValues } from './values.js';
+
+type ViewInput = Readonly<{
+  models: readonly SeriesModel[];
+  shown: readonly SeriesModel[];
+  legendItems: readonly SeriesModel[];
+  positions: readonly number[];
+  width: number;
+  error: ReactNode;
+  isPending: boolean;
+  pendingText: string | undefined;
+  emptyState: ReactNode;
+  hasTooltip: boolean;
+  hasLegend: boolean;
+  hasTableView: boolean;
+  isTableShown: boolean;
+}>;
+
+/** What the chart shows now, from its data, its state and the reader's choices. */
+export type ChartView = Readonly<{
+  hasData: boolean;
+  /** A failed read or refresh, if any. */
+  failure: ReactNode;
+  /** What stands in the plot's place while there is nothing to draw: a state's words. */
+  state: ReactNode;
+  /** Whether the legend hides every series, which the drawing's place says. */
+  isAllHidden: boolean;
+  isDrawn: boolean;
+  isTableView: boolean;
+  /** Whether the plot is a Tab stop the keyboard moves the crosshair through. */
+  isInteractive: boolean;
+  plotRole: 'application' | 'img' | undefined;
+  hasLegendShown: boolean;
+  /** Whether the row under the drawing stands: the legend, the choice of the chart or its table. */
+  hasFooter: boolean;
+}>;
+
+/**
+ * What the chart shows. With data, a failure stands above the drawing, which stays as last read;
+ * without, a state stands in the plot's place: the failure, the pending words, or the empty state.
+ * The plot's role does not wait for its first measure, so it is named from the first render: an
+ * application the keyboard moves through while it has a tooltip, a picture of the data while it
+ * has none, and nothing in a state or with every series hidden, whose words stand in its place.
+ */
+export const chartView = ({
+  models,
+  shown,
+  legendItems,
+  positions,
+  width,
+  error,
+  isPending,
+  pendingText,
+  emptyState,
+  hasTooltip,
+  hasLegend,
+  hasTableView,
+  isTableShown,
+}: ViewInput): ChartView => {
+  const hasData = models.some(hasValues);
+  // A falsy error is none, as `Table`'s is: `error={isError && <LoadFailure />}` gives `false`.
+  const failure = error ? error : undefined;
+  const state = hasData
+    ? undefined
+    : (failure ??
+      (isPending && pendingText !== undefined ? (
+        <PendingStatus text={pendingText} />
+      ) : (
+        emptyState
+      )));
+  const isAllHidden = hasData && shown.length === 0;
+  const isInteractive = hasTooltip && hasData && positions.length > 0;
+  const hasLegendShown = hasLegend && legendItems.length > 1;
+  return {
+    hasData,
+    failure,
+    state,
+    isAllHidden,
+    isDrawn: hasData && !isAllHidden && width > 0,
+    isTableView: hasTableView && isTableShown && hasData && !isAllHidden,
+    isInteractive,
+    plotRole:
+      !hasData || isAllHidden
+        ? undefined
+        : isInteractive
+          ? 'application'
+          : 'img',
+    hasLegendShown,
+    hasFooter: hasData && (hasLegendShown || hasTableView),
+  };
+};

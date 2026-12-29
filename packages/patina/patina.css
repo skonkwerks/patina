@@ -64,6 +64,20 @@
  *                    contrast) against every layer and hover fill it stands on, in every mode:
  *                    canvas, surface, surface-hover, overlay, overlay-hover and input.
  *
+ *   Charts: the colors of a chart's series, given to its series in this order, never cycled.
+ *   chart-1  chart-2  chart-3  chart-4  chart-5  chart-6  chart-7  chart-8
+ *
+ *   Eight hues in a fixed order of roles, blue, orange, aqua, yellow, magenta, green, violet and
+ *   red, so a series keeps its kind of color when the theme changes. Each built-in theme gives its
+ *   own from its own colors, and `theme.css` gives a validated default to a theme that gives none.
+ *   Each hue's OKLCH lightness lies from 0.43 to 0.78 in the light mode and from 0.48 to 0.70 in
+ *   the dark, and its chroma is 0.1 or more, so none reads as gray or fades into the surface. Each
+ *   pair of neighbors stays apart under protanopia and deuteranopia (OKLab Delta E 8 or more, as
+ *   the Machado, Oliveira and Fernandes simulation of 2009 draws them) and for every reader (15 or
+ *   more). Patina's Themes story checks each built-in theme. Some hues of a light mode fall under
+ *   3:1 on a light surface, so a chart names every series in its legend, never by its color alone,
+ *   and offers its data as a table.
+ *
  *   Other
  *   focus-ring   the one keyboard focus ring. It must reach 3:1 against every layer and fill
  *                it stands on or is drawn over, in every mode: a focused option's ring is drawn

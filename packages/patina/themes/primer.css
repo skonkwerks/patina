@@ -7,9 +7,10 @@
  * tokens' values by the mode. A page takes the theme with `data-patina-theme='primer'` on <html>,
  * and its dark mode with the `dark` class; a part of the page takes another theme by its own
  * attribute, and the dark mode by the class, at any depth: the nearest of each decides. Every text
- * color reaches 4.5:1 on its fill, and the control edge and the focus ring 3:1, as the contract
- * asks; Patina's Themes story checks them. A theme of an app's own: copy this file, give the
- * theme its own name, and change the colors.
+ * color reaches 4.5:1 on its fill, the control edge and the focus ring 3:1, and the chart palette
+ * keeps its neighbors apart for every reader, as the contract asks; Patina's Themes story checks
+ * them. A theme of an app's own: copy this file, give the theme its own name, and change the
+ * colors.
  */
 [data-patina-theme='primer'] {
   /* The light mode. */
@@ -58,6 +59,16 @@
   --patina-light-error-tint: #cf222e; /* danger */
   --patina-light-focus-ring: #0969da; /* accent */
   --patina-light-scrim: rgb(31 35 40 / 0.5);
+  /* The chart palette, in the contract's eight hue roles (blue, orange, aqua, yellow, magenta,
+     green, violet, red), from the theme's own colors. */
+  --patina-light-chart-1: #0969da; /* accent */
+  --patina-light-chart-2: #d26023; /* severe, moved for the chart checks */
+  --patina-light-chart-3: #069393; /* a teal, which the functional colors lack */
+  --patina-light-chart-4: #9a6700; /* attention */
+  --patina-light-chart-5: #bf3989; /* sponsors */
+  --patina-light-chart-6: #1a7f37; /* success emphasis */
+  --patina-light-chart-7: #8250df; /* done */
+  --patina-light-chart-8: #cf222e; /* danger */
 
   /* The dark mode. */
   --patina-dark-canvas: #010409; /* bgColor-inset */
@@ -105,4 +116,13 @@
   --patina-dark-error-tint: #f85149; /* danger */
   --patina-dark-focus-ring: #4493f8; /* accent */
   --patina-dark-scrim: rgb(1 4 9 / 0.7);
+  /* The chart palette, in the same hue roles. */
+  --patina-dark-chart-1: #4493f8; /* accent */
+  --patina-dark-chart-2: #bc5503; /* severe, moved for the chart checks */
+  --patina-dark-chart-3: #08b2ab; /* a teal, which the functional colors lack */
+  --patina-dark-chart-4: #c8900e; /* attention, moved for the chart checks */
+  --patina-dark-chart-5: #db61a2; /* sponsors */
+  --patina-dark-chart-6: #3fb950; /* success */
+  --patina-dark-chart-7: #ab7df8; /* done */
+  --patina-dark-chart-8: #f85149; /* danger */
 }

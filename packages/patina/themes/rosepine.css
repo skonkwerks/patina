@@ -8,9 +8,10 @@
  * tokens' values by the mode. A page takes the theme with `data-patina-theme='rosepine'` on <html>,
  * and its dark mode with the `dark` class; a part of the page takes another theme by its own
  * attribute, and the dark mode by the class, at any depth: the nearest of each decides. Every text
- * color reaches 4.5:1 on its fill, and the control edge and the focus ring 3:1, as the contract
- * asks; Patina's Themes story checks them. A theme of an app's own: copy this file, give the
- * theme its own name, and change the colors.
+ * color reaches 4.5:1 on its fill, the control edge and the focus ring 3:1, and the chart palette
+ * keeps its neighbors apart for every reader, as the contract asks; Patina's Themes story checks
+ * them. A theme of an app's own: copy this file, give the theme its own name, and change the
+ * colors.
  */
 [data-patina-theme='rosepine'] {
   /* The light mode. */
@@ -59,6 +60,16 @@
   --patina-light-error-tint: #b4637a; /* love */
   --patina-light-focus-ring: #907aa9; /* iris */
   --patina-light-scrim: rgb(87 82 121 / 0.4);
+  /* The chart palette, in the contract's eight hue roles (blue, orange, aqua, yellow, magenta,
+     green, violet, red), from the theme's own colors. */
+  --patina-light-chart-1: #017a9e; /* pine, moved for the chart checks */
+  --patina-light-chart-2: #d7827e; /* rose */
+  --patina-light-chart-3: #28a3b6; /* foam, moved for the chart checks */
+  --patina-light-chart-4: #ea9d34; /* gold */
+  --patina-light-chart-5: #a5397e; /* a magenta, which Rosé Pine lacks */
+  --patina-light-chart-6: #558a49; /* a green, which Rosé Pine lacks */
+  --patina-light-chart-7: #ab74e1; /* iris, moved for the chart checks */
+  --patina-light-chart-8: #b4637a; /* love */
 
   /* The dark mode. */
   --patina-dark-canvas: #232136; /* base */
@@ -106,4 +117,13 @@
   --patina-dark-error-tint: #eb6f92; /* love */
   --patina-dark-focus-ring: #c4a7e7; /* iris */
   --patina-dark-scrim: rgb(0 0 0 / 0.6);
+  /* The chart palette, in the same hue roles. */
+  --patina-dark-chart-1: #2289ae; /* pine, moved for the chart checks */
+  --patina-dark-chart-2: #e37675; /* rose, moved for the chart checks */
+  --patina-dark-chart-3: #36adbf; /* foam, moved for the chart checks */
+  --patina-dark-chart-4: #c39146; /* gold, moved for the chart checks */
+  --patina-dark-chart-5: #bf669b; /* a magenta, which Rosé Pine lacks */
+  --patina-dark-chart-6: #70a664; /* a green, which Rosé Pine lacks */
+  --patina-dark-chart-7: #af84de; /* iris, moved for the chart checks */
+  --patina-dark-chart-8: #f2407f; /* love, moved for the chart checks */
 }

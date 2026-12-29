@@ -12,6 +12,7 @@ import type { Key } from 'react-aria-components';
 import { expect } from 'storybook/test';
 
 import { Button } from '../button/index.js';
+import { I18nProvider } from '../i18n/index.js';
 import { IconToggle, Toggle, ToggleGroup } from './index.js';
 
 const meta = {
@@ -59,6 +60,35 @@ export const Vertical: Story = {
     await expect(grid).toHaveFocus();
     await userEvent.keyboard('{ArrowUp}');
     await expect(list).toHaveFocus();
+  },
+};
+
+/**
+ * Right to left: the segments run from the right, the first one's right corners and the last one's
+ * left corners are rounded, and each segment overlaps the border of the one before it.
+ */
+export const RightToLeft: Story = {
+  render: (args) => (
+    <I18nProvider locale='ar-EG'>
+      <div dir='rtl'>
+        <ToggleGroup {...args} />
+      </div>
+    </I18nProvider>
+  ),
+  play: async ({ canvas }) => {
+    const list = canvas.getByRole('radio', { name: 'List' });
+    const grid = canvas.getByRole('radio', { name: 'Grid' });
+    const board = canvas.getByRole('radio', { name: 'Board' });
+    await expect(list.getBoundingClientRect().left).toBeGreaterThan(
+      grid.getBoundingClientRect().left,
+    );
+    await expect(getComputedStyle(list).borderTopRightRadius).not.toBe('0px');
+    await expect(getComputedStyle(list).borderTopLeftRadius).toBe('0px');
+    await expect(getComputedStyle(board).borderTopLeftRadius).not.toBe('0px');
+    await expect(getComputedStyle(board).borderTopRightRadius).toBe('0px');
+    await expect(
+      grid.getBoundingClientRect().right - list.getBoundingClientRect().left,
+    ).toBeCloseTo(1, 0);
   },
 };
 
