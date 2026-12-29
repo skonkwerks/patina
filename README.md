@@ -16,6 +16,8 @@ Patina covers the controls an application is made of (buttons, fields, pickers f
 | `apps/storybook`  | Storybook, which shows every component's states in light and dark. It is not published.                                                                            |
 | `apps/showcase`   | The showcase site, [reactpatina.com](https://reactpatina.com/): a sample app built only from Patina, and a gallery of every component. It is not published to npm. |
 
+**Building with a coding agent?** Point it to [reactpatina.com/llms.txt](https://reactpatina.com/llms.txt), Patina's guide for agents. The package's README has [the line to add](packages/patina/README.md#with-a-coding-agent) to your app's `AGENTS.md`.
+
 [Working on Patina](CONTRIBUTING.md) gives the commands, how the source is laid out, and the naming spec every component follows.
 
 ## License

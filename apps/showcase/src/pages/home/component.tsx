@@ -1,6 +1,7 @@
 import { Page } from '@skonkwerks/patina';
 
 import { Trail } from '../../layout/trail.js';
+import CodingAgent from './codingagent.js';
 import Hero from './hero.js';
 import Highlights from './highlights.js';
 import Preview from './preview.js';
@@ -16,6 +17,7 @@ const HomePage = () => (
       <Hero />
       <Preview />
       <Highlights />
+      <CodingAgent />
     </div>
   </Page>
 );

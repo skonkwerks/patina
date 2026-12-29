@@ -16,6 +16,7 @@ export type TabListProps<T extends object> = Omit<
   className?: string;
 };
 
+/** The row of `Tab`s over the panels, with a line under it. Its `aria-label` says what they choose. */
 export const TabList = <T extends object>({
   className,
   ...props

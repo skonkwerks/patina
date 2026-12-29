@@ -35,6 +35,10 @@ export type CellProps = Omit<AriaCellProps, 'className'> & {
   allowsWrapping?: boolean;
 };
 
+/**
+ * One cell of a `Row`, under its `Column`. Its content keeps to one line, cut where the column ends,
+ * unless it or its table wraps; the table's preferences set its height.
+ */
 export const Cell = ({ align, allowsWrapping, ...rest }: CellProps) => {
   const look = use(TableLookContext);
   return (

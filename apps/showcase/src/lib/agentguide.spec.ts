@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { agentGuideFiles } from '../../agentguide.js';
-import { examplesOf, REACT_ARIA_PAGES, SITE } from './agentguide.js';
-import { catalog } from './catalog.js';
+import { examplesOf, SITE } from './agentguide.js';
+import { AGENT_LINE } from './agentline.js';
+import { catalog, notInGallery } from './catalog.js';
+import { REACT_ARIA_PAGES } from './reactaria.js';
 
 const files = agentGuideFiles();
 const textOf = (path: string) => files.get(path) ?? '';
@@ -40,9 +42,61 @@ describe('the guide for agents', () => {
     expect(
       Object.keys(REACT_ARIA_PAGES).filter((name) => !names.includes(name)),
     ).toEqual([]);
-    expect(textOf('components/actions.md')).toContain(
+    expect(textOf('reference/Toggle.md')).toContain(
       "Built on React Aria's [ToggleButton](https://react-aria.adobe.com/ToggleButton.md).",
     );
+  });
+
+  it('describes every component and its props', () => {
+    const undescribed = [
+      ...catalog,
+      ...notInGallery.map((name) => ({ name, parts: [] })),
+    ].flatMap(({ name, parts = [] }) => {
+      const text = textOf(`reference/${name}.md`);
+      const isDescribed = (heading: string) =>
+        new RegExp(`^#+ ${heading}\\n\\n[^#\\n].{20}`, 'm').test(text);
+      return [
+        ...(isDescribed(name) ? [] : [`${name}: no description`]),
+        ...(text.includes(`type ${name}Props`) ? [] : [`${name}: no props`]),
+        ...parts
+          .filter((part) => !isDescribed(part))
+          .map((part) => `${name}: ${part} has no description`),
+      ];
+    });
+    expect(undescribed).toEqual([]);
+  });
+
+  it('follows a component’s props to the types and the looks they use', () => {
+    const chart = textOf('reference/CartesianChart.md');
+    expect(chart).toContain('export type CartesianChartAreaRangeSeries');
+    expect(chart).toContain('its edges trace them');
+    expect(textOf('reference/Button.md')).toContain(
+      "//   tone: 'neutral' | 'primary' | 'destructive'",
+    );
+  });
+
+  it('says in a sentence what each of Patina’s own components is', () => {
+    const lines = textOf('llms.txt')
+      .split("## Patina's own components")[1]
+      ?.split('\n## ')[0]
+      ?.match(/^- .*$/gm);
+    expect(lines?.length).toBeGreaterThan(40);
+    expect(lines?.filter((line) => !/\.md\): .{20,}\.$/.test(line))).toEqual(
+      [],
+    );
+  });
+
+  it('lists the hooks and functions, and every color token', () => {
+    const functions = textOf('reference/functions.md');
+    for (const name of ['useCollection', 'useSidePanel', 'showToast']) {
+      expect(functions).toContain(`## ${name}\n\n`);
+    }
+    expect(functions).not.toContain('Styles\n\n');
+    expect(textOf('themes.md')).toContain('surface-foreground-muted');
+  });
+
+  it('has the line for an agent file the front page gives', () => {
+    expect(textOf('guide.md')).toContain(`\n${AGENT_LINE}\n`);
   });
 
   it('gives an example its module, and what the examples share once', () => {

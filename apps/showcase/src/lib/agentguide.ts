@@ -1,82 +1,18 @@
+import {
+  declarationOf,
+  type PackageApi,
+  summaryOf,
+  typesOf,
+  wordsOf,
+} from './apireference.js';
 import type { CatalogEntry } from './catalog.js';
+import { builtOn, REACT_ARIA, REACT_ARIA_PAGES } from './reactaria.js';
 
 /** The site's address, for links that must hold wherever an agent read the text. */
 export const SITE = 'https://reactpatina.com';
 
 const REPOSITORY = 'https://github.com/skonkwerks/patina';
 const RAW = 'https://raw.githubusercontent.com/skonkwerks/patina/main';
-
-const REACT_ARIA = 'https://react-aria.adobe.com';
-
-/**
- * The page of React Aria's documentation for the component each of Patina's is built on, where it
- * has one: its behavior is described there, and React Aria publishes each page in Markdown.
- */
-export const REACT_ARIA_PAGES: Readonly<Record<string, string>> = {
-  ...Object.fromEntries(
-    [
-      'Breadcrumbs',
-      'Button',
-      'Calendar',
-      'Checkbox',
-      'ColorArea',
-      'ColorField',
-      'ColorPicker',
-      'ColorSlider',
-      'ColorSwatch',
-      'ColorSwatchPicker',
-      'ColorWheel',
-      'ComboBox',
-      'DateField',
-      'DatePicker',
-      'DateRangePicker',
-      'Disclosure',
-      'DropZone',
-      'FileTrigger',
-      'Form',
-      'GridList',
-      'Link',
-      'ListBox',
-      'Menu',
-      'Meter',
-      'NavigationTree',
-      'NumberField',
-      'Popover',
-      'ProgressBar',
-      'RadioGroup',
-      'RangeCalendar',
-      'SearchField',
-      'Select',
-      'Separator',
-      'Slider',
-      'Switch',
-      'Table',
-      'Tabs',
-      'TagGroup',
-      'TextField',
-      'TimeField',
-      'TokenField',
-      'Toolbar',
-      'Tooltip',
-      'Tree',
-    ].map((name) => [name, name]),
-  ),
-  ActionMenu: 'Menu',
-  AlertDialog: 'Modal',
-  CommandPalette: 'Autocomplete',
-  Dialog: 'Modal',
-  DropTarget: 'DropZone',
-  GridListRow: 'GridList',
-  GridListTile: 'GridList',
-  IconButton: 'Button',
-  LinkButton: 'Link',
-  TextArea: 'TextField',
-  ToastRegion: 'Toast',
-  Toggle: 'ToggleButton',
-  ToggleGroup: 'ToggleButtonGroup',
-};
-
-const reactAriaLink = (page: string) => `[${page}](${REACT_ARIA}/${page}.md)`;
 
 /** One group of components, as the gallery lists it. */
 type Group = Readonly<{ href: string; title: string; description: string }>;
@@ -130,14 +66,10 @@ export const examplesOf = (page: string): readonly PageExample[] => {
 
 const code = (text: string) => `\`\`\`tsx\n${text.trim()}\n\`\`\``;
 
-const namesOf = ({ name, parts = [] }: CatalogEntry) => [name, ...parts];
+const referenceLink = (name: string) =>
+  `[${name}](${SITE}/reference/${name}.md)`;
 
-const builtOn = (name: string) => {
-  const page = REACT_ARIA_PAGES[name];
-  return page === undefined
-    ? ''
-    : ` Built on React Aria's ${reactAriaLink(page)}.`;
-};
+const namesOf = ({ name, parts = [] }: CatalogEntry) => [name, ...parts];
 
 const nameList = (names: readonly string[]) =>
   names.map((name) => `\`${name}\``).join(', ');
@@ -179,12 +111,12 @@ export const pageGuide = (
     [
       `# ${group.title}`,
       `> ${group.description}. Live at ${SITE}${group.href}`,
-      "Every component comes from `@skonkwerks/patina`. Its props are described in the package's type definitions.",
+      "Every component comes from `@skonkwerks/patina`. Each component's props are in its reference.",
       '## Components',
       entries
         .map(
           (entry) =>
-            `- ${nameList(namesOf(entry))}: in "${entry.section ?? ''}". Also called ${entry.aliases.join(', ')}.${builtOn(entry.name)}`,
+            `- ${nameList(namesOf(entry))}: in "${entry.section ?? ''}". Also called ${entry.aliases.join(', ')}. Reference: ${referenceLink(entry.name)}.`,
         )
         .join('\n'),
       ...examples.flatMap(({ title, description, hint, body }) => [
@@ -206,6 +138,105 @@ export const pageGuide = (
 };
 
 /**
+ * A component's reference: what it and its parts are, and their types with every prop's comment. One
+ * built on React Aria's sends the reader there for the behavior, and shows what Patina adds.
+ */
+export const componentReference = (
+  api: PackageApi,
+  {
+    name,
+    parts = [],
+    page,
+    section: title,
+  }: Partial<CatalogEntry> & { name: string },
+) => {
+  const aria = builtOn(name);
+  const describe = (each: string) => {
+    const own = declarationOf(api, each);
+    return own === undefined
+      ? `\`${each}\` is React Aria's own, exported again.`
+      : wordsOf(own.comment);
+  };
+  const types = typesOf(
+    api,
+    [name, ...parts].map((each) => `${each}Props`),
+  );
+  const example =
+    page === undefined
+      ? undefined
+      : page === '/tracker'
+        ? `Used in [the guide's app shell](${SITE}/guide.md).`
+        : `Working code: "${title ?? ''}" in [its page's examples](${SITE}${page}.md).`;
+  const used = parts.map((part) => `### ${part}\n\n${describe(part)}`);
+  const sections: readonly (string | undefined)[] = [
+    `# ${name}`,
+    describe(name),
+    aria === undefined
+      ? undefined
+      : `${aria} Its behavior, events and remaining props are described there; the types below are what Patina adds or changes. Import it from \`@skonkwerks/patina\`, and leave the look to Patina.`,
+    example,
+    ...(used.length === 0 ? [] : ['## Used with it', ...used]),
+    '## Types',
+    "A type whose name starts with `Aria` is React Aria's, under its name without the prefix.",
+    code(types),
+  ];
+  return (
+    sections.filter((section) => section !== undefined).join('\n\n') + '\n'
+  );
+};
+
+/** The hooks and functions the package exports, but for the looks (`buttonStyles`). */
+export const functionsReference = (api: PackageApi) => {
+  const functions = [...api.exported]
+    .filter((name) => /^[a-z]/.test(name) && !name.endsWith('Styles'))
+    .flatMap((name) => declarationOf(api, name) ?? [])
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return (
+    [
+      '# Hooks and functions',
+      'What `@skonkwerks/patina` exports beside its components.',
+      ...functions.flatMap(({ name, comment, text }) => [
+        `## ${name}`,
+        wordsOf(comment),
+        code(text),
+      ]),
+      '## Their types',
+      code(
+        typesOf(
+          api,
+          functions.flatMap(({ text }) =>
+            [...text.matchAll(/\b[A-Z]\w+\b/g)].map(([type]) => type),
+          ),
+        ),
+      ),
+    ].join('\n\n') + '\n'
+  );
+};
+
+/** Theming: the README's section, then the color tokens' contract from the stylesheet's comment. */
+export const themesGuide = (readme: string, stylesheet: string) => {
+  const section = /^## Themes\n(.*?)(?=^## )/ms.exec(readme)?.[1];
+  const contract = /^ \* THE TOKEN CONTRACT\. (.*?)\*\//ms.exec(
+    stylesheet,
+  )?.[1];
+  if (section === undefined || contract === undefined) {
+    throw new Error('The README or the stylesheet no longer describes themes');
+  }
+  return `# Themes
+
+${section.trim()}
+
+## The color tokens
+
+A class names a token as Tailwind does: \`bg-surface\`, \`text-surface-foreground\`, \`border-surface-border\`. A theme of your own starts as a copy of [the Patina theme](${RAW}/packages/patina/themes/patina.css).
+
+\`\`\`text
+${contract.replaceAll(/^ \* ?/gm, '').trim()}
+\`\`\`
+`;
+};
+
+/**
  * The site's `/llms.txt` (https://llmstxt.org): what Patina is, the rules code written with it
  * follows, and where each page's Markdown is. It stays short, since an agent reads it whole; the
  * detail is behind the links.
@@ -213,14 +244,19 @@ export const pageGuide = (
 export const llmsText = (
   groups: readonly Group[],
   catalog: readonly CatalogEntry[],
+  notInGallery: readonly string[],
+  api: PackageApi,
 ) => {
+  const all = [...catalog.map((entry) => entry.name), ...notInGallery];
+  const own = all.filter((name) => !(name in REACT_ARIA_PAGES));
+  const wrapped = all.filter((name) => name in REACT_ARIA_PAGES);
   const namesOn = (page: string) =>
     nameList(catalog.filter((entry) => entry.page === page).flatMap(namesOf));
   return `# Patina
 
 > Accessible React components built on React Aria Components and styled with Tailwind CSS 4, from everyday controls to a whole application layout. The npm package is \`@skonkwerks/patina\`.
 
-Read the guide first to install Patina and set it up, then the page for each kind of component you need: it has the components' other names, how to use them, and working code. Every page of the gallery has its Markdown at its own address with \`.md\` added.
+Read the guide first to install Patina and set it up. Then, for what you build, read an examples page for working code and a component's reference for its props. Every page of the gallery has its Markdown at its own address with \`.md\` added.
 
 These pages describe the newest source, which can be ahead of the version an app has installed. The installed package's type definitions describe every prop of that version, and they decide.
 
@@ -238,9 +274,13 @@ These pages describe the newest source, which can be ahead of the version an app
 ## Guide
 
 - [Guide](${SITE}/guide.md): installing, setting up, themes, looks, other languages, dates, a Content Security Policy, and the app shell (${namesOn('/tracker')})
+- [Themes](${SITE}/themes.md): choosing a theme, making one, dark mode, and every color token with what it is for
+- [Hooks and functions](${SITE}/reference/functions.md): \`useCollection\`, \`useSidePanel\`, \`showToast\`, \`timeRangeBounds\` and the rest
 - [Contributing](${RAW}/CONTRIBUTING.md): the naming spec for components, props and color tokens
 
-## Components
+## Examples
+
+Each page has every example's code and the components' other names.
 
 ${groups
   .map(
@@ -249,9 +289,24 @@ ${groups
   )
   .join('\n')}
 
-## React Aria
+## Patina's own components
 
-Patina's interactive components are React Aria's with a look and some props of their own, so React Aria's documentation describes their behavior in depth: keyboard use, events, controlled values, collections. Each component's page above links to the one it is built on. Take the behavior from there, not the markup or the CSS, and import the component from Patina: where the two differ, Patina's types decide.
+These are Patina's designs, so their reference is their whole documentation.
+
+${own
+  .map(
+    (name) =>
+      `- ${referenceLink(name)}: ${summaryOf(declarationOf(api, name)?.comment ?? '')}`,
+  )
+  .join('\n')}
+
+## Components built on React Aria's
+
+React Aria gives these their behavior, and its documentation describes it in depth: keyboard use, events, controlled values, collections. Each reference links to React Aria's page and lists what Patina adds. Take the behavior from React Aria's page, not its markup or CSS, and import the component from Patina: where the two differ, Patina's types decide.
+
+${wrapped.map((name) => `- ${referenceLink(name)}`).join('\n')}
+
+## React Aria
 
 - [React Aria's index](${REACT_ARIA}/llms.txt): every page of its documentation
 - [Collections](${REACT_ARIA}/collections.md): static and dynamic items in lists, menus and tables

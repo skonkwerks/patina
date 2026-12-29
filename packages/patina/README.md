@@ -102,7 +102,7 @@ Your app builds with Tailwind CSS 4 already set up, through its Vite plugin or i
 
 ## With a coding agent
 
-[reactpatina.com/llms.txt](https://reactpatina.com/llms.txt) tells a coding agent how to use Patina: the rules to follow, this guide, and a Markdown page for each kind of component with working code. Point your agent to it from your app's `AGENTS.md`:
+[reactpatina.com/llms.txt](https://reactpatina.com/llms.txt) tells a coding agent how to use Patina: the rules to follow, this guide, the themes and their color tokens, a reference with every component's props, and working code for every example on the site. For the components built on React Aria it links to React Aria's own pages for agents. Point your agent to it from your app's `AGENTS.md` (or `CLAUDE.md`, for Claude Code):
 
 ```md
 Build the interface with `@skonkwerks/patina`. Read https://reactpatina.com/llms.txt before adding or changing a component.

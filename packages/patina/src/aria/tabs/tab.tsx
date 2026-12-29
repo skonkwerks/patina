@@ -25,6 +25,7 @@ export type TabProps = Omit<AriaTabProps, 'className'> & {
   className?: string;
 };
 
+/** One tab, which shows the `TabPanel` with its `id`; the selected one is underlined in the primary color. */
 export const Tab = ({ className, ...props }: TabProps) => (
   <AriaTab
     {...props}

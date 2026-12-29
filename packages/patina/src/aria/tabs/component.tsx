@@ -12,6 +12,11 @@ export type TabsProps = Omit<AriaTabsProps, 'className'> & {
   className?: string;
 };
 
+/**
+ * Panels of which one shows at a time, chosen from a row of tabs: a `TabList` of `Tab`s, and a
+ * `TabPanel` for each, matched by `id`. For views of one thing a reader goes between; places with
+ * addresses of their own are links.
+ */
 export const Tabs = ({ className, ...props }: TabsProps) => (
   <AriaTabs {...props} className={tabsStyles({ className })} />
 );
