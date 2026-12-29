@@ -55,6 +55,11 @@ export const galleryGroups = [
       'Alerts, toasts, chips, empty and loading states, meters and gauges',
   },
   {
+    href: '/components/dashboard',
+    title: 'Dashboard',
+    description: 'Stats, stages and the parts of a whole',
+  },
+  {
     href: '/components/people',
     title: 'People',
     description: 'Avatars and avatar groups, with presence',

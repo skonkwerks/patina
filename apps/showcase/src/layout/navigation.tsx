@@ -1,6 +1,7 @@
 import {
   IconAppWindow,
   IconCalendar,
+  IconChartBar,
   IconClick,
   IconColorSwatch,
   IconForms,
@@ -51,6 +52,7 @@ const galleryIcons: Record<(typeof galleryGroups)[number]['href'], ReactNode> =
     '/components/navigation': <IconLayoutNavbar aria-hidden />,
     '/components/overlays': <IconAppWindow aria-hidden />,
     '/components/status': <IconInfoCircle aria-hidden />,
+    '/components/dashboard': <IconChartBar aria-hidden />,
     '/components/people': <IconUsers aria-hidden />,
     '/components/media': <IconPhoto aria-hidden />,
   };

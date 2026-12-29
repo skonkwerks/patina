@@ -626,6 +626,42 @@ export const catalog: readonly CatalogEntry[] = [
     page: '/components/status',
     section: 'Progress, meters and gauges',
   },
+  // Dashboard
+  {
+    name: 'Stat',
+    parts: ['StatGroup'],
+    aliases: [
+      'statistic',
+      'KPI',
+      'metric',
+      'figure',
+      'key figure',
+      'stat card',
+      'scorecard',
+      'number tile',
+    ],
+    page: '/components/dashboard',
+    section: 'Stat grid',
+  },
+  {
+    name: 'Pipeline',
+    aliases: ['stages', 'funnel', 'workflow stages', 'flow', 'process'],
+    page: '/components/dashboard',
+    section: 'Stages',
+  },
+  {
+    name: 'SegmentedBar',
+    aliases: [
+      'stacked bar',
+      'composition',
+      'breakdown',
+      'proportion bar',
+      'distribution',
+      'segments',
+    ],
+    page: '/components/dashboard',
+    section: 'Parts of a whole',
+  },
   // People
   {
     name: 'Avatar',

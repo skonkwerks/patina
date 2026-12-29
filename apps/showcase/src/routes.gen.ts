@@ -15,6 +15,7 @@ import { Route as ComponentsActionsRouteImport } from './routes/components/actio
 import { Route as ComponentsChoicesRouteImport } from './routes/components/choices';
 import { Route as ComponentsCollectionsRouteImport } from './routes/components/collections';
 import { Route as ComponentsColorsRouteImport } from './routes/components/colors';
+import { Route as ComponentsDashboardRouteImport } from './routes/components/dashboard';
 import { Route as ComponentsDatesRouteImport } from './routes/components/dates';
 import { Route as ComponentsFormsRouteImport } from './routes/components/forms';
 import { Route as ComponentsMediaRouteImport } from './routes/components/media';
@@ -56,6 +57,11 @@ const ComponentsCollectionsRoute = ComponentsCollectionsRouteImport.update({
 const ComponentsColorsRoute = ComponentsColorsRouteImport.update({
   id: '/components/colors',
   path: '/components/colors',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsDashboardRoute = ComponentsDashboardRouteImport.update({
+  id: '/components/dashboard',
+  path: '/components/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsDatesRoute = ComponentsDatesRouteImport.update({
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/components/choices': typeof ComponentsChoicesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colors': typeof ComponentsColorsRoute;
+  '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/media': typeof ComponentsMediaRoute;
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/components/choices': typeof ComponentsChoicesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colors': typeof ComponentsColorsRoute;
+  '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/media': typeof ComponentsMediaRoute;
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/components/choices': typeof ComponentsChoicesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colors': typeof ComponentsColorsRoute;
+  '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/media': typeof ComponentsMediaRoute;
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/components/choices'
     | '/components/collections'
     | '/components/colors'
+    | '/components/dashboard'
     | '/components/dates'
     | '/components/forms'
     | '/components/media'
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/components/choices'
     | '/components/collections'
     | '/components/colors'
+    | '/components/dashboard'
     | '/components/dates'
     | '/components/forms'
     | '/components/media'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/components/choices'
     | '/components/collections'
     | '/components/colors'
+    | '/components/dashboard'
     | '/components/dates'
     | '/components/forms'
     | '/components/media'
@@ -250,6 +262,7 @@ export interface RootRouteChildren {
   ComponentsChoicesRoute: typeof ComponentsChoicesRoute;
   ComponentsCollectionsRoute: typeof ComponentsCollectionsRoute;
   ComponentsColorsRoute: typeof ComponentsColorsRoute;
+  ComponentsDashboardRoute: typeof ComponentsDashboardRoute;
   ComponentsDatesRoute: typeof ComponentsDatesRoute;
   ComponentsFormsRoute: typeof ComponentsFormsRoute;
   ComponentsMediaRoute: typeof ComponentsMediaRoute;
@@ -307,6 +320,13 @@ declare module '@tanstack/react-router' {
       path: '/components/colors';
       fullPath: '/components/colors';
       preLoaderRoute: typeof ComponentsColorsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/dashboard': {
+      id: '/components/dashboard';
+      path: '/components/dashboard';
+      fullPath: '/components/dashboard';
+      preLoaderRoute: typeof ComponentsDashboardRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/dates': {
@@ -402,6 +422,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsChoicesRoute: ComponentsChoicesRoute,
   ComponentsCollectionsRoute: ComponentsCollectionsRoute,
   ComponentsColorsRoute: ComponentsColorsRoute,
+  ComponentsDashboardRoute: ComponentsDashboardRoute,
   ComponentsDatesRoute: ComponentsDatesRoute,
   ComponentsFormsRoute: ComponentsFormsRoute,
   ComponentsMediaRoute: ComponentsMediaRoute,

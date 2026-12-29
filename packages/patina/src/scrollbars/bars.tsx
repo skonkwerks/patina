@@ -1,6 +1,7 @@
 import { type MouseEvent, useEffect, useRef } from 'react';
 import { mergeProps, useFocusVisible, useHover, useMove } from 'react-aria';
 
+import type { Layer } from '../internal/layer.js';
 import { scrollBarsStyles } from './styles.js';
 
 /**
@@ -23,7 +24,7 @@ export type ScrollBarsProps = {
    */
   scroller: HTMLElement | null;
   /** The layer the scroller stands on, whose muted text color draws the thumb. */
-  layer?: 'surface' | 'overlay' | 'canvas';
+  layer?: Layer;
 };
 
 /** Why the bars show: any of these, while the scroller overflows. */

@@ -79,6 +79,11 @@ export type Messages = {
     /** Why the arrow to the page after cannot be pressed: "This is the last page". */
     lastPageReason: string;
   };
+  /** `Stat`. */
+  stat: {
+    /** What assistive technology reads for a stat with no value, in place of its dash: "No data". */
+    emptyText: string;
+  };
   /** `ThemeMode`. */
   themeMode: {
     /**
@@ -163,6 +168,9 @@ export const englishMessages: Messages = {
     firstPageReason: 'This is the first page',
     lastPageReason: 'This is the last page',
   },
+  stat: {
+    emptyText: 'No data',
+  },
   themeMode: {
     modeText: (current, next) => `${current}, next: ${next}`,
   },
@@ -213,6 +221,7 @@ export const overrideMessages = (
   ),
   menu: overrideGroup(base.menu, given?.menu),
   pagination: overrideGroup(base.pagination, given?.pagination),
+  stat: overrideGroup(base.stat, given?.stat),
   themeMode: overrideGroup(base.themeMode, given?.themeMode),
   zoomablePicture: overrideGroup(base.zoomablePicture, given?.zoomablePicture),
 });
