@@ -5,6 +5,12 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/component.js';
 import { Link } from '../../aria/link/component.js';
+import {
+  type RelativeTimeOption,
+  type TimeRange,
+  timeRangeBounds,
+  TimeRangePicker,
+} from '../timerangepicker/index.js';
 import { CartesianChart } from './index.js';
 import type { CartesianChartPoint, CartesianChartProps } from './types.js';
 
@@ -446,6 +452,118 @@ export const Categories: Story = {
       { type: 'column', name: 'Online', data: [42, 31, 55, 23] },
       { type: 'column', name: 'In store', data: [18, 26, 12, 30] },
     ],
+  },
+};
+
+/** The story's clock: a day after the samples end, so the last 12 hours hold none of them. */
+const SAMPLE_NOW = START + 2 * DAY;
+const SLOT_RANGES: readonly RelativeTimeOption[] = [
+  { type: 'relative', key: '12h', amount: 12, unit: 'hour' },
+  { type: 'relative', key: '30h', amount: 30, unit: 'hour' },
+  { type: 'relative', key: '48h', amount: 48, unit: 'hour' },
+];
+
+/** The chart with a time range in its filter slot, the page keeping the points in the range. */
+const ChartWithARange = (args: CartesianChartProps) => {
+  const [range, setRange] = useState<TimeRange | null>({
+    type: 'relative',
+    key: '48h',
+    amount: 48,
+    unit: 'hour',
+  });
+  const bounds =
+    range === null
+      ? undefined
+      : timeRangeBounds(range, { timeZone: 'UTC', now: SAMPLE_NOW });
+  const inRange = (points: typeof p50) =>
+    bounds === undefined
+      ? points
+      : points.filter(({ x }) => x >= bounds.start && x <= bounds.end);
+  return (
+    <div className='bg-surface border-surface-border w-[44rem] max-w-full rounded-lg border p-6'>
+      <CartesianChart
+        {...args}
+        filter={{
+          additionalFilters: (
+            <TimeRangePicker
+              aria-label='Time range'
+              value={range}
+              onChange={setRange}
+              relativeOptions={SLOT_RANGES}
+              className='w-64'
+            />
+          ),
+        }}
+        series={[
+          { type: 'line', name: 'p50', data: inRange(p50) },
+          { type: 'line', name: 'p95', data: inRange(p95) },
+        ]}
+        xAxis={{
+          type: 'datetime',
+          title: 'Time (UTC)',
+          min: bounds?.start,
+          max: bounds?.end,
+        }}
+      />
+    </div>
+  );
+};
+
+/**
+ * A time range in the filter slot: in the chart's top row, above the plot and read before it. The
+ * page draws the points in the range, and the filter stays in the empty state, so a range with
+ * nothing in it can be changed back.
+ */
+export const FilterSlot: Story = {
+  render: (args) => <ChartWithARange {...args} />,
+  play: async ({ canvas, canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole('button', { name: /^Time range/ });
+    const plot = canvas.getByRole('application', { name: 'Response time' });
+    const root = present(plot.closest('[tabindex="-1"]'), 'chart root');
+    await expect(root).toContainElement(trigger);
+    await expect(trigger.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      plot.getBoundingClientRect().top,
+    );
+    await expect(
+      trigger.compareDocumentPosition(plot) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    const choose = async (name: string) => {
+      await userEvent.click(
+        canvas.getByRole('button', { name: /^Time range/ }),
+      );
+      await userEvent.click(page.getByRole('radio', { name }));
+      await userEvent.click(page.getByRole('button', { name: 'Apply' }));
+      // The focus goes back to the picker, even when the range changes the chart's parts.
+      await waitFor(() =>
+        expect(
+          canvas.getByRole('button', { name: /^Time range/ }),
+        ).toHaveFocus(),
+      );
+    };
+    // The clock stands at midnight two days after the samples begin, so the last 30 hours reach
+    // back to 6 PM on their day: its last 6 hours, under the header row.
+    await choose('Last 30 hours');
+    await userEvent.click(canvas.getByRole('radio', { name: 'Table' }));
+    await expect(
+      within(canvas.getByRole('grid', { name: 'Response time' })).getAllByRole(
+        'row',
+      ),
+    ).toHaveLength(7);
+
+    await choose('Last 12 hours');
+    await expect(
+      canvas.getByText('No requests in the last 24 hours'),
+    ).toBeVisible();
+    await expect(canvas.queryByRole('application')).toBeNull();
+    await choose('Last 48 hours');
+    await expect(
+      canvas.getByRole('button', { name: 'Time range Last 48 hours' }),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('grid', { name: 'Response time' }),
+    ).toBeVisible();
   },
 };
 

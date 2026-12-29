@@ -64,8 +64,15 @@ export const useKeepFocus = (
   }, [root, parts]);
 
   return {
-    onFocus: () => {
-      holdsFocus.current = true;
+    // React bubbles a portal's focus to its owner, so a popover opened from the chart (a filter's)
+    // would seem to hold the chart's focus; only an element inside the chart in the page counts.
+    onFocus: (event: FocusEvent<HTMLElement>) => {
+      if (
+        event.target instanceof Node &&
+        event.currentTarget.contains(event.target)
+      ) {
+        holdsFocus.current = true;
+      }
     },
     onBlur: (event: FocusEvent<HTMLElement>) => {
       // A blur toward nothing may be the loss the effect above makes good, so it is kept.

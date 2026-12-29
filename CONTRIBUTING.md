@@ -113,6 +113,7 @@ The package imports only:
 - `tailwind-variants`
 - `immer` (a dependency, not a peer: an internal detail), for the updates in Patina's reducers, such as the side panel's
 - `d3-scale` and `d3-shape` (dependencies, not peers: an internal detail), for a chart's math alone: its scales and ticks, and the paths of its lines and areas. React draws the chart; d3 never touches the page, and no d3 type is part of Patina's public types
+- `@internationalized/date` (a dependency, not a peer, at the version `react-aria-components` uses, so an app has one copy), for the dates `TimeRangePicker` reads and writes as ISO strings: it turns them into the values React Aria's calendar and fields take, and works out a relative range's start. The date components still only pass an app's values through
 - the package's own files
 
 Nothing else, including no other icon, animation or chart library. Two things enforce the rule:

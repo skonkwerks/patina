@@ -21,6 +21,7 @@ import {
   type ValidationDependenciesProps,
 } from '../../internal/shownerror.js';
 import { iconButtonStyles } from '../iconbutton/index.js';
+import ShownError from './shownerror.js';
 
 export const numberFieldStyles = tv({
   slots: {
@@ -95,6 +96,13 @@ export const NumberField = ({
           });
         return (
           <>
+            <ShownError
+              validate={rest.validate}
+              minValue={rest.minValue}
+              maxValue={rest.maxValue}
+              step={rest.step}
+              commitBehavior={rest.commitBehavior}
+            />
             <FieldHeader
               label={label}
               optionalText={optionalText}

@@ -45,6 +45,7 @@ export const CartesianChart = ({
   hasLegend = true,
   legendTitle,
   hasTableView = true,
+  filter,
   visibleSeries,
   onVisibleSeriesChange,
   chartHeight = 240,
@@ -123,6 +124,10 @@ export const CartesianChart = ({
       {...keepFocus}
       className={styles.root({ isFullHeight, className })}
     >
+      {/* A falsy slot, such as `isShown && <Picker />`, is none, as a falsy `error` is. */}
+      {filter?.additionalFilters ? (
+        <div className={styles.filters()}>{filter.additionalFilters}</div>
+      ) : undefined}
       {view.hasData && view.failure !== undefined && (
         <div className={styles.notice()}>{view.failure}</div>
       )}

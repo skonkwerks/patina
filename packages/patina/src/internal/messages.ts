@@ -122,6 +122,50 @@ export type Messages = {
      */
     modeText: (current: string, next: string) => string;
   };
+  /** `TimeRangePicker`. */
+  timeRange: {
+    /** What the trigger shows with no range chosen: "Choose a time range". */
+    placeholder: string;
+    /** The name of the choice between the two kinds of range: "Range type". */
+    kindLabel: string;
+    /** The choice of a range that ends now: "Relative range". */
+    relativeLabel: string;
+    /** The choice of a range between two fixed times: "Absolute range". */
+    absoluteLabel: string;
+    /** The name of the relative ranges, above them: "Choose a range". */
+    relativeOptionsLabel: string;
+    /** The relative range a person sets: "Custom range". */
+    customLabel: string;
+    /** What the custom range is: "Set how far back the range reaches." */
+    customDescription: string;
+    /** The custom range's number: "Duration". */
+    durationLabel: string;
+    /** The custom range's unit: "Unit of time". */
+    unitLabel: string;
+    /** The absolute range's first time: "Start". */
+    startLabel: string;
+    /** The absolute range's last time: "End". */
+    endLabel: string;
+    /**
+     * Under the absolute range's times, the zone they are in, by its name in the locale ("Coordinated
+     * Universal Time"): "Times in Coordinated Universal Time".
+     */
+    zoneText: (zone: string) => string;
+    /** The button that makes the range the value: "Apply". */
+    applyLabel: string;
+    /** The button that closes the picker and keeps the value: "Cancel". */
+    cancelLabel: string;
+    /** The button in the field that leaves no range chosen: "Clear". */
+    clearLabel: string;
+    /** A relative range, by its duration in the locale's words ("7 days"): "Last 7 days". */
+    lastText: (duration: string) => string;
+    /** A range shown as its two strings, when they are not dates: "2026-12-01 – 2026-12-07". */
+    rangeText: (start: string, end: string) => string;
+    /** Under a custom range's number that cannot be applied: "Enter a whole number, 1 or more." */
+    amountErrorText: string;
+    /** Under an end that is not after its start: "The start must come before the end." */
+    reversedErrorText: string;
+  };
   /** `ZoomablePicture`'s controls. */
   zoomablePicture: {
     /** One step in: "Zoom in". */
@@ -218,6 +262,27 @@ export const englishMessages: Messages = {
   themeMode: {
     modeText: (current, next) => `${current}, next: ${next}`,
   },
+  timeRange: {
+    placeholder: 'Choose a time range',
+    kindLabel: 'Range type',
+    relativeLabel: 'Relative range',
+    absoluteLabel: 'Absolute range',
+    relativeOptionsLabel: 'Choose a range',
+    customLabel: 'Custom range',
+    customDescription: 'Set how far back the range reaches.',
+    durationLabel: 'Duration',
+    unitLabel: 'Unit of time',
+    startLabel: 'Start',
+    endLabel: 'End',
+    zoneText: (zone) => `Times in ${zone}`,
+    applyLabel: 'Apply',
+    cancelLabel: 'Cancel',
+    clearLabel: 'Clear',
+    lastText: (duration) => `Last ${duration}`,
+    rangeText: (start, end) => `${start} – ${end}`,
+    amountErrorText: 'Enter a whole number, 1 or more.',
+    reversedErrorText: 'The start must come before the end.',
+  },
   zoomablePicture: {
     zoomInLabel: 'Zoom in',
     zoomOutLabel: 'Zoom out',
@@ -268,5 +333,6 @@ export const overrideMessages = (
   pagination: overrideGroup(base.pagination, given?.pagination),
   stat: overrideGroup(base.stat, given?.stat),
   themeMode: overrideGroup(base.themeMode, given?.themeMode),
+  timeRange: overrideGroup(base.timeRange, given?.timeRange),
   zoomablePicture: overrideGroup(base.zoomablePicture, given?.zoomablePicture),
 });

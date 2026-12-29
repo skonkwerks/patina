@@ -214,6 +214,12 @@ export type CartesianChartNameProps =
       'aria-labelledby': string;
     };
 
+/** The chart's filters: Cloudscape's `filter`, with its slot for the app's own. */
+export type CartesianChartFilter = Readonly<{
+  /** Controls in a row at the chart's top, such as a `TimeRangePicker`. */
+  additionalFilters?: ReactNode;
+}>;
+
 export type CartesianChartProps = Readonly<{
   /** The series, in the order the legend lists them and the palette colors them. */
   series: readonly CartesianChartSeries[];
@@ -236,6 +242,13 @@ export type CartesianChartProps = Readonly<{
    * the drawing, and the way to copy its numbers.
    */
   hasTableView?: boolean;
+  /**
+   * Controls that narrow what the chart shows, in a row at its top (`additionalFilters`), such as a
+   * `TimeRangePicker`. They stand in every state, an empty or a failed one included, so a range
+   * with nothing to draw can be changed. The page reads their values and gives the chart its data
+   * and its axis' `min` and `max` (`timeRangeBounds`).
+   */
+  filter?: CartesianChartFilter;
   /**
    * The series shown, by `id` (or name): every series by default. With it, the chart is
    * controlled, and `onVisibleSeriesChange` says what the legend asks for.

@@ -19,6 +19,8 @@ export const cartesianChartStyles = tv({
       focusVisibleRing(),
       'flex min-w-0 flex-col gap-3 rounded-md text-sm',
     ],
+    // The app's filters, at the chart's top: a row that wraps, its controls level at their foot.
+    filters: 'flex min-w-0 flex-wrap items-end gap-3',
     // A failed refresh's notice, above the drawing as last read.
     notice: 'min-w-0',
     // The axes' titles, the plot and its labels; the table view lies over them, in the same box.

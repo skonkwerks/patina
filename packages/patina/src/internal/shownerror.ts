@@ -38,8 +38,8 @@ const isSame = (a: readonly unknown[], b: readonly unknown[]) =>
  * which React Aria keeps until the person changes the field's value.
  *
  * A number field's `value` changes only when React Aria commits the typed text (on blur, Enter,
- * paste, or a step button), so there a typed fix still clears when it is committed; a value set
- * from code clears it at once.
+ * paste, or a step button), so there this clears the error for a value set from code, and the
+ * field's own `ShownError` clears it for a typed fix, on the keystroke that makes it.
  *
  * A date or time field (and a date picker) has no visible input: its form value lives in a hidden
  * input that carries no `aria-invalid`, beside a second hidden input for the browser's autofill

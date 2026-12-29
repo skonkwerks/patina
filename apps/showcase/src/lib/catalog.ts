@@ -676,13 +676,26 @@ export const catalog: readonly CatalogEntry[] = [
       'threshold',
     ],
     page: '/components/dashboard',
-    section: 'Trend over a day',
+    section: 'Trend over a time range',
   },
   {
     name: 'Sparkline',
     aliases: ['spark line', 'trend line', 'mini chart', 'micro chart', 'trend'],
     page: '/components/dashboard',
     section: 'Figures with their trends',
+  },
+  {
+    name: 'TimeRangePicker',
+    aliases: [
+      'time range',
+      'date range picker',
+      'relative time',
+      'time filter',
+      'period',
+      'last 7 days',
+    ],
+    page: '/components/dashboard',
+    section: 'Trend over a time range',
   },
   // People
   {

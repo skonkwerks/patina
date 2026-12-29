@@ -146,6 +146,7 @@ const ariaImports = (extra = []) => {
     'immer',
     'd3-scale',
     'd3-shape',
+    '@internationalized/date',
     ...extra,
   ];
   return [
@@ -160,7 +161,7 @@ const ariaImports = (extra = []) => {
           // Any package other than these; relative imports stay inside the package.
           regex: `^(?!\\.)(?!(${allowed.map((name) => name.replace('/', '\\/')).join('|')})(/.*)?$)`,
           message:
-            '@skonkwerks/patina imports only React, React DOM, React Aria Components, React Aria, tailwind-variants, Tabler icons, Motion, Immer, d3-scale, d3-shape and its own files. See CONTRIBUTING.md.',
+            '@skonkwerks/patina imports only React, React DOM, React Aria Components, React Aria, tailwind-variants, Tabler icons, Motion, Immer, d3-scale, d3-shape, @internationalized/date and its own files. See CONTRIBUTING.md.',
         },
       ],
       paths: [noReactFC],
@@ -468,16 +469,13 @@ export default tseslint.config([
     files: ['packages/patina/src/**/*.spec.ts'],
     rules: { 'no-restricted-imports': ariaImports(['vitest']) },
   },
-  // Stories are not shipped to apps; they may also use Storybook's types, and
-  // @internationalized/date to build the date values a date story shows (a dev dependency; no
-  // shipped file imports it, since the date components only pass values through).
+  // Stories are not shipped to apps; they may also use Storybook's types.
   {
     files: ['packages/patina/src/**/*.stories.tsx'],
     rules: {
       'no-restricted-imports': ariaImports([
         '@storybook/react-vite',
         'storybook',
-        '@internationalized/date',
       ]),
       // A story file exports its stories and its meta, which is what Storybook expects.
       'react-refresh/only-export-components': 'off',
