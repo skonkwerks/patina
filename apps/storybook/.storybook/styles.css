@@ -1,7 +1,8 @@
 @import 'tailwindcss';
 @plugin 'tailwindcss-react-aria-components';
 @import '@skonkwerks/patina/patina.css';
-@import '@skonkwerks/theme/theme.css';
+@import '@skonkwerks/patina/theme.css';
+@import '@skonkwerks/patina/themes/all.css';
 
 /*
  * patina.css scans the package's build (dist/), which an app installs. Storybook renders the source

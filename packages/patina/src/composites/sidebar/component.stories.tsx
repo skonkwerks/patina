@@ -48,13 +48,16 @@ export const CurrentItem: Story = {
 
 /**
  * The collapsed rail: the mark, the items' icons (Nodes with its alert dot), and the footer as a
- * column, where the theme mode steps aside.
+ * column, where the theme picker and the theme mode step aside.
  */
 export const Collapsed: Story = {
   args: { isInitiallyCollapsed: true },
   play: async ({ canvas }) => {
     await expect(
-      canvas.queryByRole('button', { name: 'Theme' }),
+      canvas.queryByRole('button', { name: 'Color theme' }),
+    ).not.toBeInTheDocument();
+    await expect(
+      canvas.queryByRole('button', { name: 'Light or dark' }),
     ).not.toBeInTheDocument();
     await expect(
       canvas.getByRole('button', { name: 'Expand sidebar' }),
@@ -124,13 +127,17 @@ export const TabOrder: Story = {
     // The focus enters the tree, and React Aria moves it on to the item it left from.
     await waitFor(() => expect(jobs).toHaveFocus());
     pressTab(document);
-    const theme = canvas.getByRole('button', { name: 'Theme' });
-    await expect(theme).toHaveFocus();
+    await expect(
+      canvas.getByRole('button', { name: 'Color theme' }),
+    ).toHaveFocus();
+    pressTab(document);
+    const mode = canvas.getByRole('button', { name: 'Light or dark' });
+    await expect(mode).toHaveFocus();
     pressTab(document);
     await expect(
       canvas.getByRole('button', { name: 'Collapse sidebar' }),
     ).toHaveFocus();
     pressTab(document, { isShift: true });
-    await expect(theme).toHaveFocus();
+    await expect(mode).toHaveFocus();
   },
 };

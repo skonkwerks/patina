@@ -74,6 +74,7 @@ export * from './composites/stepper/index.js';
 export * from './composites/textdroparea/index.js';
 export * from './composites/textfilter/index.js';
 export * from './composites/thememode/index.js';
+export * from './composites/themepicker/index.js';
 export * from './composites/zoomablepicture/index.js';
 export * from './count/index.js';
 export * from './emptystate/index.js';

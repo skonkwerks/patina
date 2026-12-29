@@ -3,12 +3,14 @@
  * access. Storage can be unavailable (a private window, blocked site data) or full, so every access
  * is guarded: a failed read is "nothing stored" and a failed write is skipped.
  *
- * Every key is registered here. `patina.theme.mode` is also read by `public/thememode.js`, which
- * `index.html` loads before any module.
+ * Every key is registered here. `patina.theme.mode` and `patina.theme.name` are also read by
+ * `public/thememode.js`, which `index.html` loads before any module.
  */
 export type StorageKey =
   /** The theme mode the visitor chose: `system`, `light` or `dark`, stored as written. */
   | 'patina.theme.mode'
+  /** The color theme the visitor chose, by its `data-patina-theme` id, stored as written. */
+  | 'patina.theme.name'
   /** Whether the sidebar is the collapsed rail, as JSON. */
   | 'patina.sidebar.collapsed';
 

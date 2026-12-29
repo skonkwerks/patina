@@ -9,7 +9,6 @@ Patina covers the controls an application is made of (buttons, fields, pickers f
 | `packages/patina` | The package, `@skonkwerks/patina`. Its [README](packages/patina/README.md) lists the components and says how to install and use them. |
 | `apps/storybook`  | Storybook, which shows every component's states in light and dark. It is not published.                                               |
 | `apps/showcase`   | The showcase site: a sample app built only from Patina, and a gallery of every component. It is not published to npm.                 |
-| `packages/theme`  | The color theme Storybook and the showcase share. It is not published.                                                                |
 
 [Working on Patina](CONTRIBUTING.md) gives the commands, how the source is laid out, and the naming spec every component follows.
 

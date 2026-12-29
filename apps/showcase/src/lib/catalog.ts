@@ -643,6 +643,11 @@ export const catalog: readonly CatalogEntry[] = [
     aliases: ['dark mode', 'light mode', 'theme toggle', 'color scheme'],
     page: '/tracker',
   },
+  {
+    name: 'ThemePicker',
+    aliases: ['color theme', 'theme switcher', 'palette', 'skin'],
+    page: '/tracker',
+  },
 ];
 
 /**

@@ -1,0 +1,221 @@
+/*
+ * The base of a Patina theme, imported from an app's Tailwind entry after Patina's stylesheet:
+ *
+ *   @import 'tailwindcss';
+ *   @plugin 'tailwindcss-react-aria-components';
+ *   @import '@skonkwerks/patina/patina.css';
+ *   @import '@skonkwerks/patina/theme.css';
+ *   @import '@skonkwerks/patina/themes/patina.css';
+ *
+ * It maps the token contract (patina.css) to `--patina-clr-*` variables, which take each mode's
+ * value from a theme's `--patina-light-*` and `--patina-dark-*`: a built-in theme from themes/,
+ * taken with `data-patina-theme` on <html> (`<html data-patina-theme="patina">`, and the `dark`
+ * class for the dark mode), or one of the app's own, a copy of a built-in one with its own name
+ * and colors. It also gives the page its base look: the system's font, the canvas behind it and
+ * its text, and the browser's own parts, such as the scrollbars, in the page's mode.
+ */
+
+/* `inline` keeps the reference to the variable, so a token follows the theme and the mode where
+   it is drawn. */
+@theme inline {
+  --color-canvas: var(--patina-clr-canvas);
+  --color-canvas-foreground: var(--patina-clr-canvas-foreground);
+  --color-canvas-foreground-muted: var(--patina-clr-canvas-foreground-muted);
+  --color-canvas-border: var(--patina-clr-canvas-border);
+  --color-surface: var(--patina-clr-surface);
+  --color-surface-foreground: var(--patina-clr-surface-foreground);
+  --color-surface-foreground-muted: var(--patina-clr-surface-foreground-muted);
+  --color-surface-border: var(--patina-clr-surface-border);
+  --color-surface-hover: var(--patina-clr-surface-hover);
+  --color-overlay: var(--patina-clr-overlay);
+  --color-overlay-foreground: var(--patina-clr-overlay-foreground);
+  --color-overlay-foreground-muted: var(--patina-clr-overlay-foreground-muted);
+  --color-overlay-border: var(--patina-clr-overlay-border);
+  --color-overlay-hover: var(--patina-clr-overlay-hover);
+  --color-input: var(--patina-clr-input);
+  --color-input-foreground: var(--patina-clr-input-foreground);
+  --color-input-placeholder: var(--patina-clr-input-placeholder);
+  --color-input-border: var(--patina-clr-input-border);
+  --color-input-readonly: var(--patina-clr-input-readonly);
+  --color-input-readonly-foreground: var(
+    --patina-clr-input-readonly-foreground
+  );
+  --color-control-border: var(--patina-clr-control-border);
+  --color-primary: var(--patina-clr-primary);
+  --color-primary-foreground: var(--patina-clr-primary-foreground);
+  --color-primary-hover: var(--patina-clr-primary-hover);
+  --color-neutral: var(--patina-clr-neutral);
+  --color-neutral-foreground: var(--patina-clr-neutral-foreground);
+  --color-neutral-hover: var(--patina-clr-neutral-hover);
+  --color-destructive: var(--patina-clr-destructive);
+  --color-destructive-foreground: var(--patina-clr-destructive-foreground);
+  --color-destructive-hover: var(--patina-clr-destructive-hover);
+  --color-destructive-tint: var(--patina-clr-destructive-tint);
+  --color-info: var(--patina-clr-info);
+  --color-info-foreground: var(--patina-clr-info-foreground);
+  --color-info-tint: var(--patina-clr-info-tint);
+  --color-success: var(--patina-clr-success);
+  --color-success-foreground: var(--patina-clr-success-foreground);
+  --color-success-tint: var(--patina-clr-success-tint);
+  --color-warning: var(--patina-clr-warning);
+  --color-warning-foreground: var(--patina-clr-warning-foreground);
+  --color-warning-tint: var(--patina-clr-warning-tint);
+  --color-error: var(--patina-clr-error);
+  --color-error-foreground: var(--patina-clr-error-foreground);
+  --color-error-tint: var(--patina-clr-error-tint);
+  --color-focus-ring: var(--patina-clr-focus-ring);
+  --color-scrim: var(--patina-clr-scrim);
+
+  --font-sans: var(--patina-font-system);
+  --font-mono:
+    ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+/*
+ * Each token's value by the mode. A theme gives every token's light and dark value on its root
+ * (`[data-patina-theme='…']`), and they reach the elements inside by inheritance, so the nearest
+ * theme's are the ones an element has. Here each token takes the light one on every theme's root
+ * and the dark one on every `.dark` element and on every theme's root inside one, which the
+ * elements inside inherit in turn: the nearest of the two decides the mode. (A theme's root that
+ * is `.dark` itself takes the dark one, as the dark rule comes after the light one.) So a part of
+ * the page takes another theme, the dark mode, or both, at any depth, whatever order the themes'
+ * files come in.
+ */
+[data-patina-theme] {
+  --patina-clr-canvas: var(--patina-light-canvas);
+  --patina-clr-canvas-foreground: var(--patina-light-canvas-foreground);
+  --patina-clr-canvas-foreground-muted: var(
+    --patina-light-canvas-foreground-muted
+  );
+  --patina-clr-canvas-border: var(--patina-light-canvas-border);
+  --patina-clr-surface: var(--patina-light-surface);
+  --patina-clr-surface-foreground: var(--patina-light-surface-foreground);
+  --patina-clr-surface-foreground-muted: var(
+    --patina-light-surface-foreground-muted
+  );
+  --patina-clr-surface-border: var(--patina-light-surface-border);
+  --patina-clr-surface-hover: var(--patina-light-surface-hover);
+  --patina-clr-overlay: var(--patina-light-overlay);
+  --patina-clr-overlay-foreground: var(--patina-light-overlay-foreground);
+  --patina-clr-overlay-foreground-muted: var(
+    --patina-light-overlay-foreground-muted
+  );
+  --patina-clr-overlay-border: var(--patina-light-overlay-border);
+  --patina-clr-overlay-hover: var(--patina-light-overlay-hover);
+  --patina-clr-input: var(--patina-light-input);
+  --patina-clr-input-foreground: var(--patina-light-input-foreground);
+  --patina-clr-input-placeholder: var(--patina-light-input-placeholder);
+  --patina-clr-input-border: var(--patina-light-input-border);
+  --patina-clr-input-readonly: var(--patina-light-input-readonly);
+  --patina-clr-input-readonly-foreground: var(
+    --patina-light-input-readonly-foreground
+  );
+  --patina-clr-control-border: var(--patina-light-control-border);
+  --patina-clr-primary: var(--patina-light-primary);
+  --patina-clr-primary-foreground: var(--patina-light-primary-foreground);
+  --patina-clr-primary-hover: var(--patina-light-primary-hover);
+  --patina-clr-neutral: var(--patina-light-neutral);
+  --patina-clr-neutral-foreground: var(--patina-light-neutral-foreground);
+  --patina-clr-neutral-hover: var(--patina-light-neutral-hover);
+  --patina-clr-destructive: var(--patina-light-destructive);
+  --patina-clr-destructive-foreground: var(
+    --patina-light-destructive-foreground
+  );
+  --patina-clr-destructive-hover: var(--patina-light-destructive-hover);
+  --patina-clr-destructive-tint: var(--patina-light-destructive-tint);
+  --patina-clr-info: var(--patina-light-info);
+  --patina-clr-info-foreground: var(--patina-light-info-foreground);
+  --patina-clr-info-tint: var(--patina-light-info-tint);
+  --patina-clr-success: var(--patina-light-success);
+  --patina-clr-success-foreground: var(--patina-light-success-foreground);
+  --patina-clr-success-tint: var(--patina-light-success-tint);
+  --patina-clr-warning: var(--patina-light-warning);
+  --patina-clr-warning-foreground: var(--patina-light-warning-foreground);
+  --patina-clr-warning-tint: var(--patina-light-warning-tint);
+  --patina-clr-error: var(--patina-light-error);
+  --patina-clr-error-foreground: var(--patina-light-error-foreground);
+  --patina-clr-error-tint: var(--patina-light-error-tint);
+  --patina-clr-focus-ring: var(--patina-light-focus-ring);
+  --patina-clr-scrim: var(--patina-light-scrim);
+}
+
+.dark,
+.dark [data-patina-theme] {
+  --patina-clr-canvas: var(--patina-dark-canvas);
+  --patina-clr-canvas-foreground: var(--patina-dark-canvas-foreground);
+  --patina-clr-canvas-foreground-muted: var(
+    --patina-dark-canvas-foreground-muted
+  );
+  --patina-clr-canvas-border: var(--patina-dark-canvas-border);
+  --patina-clr-surface: var(--patina-dark-surface);
+  --patina-clr-surface-foreground: var(--patina-dark-surface-foreground);
+  --patina-clr-surface-foreground-muted: var(
+    --patina-dark-surface-foreground-muted
+  );
+  --patina-clr-surface-border: var(--patina-dark-surface-border);
+  --patina-clr-surface-hover: var(--patina-dark-surface-hover);
+  --patina-clr-overlay: var(--patina-dark-overlay);
+  --patina-clr-overlay-foreground: var(--patina-dark-overlay-foreground);
+  --patina-clr-overlay-foreground-muted: var(
+    --patina-dark-overlay-foreground-muted
+  );
+  --patina-clr-overlay-border: var(--patina-dark-overlay-border);
+  --patina-clr-overlay-hover: var(--patina-dark-overlay-hover);
+  --patina-clr-input: var(--patina-dark-input);
+  --patina-clr-input-foreground: var(--patina-dark-input-foreground);
+  --patina-clr-input-placeholder: var(--patina-dark-input-placeholder);
+  --patina-clr-input-border: var(--patina-dark-input-border);
+  --patina-clr-input-readonly: var(--patina-dark-input-readonly);
+  --patina-clr-input-readonly-foreground: var(
+    --patina-dark-input-readonly-foreground
+  );
+  --patina-clr-control-border: var(--patina-dark-control-border);
+  --patina-clr-primary: var(--patina-dark-primary);
+  --patina-clr-primary-foreground: var(--patina-dark-primary-foreground);
+  --patina-clr-primary-hover: var(--patina-dark-primary-hover);
+  --patina-clr-neutral: var(--patina-dark-neutral);
+  --patina-clr-neutral-foreground: var(--patina-dark-neutral-foreground);
+  --patina-clr-neutral-hover: var(--patina-dark-neutral-hover);
+  --patina-clr-destructive: var(--patina-dark-destructive);
+  --patina-clr-destructive-foreground: var(
+    --patina-dark-destructive-foreground
+  );
+  --patina-clr-destructive-hover: var(--patina-dark-destructive-hover);
+  --patina-clr-destructive-tint: var(--patina-dark-destructive-tint);
+  --patina-clr-info: var(--patina-dark-info);
+  --patina-clr-info-foreground: var(--patina-dark-info-foreground);
+  --patina-clr-info-tint: var(--patina-dark-info-tint);
+  --patina-clr-success: var(--patina-dark-success);
+  --patina-clr-success-foreground: var(--patina-dark-success-foreground);
+  --patina-clr-success-tint: var(--patina-dark-success-tint);
+  --patina-clr-warning: var(--patina-dark-warning);
+  --patina-clr-warning-foreground: var(--patina-dark-warning-foreground);
+  --patina-clr-warning-tint: var(--patina-dark-warning-tint);
+  --patina-clr-error: var(--patina-dark-error);
+  --patina-clr-error-foreground: var(--patina-dark-error-foreground);
+  --patina-clr-error-tint: var(--patina-dark-error-tint);
+  --patina-clr-focus-ring: var(--patina-dark-focus-ring);
+  --patina-clr-scrim: var(--patina-dark-scrim);
+}
+
+@layer base {
+  :root {
+    /* The system's own sans-serif stack, named once: the theme's text font, and the fallback an
+       app puts behind a typeface of its own. */
+    --patina-font-system:
+      ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+    /* The browser's own parts, such as the scrollbars, follow the page's mode. */
+    color-scheme: light;
+  }
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-canvas-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+}

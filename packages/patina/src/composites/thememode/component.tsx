@@ -20,7 +20,7 @@ const NEXT: Readonly<Record<ThemeModeValue, ThemeModeValue>> = {
 const ICONS = { system: IconDeviceDesktop, light: IconSun, dark: IconMoon };
 
 export type ThemeModeProps = {
-  /** The control's name, which stays the same whatever the mode, such as "Theme". */
+  /** The control's name, which stays the same whatever the mode, such as "Light or dark". */
   'aria-label': string;
   /** The mode in use; the app holds it, applies it, and remembers it if it wants to. */
   mode: ThemeModeValue;

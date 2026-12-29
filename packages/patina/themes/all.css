@@ -1,0 +1,10 @@
+/*
+ * Written by scripts/exports.mjs (`pnpm exports`) from the theme files in this folder; never
+ * edited by hand. Every built-in theme, for an app that lets its people choose: each takes effect
+ * under its own `data-patina-theme`. An app that offers one imports that theme's file alone.
+ */
+@import './catppuccin.css';
+@import './nord.css';
+@import './patina.css';
+@import './primer.css';
+@import './rosepine.css';

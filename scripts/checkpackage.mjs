@@ -4,8 +4,8 @@
 // 1. Packs the package with `pnpm pack`, whose prepack script builds dist/. dist/ is removed first,
 //    so the tarball can hold only the build that packing ran.
 // 2. Lists the tarball. It fails on a file that must not ship (the source, a story, a spec, a story
-//    helper, or anything beyond the build, the stylesheet, the README, the changelog, the license
-//    and the manifest), on a file missing (every exports target, patina.css, README.md,
+//    helper, or anything beyond the build, what the exports map offers (the stylesheets and the
+//    themes), the README, the changelog, the license and the manifest), on a file missing (every exports target, patina.css, README.md,
 //    CHANGELOG.md, LICENSE), and on a shipped module or declaration file whose relative import
 //    names a .ts or .tsx file, which does not ship.
 // 3. Installs the tarball with its peer dependencies into a throwaway app in the system's temporary
@@ -211,25 +211,28 @@ const fileSet = new Set(files);
 const manifest = readJson(path.join(contentDir, 'package.json'));
 const exportsMap = isRecord(manifest) ? manifest.exports : undefined;
 
+// What the exports map offers ships too: the theme's base and the built-in themes.
+const exported = exportTargets(exportsMap).map((target) =>
+  path.posix.normalize(target),
+);
 const unshippable = files.filter(
   (file) =>
     DEVELOPMENT_ONLY.test(path.posix.basename(file)) ||
-    !(SHIPPED_FILES.includes(file) || BUILD_OUTPUT.test(file)),
+    !(
+      SHIPPED_FILES.includes(file) ||
+      BUILD_OUTPUT.test(file) ||
+      exported.includes(file)
+    ),
 );
 if (unshippable.length > 0) {
   failFiles('the tarball holds files that must not ship', unshippable);
 } else {
   pass(
-    `the tarball holds nothing beyond dist/ and ${SHIPPED_FILES.join(', ')}`,
+    `the tarball holds nothing beyond dist/, the exports targets and ${SHIPPED_FILES.join(', ')}`,
   );
 }
 
-const required = [
-  ...new Set([
-    ...SHIPPED_FILES,
-    ...exportTargets(exportsMap).map((target) => path.posix.normalize(target)),
-  ]),
-];
+const required = [...new Set([...SHIPPED_FILES, ...exported])];
 const missing = required.filter((file) => !fileSet.has(file));
 if (missing.length > 0) {
   failFiles('the tarball is missing files the package names', missing);

@@ -1,0 +1,109 @@
+/*
+ * Catppuccin (MIT, https://catppuccin.com/palette): Latte for the light mode, Mocha for the dark.
+ * The colors named `-dark` and `-light` are Catppuccin's own moved darker or lighter to reach the
+ * contract's contrast.
+ *
+ * The token contract (`@skonkwerks/patina/patina.css`) mapped to colors: each token's light value
+ * as `--patina-light-*` and its dark one as `--patina-dark-*`, which `theme.css` takes as the
+ * tokens' values by the mode. A page takes the theme with `data-patina-theme='catppuccin'` on
+ * <html>, and its dark mode with the `dark` class; a part of the page takes another theme by its
+ * own attribute, and the dark mode by the class, at any depth: the nearest of each decides. Every
+ * text color reaches 4.5:1 on its fill, and the control edge and the focus ring 3:1, as the
+ * contract asks; Patina's Themes story checks them. A theme of an app's own: copy this file, give
+ * the theme its own name, and change the colors.
+ */
+[data-patina-theme='catppuccin'] {
+  /* The light mode. */
+  --patina-light-canvas: #e6e9ef; /* mantle */
+  --patina-light-canvas-foreground: #4c4f69; /* text */
+  --patina-light-canvas-foreground-muted: #5c5f77; /* subtext1 */
+  --patina-light-canvas-border: #ccd0da; /* surface0 */
+  --patina-light-surface: #eff1f5; /* base */
+  --patina-light-surface-foreground: #4c4f69; /* text */
+  --patina-light-surface-foreground-muted: #5c5f77; /* subtext1 */
+  --patina-light-surface-border: #ccd0da; /* surface0 */
+  --patina-light-surface-hover: #e6e9ef; /* mantle */
+  --patina-light-overlay: #eff1f5; /* base */
+  --patina-light-overlay-foreground: #4c4f69; /* text */
+  --patina-light-overlay-foreground-muted: #5c5f77; /* subtext1 */
+  --patina-light-overlay-border: #bcc0cc; /* surface1 */
+  --patina-light-overlay-hover: #e6e9ef; /* mantle */
+  --patina-light-input: #eff1f5; /* base */
+  --patina-light-input-foreground: #4c4f69; /* text */
+  --patina-light-input-placeholder: #5c5f77; /* subtext1 */
+  --patina-light-input-border: #bcc0cc; /* surface1 */
+  --patina-light-input-readonly: #dce0e8; /* crust */
+  --patina-light-input-readonly-foreground: #4c4f69; /* text */
+  --patina-light-control-border: #7c7f93; /* overlay2 */
+  --patina-light-primary: #1b5ee4; /* blue-dark */
+  --patina-light-primary-foreground: #eff1f5; /* base */
+  --patina-light-primary-hover: #154ebf; /* blue-darker */
+  --patina-light-neutral: #ccd0da; /* surface0 */
+  --patina-light-neutral-foreground: #4c4f69; /* text */
+  --patina-light-neutral-hover: color-mix(in srgb, #ccd0da, #bcc0cc);
+  --patina-light-destructive: #a6092b; /* red-dark */
+  --patina-light-destructive-foreground: #eff1f5; /* base */
+  --patina-light-destructive-hover: color-mix(in oklab, #a6092b 85%, black);
+  --patina-light-destructive-tint: #d20f39; /* red */
+  --patina-light-info: #154ebf; /* blue-darker */
+  --patina-light-info-foreground: #eff1f5; /* base */
+  --patina-light-info-tint: #1e66f5; /* blue */
+  --patina-light-success: #266718; /* green-dark */
+  --patina-light-success-foreground: #eff1f5; /* base */
+  --patina-light-success-tint: #40a02b; /* green */
+  --patina-light-warning: #9b3a04; /* peach-dark */
+  --patina-light-warning-foreground: #eff1f5; /* base */
+  --patina-light-warning-tint: #fe640b; /* peach */
+  --patina-light-error: #a6092b; /* red-dark */
+  --patina-light-error-foreground: #eff1f5; /* base */
+  --patina-light-error-tint: #d20f39; /* red */
+  --patina-light-focus-ring: #1e66f5; /* blue */
+  --patina-light-scrim: rgb(0 0 0 / 0.5);
+
+  /* The dark mode. */
+  --patina-dark-canvas: #11111b; /* crust */
+  --patina-dark-canvas-foreground: #cdd6f4; /* text */
+  --patina-dark-canvas-foreground-muted: #a6adc8; /* subtext0 */
+  --patina-dark-canvas-border: #313244; /* surface0 */
+  --patina-dark-surface: #1e1e2e; /* base */
+  --patina-dark-surface-foreground: #cdd6f4; /* text */
+  --patina-dark-surface-foreground-muted: #a6adc8; /* subtext0 */
+  --patina-dark-surface-border: #313244; /* surface0 */
+  --patina-dark-surface-hover: #313244; /* surface0 */
+  --patina-dark-overlay: #1e1e2e; /* base */
+  --patina-dark-overlay-foreground: #cdd6f4; /* text */
+  --patina-dark-overlay-foreground-muted: #a6adc8; /* subtext0 */
+  --patina-dark-overlay-border: #45475a; /* surface1 */
+  --patina-dark-overlay-hover: #313244; /* surface0 */
+  --patina-dark-input: #181825; /* mantle */
+  --patina-dark-input-foreground: #cdd6f4; /* text */
+  --patina-dark-input-placeholder: #7f849c; /* overlay1 */
+  --patina-dark-input-border: #45475a; /* surface1 */
+  --patina-dark-input-readonly: #11111b; /* crust */
+  --patina-dark-input-readonly-foreground: #a6adc8; /* subtext0 */
+  --patina-dark-control-border: #7f849c; /* overlay1 */
+  --patina-dark-primary: #89b4fa; /* blue */
+  --patina-dark-primary-foreground: #11111b; /* crust */
+  --patina-dark-primary-hover: #a5c4fb; /* blue-light */
+  --patina-dark-neutral: #45475a; /* surface1 */
+  --patina-dark-neutral-foreground: #cdd6f4; /* text */
+  --patina-dark-neutral-hover: #585b70; /* surface2 */
+  --patina-dark-destructive: #eba0ac; /* maroon */
+  --patina-dark-destructive-foreground: #11111b; /* crust */
+  --patina-dark-destructive-hover: #f38ba8; /* red */
+  --patina-dark-destructive-tint: #f38ba8; /* red */
+  --patina-dark-info: #a5c4fb; /* blue-light */
+  --patina-dark-info-foreground: #11111b; /* crust */
+  --patina-dark-info-tint: #89b4fa; /* blue */
+  --patina-dark-success: #a6e3a1; /* green */
+  --patina-dark-success-foreground: #11111b; /* crust */
+  --patina-dark-success-tint: #a6e3a1; /* green */
+  --patina-dark-warning: #fab387; /* peach */
+  --patina-dark-warning-foreground: #11111b; /* crust */
+  --patina-dark-warning-tint: #fab387; /* peach */
+  --patina-dark-error: #eba0ac; /* maroon */
+  --patina-dark-error-foreground: #11111b; /* crust */
+  --patina-dark-error-tint: #f38ba8; /* red */
+  --patina-dark-focus-ring: #89b4fa; /* blue */
+  --patina-dark-scrim: rgb(0 0 0 / 0.6);
+}

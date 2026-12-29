@@ -38,7 +38,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Colors:** `ColorPicker`, `ColorArea`, `ColorWheel`, `ColorSlider`, `ColorField`, `ColorSwatch`, `ColorSwatchPicker`, `ColorLabelPicker`.
 - **Forms:** `Form`, which lays out the fields, the outcome of the last write and the actions, and checks every field on submit, and `InfoButton`, the help control beside a field's label.
 - **Collections:** `Table`, `GridList` (with `GridListRow` and `GridListTile`), `Tree`, `TextFilter`, `Pagination`, `CollectionPreferences`, the `useCollection` hook that searches, sorts and pages a table's rows, `PropertyList`, `RowTile` and `InlineMetadata`.
-- **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `Breadcrumbs`, `NavigationTree`, `Tabs`, `Disclosure`, `Separator`, `ThemeMode` and `CommandPalette`.
+- **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `Breadcrumbs`, `NavigationTree`, `Tabs`, `Disclosure`, `Separator`, `ThemeMode`, `ThemePicker` (with `themeInUse` and `BUILT_IN_THEMES`) and `CommandPalette`.
 - **Overlays:** `Dialog`, `DialogModal`, `AlertDialog`, `Confirmation` (an alert dialog's content, inside a dialog of its own, or a question in place of other content inside a dialog that goes on), `Stepper`, `Popover` and `Tooltip`.
 - **Status:** `Alert`, `ToastRegion` (with `showToast`), `Chip`, `Count`, `StateDetails`, `EmptyState`, `LoadStatus`, `LoadFailure`, `Spinner` (with `SpinnerProvider` for a spinner of your own), `PendingStatus`, `ProgressBar`, `Meter` and `Gauge`.
 - **People:** `Avatar`, a person's picture, initials or icon with a dot for presence (in a shape as well as a color), and `AvatarGroup`.
@@ -69,15 +69,18 @@ Your app builds with Tailwind CSS 4 already set up, through its Vite plugin or i
 
    The stylesheet tells Tailwind to find the classes the components use. The plugin gives the variants for React Aria's states (`selected:`, `hover:` and `disabled:` on React Aria's `data-*` attributes).
 
-2. Define the color tokens in your theme, once per mode. [`patina.css`](https://github.com/skonkwerks/patina/blob/main/packages/patina/patina.css) lists every token, what it is for, and the contrast it must reach:
+2. Add the theme's base and a theme, after Patina's stylesheet, and name the theme on `<html>` (the `dark` class there gives its dark mode):
 
    ```css
-   @theme inline {
-     --color-surface: var(--my-surface);
-     --color-surface-foreground: var(--my-surface-foreground);
-     /* ...every token patina.css lists */
-   }
+   @import '@skonkwerks/patina/theme.css';
+   @import '@skonkwerks/patina/themes/patina.css';
    ```
+
+   ```html
+   <html data-patina-theme="patina"></html>
+   ```
+
+   [Themes](#themes) lists the built-in themes and how to make your own.
 
 3. Import every component from the package's one entry:
 
@@ -89,6 +92,58 @@ Your app builds with Tailwind CSS 4 already set up, through its Vite plugin or i
      TextField,
    } from '@skonkwerks/patina';
    ```
+
+## Themes
+
+Every color a component draws is one of the tokens [`patina.css`](https://github.com/skonkwerks/patina/blob/main/packages/patina/patina.css) lists, each with what it is for and the contrast it must reach. `theme.css` maps them to `--patina-clr-*` variables, which take each mode's value from the theme's `--patina-light-*` and `--patina-dark-*`. Five themes are built in, each in `@skonkwerks/patina/themes/`:
+
+| Theme      | `data-patina-theme` | Its look                                             |
+| ---------- | ------------------- | ---------------------------------------------------- |
+| Patina     | `patina`            | Cool grays with a blue accent                        |
+| Catppuccin | `catppuccin`        | Catppuccin's Latte and Mocha, soft pastels           |
+| Nord       | `nord`              | Nord's Snow Storm and Polar Night, cool and muted    |
+| Rosé Pine  | `rosepine`          | Rosé Pine's Dawn and Moon, warm, with an iris accent |
+| Primer     | `primer`            | GitHub's Primer colors, crisp, with a blue accent    |
+
+Each reaches the contract's contrast in both modes: every text 4.5:1 on its fill, and a control's edge and the focus ring 3:1 on every layer. A part of the page takes another theme by its own `data-patina-theme`, and the dark mode by the `dark` class, at any depth: the nearest of each decides.
+
+**Letting people choose:** your app decides which themes it offers and which is the default, and holds the choice, as it holds the mode for `ThemeMode`; Patina stores nothing. `ThemePicker` is a color-swatch button whose menu lists the themes, and `themeInUse` gives the theme in use: the person's choice while the app offers it, and the default until they choose or once their choice is gone. Remember the choice where your app keeps its other preferences, and set the theme in use as `data-patina-theme` on `<html>`. Import the stylesheet of every theme offered, or `themes/all.css` for all five.
+
+```tsx
+import { useLayoutEffect, useState } from 'react';
+import { BUILT_IN_THEMES, ThemePicker, themeInUse } from '@skonkwerks/patina';
+
+// Some built-in themes, one of the app's own, or only its own.
+const THEMES = [
+  ...BUILT_IN_THEMES.filter((theme) => theme.id !== 'primer'),
+  { id: 'acme', name: 'Acme' },
+];
+
+const ColorTheme = () => {
+  // readPreference and writePreference stand for your app's own storage, such as local storage
+  // behind a guard for a private window.
+  const [chosen, setChosen] = useState(() => readPreference('acme.theme'));
+  const theme = themeInUse(THEMES, chosen, 'acme');
+  useLayoutEffect(() => {
+    document.documentElement.dataset.patinaTheme = theme;
+  }, [theme]);
+  return (
+    <ThemePicker
+      aria-label='Color theme'
+      themes={THEMES}
+      theme={theme}
+      onThemeChange={(next) => {
+        setChosen(next);
+        writePreference('acme.theme', next);
+      }}
+    />
+  );
+};
+```
+
+The theme takes effect once the app has rendered. To show a remembered theme from the first paint, set `data-patina-theme` from your storage in a small script file that the page's `<head>` loads: a file, not an inline script, so a Content Security Policy can forbid inline scripts.
+
+**A theme of your own:** copy one of the theme files into your app, give the theme its own name in its selector (`[data-patina-theme='acme']`), and change the colors: each token's light value is its `--patina-light-*`, and its dark one its `--patina-dark-*`. Keep each text color at 4.5:1 on its fill and the edges at 3:1. An app that would rather keep its own variable names can still define the `--color-*` tokens itself, in a Tailwind `@theme inline` block, in place of `theme.css`, and then gives the page its base look itself: the font, the canvas and its text, and the color scheme.
 
 ## The app shell
 
@@ -118,7 +173,7 @@ import {
       header={<SidebarHeader brand={<Logo />} mark={<LogoMark />} />}
       footer={
         <ThemeMode
-          aria-label='Theme'
+          aria-label='Light or dark'
           mode={mode}
           onModeChange={setMode}
           {...themeLabels}

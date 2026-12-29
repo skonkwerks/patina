@@ -31,7 +31,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./patina.css": "./patina.css"
+    "./patina.css": "./patina.css",
+    "./theme.css": "./theme.css",
+    "./themes/all.css": "./themes/all.css",
+    "./themes/catppuccin.css": "./themes/catppuccin.css",
+    "./themes/nord.css": "./themes/nord.css",
+    "./themes/patina.css": "./themes/patina.css",
+    "./themes/primer.css": "./themes/primer.css",
+    "./themes/rosepine.css": "./themes/rosepine.css"
   },
   "publishConfig": {
     "access": "public"
@@ -39,6 +46,8 @@
   "files": [
     "dist",
     "patina.css",
+    "theme.css",
+    "themes",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"

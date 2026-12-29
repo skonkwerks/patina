@@ -1,0 +1,109 @@
+/*
+ * Rosé Pine, by mvllow (MIT, https://rosepinetheme.com): Dawn for the light mode, Moon for the
+ * dark. Iris is the primary color. Some colors are moved toward the text color to reach the
+ * contract's contrast.
+ *
+ * The token contract (`@skonkwerks/patina/patina.css`) mapped to colors: each token's light value
+ * as `--patina-light-*` and its dark one as `--patina-dark-*`, which `theme.css` takes as the
+ * tokens' values by the mode. A page takes the theme with `data-patina-theme='rosepine'` on <html>,
+ * and its dark mode with the `dark` class; a part of the page takes another theme by its own
+ * attribute, and the dark mode by the class, at any depth: the nearest of each decides. Every text
+ * color reaches 4.5:1 on its fill, and the control edge and the focus ring 3:1, as the contract
+ * asks; Patina's Themes story checks them. A theme of an app's own: copy this file, give the
+ * theme its own name, and change the colors.
+ */
+[data-patina-theme='rosepine'] {
+  /* The light mode. */
+  --patina-light-canvas: #faf4ed; /* base */
+  --patina-light-canvas-foreground: #575279; /* text */
+  --patina-light-canvas-foreground-muted: #6b6789; /* adjusted for contrast */
+  --patina-light-canvas-border: #dfdad9; /* highlight med */
+  --patina-light-surface: #fffaf3; /* surface */
+  --patina-light-surface-foreground: #575279; /* text */
+  --patina-light-surface-foreground-muted: #6b6789; /* adjusted for contrast */
+  --patina-light-surface-border: #dfdad9; /* highlight med */
+  --patina-light-surface-hover: #f4ede8; /* highlight low */
+  --patina-light-overlay: #fffaf3; /* surface */
+  --patina-light-overlay-foreground: #575279; /* text */
+  --patina-light-overlay-foreground-muted: #6b6789; /* adjusted for contrast */
+  --patina-light-overlay-border: #cecacd; /* highlight high */
+  --patina-light-overlay-hover: #f4ede8; /* highlight low */
+  --patina-light-input: #fffaf3; /* surface */
+  --patina-light-input-foreground: #575279; /* text */
+  --patina-light-input-placeholder: #6a6587; /* adjusted for contrast */
+  --patina-light-input-border: #cecacd; /* highlight high */
+  --patina-light-input-readonly: #f2e9e1; /* overlay */
+  --patina-light-input-readonly-foreground: #575279; /* text */
+  --patina-light-control-border: #797593; /* subtle */
+  --patina-light-primary: #766893; /* adjusted for contrast */
+  --patina-light-primary-foreground: #fffaf3; /* surface */
+  --patina-light-primary-hover: #6e628c; /* adjusted for contrast */
+  --patina-light-neutral: #dfdad9; /* highlight med */
+  --patina-light-neutral-foreground: #575279; /* text */
+  --patina-light-neutral-hover: #d5d0d2; /* adjusted for contrast */
+  --patina-light-destructive: #935d7a; /* adjusted for contrast */
+  --patina-light-destructive-foreground: #fffaf3; /* surface */
+  --patina-light-destructive-hover: #865a7a; /* adjusted for contrast */
+  --patina-light-destructive-tint: #b4637a; /* love */
+  --patina-light-info: #286983; /* pine */
+  --patina-light-info-foreground: #fffaf3; /* surface */
+  --patina-light-info-tint: #286983; /* pine */
+  --patina-light-success: #57728b; /* adjusted for contrast */
+  --patina-light-success-foreground: #fffaf3; /* surface */
+  --patina-light-success-tint: #56949f; /* foam */
+  --patina-light-warning: #866a63; /* adjusted for contrast */
+  --patina-light-warning-foreground: #fffaf3; /* surface */
+  --patina-light-warning-tint: #ea9d34; /* gold */
+  --patina-light-error: #935d7a; /* adjusted for contrast */
+  --patina-light-error-foreground: #fffaf3; /* surface */
+  --patina-light-error-tint: #b4637a; /* love */
+  --patina-light-focus-ring: #907aa9; /* iris */
+  --patina-light-scrim: rgb(87 82 121 / 0.4);
+
+  /* The dark mode. */
+  --patina-dark-canvas: #232136; /* base */
+  --patina-dark-canvas-foreground: #e0def4; /* text */
+  --patina-dark-canvas-foreground-muted: #b4b1cb; /* adjusted for contrast */
+  --patina-dark-canvas-border: #44415a; /* highlight med */
+  --patina-dark-surface: #2a273f; /* surface */
+  --patina-dark-surface-foreground: #e0def4; /* text */
+  --patina-dark-surface-foreground-muted: #b4b1cb; /* adjusted for contrast */
+  --patina-dark-surface-border: #44415a; /* highlight med */
+  --patina-dark-surface-hover: #44415a; /* highlight med */
+  --patina-dark-overlay: #393552; /* overlay */
+  --patina-dark-overlay-foreground: #e0def4; /* text */
+  --patina-dark-overlay-foreground-muted: #b8b5cf; /* adjusted for contrast */
+  --patina-dark-overlay-border: #56526e; /* highlight high */
+  --patina-dark-overlay-hover: #44415a; /* highlight med */
+  --patina-dark-input: #232136; /* base */
+  --patina-dark-input-foreground: #e0def4; /* text */
+  --patina-dark-input-placeholder: #a09cb9; /* adjusted for contrast */
+  --patina-dark-input-border: #56526e; /* highlight high */
+  --patina-dark-input-readonly: #2a273f; /* surface */
+  --patina-dark-input-readonly-foreground: #b8b5cf; /* adjusted for contrast */
+  --patina-dark-control-border: #9c98b5; /* adjusted for contrast */
+  --patina-dark-primary: #c4a7e7; /* iris */
+  --patina-dark-primary-foreground: #232136; /* base */
+  --patina-dark-primary-hover: #cebaec; /* adjusted for contrast */
+  --patina-dark-neutral: #44415a; /* highlight med */
+  --patina-dark-neutral-foreground: #e0def4; /* text */
+  --patina-dark-neutral-hover: #56526e; /* highlight high */
+  --patina-dark-destructive: #e88baa; /* adjusted for contrast */
+  --patina-dark-destructive-foreground: #232136; /* base */
+  --patina-dark-destructive-hover: #e6a6c3; /* adjusted for contrast */
+  --patina-dark-destructive-tint: #eb6f92; /* love */
+  --patina-dark-info: #9ccfd8; /* foam */
+  --patina-dark-info-foreground: #232136; /* base */
+  --patina-dark-info-tint: #9ccfd8; /* foam */
+  --patina-dark-success: #72b2c6; /* adjusted for contrast */
+  --patina-dark-success-foreground: #232136; /* base */
+  --patina-dark-success-tint: #3e8fb0; /* pine */
+  --patina-dark-warning: #f6c177; /* gold */
+  --patina-dark-warning-foreground: #232136; /* base */
+  --patina-dark-warning-tint: #f6c177; /* gold */
+  --patina-dark-error: #e88baa; /* adjusted for contrast */
+  --patina-dark-error-foreground: #232136; /* base */
+  --patina-dark-error-tint: #eb6f92; /* love */
+  --patina-dark-focus-ring: #c4a7e7; /* iris */
+  --patina-dark-scrim: rgb(0 0 0 / 0.6);
+}

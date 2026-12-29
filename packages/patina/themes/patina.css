@@ -1,0 +1,108 @@
+/*
+ * Patina, the package's own theme: cool grays with a blue accent, from Tailwind CSS's zinc, blue,
+ * red, green, amber and sky scales (MIT, https://tailwindcss.com). Light and dark.
+ *
+ * The token contract (`@skonkwerks/patina/patina.css`) mapped to colors: each token's light value
+ * as `--patina-light-*` and its dark one as `--patina-dark-*`, which `theme.css` takes as the
+ * tokens' values by the mode. A page takes the theme with `data-patina-theme='patina'` on <html>,
+ * and its dark mode with the `dark` class; a part of the page takes another theme by its own
+ * attribute, and the dark mode by the class, at any depth: the nearest of each decides. Every text
+ * color reaches 4.5:1 on its fill, and the control edge and the focus ring 3:1, as the contract
+ * asks; Patina's Themes story checks them. A theme of an app's own: copy this file, give the
+ * theme its own name, and change the colors.
+ */
+[data-patina-theme='patina'] {
+  /* The light mode. */
+  --patina-light-canvas: #f4f4f5; /* zinc-100 */
+  --patina-light-canvas-foreground: #18181b; /* zinc-900 */
+  --patina-light-canvas-foreground-muted: #52525b; /* zinc-600 */
+  --patina-light-canvas-border: #e4e4e7; /* zinc-200 */
+  --patina-light-surface: #ffffff; /* white */
+  --patina-light-surface-foreground: #18181b; /* zinc-900 */
+  --patina-light-surface-foreground-muted: #52525b; /* zinc-600 */
+  --patina-light-surface-border: #e4e4e7; /* zinc-200 */
+  --patina-light-surface-hover: #f4f4f5; /* zinc-100 */
+  --patina-light-overlay: #ffffff; /* white */
+  --patina-light-overlay-foreground: #18181b; /* zinc-900 */
+  --patina-light-overlay-foreground-muted: #52525b; /* zinc-600 */
+  --patina-light-overlay-border: #e4e4e7; /* zinc-200 */
+  --patina-light-overlay-hover: #f4f4f5; /* zinc-100 */
+  --patina-light-input: #ffffff; /* white */
+  --patina-light-input-foreground: #18181b; /* zinc-900 */
+  --patina-light-input-placeholder: #6c6c75; /* adjusted for contrast */
+  --patina-light-input-border: #d4d4d8; /* zinc-300 */
+  --patina-light-input-readonly: #f4f4f5; /* zinc-100 */
+  --patina-light-input-readonly-foreground: #18181b; /* zinc-900 */
+  --patina-light-control-border: #71717a; /* zinc-500 */
+  --patina-light-primary: #2563eb; /* blue-600 */
+  --patina-light-primary-foreground: #ffffff; /* white */
+  --patina-light-primary-hover: #1d4ed8; /* blue-700 */
+  --patina-light-neutral: #e4e4e7; /* zinc-200 */
+  --patina-light-neutral-foreground: #18181b; /* zinc-900 */
+  --patina-light-neutral-hover: #d4d4d8; /* zinc-300 */
+  --patina-light-destructive: #b91c1c; /* red-700 */
+  --patina-light-destructive-foreground: #ffffff; /* white */
+  --patina-light-destructive-hover: #991b1b; /* red-800 */
+  --patina-light-destructive-tint: #ef4444; /* red-500 */
+  --patina-light-info: #0369a1; /* sky-700 */
+  --patina-light-info-foreground: #ffffff; /* white */
+  --patina-light-info-tint: #0ea5e9; /* sky-500 */
+  --patina-light-success: #15803d; /* green-700 */
+  --patina-light-success-foreground: #ffffff; /* white */
+  --patina-light-success-tint: #22c55e; /* green-500 */
+  --patina-light-warning: #b45309; /* amber-700 */
+  --patina-light-warning-foreground: #ffffff; /* white */
+  --patina-light-warning-tint: #f59e0b; /* amber-500 */
+  --patina-light-error: #b91c1c; /* red-700 */
+  --patina-light-error-foreground: #ffffff; /* white */
+  --patina-light-error-tint: #ef4444; /* red-500 */
+  --patina-light-focus-ring: #2563eb; /* blue-600 */
+  --patina-light-scrim: rgb(0 0 0 / 0.5);
+
+  /* The dark mode. */
+  --patina-dark-canvas: #09090b; /* zinc-950 */
+  --patina-dark-canvas-foreground: #fafafa; /* zinc-50 */
+  --patina-dark-canvas-foreground-muted: #a1a1aa; /* zinc-400 */
+  --patina-dark-canvas-border: #27272a; /* zinc-800 */
+  --patina-dark-surface: #18181b; /* zinc-900 */
+  --patina-dark-surface-foreground: #fafafa; /* zinc-50 */
+  --patina-dark-surface-foreground-muted: #a1a1aa; /* zinc-400 */
+  --patina-dark-surface-border: #27272a; /* zinc-800 */
+  --patina-dark-surface-hover: #27272a; /* zinc-800 */
+  --patina-dark-overlay: #18181b; /* zinc-900 */
+  --patina-dark-overlay-foreground: #fafafa; /* zinc-50 */
+  --patina-dark-overlay-foreground-muted: #a1a1aa; /* zinc-400 */
+  --patina-dark-overlay-border: #3f3f46; /* zinc-700 */
+  --patina-dark-overlay-hover: #27272a; /* zinc-800 */
+  --patina-dark-input: #09090b; /* zinc-950 */
+  --patina-dark-input-foreground: #fafafa; /* zinc-50 */
+  --patina-dark-input-placeholder: #a1a1aa; /* zinc-400 */
+  --patina-dark-input-border: #3f3f46; /* zinc-700 */
+  --patina-dark-input-readonly: #18181b; /* zinc-900 */
+  --patina-dark-input-readonly-foreground: #d4d4d8; /* zinc-300 */
+  --patina-dark-control-border: #8a8a93; /* adjusted for contrast */
+  --patina-dark-primary: #60a5fa; /* blue-400 */
+  --patina-dark-primary-foreground: #09090b; /* zinc-950 */
+  --patina-dark-primary-hover: #93c5fd; /* blue-300 */
+  --patina-dark-neutral: #27272a; /* zinc-800 */
+  --patina-dark-neutral-foreground: #fafafa; /* zinc-50 */
+  --patina-dark-neutral-hover: #3f3f46; /* zinc-700 */
+  --patina-dark-destructive: #f87171; /* red-400 */
+  --patina-dark-destructive-foreground: #09090b; /* zinc-950 */
+  --patina-dark-destructive-hover: #fca5a5; /* red-300 */
+  --patina-dark-destructive-tint: #f87171; /* red-400 */
+  --patina-dark-info: #38bdf8; /* sky-400 */
+  --patina-dark-info-foreground: #09090b; /* zinc-950 */
+  --patina-dark-info-tint: #38bdf8; /* sky-400 */
+  --patina-dark-success: #4ade80; /* green-400 */
+  --patina-dark-success-foreground: #09090b; /* zinc-950 */
+  --patina-dark-success-tint: #4ade80; /* green-400 */
+  --patina-dark-warning: #fbbf24; /* amber-400 */
+  --patina-dark-warning-foreground: #09090b; /* zinc-950 */
+  --patina-dark-warning-tint: #fbbf24; /* amber-400 */
+  --patina-dark-error: #f87171; /* red-400 */
+  --patina-dark-error-foreground: #09090b; /* zinc-950 */
+  --patina-dark-error-tint: #f87171; /* red-400 */
+  --patina-dark-focus-ring: #60a5fa; /* blue-400 */
+  --patina-dark-scrim: rgb(0 0 0 / 0.6);
+}

@@ -1,9 +1,13 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react';
 
-import type { ThemeModeValue } from '@skonkwerks/patina';
+import {
+  BUILT_IN_THEMES,
+  themeInUse,
+  type ThemeModeValue,
+} from '@skonkwerks/patina';
 
 import { readStorage, writeStorage } from '../lib/storage.js';
-import { isDarkMode, parseThemeMode } from '../lib/theme.js';
+import { DEFAULT_THEME, isDarkMode, parseThemeMode } from '../lib/theme.js';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
@@ -38,4 +42,24 @@ export const useThemeMode = () => {
     writeStorage('patina.theme.mode', next);
   };
   return { mode, changeMode };
+};
+
+/**
+ * The color theme the visitor chose among Patina's built-in ones, remembered in this browser, and
+ * applied as `data-patina-theme` on `<html>`, which the themes' colors take effect under. It is the
+ * default until the visitor chooses, and again if their theme is no longer offered (Patina's
+ * `themeInUse`).
+ * `public/thememode.js` sets the attribute before the first paint; this keeps it right afterwards.
+ */
+export const useThemeName = () => {
+  const [chosen, setChosen] = useState(() => readStorage('patina.theme.name'));
+  const theme = themeInUse(BUILT_IN_THEMES, chosen, DEFAULT_THEME);
+  useLayoutEffect(() => {
+    document.documentElement.dataset.patinaTheme = theme;
+  }, [theme]);
+  const changeTheme = (next: string) => {
+    setChosen(next);
+    writeStorage('patina.theme.name', next);
+  };
+  return { theme, changeTheme };
 };

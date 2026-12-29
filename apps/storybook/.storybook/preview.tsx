@@ -6,6 +6,10 @@ import { expect } from 'storybook/test';
 
 import { BOTH_MODES_TAG, STORY_THEMES } from './themes.js';
 
+// The built-in theme every story is drawn and checked in, as an app takes one on <html>; the
+// Themes story checks the others' colors against the token contract.
+document.documentElement.dataset.patinaTheme = 'catppuccin';
+
 /** Whether the story drew a dark area of its own: a `.dark` scope in the page, its popovers' too. */
 const drawsItsOwnDark = () =>
   document.body.querySelector(`.${STORY_THEMES.dark}`) !== null;

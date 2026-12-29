@@ -21,18 +21,20 @@ import { useRouterState } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 
 import {
+  BUILT_IN_THEMES,
   Link,
   Sidebar,
   SidebarGroup,
   SidebarHeader,
   SidebarItem,
   ThemeMode,
+  ThemePicker,
 } from '@skonkwerks/patina';
 
 import { PatinaMark } from '../components/brand/mark.js';
 import { PatinaWordmark } from '../components/brand/wordmark.js';
 import { useStoredPreference } from '../hooks/storedpreference.js';
-import { useThemeMode } from '../hooks/theme.js';
+import { useThemeMode, useThemeName } from '../hooks/theme.js';
 import { galleryGroups } from '../lib/gallery.js';
 import { isBoolean } from '../lib/preference.js';
 import { ComponentSearch } from './search.js';
@@ -68,6 +70,7 @@ export const Navigation = () => {
     isBoolean,
   );
   const { mode, changeMode } = useThemeMode();
+  const { theme, changeTheme } = useThemeName();
   return (
     <Sidebar
       aria-label='Main'
@@ -99,15 +102,23 @@ export const Navigation = () => {
         </>
       }
       footer={
-        <ThemeMode
-          aria-label='Theme'
-          className='ms-auto'
-          mode={mode}
-          onModeChange={changeMode}
-          systemLabel='System'
-          lightLabel='Light'
-          darkLabel='Dark'
-        />
+        <>
+          <ThemePicker
+            aria-label='Color theme'
+            className='ms-auto'
+            themes={BUILT_IN_THEMES}
+            theme={theme}
+            onThemeChange={changeTheme}
+          />
+          <ThemeMode
+            aria-label='Light or dark'
+            mode={mode}
+            onModeChange={changeMode}
+            systemLabel='System'
+            lightLabel='Light'
+            darkLabel='Dark'
+          />
+        </>
       }
     >
       <SidebarGroup id='site' title='Patina'>

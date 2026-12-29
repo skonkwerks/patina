@@ -16,3 +16,10 @@ export const isDarkMode = (
   mode: ThemeModeValue,
   systemPrefersDark: boolean,
 ): boolean => mode === 'dark' || (mode === 'system' && systemPrefersDark);
+
+/**
+ * The color theme the showcase opens in until the visitor chooses, among Patina's built-in themes,
+ * all of which it offers: Catppuccin, its look before it offered the others. `index.html` names it
+ * too, for the first paint, which `lib/theme.spec.ts` holds to it.
+ */
+export const DEFAULT_THEME = 'catppuccin';

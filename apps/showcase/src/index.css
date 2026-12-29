@@ -1,7 +1,8 @@
 @import 'tailwindcss';
 @plugin 'tailwindcss-react-aria-components';
 @import '@skonkwerks/patina/patina.css';
-@import '@skonkwerks/theme/theme.css';
+@import '@skonkwerks/patina/theme.css';
+@import '@skonkwerks/patina/themes/all.css';
 /* Inter, served from the site itself: one variable font per alphabet, so a page loads only the
    alphabets its text uses. Upright only; the site sets no text in italic. */
 @import '@fontsource-variable/inter';

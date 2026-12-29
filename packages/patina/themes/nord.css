@@ -1,0 +1,109 @@
+/*
+ * Nord, by Sven Greb (MIT, https://www.nordtheme.com): Snow Storm for the light mode, Polar Night
+ * for the dark, with Frost and Aurora for the accents. Some accents are darkened (light) or
+ * lightened (dark) to reach the contract's contrast.
+ *
+ * The token contract (`@skonkwerks/patina/patina.css`) mapped to colors: each token's light value
+ * as `--patina-light-*` and its dark one as `--patina-dark-*`, which `theme.css` takes as the
+ * tokens' values by the mode. A page takes the theme with `data-patina-theme='nord'` on <html>,
+ * and its dark mode with the `dark` class; a part of the page takes another theme by its own
+ * attribute, and the dark mode by the class, at any depth: the nearest of each decides. Every text
+ * color reaches 4.5:1 on its fill, and the control edge and the focus ring 3:1, as the contract
+ * asks; Patina's Themes story checks them. A theme of an app's own: copy this file, give the
+ * theme its own name, and change the colors.
+ */
+[data-patina-theme='nord'] {
+  /* The light mode. */
+  --patina-light-canvas: #e5e9f0; /* nord5 */
+  --patina-light-canvas-foreground: #2e3440; /* nord0 */
+  --patina-light-canvas-foreground-muted: #4c566a; /* nord3 */
+  --patina-light-canvas-border: #d8dee9; /* nord4 */
+  --patina-light-surface: #eceff4; /* nord6 */
+  --patina-light-surface-foreground: #2e3440; /* nord0 */
+  --patina-light-surface-foreground-muted: #4c566a; /* nord3 */
+  --patina-light-surface-border: #d8dee9; /* nord4 */
+  --patina-light-surface-hover: #e5e9f0; /* nord5 */
+  --patina-light-overlay: #eceff4; /* nord6 */
+  --patina-light-overlay-foreground: #2e3440; /* nord0 */
+  --patina-light-overlay-foreground-muted: #4c566a; /* nord3 */
+  --patina-light-overlay-border: #d8dee9; /* nord4 */
+  --patina-light-overlay-hover: #e5e9f0; /* nord5 */
+  --patina-light-input: #ffffff; /* white */
+  --patina-light-input-foreground: #2e3440; /* nord0 */
+  --patina-light-input-placeholder: #5a6477; /* adjusted for contrast */
+  --patina-light-input-border: #d8dee9; /* nord4 */
+  --patina-light-input-readonly: #e5e9f0; /* nord5 */
+  --patina-light-input-readonly-foreground: #2e3440; /* nord0 */
+  --patina-light-control-border: #7d8696; /* adjusted for contrast */
+  --patina-light-primary: #506a8c; /* adjusted for contrast */
+  --patina-light-primary-foreground: #ffffff; /* white */
+  --patina-light-primary-hover: #485e7b; /* adjusted for contrast */
+  --patina-light-neutral: #d8dee9; /* nord4 */
+  --patina-light-neutral-foreground: #2e3440; /* nord0 */
+  --patina-light-neutral-hover: #bcc3d0; /* adjusted for contrast */
+  --patina-light-destructive: #94535d; /* adjusted for contrast */
+  --patina-light-destructive-foreground: #ffffff; /* white */
+  --patina-light-destructive-hover: #7e4d57; /* adjusted for contrast */
+  --patina-light-destructive-tint: #bf616a; /* nord11 */
+  --patina-light-info: #506a8c; /* adjusted for contrast */
+  --patina-light-info-foreground: #ffffff; /* white */
+  --patina-light-info-tint: #5e81ac; /* nord10 */
+  --patina-light-success: #5a685d; /* adjusted for contrast */
+  --patina-light-success-foreground: #ffffff; /* white */
+  --patina-light-success-tint: #a3be8c; /* nord14 */
+  --patina-light-warning: #7f5e58; /* adjusted for contrast */
+  --patina-light-warning-foreground: #ffffff; /* white */
+  --patina-light-warning-tint: #d08770; /* nord12 */
+  --patina-light-error: #94535d; /* adjusted for contrast */
+  --patina-light-error-foreground: #ffffff; /* white */
+  --patina-light-error-tint: #bf616a; /* nord11 */
+  --patina-light-focus-ring: #5e81ac; /* nord10 */
+  --patina-light-scrim: rgb(46 52 64 / 0.5);
+
+  /* The dark mode. */
+  --patina-dark-canvas: #2e3440; /* nord0 */
+  --patina-dark-canvas-foreground: #eceff4; /* nord6 */
+  --patina-dark-canvas-foreground-muted: #b5bcc9; /* adjusted for contrast */
+  --patina-dark-canvas-border: #434c5e; /* nord2 */
+  --patina-dark-surface: #3b4252; /* nord1 */
+  --patina-dark-surface-foreground: #eceff4; /* nord6 */
+  --patina-dark-surface-foreground-muted: #bcc3d0; /* adjusted for contrast */
+  --patina-dark-surface-border: #434c5e; /* nord2 */
+  --patina-dark-surface-hover: #434c5e; /* nord2 */
+  --patina-dark-overlay: #3b4252; /* nord1 */
+  --patina-dark-overlay-foreground: #eceff4; /* nord6 */
+  --patina-dark-overlay-foreground-muted: #bcc3d0; /* adjusted for contrast */
+  --patina-dark-overlay-border: #4c566a; /* nord3 */
+  --patina-dark-overlay-hover: #434c5e; /* nord2 */
+  --patina-dark-input: #2e3440; /* nord0 */
+  --patina-dark-input-foreground: #eceff4; /* nord6 */
+  --patina-dark-input-placeholder: #aeb5c3; /* adjusted for contrast */
+  --patina-dark-input-border: #4c566a; /* nord3 */
+  --patina-dark-input-readonly: #3b4252; /* nord1 */
+  --patina-dark-input-readonly-foreground: #d8dee9; /* nord4 */
+  --patina-dark-control-border: #a0a8b6; /* adjusted for contrast */
+  --patina-dark-primary: #88c0d0; /* nord8 */
+  --patina-dark-primary-foreground: #2e3440; /* nord0 */
+  --patina-dark-primary-hover: #8fbcbb; /* nord7 */
+  --patina-dark-neutral: #434c5e; /* nord2 */
+  --patina-dark-neutral-foreground: #eceff4; /* nord6 */
+  --patina-dark-neutral-hover: #4c566a; /* nord3 */
+  --patina-dark-destructive: #d3a1a8; /* adjusted for contrast */
+  --patina-dark-destructive-foreground: #2e3440; /* nord0 */
+  --patina-dark-destructive-hover: #dab6bd; /* adjusted for contrast */
+  --patina-dark-destructive-tint: #bf616a; /* nord11 */
+  --patina-dark-info: #a1b8d0; /* adjusted for contrast */
+  --patina-dark-info-foreground: #2e3440; /* nord0 */
+  --patina-dark-info-tint: #81a1c1; /* nord9 */
+  --patina-dark-success: #a3be8c; /* nord14 */
+  --patina-dark-success-foreground: #2e3440; /* nord0 */
+  --patina-dark-success-tint: #a3be8c; /* nord14 */
+  --patina-dark-warning: #ebcb8b; /* nord13 */
+  --patina-dark-warning-foreground: #2e3440; /* nord0 */
+  --patina-dark-warning-tint: #ebcb8b; /* nord13 */
+  --patina-dark-error: #d3a1a8; /* adjusted for contrast */
+  --patina-dark-error-foreground: #2e3440; /* nord0 */
+  --patina-dark-error-tint: #bf616a; /* nord11 */
+  --patina-dark-focus-ring: #88c0d0; /* nord8 */
+  --patina-dark-scrim: rgb(0 0 0 / 0.6);
+}

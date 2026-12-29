@@ -11,6 +11,7 @@ import { RouterProvider } from 'react-aria-components';
 
 import { Link } from '../../aria/link/index.js';
 import { ThemeMode, type ThemeModeValue } from '../thememode/index.js';
+import { BUILT_IN_THEMES, ThemePicker } from '../themepicker/index.js';
 import {
   Sidebar,
   SidebarGroup,
@@ -50,6 +51,8 @@ export const DemoSidebar = ({
   const [route, setRoute] = useState(initialRoute);
   const [isCollapsed, setIsCollapsed] = useState(isInitiallyCollapsed);
   const [mode, setMode] = useState<ThemeModeValue>('system');
+  const [theme, setTheme] =
+    useState<(typeof BUILT_IN_THEMES)[number]['id']>('patina');
   return (
     <RouterProvider navigate={setRoute}>
       <Sidebar
@@ -77,9 +80,15 @@ export const DemoSidebar = ({
         footer={
           <>
             <FooterStatus />
-            <ThemeMode
-              aria-label='Theme'
+            <ThemePicker
+              aria-label='Color theme'
               className='ms-auto'
+              themes={BUILT_IN_THEMES}
+              theme={theme}
+              onThemeChange={setTheme}
+            />
+            <ThemeMode
+              aria-label='Light or dark'
               mode={mode}
               onModeChange={setMode}
               systemLabel='System'

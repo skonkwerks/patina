@@ -8,10 +8,13 @@
  * The `tailwindcss-react-aria-components` plugin is the app's: it gives the React Aria state
  * variants the wrappers use (`selected:`, `hover:` and `disabled:` on React Aria's data attributes).
  *
- * THE TOKEN CONTRACT. The app's theme defines these as Tailwind `--color-*` theme variables, for
- * example `@theme inline { --color-surface: var(--myapp-clr-surface); }`, with the
- * `--myapp-clr-*` values set once per mode (`:root`, `.dark`) or per theme. The wrappers draw only
- * these tokens, never a palette value, so the app's theme decides every color.
+ * THE TOKEN CONTRACT. A theme gives these as Tailwind `--color-*` theme variables. Patina's
+ * `theme.css` maps each to a `--patina-clr-*` variable, which takes each mode's value from a
+ * theme's `--patina-light-*` and `--patina-dark-*`: one of the built-in themes in `themes/`, taken
+ * with `data-patina-theme` on <html>, or one of the app's own, a copy of a built-in one. An app
+ * may also define the `--color-*` variables itself, for example
+ * `@theme inline { --color-surface: var(--myapp-clr-surface); }`. The wrappers draw only these
+ * tokens, never a palette value, so the theme decides every color.
  *
  * Naming: a fill is `{name}`; text drawn on it is `{name}-foreground`; quieter text on it is
  * `{name}-foreground-muted`.
