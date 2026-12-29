@@ -15,34 +15,49 @@ const readmeCommands = () => {
   return block.split('\n');
 };
 
-/** The version the package's `devDependencies` pin `name` at, which its checks run with. */
-const devPin = (name: string): unknown => {
-  const manifest: unknown = JSON.parse(
-    read('../../../../packages/patina/package.json'),
-  );
-  if (
-    typeof manifest !== 'object' ||
-    manifest === null ||
-    !('devDependencies' in manifest)
-  ) {
-    return undefined;
+/** A manifest's `field` (`dependencies`, `devDependencies`), as a map of package to version. */
+const versionsIn = (path: string, field: string) => {
+  const manifest: unknown = JSON.parse(read(path));
+  if (typeof manifest !== 'object' || manifest === null) {
+    return new Map<string, unknown>();
   }
-  const pins: unknown = manifest.devDependencies;
-  if (typeof pins !== 'object' || pins === null) {
-    return undefined;
-  }
-  return new Map<string, unknown>(Object.entries(pins)).get(name);
+  const versions: unknown = new Map<string, unknown>(
+    Object.entries(manifest),
+  ).get(field);
+  return typeof versions === 'object' && versions !== null
+    ? new Map<string, unknown>(Object.entries(versions))
+    : new Map<string, unknown>();
 };
+
+/** The version the package's `devDependencies` pin `name` at, which its checks run with. */
+const devPin = (name: string) =>
+  versionsIn('../../../../packages/patina/package.json', 'devDependencies').get(
+    name,
+  );
 
 describe('INSTALL_COMMANDS', () => {
   it('are the README’s install commands', () => {
     expect(readmeCommands()).toEqual([...INSTALL_COMMANDS]);
   });
 
-  it('install React Aria at the version Patina is built and checked with', () => {
-    const pin = devPin('react-aria');
-    expect(typeof pin).toBe('string');
-    expect(INSTALL_COMMANDS[0]).toContain(` react-aria@${String(pin)} `);
+  it('install React Aria Components and React Aria at their latest, which Adobe releases as a pair', () => {
+    const words = INSTALL_COMMANDS[0].split(' ');
+    expect(words).toContain('react-aria-components');
+    expect(words).toContain('react-aria');
+  });
+});
+
+describe('the React Aria that Patina is built and checked with', () => {
+  it('is one pair: React Aria at the exact version its React Aria Components depends on', () => {
+    const components = devPin('react-aria-components');
+    const aria = devPin('react-aria');
+    expect(components).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(aria).toMatch(/^\d+\.\d+\.\d+$/);
+    const installed = versionsIn(
+      '../../../../packages/patina/node_modules/react-aria-components/package.json',
+      'dependencies',
+    );
+    expect(installed.get('react-aria')).toBe(aria);
   });
 });
 

@@ -12,7 +12,7 @@
     "design-system",
     "ui"
   ],
-  "homepage": "https://github.com/skonkwerks/patina/tree/main/packages/patina#readme",
+  "homepage": "https://reactpatina.com/",
   "bugs": {
     "url": "https://github.com/skonkwerks/patina/issues"
   },
@@ -82,7 +82,7 @@
     "motion": "^14.14.0",
     "react": "19.2.8",
     "react-aria": "3.54.0",
-    "react-aria-components": "^1.23.0",
+    "react-aria-components": "1.23.0",
     "react-dom": "19.2.8",
     "storybook": "^10.6.7",
     "tailwindcss": "^4.3.3",

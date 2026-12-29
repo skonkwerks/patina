@@ -1,6 +1,10 @@
 # Patina
 
-Accessible React components built on [React Aria Components](https://react-spectrum.adobe.com/react-aria/) and styled with [Tailwind CSS](https://tailwindcss.com). React Aria gives every component its behavior: keyboard use, focus, screen reader support, and dates and numbers in the reader's language. Patina gives them one compact, consistent look, and your theme decides every color.
+**React Aria, refined.** Beautifully crafted React components built on the power of [React Aria](https://react-spectrum.adobe.com/react-aria/) and styled with [Tailwind CSS](https://tailwindcss.com). Accessible by design, thoughtfully styled, and effortlessly yours.
+
+**See it live at [reactpatina.com](https://reactpatina.com/):** every component, and a sample app built only from Patina.
+
+React Aria gives every component its behavior: keyboard use, focus, screen reader support, and dates and numbers in the reader's language. Patina gives them one compact, consistent look, and your theme decides every color.
 
 ```tsx
 import { Button, TextField } from '@skonkwerks/patina';
@@ -49,10 +53,10 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 
 ## Install
 
-Patina takes React and React DOM, React Aria Components and React Aria, Tailwind CSS, Tabler icons and Motion from your app, so the app has one copy of each: React 19.2.0, React Aria Components 1.23.0, Tailwind CSS 4.3.3, Tabler icons 3.52.0 and Motion 14.14.0, or a later version with the same major number. React Aria is the version your React Aria Components pins (3.54.0 for 1.23.0; `npm ls react-aria` shows it), so the two stay one copy. Install Patina with them, and the Tailwind plugin for React Aria's states:
+Patina takes React and React DOM, React Aria Components and React Aria, Tailwind CSS, Tabler icons and Motion from your app, so the app has one copy of each: React 19.2.0, React Aria Components 1.23.0 with React Aria 3.54.0, Tailwind CSS 4.3.3, Tabler icons 3.52.0 and Motion 14.14.0, or a later version with the same major number. Install React Aria Components and React Aria at their latest, and update them together: Adobe releases the two as a pair, and an app with one ahead of the other loads two copies of React Aria. Install Patina with them, and the Tailwind plugin for React Aria's states:
 
 ```sh
-npm install @skonkwerks/patina react react-dom react-aria-components react-aria@3.54.0 @tabler/icons-react motion tailwindcss
+npm install @skonkwerks/patina react react-dom react-aria-components react-aria @tabler/icons-react motion tailwindcss
 npm install --save-dev tailwindcss-react-aria-components
 ```
 
@@ -253,7 +257,7 @@ Patina's own animations (the carousel's turn and the pan's glide, with Motion) a
 
 ## Seeing the components
 
-Every component appears in the repository's Storybook, which shows its states in light and dark and runs the accessibility check on each story. [Working on Patina](https://github.com/skonkwerks/patina/blob/main/CONTRIBUTING.md) says how to run it.
+Every component is on [reactpatina.com](https://reactpatina.com/), in a gallery and in a sample app built only from Patina. Every component also appears in the repository's Storybook, which shows its states in light and dark and runs the accessibility check on each story. [Working on Patina](https://github.com/skonkwerks/patina/blob/main/CONTRIBUTING.md) says how to run it.
 
 ## License
 
