@@ -40,9 +40,20 @@ ci-local: check-guidelines
 version: on-release-branch ci-local
     pnpm changeset version
 
-# Publishes the package's version to npm when npm does not have it yet, after the full check, and tags the commit `@skonkwerks/patina@<version>`: on main with everything committed, logged in to npm (`npm login`, and a one-time code when the account has one); `git push --follow-tags` then sends the tag.
-publish: on-clean-main ci-local
+# Publishes the package's version to npm when npm does not have it yet, after the full check, tags the commit `@skonkwerks/patina@<version>`, and sends the tag to GitHub: on main with everything committed and pushed, logged in to npm (`npm login`, and a one-time code when the account has one). npm shows the version some minutes after it takes it. Run again, it publishes nothing twice and sends a tag that did not go.
+publish: on-clean-main ci-local && send-release-tag
     pnpm changeset publish
+
+# Sends the tag of the package's version, which `publish` made, to GitHub, and says how to when it cannot.
+[private]
+send-release-tag:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tag="@skonkwerks/patina@$(node -p 'require("./packages/patina/package.json").version')"
+    if ! git push origin "refs/tags/$tag"; then
+      echo "The version is published, but its tag is not on GitHub. Send it with: git push origin 'refs/tags/$tag'" >&2
+      exit 1
+    fi
 
 # Fails unless the checkout is a branch other than main that holds all of main, with everything committed, before `version` runs the full check.
 [private]
