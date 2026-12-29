@@ -36,9 +36,9 @@ const C = () => (
       <p className={heroStyles().description()}>
         From everyday controls to complete application layouts, Patina offers
         over 100 <span className='whitespace-nowrap'>ready-to-use</span>{' '}
-        components and a growing collection of original creations. Start simple,
-        make it your own, and when you need to go deeper, the full power of
-        React Aria is right there with you.
+        components and a growing collection of original creations. Beautiful out
+        of the box, yours to customize, and backed by the full power of React
+        Aria's primitives.
       </p>
       <p className='text-canvas-foreground text-base font-medium'>
         Everything you see here is built with Patina. Even the sidebar.

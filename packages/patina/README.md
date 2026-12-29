@@ -2,6 +2,8 @@
 
 **React Aria, refined.** Beautifully crafted React components built on the power of [React Aria](https://react-spectrum.adobe.com/react-aria/) and styled with [Tailwind CSS](https://tailwindcss.com). Accessible by design, thoughtfully styled, and effortlessly yours.
 
+From everyday controls to complete application layouts, Patina offers over 100 ready-to-use components and a growing collection of original creations. Beautiful out of the box, yours to customize, and backed by the full power of React Aria's primitives.
+
 **See it live at [reactpatina.com](https://reactpatina.com/):** every component, and a sample app built only from Patina.
 
 React Aria gives every component its behavior: keyboard use, focus, screen reader support, and dates and numbers in the reader's language. Patina gives them one compact, consistent look, and your theme decides every color.
