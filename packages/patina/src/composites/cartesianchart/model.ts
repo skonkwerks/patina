@@ -160,23 +160,6 @@ export const toModel = (
   const leaderOf = leadersOf.map((leaders) =>
     leaders.find((leader) => leader !== undefined),
   );
-  // The legend items each one is shown with, through its leaders' own; a loop ends where it began.
-  const shownWithOf = (
-    index: number,
-    passed: readonly number[] = [],
-  ): readonly (string | undefined)[] => {
-    const leaders = leadersOf[index] ?? [];
-    return leaders.length === 0 || passed.includes(index)
-      ? [keys[index]]
-      : leaders.flatMap((leader) =>
-          leader === undefined
-            ? [undefined]
-            : shownWithOf(leader, [...passed, index]),
-        );
-  };
-  const isLeftOut = series.map((_, index) =>
-    shownWithOf(index).includes(undefined),
-  );
   const rootOf = (index: number) => {
     let at = index;
     for (let step = 0; step < series.length; step += 1) {
@@ -188,6 +171,31 @@ export const toModel = (
     }
     return at;
   };
+  // The legend items each one is shown with, through its leaders' own. In a loop of links, a series
+  // already passed adds none, so none waits for a legend item that is not there.
+  const followedBy = (
+    index: number,
+    passed: readonly number[],
+  ): readonly (string | undefined)[] => {
+    const leaders = leadersOf[index] ?? [];
+    return leaders.length === 0
+      ? [keys[index]]
+      : leaders.flatMap((leader) => {
+          if (leader === undefined) {
+            return [undefined];
+          }
+          return passed.includes(leader)
+            ? []
+            : followedBy(leader, [...passed, leader]);
+        });
+  };
+  const shownWithOf = (index: number) => {
+    const followed = followedBy(index, [index]);
+    return followed.length === 0 ? [keys[rootOf(index)]] : followed;
+  };
+  const isLeftOut = series.map((_, index) =>
+    shownWithOf(index).includes(undefined),
+  );
   // The palette's colors go to the series that lead, in order, so a hidden one repaints none.
   const ownColors = new Map<number, string>();
   let slot = 0;

@@ -97,6 +97,31 @@ describe('toModel', () => {
     expect(models[3]?.shownWith).toEqual(['p50', 'p95']);
   });
 
+  it('shows a band and a line that are linked to each other by mistake', () => {
+    const models = toModel([
+      line('p50'),
+      line('p95', { linkedTo: 'band' }),
+      {
+        type: 'arearange',
+        name: 'band',
+        linkedTo: ['p50', 'p95'],
+        data: [{ low: 1, high: 2 }],
+      },
+    ]);
+    expect(models.map((model) => model.shownWith)).toEqual([
+      ['p50'],
+      ['p50'],
+      ['p50'],
+    ]);
+    // Two lines that name each other keep a legend item each.
+    const pair = toModel([
+      line('a', { linkedTo: 'b' }),
+      line('b', { linkedTo: 'a' }),
+    ]);
+    expect(pair.map((model) => model.shownWith)).toEqual([['a'], ['b']]);
+    expect(pair.map((model) => model.legendKey)).toEqual(['a', 'b']);
+  });
+
   it('follows the series before it with `:previous`', () => {
     const models = toModel([line('a'), line('b', { linkedTo: ':previous' })]);
     expect(models[1]?.legendKey).toBe('a');
