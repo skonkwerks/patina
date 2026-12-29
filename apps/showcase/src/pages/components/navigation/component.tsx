@@ -17,6 +17,7 @@ import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
 import ActivityHeader from './activityheader.js';
 import GalleryNavigation from './gallerynavigation.js';
+import HeroBanner from './herobanner.js';
 import Palette from './palette.js';
 import YearRail from './yearrail.js';
 
@@ -148,6 +149,14 @@ const NavigationPage = () => (
       hint='Press Commands, type a few letters, and press Enter to run the command.'
     >
       <Palette />
+    </Example>
+    <Example
+      isOnCanvas
+      title='Hero'
+      description="The section that opens a product's page"
+      hint='Switch the color theme or the mode at the foot of the sidebar: the artwork beside the copy takes its colors. In a narrow window it steps aside.'
+    >
+      <HeroBanner />
     </Example>
     <Example
       title='Scroll area'

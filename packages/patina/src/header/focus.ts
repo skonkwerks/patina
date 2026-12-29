@@ -1,10 +1,4 @@
-/**
- * The attribute that marks the page's own heading. `Header` sets it on a page's heading (its
- * `page` look, which `Page` renders), and `focusPageHeading` finds the heading by it. An attribute
- * rather than the first `h1`, so a page with another `h1` (an embedded document, a preview) still
- * sends the focus to its own heading.
- */
-export const PAGE_HEADING_ATTRIBUTE = 'data-page-heading';
+import { PAGE_HEADING_ATTRIBUTE } from '../internal/heading.js';
 
 /**
  * Gives the focus to the page's heading, which takes the focus without being a Tab stop, so the

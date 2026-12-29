@@ -482,6 +482,19 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Navigation tree',
   },
   {
+    name: 'Hero',
+    aliases: [
+      'hero banner',
+      'hero section',
+      'banner',
+      'jumbotron',
+      'splash',
+      'masthead',
+    ],
+    page: '/components/navigation',
+    section: 'Hero',
+  },
+  {
     name: 'ScrollArea',
     aliases: [
       'scrollbar',

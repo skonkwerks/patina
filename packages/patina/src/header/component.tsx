@@ -1,18 +1,19 @@
 import { type ReactNode, use } from 'react';
 
 import { Count } from '../count/index.js';
+import {
+  HEADING_TAGS,
+  type HeadingLevel,
+  PAGE_HEADING_ATTRIBUTE,
+} from '../internal/heading.js';
 import { PhoneLayoutContext } from '../internal/phone.js';
-import { PAGE_HEADING_ATTRIBUTE } from './focus.js';
 import { headerStyles } from './styles.js';
-
-/** The heading element for each level. */
-const HEADING_TAGS = { 1: 'h1', 2: 'h2', 3: 'h3', 4: 'h4' } as const;
 
 /** `page` for the page's own heading; `section` for a heading under it, one size smaller. */
 export type HeaderVariant = 'page' | 'section';
 
 /** The heading element: 1 for the page, 2 for a section, 3 and 4 for sections nested deeper. */
-export type HeaderLevel = 1 | 2 | 3 | 4;
+export type HeaderLevel = HeadingLevel;
 
 export type HeaderProps = {
   /** The look, as `HeaderVariant` says. `page` by default. */

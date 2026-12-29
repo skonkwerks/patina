@@ -80,6 +80,7 @@ export * from './count/index.js';
 export * from './emptystate/index.js';
 export * from './focusring/index.js';
 export * from './header/index.js';
+export * from './hero/index.js';
 export * from './iconmark/index.js';
 export * from './imageoverlay/index.js';
 export * from './inlinemetadata/index.js';
