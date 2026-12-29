@@ -8,7 +8,6 @@ import {
 } from 'react-aria-components';
 
 import { Dialog, DialogModal } from '../../aria/dialog/index.js';
-import { menuStyles } from '../../aria/menu/index.js';
 import { SearchField } from '../../aria/searchfield/index.js';
 import { MenuPendingContext } from '../../internal/menupending.js';
 import { useOpenShortcut } from './shortcut.js';
@@ -152,7 +151,7 @@ export const CommandPalette = <T extends object>({
                 renderEmptyState={() => (
                   <p className={styles.empty()}>{emptyText}</p>
                 )}
-                className={menuStyles().menu({ className: styles.menu() })}
+                className={styles.menu()}
               />
             </MenuPendingContext>
           </Autocomplete>

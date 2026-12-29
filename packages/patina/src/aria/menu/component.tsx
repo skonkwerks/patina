@@ -23,8 +23,11 @@ export { MenuTrigger };
 
 export const menuStyles = tv({
   slots: {
-    popover: 'min-w-40 p-1',
-    menu: 'outline-0',
+    popover: 'flex min-w-40 flex-col overflow-hidden',
+    // The menu scrolls inside the popover, under the `max-height` React Aria gives the popover for
+    // the room below its trigger, so a long menu never runs past it, and React Aria keeps the
+    // focused item in view by scrolling the menu.
+    menu: 'min-h-0 flex-1 overflow-auto p-1 outline-0',
   },
 });
 

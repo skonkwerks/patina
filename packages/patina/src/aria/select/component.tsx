@@ -30,8 +30,12 @@ export const selectStyles = tv({
     // At least as wide as the trigger, and as wide as its longest option beyond that, up to the
     // window's edge, as React Aria's starter has it: a trigger sized to its value would otherwise
     // break a one-word option mid-word.
-    popover: 'max-h-72 min-w-(--trigger-width) overflow-auto p-1',
-    listBox: 'outline-0',
+    popover: 'flex min-w-(--trigger-width) flex-col overflow-hidden',
+    // The list scrolls, not the popover, as `ComboBox`'s does: React Aria keeps the focused option
+    // in view by scrolling the list, one row at a time, where a scrolling popover jumped a page;
+    // and React Aria sets the popover's `max-height` inline, which a class on the popover cannot
+    // lower, so the list carries the 18rem cap.
+    listBox: 'max-h-72 min-h-0 flex-1 overflow-auto p-1 outline-0',
   },
 });
 

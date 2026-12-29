@@ -1,8 +1,9 @@
 import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import type { Key } from 'react-aria-components';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
+import { nextFrames } from '../../internal/frame.testing.js';
 import { ListBoxItem, ListBoxSection } from '../listbox/index.js';
 import { Select, type SelectProps } from './index.js';
 
@@ -227,5 +228,45 @@ export const Controlled: Story = {
         </p>
       </div>
     );
+  },
+};
+
+/** The list's cap, 18rem at 16 pixels, and a pixel for the browser's rounding of its height. */
+const LIST_CAP_PX = 18 * 16 + 1;
+
+/** Enough regions to overflow the list. */
+const manyRegions: Option[] = Array.from({ length: 40 }, (_, index) => ({
+  id: `region-${String(index + 1)}`,
+  name: `Region ${String(index + 1)}`,
+}));
+
+/**
+ * A long list scrolls inside a popover that holds still, capped at 18rem; the keyboard moving
+ * past its bottom edge scrolls it by a row, keeping the focused option in view, never a page at a
+ * time.
+ */
+export const LongListScrollsByRow: Story = {
+  args: { items: manyRegions },
+  play: async ({ canvas, canvasElement, userEvent }: Context) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button'));
+    const list = await page.findByRole('listbox');
+    await expect(list.getBoundingClientRect().height).toBeLessThanOrEqual(
+      LIST_CAP_PX,
+    );
+    await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
+    const [first] = within(list).getAllByRole('option');
+    const rowHeight = first?.getBoundingClientRect().height ?? 0;
+    // Down until the list scrolls, which it does once the focus passes its bottom edge.
+    for (
+      let press = 0;
+      press < manyRegions.length && list.scrollTop === 0;
+      press++
+    ) {
+      await userEvent.keyboard('{ArrowDown}');
+      await nextFrames(canvasElement.ownerDocument.defaultView ?? window);
+    }
+    await waitFor(() => expect(list.scrollTop).toBeGreaterThan(0));
+    await expect(list.scrollTop).toBeLessThanOrEqual(rowHeight * 2);
   },
 };

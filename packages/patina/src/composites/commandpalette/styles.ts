@@ -8,7 +8,8 @@ import { tv } from 'tailwind-variants';
 export const commandPaletteStyles = tv({
   slots: {
     modal: 'max-w-lg',
-    menu: 'h-72 overflow-y-auto',
+    // The palette's list holds one height whatever the search leaves, so the dialog keeps still.
+    menu: 'h-72 overflow-y-auto outline-0',
     empty:
       'text-overlay-foreground-muted flex h-full items-center justify-center p-4 text-center text-sm',
   },

@@ -251,3 +251,34 @@ export const ContextMenu: Story = {
     await expect(page.queryByRole('menu')).not.toBeInTheDocument();
   },
 };
+
+/** A menu longer than the window. */
+const LongMenu = (args: DemoProps) => (
+  <MenuTrigger>
+    <Button>Columns</Button>
+    <Menu {...args} aria-label='Columns'>
+      {Array.from({ length: 60 }, (_, index) => (
+        <MenuItem key={index} id={`column-${String(index + 1)}`}>
+          {`Column ${String(index + 1)}`}
+        </MenuItem>
+      ))}
+    </Menu>
+  </MenuTrigger>
+);
+
+/**
+ * A menu longer than the room below its trigger scrolls inside its popover, which React Aria caps
+ * at that room, and never runs past the window's edge.
+ */
+export const LongMenuScrolls: Story = {
+  render: (args) => <LongMenu {...args} />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Columns' }));
+    const menu = await page.findByRole('menu', { name: 'Columns' });
+    await expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight);
+    await expect(menu.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      canvasElement.ownerDocument.defaultView?.innerHeight ?? 0,
+    );
+  },
+};
