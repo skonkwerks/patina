@@ -1,5 +1,0 @@
----
-'@skonkwerks/patina': patch
----
-
-Dashboard components. `Stat`, in a `StatGroup` or on its own: a label, a value and an optional `description`, as a description list, on any `layer`. A `StatGroup` lays its stats out in a `grid` (independent figures in a row that wraps, each stat at least as wide as its content, so a figure keeps its size and a stat that does not fit goes on to the next line, a divider between), a `list` or `plain`. A number is written in the locale's format, a zero and a missing value are muted, and a missing value (`null`) is a dash read as `emptyText` (`Messages`' `stat.emptyText`, "No data"); `size` is `sm`, `md` or `lg`, relative to the layout. `Pipeline`: stages in order, each a `Stat` with its count, in a row once its container gives each stage about 10rem and in a column before, with arrows between that follow the reading direction. `SegmentedBar`: a whole's parts, each as wide as its share in a status tone, with a legend that names every part and its value, so no part is told by its color alone. `Layer` names the layer a component stands on. `Messages` gains `stat`.
