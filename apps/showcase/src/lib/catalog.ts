@@ -679,6 +679,8 @@ export const catalog: readonly CatalogEntry[] = [
       'scatter plot',
       'bubble chart',
       'error bars',
+      'band',
+      'range area',
       'zoom',
     ],
     page: '/components/dashboard',

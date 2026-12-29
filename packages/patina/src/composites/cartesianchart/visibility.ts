@@ -6,8 +6,9 @@ import type { SeriesModel } from './model.js';
  * Which series the chart shows: the app's `visibleSeries` while it gives them, or else the chart's
  * own, every legend item but those the reader hid. The chart keeps the series hidden, not those
  * shown, so a series that comes later shows. A series linked to another shows and hides with its
- * leader. `show` shows the series it is asked for and hides the rest, `toggle` shows or hides one;
- * each tells the app the series shown after it.
+ * leader, and a band linked to two lines shows only while both do. `show` shows the series it is
+ * asked for and hides the rest, `toggle` shows or hides one; each tells the app the series shown
+ * after it.
  */
 export const useVisibleSeries = (
   models: readonly SeriesModel[],
@@ -24,7 +25,9 @@ export const useVisibleSeries = (
     return {
       legendItems: leaders,
       visible: shownKeys,
-      shown: models.filter((model) => shownKeys.has(model.legendKey)),
+      shown: models.filter((model) =>
+        model.shownWith.every((key) => shownKeys.has(key)),
+      ),
     };
   }, [models, visibleSeries, hidden]);
 

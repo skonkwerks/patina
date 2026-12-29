@@ -4,6 +4,7 @@ import FigureTrends from './figuretrends.js';
 import LeadFigure from './leadfigure.js';
 import PartsOfAWhole from './partsofawhole.js';
 import Ranking from './ranking.js';
+import Spread from './spread.js';
 import StackedTrend from './stackedtrend.js';
 import Stages from './stages.js';
 import StatGrid from './statgrid.js';
@@ -31,6 +32,13 @@ const DashboardPage = () => (
       hint='Choose a shorter range: the chart keeps only its hours. The sample’s clock stands at 8 PM UTC on December 1, 2026. In the chart, the arrow keys move the crosshair and Enter pins the tooltip. Drag across it to zoom, or use its Zoom button.'
     >
       <Trend />
+    </Example>
+    <Example
+      title='Spread between two lines'
+      description='The typical delivery and the slow one, the gap between them shaded'
+      hint='Hide p95 from the legend: the shading goes too, and the axis fits p50 alone. Link a band to every line its edges trace, as this one is to p50 and p95; linked to one, it would still draw the line you hid. A range with no lines of its own, such as a normal range, needs no link and gets its own legend item.'
+    >
+      <Spread />
     </Example>
     <Example
       title='Parts over time'

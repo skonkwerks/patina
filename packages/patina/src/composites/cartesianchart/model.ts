@@ -64,6 +64,8 @@ export type SeriesModel = Readonly<{
   zoneAxis: 'x' | 'y';
   /** The key of the series whose legend item it follows: its own, or the one it is linked to. */
   legendKey: string;
+  /** The keys of the legend items it is shown with, every one of them: a band's are both its lines. */
+  shownWith: readonly string[];
   /** The options the app gave, which the tooltip's renderers receive. */
   source: CartesianChartSeries;
 }>;
@@ -75,6 +77,12 @@ export type SeriesModel = Readonly<{
 export const seriesKey = (series: CartesianChartSeries, index: number) =>
   series.id ??
   (series.type === 'errorbar' ? `errorbar-${String(index)}` : series.name);
+
+/** Whether a series stands out while the reader is on a legend item: every one does on none. */
+export const isHighlighted = (
+  series: SeriesModel,
+  highlighted: string | undefined,
+) => highlighted === undefined || series.shownWith.includes(highlighted);
 
 const toPoint = (point: CartesianChartPoint, index: number): PlotPoint => {
   if (point === null) {
@@ -126,26 +134,49 @@ export const toModel = (
   series: readonly CartesianChartSeries[],
 ): readonly SeriesModel[] => {
   const keys = series.map(seriesKey);
-  // The series each one follows, by its index: wherever in the list the leader stands, and the
-  // leader's own leader when it follows another in turn.
-  const leaderOf = series.map((options, index) => {
-    if (!('linkedTo' in options) || options.linkedTo === undefined) {
-      return undefined;
-    }
+  const indexOf = (link: string, index: number) =>
     // An error bar leads nothing, so the series before one is the one it stands on.
-    const target =
-      options.linkedTo === ':previous'
-        ? series.reduce(
-            (last, each, at) =>
-              at < index && each.type !== 'errorbar' ? at : last,
-            -1,
-          )
-        : series.findIndex(
-            (each, at) =>
-              each.type !== 'errorbar' && keys[at] === options.linkedTo,
-          );
-    return target >= 0 && target !== index ? target : undefined;
+    link === ':previous'
+      ? series.reduce(
+          (last, each, at) =>
+            at < index && each.type !== 'errorbar' ? at : last,
+          -1,
+        )
+      : series.findIndex(
+          (each, at) => each.type !== 'errorbar' && keys[at] === link,
+        );
+  // The series each one follows, by their indexes, wherever in the list they stand: one, or the
+  // several a band lies between. A single link that names no series is passed over; in a list it is
+  // kept, as `undefined`, since the band would trace a line that is not there.
+  const leadersOf = series.map((options, index) => {
+    const links = 'linkedTo' in options ? (options.linkedTo ?? []) : [];
+    const isList = typeof links !== 'string';
+    return (isList ? links : [links])
+      .map((link) => indexOf(link, index))
+      .filter((target) => target !== index && (isList || target >= 0))
+      .map((target) => (target >= 0 ? target : undefined));
   });
+  // The first gives a series its color; a leader that follows another in turn has that one's.
+  const leaderOf = leadersOf.map((leaders) =>
+    leaders.find((leader) => leader !== undefined),
+  );
+  // The legend items each one is shown with, through its leaders' own; a loop ends where it began.
+  const shownWithOf = (
+    index: number,
+    passed: readonly number[] = [],
+  ): readonly (string | undefined)[] => {
+    const leaders = leadersOf[index] ?? [];
+    return leaders.length === 0 || passed.includes(index)
+      ? [keys[index]]
+      : leaders.flatMap((leader) =>
+          leader === undefined
+            ? [undefined]
+            : shownWithOf(leader, [...passed, index]),
+        );
+  };
+  const isLeftOut = series.map((_, index) =>
+    shownWithOf(index).includes(undefined),
+  );
   const rootOf = (index: number) => {
     let at = index;
     for (let step = 0; step < series.length; step += 1) {
@@ -164,6 +195,7 @@ export const toModel = (
     const kind = kindOf(options);
     if (
       leaderOf[index] !== undefined ||
+      isLeftOut[index] === true ||
       kind === 'errorbar' ||
       kind === 'x-threshold' ||
       kind === 'y-threshold'
@@ -233,15 +265,21 @@ export const toModel = (
           : [],
       zoneAxis: 'zoneAxis' in options && options.zoneAxis === 'y' ? 'y' : 'x',
       legendKey: keys[root] ?? key,
+      shownWith: shownWithOf(index).filter((each) => each !== undefined),
       source: options,
     };
   });
-  // An error bar whose series is not in the chart says nothing, so it is left out.
+  // An error bar whose series is not in the chart says nothing, so it is left out, as is a band one
+  // of whose lines is not.
   const errors = models.filter(
     (model) => model.kind === 'errorbar' && model.leaderKey !== undefined,
   );
   return models
-    .filter((model) => model.kind !== 'errorbar' || errors.includes(model))
+    .filter(
+      (model, index) =>
+        isLeftOut[index] !== true &&
+        (model.kind !== 'errorbar' || errors.includes(model)),
+    )
     .map((model) => ({
       ...model,
       errors: errors.filter((each) => each.leaderKey === model.key),

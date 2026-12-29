@@ -5,7 +5,7 @@ import { Fills } from './fills.js';
 import { type ChartGeometry, INVERT } from './geometry.js';
 import { Lines } from './lines.js';
 import { DIMMED } from './marks.js';
-import type { SeriesModel } from './model.js';
+import { isHighlighted, type SeriesModel } from './model.js';
 import { Points } from './points.js';
 import type { cartesianChartStyles } from './styles.js';
 import { Thresholds } from './thresholds.js';
@@ -54,7 +54,7 @@ const PlotDrawing = ({
 }: PlotProps) => {
   const { isInverted, along, x, y, yTicks, baseline } = geometry;
   const opacityOf = (series: SeriesModel) =>
-    highlighted === undefined || highlighted === series.legendKey ? 1 : DIMMED;
+    isHighlighted(series, highlighted) ? 1 : DIMMED;
   const drawn = shown.filter((series) => !isThreshold(series));
   const clipId = `${idPrefix}-zoom`;
   const fillsId = `${idPrefix}-fills`;

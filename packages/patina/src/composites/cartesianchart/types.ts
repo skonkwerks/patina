@@ -50,7 +50,7 @@ type BaseSeries = Readonly<{
 type Linkable = Readonly<{
   /**
    * The `id` (or name) of the series this one follows: it takes that series' color, has no legend
-   * item of its own, and is shown and hidden with it, such as a band behind its line.
+   * item of its own, and is shown and hidden with it, such as a forecast after its line.
    * `':previous'` follows the series before it.
    */
   linkedTo?: string;
@@ -98,8 +98,18 @@ export type CartesianChartColumnSeries = BaseSeries &
  * not as a band.
  */
 export type CartesianChartAreaRangeSeries = BaseSeries &
-  Linkable &
-  Readonly<{ type: 'arearange'; data: readonly CartesianChartRangePoint[] }>;
+  Readonly<{
+    type: 'arearange';
+    data: readonly CartesianChartRangePoint[];
+    /**
+     * The `id` (or name) of the series the band goes with, or `':previous'` for the one before it: it
+     * has no legend item of its own. A band between two lines names both, such as `['p50', 'p95']`:
+     * its edges trace them, so it is shown only while both are, and not at all while the chart lacks
+     * one. It takes the color of the first. A band of its own, such as a normal range, names none and
+     * has its own legend item.
+     */
+    linkedTo?: string | readonly string[];
+  }>;
 
 /** The shape of a scatter's marks. */
 export type CartesianChartMarkerSymbol =

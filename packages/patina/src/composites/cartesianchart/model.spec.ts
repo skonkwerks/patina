@@ -51,6 +51,52 @@ describe('toModel', () => {
     expect(models[2]?.color).toBe('var(--patina-clr-chart-2)');
   });
 
+  it('shows a band between two lines with both, in the color of the first', () => {
+    const [band] = toModel([
+      {
+        type: 'arearange',
+        name: 'band',
+        linkedTo: ['p50', 'p95'],
+        data: [{ low: 1, high: 2 }],
+      },
+      line('p95'),
+      line('p50'),
+    ]);
+    expect(band?.shownWith).toEqual(['p50', 'p95']);
+    expect(band?.color).toBe('var(--patina-clr-chart-2)');
+  });
+
+  it('leaves out a band one of whose lines is not in the chart, and what follows it', () => {
+    const models = toModel([
+      {
+        type: 'arearange',
+        name: 'band',
+        linkedTo: ['gone', 'p50'],
+        data: [{ low: 1, high: 2 }],
+      },
+      line('edge', { linkedTo: 'band' }),
+      line('p50'),
+    ]);
+    expect(models.map(({ name, color }) => [name, color])).toEqual([
+      ['p50', 'var(--patina-clr-chart-1)'],
+    ]);
+  });
+
+  it('shows what follows a band with both of its lines', () => {
+    const models = toModel([
+      line('p50'),
+      line('p95'),
+      {
+        type: 'arearange',
+        name: 'band',
+        linkedTo: ['p50', 'p95'],
+        data: [{ low: 1, high: 2 }],
+      },
+      line('edge', { linkedTo: ':previous' }),
+    ]);
+    expect(models[3]?.shownWith).toEqual(['p50', 'p95']);
+  });
+
   it('follows the series before it with `:previous`', () => {
     const models = toModel([line('a'), line('b', { linkedTo: ':previous' })]);
     expect(models[1]?.legendKey).toBe('a');

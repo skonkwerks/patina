@@ -307,7 +307,7 @@ export const Band: Story = {
       {
         type: 'arearange',
         name: 'p50 to p95',
-        linkedTo: 'p50',
+        linkedTo: ['p50', 'p95'],
         data: p50.map((point, index) => ({
           x: point.x,
           low: point.y,
@@ -318,10 +318,25 @@ export const Band: Story = {
       { type: 'line', name: 'p95', data: p95, dashStyle: 'Dash' },
     ],
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     const legend = canvas.getByRole('toolbar', { name: 'Legend' });
     await expect(legend).toHaveTextContent('p50p95');
     await expect(legend).not.toHaveTextContent('p50 to p95');
+
+    // Its edges trace both lines, so it goes with either, and comes back with both.
+    const bands = () =>
+      canvasElement.querySelectorAll(
+        '[role=application] svg path[fill-opacity]',
+      );
+    for (const name of ['p95', 'p50']) {
+      const item = canvas.getByRole('button', { name });
+      await waitFor(() => expect(bands()).toHaveLength(1));
+      await userEvent.click(item);
+      await waitFor(() => expect(bands()).toHaveLength(0));
+      await expect(linePaths(canvasElement)).toHaveLength(1);
+      await userEvent.click(item);
+    }
+    await waitFor(() => expect(bands()).toHaveLength(1));
   },
 };
 

@@ -1,7 +1,7 @@
 import { zoneAt } from '../../internal/chart/zones.js';
 import { type ChartGeometry, INVERT } from './geometry.js';
 import { DIMMED, DOT_RADIUS, RING_WIDTH } from './marks.js';
-import type { SeriesModel } from './model.js';
+import { isHighlighted, type SeriesModel } from './model.js';
 import { placedPoints } from './stack.js';
 import type { cartesianChartStyles } from './styles.js';
 
@@ -109,11 +109,7 @@ export const CrosshairMark = ({
               r={DOT_RADIUS + RING_WIDTH / 2}
               fill={colorAt(series, crosshair, point.y)}
               strokeWidth={RING_WIDTH}
-              opacity={
-                highlighted === undefined || highlighted === series.legendKey
-                  ? 1
-                  : DIMMED
-              }
+              opacity={isHighlighted(series, highlighted) ? 1 : DIMMED}
               className={styles.ring()}
             />
           );
