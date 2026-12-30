@@ -720,6 +720,23 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Trend over a time range',
   },
   {
+    name: 'PieChart',
+    aliases: [
+      'pie chart',
+      'donut chart',
+      'doughnut chart',
+      'ring chart',
+      'chart',
+      'parts of a whole',
+      'share',
+      'percentage',
+      'breakdown',
+      'composition',
+    ],
+    page: '/components/dashboard',
+    section: 'Shares of a whole',
+  },
+  {
     name: 'Sparkline',
     aliases: ['spark line', 'trend line', 'mini chart', 'micro chart', 'trend'],
     page: '/components/dashboard',

@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import type { cartesianChartStyles } from './styles.js';
 import type { CartesianChartTooltip } from './types.js';
 import {
@@ -9,6 +7,7 @@ import {
   writtenDetail,
   writtenValue,
 } from './values.js';
+import { wordsOf } from './wordsof.js';
 
 type ReadoutProps = Readonly<{
   /** The x the keyboard moved the crosshair to, whose values it says; none before a move. */
@@ -21,12 +20,6 @@ type ReadoutProps = Readonly<{
   words: ValueWords;
   styles: ReturnType<typeof cartesianChartStyles>;
 }>;
-
-/** What the app wrote, where it wrote plain words; anything else may hold a control. */
-const wordsOf = (node: ReactNode) =>
-  typeof node === 'string' || typeof node === 'number'
-    ? String(node)
-    : undefined;
 
 /**
  * The live readout: the tooltip's words after each move of the crosshair from the keyboard, for a

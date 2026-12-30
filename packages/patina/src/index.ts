@@ -68,6 +68,7 @@ export * from './composites/loadstatus/index.js';
 export * from './composites/mediaviewer/index.js';
 export * from './composites/multiselect/index.js';
 export * from './composites/pagination/index.js';
+export * from './composites/piechart/index.js';
 export * from './composites/sidebar/index.js';
 export * from './composites/sidepanel/index.js';
 export * from './composites/splitbutton/index.js';

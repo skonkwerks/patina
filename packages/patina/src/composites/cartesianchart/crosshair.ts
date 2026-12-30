@@ -51,7 +51,7 @@ type CrosshairOptions = Readonly<{
  * A handler for what happens in the plot itself: React hands the plot the events of the pinned
  * tooltip too, whose popover it owns though the page has it elsewhere.
  */
-const inPlot =
+export const inPlot =
   <E extends SyntheticEvent<HTMLElement>>(handler: (event: E) => void) =>
   (event: E) => {
     if (
@@ -94,6 +94,13 @@ export const useCrosshair = ({
   const crosshair =
     active !== undefined && positions.includes(active) ? active : undefined;
   const { focusProps, isFocusVisible, isFocused } = useFocusRing();
+  // Forgotten, not only unseen, so neither is back when new data has that x again.
+  if (pinnedAt !== pinned) {
+    setPinnedAt(undefined);
+  }
+  if (active !== crosshair) {
+    setActive(undefined);
+  }
   // Whether the keyboard moved the crosshair last, so the readout says where it stands.
   const [isSpoken, setIsSpoken] = useState(false);
 
@@ -214,6 +221,9 @@ export const useCrosshair = ({
     ownProps,
   );
 
+  /** With nothing to move through, only what hears the focus leave. */
+  const idleProps: HTMLAttributes<HTMLDivElement> = focusProps;
+
   /** Closes the pinned tooltip and leaves the crosshair where it was pinned, without a readout. */
   const unpin = () => {
     if (pinned !== undefined) {
@@ -238,5 +248,6 @@ export const useCrosshair = ({
     spokenAt: isSpoken ? crosshair : undefined,
     isFocusVisible,
     plotProps,
+    idleProps,
   };
 };

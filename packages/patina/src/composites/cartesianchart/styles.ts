@@ -91,12 +91,14 @@ export const cartesianChartStyles = tv({
       'size-3.5 transition-transform group-data-[expanded]/parts:rotate-90 motion-reduce:transition-none rtl:-scale-x-100',
     tooltipFooter:
       'border-overlay-border text-overlay-foreground-muted border-t pt-2 text-xs',
-    // The row under the drawing: the legend, and the table view's button at its end.
+    // The row under the drawing: the legend, and the table view's button at its end, which goes under
+    // the legend where the widest item leaves it no room.
     footer: 'flex flex-wrap items-start gap-x-4 gap-y-2',
-    legend: 'flex min-w-0 flex-1 flex-col gap-1.5',
+    legend: 'flex max-w-full flex-1 flex-col gap-1.5',
     legendTitle: 'text-xs font-medium',
     legendItems: 'flex flex-wrap gap-x-4 gap-y-1',
     legendKey: 'shrink-0',
+    legendName: '',
     live: 'sr-only',
     // The range being chosen, a wash of the layer's own text with a line at each end.
     zoomBand: 'pointer-events-none absolute border-current/60 bg-current/10',
@@ -186,8 +188,13 @@ export const cartesianChartStyles = tv({
     },
     isChoosing: { true: { plot: 'cursor-crosshair' } },
     isPending: { true: { svg: 'opacity-50 transition-opacity' } },
-    // A hidden series' key fades in the legend; its name is struck through (`legendItemStyles`).
-    isHidden: { true: { legendKey: 'opacity-40' } },
+    // A hidden series' key fades in the legend; its name is struck through.
+    isHidden: {
+      true: {
+        legendKey: 'opacity-40',
+        legendName: 'line-through decoration-1',
+      },
+    },
     // While the table shows, the drawing keeps its place under it, unseen and out of reach, so the
     // chart keeps its size and the drawing is back at once.
     isTableView: {
@@ -242,15 +249,15 @@ export const cartesianChartStyles = tv({
 });
 
 /**
- * A legend item: a toggle with the series' key and name. While its series is hidden its name is
- * struck through in the layer's quieter text, which keeps 4.5:1, and its key fades: the item is not
+ * A legend item: a toggle with the series' key and name. While its series is hidden its words
+ * take the layer's quieter text, which keeps 4.5:1, its name is struck through and its key fades: the item is not
  * disabled, so its words keep their contrast.
  */
 export const legendItemStyles = tv({
   extend: focusRing,
   base: 'inline-flex cursor-default items-center gap-2 rounded-sm px-1 py-0.5 text-sm select-none',
   variants: {
-    isSelected: { false: 'line-through decoration-1' },
+    isSelected: { true: '', false: '' },
     layer: { canvas: '', surface: '', overlay: '' },
   },
   compoundVariants: [

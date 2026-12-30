@@ -47,7 +47,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `Hero` (a page's opening section: a headline, a lead and the ways in over a decorative backdrop), `Breadcrumbs`, `NavigationTree`, `Tabs`, `Disclosure`, `Separator`, `ThemeMode`, `ThemePicker` (with `themeInUse` and `BUILT_IN_THEMES`), `CommandPalette` and `ScrollArea` (a small area that scrolls under a thin scrollbar Patina draws).
 - **Overlays:** `Dialog`, `DialogModal`, `AlertDialog`, `Confirmation` (an alert dialog's content, inside a dialog of its own, or a question in place of other content inside a dialog that goes on), `Stepper`, `Popover` and `Tooltip`.
 - **Status:** `Alert`, `ToastRegion` (with `showToast`), `Chip`, `Count`, `StateDetails`, `EmptyState`, `LoadStatus`, `LoadFailure`, `Spinner` (with `SpinnerProvider` for a spinner of your own), `PendingStatus`, `ProgressBar`, `Meter` and `Gauge`.
-- **Dashboard:** `Stat` in a `StatGroup` (a label, a value and a description: independent figures in a `grid` that wraps, each stat as wide as its content, so a figure keeps its size and a stat that does not fit goes on to the next line; a `list`; or `plain`, for a lead figure), `Pipeline` (things moving through stages in order, each with its count, in a row once each stage has room), `SegmentedBar` (a whole's parts, with a legend that names each), `Board` with its `BoardItem`s and a `BoardPalette` (a dashboard a person arranges: charts, tables or figures that they move, resize, take off and add back, by drag, keyboard or presses alone, with a layout your app saves as JSON and reads back with `parseBoardLayout`; a chart with `isFullHeight` fills its item), `CartesianChart` (series over time, numbers or categories: lines, areas, columns, bands, scatters and bubbles, with error bars, thresholds and zones, areas and columns stacked, columns as horizontal bars, zoom by a drag or from the keyboard, a crosshair and tooltip from the pointer and the keyboard, a pinned tooltip, a legend of toggles, a table view and a row for filters such as a time range or the series shown; its interface after Cloudscape's) and `Sparkline` (a trend under a figure, its latest value marked).
+- **Dashboard:** `Stat` in a `StatGroup` (a label, a value and a description: independent figures in a `grid` that wraps, each stat as wide as its content, so a figure keeps its size and a stat that does not fit goes on to the next line; a `list`; or `plain`, for a lead figure), `Pipeline` (things moving through stages in order, each with its count, in a row once each stage has room), `SegmentedBar` (a whole's parts, with a legend that names each), `Board` with its `BoardItem`s and a `BoardPalette` (a dashboard a person arranges: charts, tables or figures that they move, resize, take off and add back, by drag, keyboard or presses alone, with a layout your app saves as JSON and reads back with `parseBoardLayout`; a chart with `isFullHeight` fills its item), `CartesianChart` (series over time, numbers or categories: lines, areas, columns, bands, scatters and bubbles, with error bars, thresholds and zones, areas and columns stacked, columns as horizontal bars, zoom by a drag or from the keyboard, a crosshair and tooltip from the pointer and the keyboard, a pinned tooltip, a legend of toggles, a table view and a row for filters such as a time range or the series shown; its interface after Cloudscape's), `PieChart` (a whole and its few parts as a pie, or a donut with a figure in its middle, each part named with its value and percentage in a legend that shows or hides it, with a tooltip that can be pinned and a table view; its interface after Cloudscape's too) and `Sparkline` (a trend under a figure, its latest value marked).
 - **People:** `Avatar`, a person's picture, initials or icon with a dot for presence (in a shape as well as a color), and `AvatarGroup`.
 - **Media and files:** `MediaViewer`, `MediaViewerDialog`, `MediaStrip`, `Carousel`, `ZoomablePicture`, `ImageOverlay`, `IconMark`, `PanScroll`, `DropZone`, `DropTarget`, and the `useDragAndDrop` and `useFileDrop` hooks.
 
@@ -285,6 +285,34 @@ const changeTimeZone = (next: TimeZone) => {
 - **Dates alone.** `isDateOnly` leaves the times out and writes calendar dates. The last day is included.
 - **Limits.** `validate` returns the reason a range cannot be used, such as one that is too long, or nothing. It is checked on Apply.
 - **With a chart.** Put the picker in a `CartesianChart`'s `filter={{ additionalFilters }}`, and give the bounds to its `xAxis` as `min` and `max`. For several charts, put one picker above them all.
+
+## The parts of a whole
+
+`PieChart` is for a few parts that together make the whole, each thing counted in exactly one of them, such as how each order ended. For one share, use a `Gauge`; for parts in a slim row, a `SegmentedBar`; for a whole that changes over time, a stacked `CartesianChart`.
+
+```tsx
+<PieChart
+  aria-label='How orders end'
+  series={{
+    type: 'donut',
+    name: 'Orders',
+    data: [
+      { id: 'delivered', name: 'Delivered', y: 119 },
+      { id: 'returned', name: 'Returned', y: 18 },
+      { id: 'cancelled', name: 'Cancelled', y: 7 },
+    ],
+  }}
+  innerAreaTitle='144'
+  innerAreaDescription='orders ended'
+  emptyState='No orders ended this week'
+/>
+```
+
+- **The figure in the middle is yours.** The chart does not change it when a person hides a part. To make it follow, hold `visibleSegments` and write the figure from the parts shown.
+- **Percentages** are of the parts shown. A part too small to see is drawn at the least size that shows, and its true value stays in the legend, the tooltip and the table.
+- **Colors.** Color every part, or none: the theme's palette is tuned for its own neighbors.
+- **Links.** Put a link to the records behind a part in `tooltip.footer`. A press on the slice, or Enter, pins the tooltip so the link can be reached.
+- **From Cloudscape.** `series`, the inner area, `segmentTitle`, `segmentDescription`, `visibleSegments` and the tooltip's functions keep their names. `onVisibleSegmentsChange` is given the ids themselves; a press on a legend item hides or shows that part alone; the states are `isPending`, `error`, `emptyState` and `noMatchState`; and there is no filter of segments built in.
 
 ## A dashboard people arrange
 

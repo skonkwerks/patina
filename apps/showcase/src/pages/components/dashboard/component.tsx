@@ -5,6 +5,7 @@ import FigureTrends from './figuretrends.js';
 import LeadFigure from './leadfigure.js';
 import PartsOfAWhole from './partsofawhole.js';
 import Ranking from './ranking.js';
+import Shares from './shares.js';
 import Spread from './spread.js';
 import StackedTrend from './stackedtrend.js';
 import Stages from './stages.js';
@@ -72,6 +73,13 @@ const DashboardPage = () => (
       description='Each figure over the week that led to it, its latest value marked'
     >
       <FigureTrends />
+    </Example>
+    <Example
+      title='Shares of a whole'
+      description='How each order ended, with their number in the middle'
+      hint='Hide a part from the legend: the percentages and the figure in the middle follow. The orders lost are too few to see at their true size, so their slice is drawn at the least that shows, and the legend has the true figure. From the keyboard, the arrow keys move from slice to slice and Enter pins the tooltip.'
+    >
+      <Shares />
     </Example>
     <Example
       title='Parts of a whole'

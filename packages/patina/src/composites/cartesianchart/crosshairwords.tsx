@@ -1,4 +1,3 @@
-import type { RefObject } from 'react';
 import { createPortal } from 'react-dom';
 
 import type { Messages } from '../../internal/messages.js';
@@ -10,6 +9,7 @@ import { Readout } from './readout.js';
 import type { VisibleSpan } from './scrollspan.js';
 import type { cartesianChartStyles } from './styles.js';
 import { Tooltip } from './tooltip.js';
+import { TooltipContent } from './tooltipcontent.js';
 import type { CartesianChartTooltip } from './types.js';
 import { valuesAt } from './values.js';
 
@@ -22,8 +22,7 @@ type CrosshairWordsProps = Readonly<{
   spokenAt: number | undefined;
   /** The range being chosen to zoom into, written, which the words say in place of the values. */
   rangeText: string | undefined;
-  /** The mark the pinned tooltip stands beside, and what closes it. */
-  anchorRef: RefObject<HTMLDivElement | null>;
+  /** What closes the pinned tooltip. */
   onUnpin: () => void;
   geometry: ChartGeometry;
   width: number;
@@ -51,7 +50,6 @@ export const CrosshairWords = ({
   crosshair,
   spokenAt,
   rangeText,
-  anchorRef,
   onUnpin,
   geometry,
   width,
@@ -96,26 +94,31 @@ export const CrosshairWords = ({
   return (
     <>
       {hasTooltips && pinned !== undefined && (
-        <>
-          <div
-            ref={anchorRef}
-            className={styles.pinnedAnchor({ isInverted: geometry.isInverted })}
-            style={
-              geometry.isInverted
-                ? { top: geometry.x.at(pinned) }
-                : { left: geometry.x.at(pinned) }
-            }
-          />
-          <PinnedTooltip
-            {...content}
-            anchorRef={anchorRef}
-            placement={pinnedPlacement}
-            onClose={onUnpin}
-            closeLabel={messages.closeLabel}
-            x={pinned}
-            rows={rowsAt(pinned)}
-          />
-        </>
+        <PinnedTooltip
+          anchor={{
+            className: styles.pinnedAnchor({
+              isInverted: geometry.isInverted,
+            }),
+            place: geometry.isInverted
+              ? { top: geometry.x.at(pinned) }
+              : { left: geometry.x.at(pinned) },
+          }}
+          placement={pinnedPlacement}
+          width={options?.width ?? 'md'}
+          onClose={onUnpin}
+          closeLabel={messages.closeLabel}
+          styles={styles}
+        >
+          {(headerId, close) => (
+            <TooltipContent
+              {...content}
+              x={pinned}
+              rows={rowsAt(pinned)}
+              headerId={headerId}
+              close={close}
+            />
+          )}
+        </PinnedTooltip>
       )}
       {tooltipLayer === null ? tooltip : createPortal(tooltip, tooltipLayer)}
       <Readout

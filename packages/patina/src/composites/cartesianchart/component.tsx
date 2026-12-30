@@ -1,3 +1,4 @@
+import { IconChartLine } from '@tabler/icons-react';
 import {
   useEffect,
   useId,
@@ -18,6 +19,7 @@ import { chartGeometry } from './geometry.js';
 import { useKeepFocus } from './keepfocus.js';
 import { toModel } from './model.js';
 import { usePlotSize } from './plotsize.js';
+import { SeriesKey } from './serieskey.js';
 import { stackSeries } from './stack.js';
 import { cartesianChartStyles } from './styles.js';
 import { ChartTable } from './table.js';
@@ -25,6 +27,7 @@ import type { CartesianChartProps } from './types.js';
 import { chartView } from './view.js';
 import { useVisibleSeries } from './visibility.js';
 import { useZoom } from './zoom.js';
+import { ZoomControls } from './zoomcontrols.js';
 import { ZoomWords } from './zoomwords.js';
 
 /**
@@ -107,6 +110,13 @@ export const CartesianChart = ({
     [stacking, visibleModels, isFirstOnTop],
   );
   const [highlighted, setHighlighted] = useState<string | undefined>(undefined);
+  // A legend item that goes while it is pointed at says nothing of it, so its highlight ends here.
+  if (
+    highlighted !== undefined &&
+    !legendItems.some((item) => item.key === highlighted)
+  ) {
+    setHighlighted(undefined);
+  }
   const [isTableShown, setIsTableShown] = useState(false);
 
   const [plotRef, size] = usePlotSize();
@@ -184,8 +194,8 @@ export const CartesianChart = ({
     view.isInteractive &&
     geometry.positions.length >= LEAST_TO_ZOOM;
   useImperativeHandle(ref, () => ({
-    setVisibleSeries: (wanted) => show((key) => wanted.includes(key)),
-    showAllSeries: () => show(() => true),
+    setVisibleSeries: (wanted) => show(wanted),
+    showAllSeries: () => show('all'),
     enterZoomMode: () => {
       if (canChooseRange) {
         setIsTableShown(false);
@@ -229,7 +239,7 @@ export const CartesianChart = ({
         filter={filter}
         legendItems={legendItems}
         visible={visible}
-        onVisibleChange={(keys) => show((key) => keys.includes(key))}
+        onVisibleChange={show}
         messages={messages}
         styles={styles}
       />
@@ -297,19 +307,50 @@ export const CartesianChart = ({
       )}
       {hasFooter && (
         <ChartFooter
-          legendItems={hasLegendShown ? legendItems : undefined}
+          legendItems={
+            hasLegendShown
+              ? legendItems.map((item) => {
+                  const isHidden = !visible.has(item.key);
+                  return {
+                    key: item.key,
+                    content: (
+                      <>
+                        <SeriesKey
+                          series={item}
+                          className={styles.legendKey({ isHidden })}
+                        />
+                        <span className={styles.legendName({ isHidden })}>
+                          {item.name}
+                        </span>
+                      </>
+                    ),
+                  };
+                })
+              : undefined
+          }
           visible={visible}
           onToggle={toggle}
           onHighlight={setHighlighted}
           legendTitle={legendTitle}
           legendActions={legendActions}
-          zoom={view.hasZoomControlsShown ? zoom : undefined}
-          zoomDisabledReason={
-            isTableView
-              ? messages.zoomTableReason
-              : canChooseRange
-                ? undefined
-                : messages.zoomNarrowReason
+          controls={
+            view.hasZoomControlsShown && (
+              <ZoomControls
+                zoom={zoom}
+                disabledReason={
+                  isTableView
+                    ? messages.zoomTableReason
+                    : canChooseRange
+                      ? undefined
+                      : messages.zoomNarrowReason
+                }
+                messages={messages}
+                styles={styles}
+              />
+            )
+          }
+          chartIcon={
+            <IconChartLine aria-hidden className={styles.viewIcon()} />
           }
           hasTableView={hasTableView}
           isTableShown={isTableShown}

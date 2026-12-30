@@ -206,6 +206,48 @@ export type Messages = {
     /** Why the arrow to the page after cannot be pressed: "This is the last page". */
     lastPageReason: string;
   };
+  /** `PieChart`'s words. */
+  pieChart: {
+    /** What assistive technology calls the chart's plot, after its name: "pie chart". */
+    roleDescription: string;
+    /** What it calls each slice, after its name and value: "segment". */
+    segmentRoleDescription: string;
+    /** The legend's name, when it has no visible title: "Legend". */
+    legendLabel: string;
+    /** A segment's value, in the tooltip: "Value". */
+    valueLabel: string;
+    /** Its part of the segments shown, in the tooltip: "Percentage". */
+    percentageLabel: string;
+    /** Beside a hidden segment in the legend and the table: "Hidden". */
+    hiddenText: string;
+    /** The value of a segment that has none: "No data". */
+    noValueText: string;
+    /** A share too small to write, the least written one given: "<0.1%". */
+    lessThanText: (share: string) => string;
+    /** A share just under the whole, the most written one given: ">99.9%". */
+    moreThanText: (share: string) => string;
+    /** The close button's name on a pinned tooltip: "Close". */
+    closeLabel: string;
+    /**
+     * In the ring's place while every segment is hidden: "Every segment is hidden. Show one to see
+     * the chart."
+     */
+    allHiddenText: string;
+    /** The name of the choice between the drawing and the table: "View". */
+    viewLabel: string;
+    /** The choice that shows the drawing: "Chart". */
+    chartLabel: string;
+    /** The choice that shows the segments as a table: "Table". */
+    tableLabel: string;
+    /** The table's headings: "Name", "Value" and "Percentage". */
+    nameColumnLabel: string;
+    valueColumnLabel: string;
+    percentageColumnLabel: string;
+    /** The table's last row, the sum of the segments: "Total". */
+    totalLabel: string;
+    /** The same row while a segment is hidden: "Total shown". */
+    totalShownLabel: string;
+  };
   /** `Stat`. */
   stat: {
     /** What assistive technology reads for a stat with no value, in place of its dash: "No data". */
@@ -412,6 +454,27 @@ export const englishMessages: Messages = {
     firstPageReason: 'This is the first page',
     lastPageReason: 'This is the last page',
   },
+  pieChart: {
+    roleDescription: 'pie chart',
+    segmentRoleDescription: 'segment',
+    legendLabel: 'Legend',
+    valueLabel: 'Value',
+    percentageLabel: 'Percentage',
+    hiddenText: 'Hidden',
+    noValueText: 'No data',
+    lessThanText: (share) => `<${share}`,
+    moreThanText: (share) => `>${share}`,
+    closeLabel: 'Close',
+    allHiddenText: 'Every segment is hidden. Show one to see the chart.',
+    viewLabel: 'View',
+    chartLabel: 'Chart',
+    tableLabel: 'Table',
+    nameColumnLabel: 'Name',
+    valueColumnLabel: 'Value',
+    percentageColumnLabel: 'Percentage',
+    totalLabel: 'Total',
+    totalShownLabel: 'Total shown',
+  },
   stat: {
     emptyText: 'No data',
   },
@@ -493,6 +556,7 @@ export const overrideMessages = (
   ),
   menu: overrideGroup(base.menu, given?.menu),
   pagination: overrideGroup(base.pagination, given?.pagination),
+  pieChart: overrideGroup(base.pieChart, given?.pieChart),
   stat: overrideGroup(base.stat, given?.stat),
   themeMode: overrideGroup(base.themeMode, given?.themeMode),
   timeRange: overrideGroup(base.timeRange, given?.timeRange),

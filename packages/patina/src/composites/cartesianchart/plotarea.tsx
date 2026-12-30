@@ -85,7 +85,6 @@ export const PlotArea = ({
   styles,
 }: PlotAreaProps) => {
   const descriptionId = `${useId()}-description`;
-  const anchorRef = useRef<HTMLDivElement>(null);
   const {
     crosshair,
     choosing,
@@ -94,6 +93,7 @@ export const PlotArea = ({
     spokenAt,
     isFocusVisible,
     plotProps,
+    idleProps,
   } = useCrosshair({
     positions: geometry.positions,
     scale: geometry.x,
@@ -136,7 +136,8 @@ export const PlotArea = ({
   return (
     <div
       ref={plotRef}
-      {...(isInteractive ? plotProps : undefined)}
+      // With nothing to move through it still hears the focus leave, which it may have held.
+      {...(isInteractive ? plotProps : idleProps)}
       role={plotRole}
       aria-roledescription={
         isInteractive ? messages.roleDescription : undefined
@@ -214,7 +215,6 @@ export const PlotArea = ({
         pinned={pinned}
         crosshair={crosshair}
         spokenAt={spokenAt}
-        anchorRef={anchorRef}
         onUnpin={unpin}
         geometry={geometry}
         width={width}

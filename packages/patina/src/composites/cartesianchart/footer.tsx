@@ -1,38 +1,39 @@
-import { IconChartLine, IconTable } from '@tabler/icons-react';
+import { IconTable } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 
 import { ToggleGroup } from '../../aria/togglegroup/component.js';
 import { Toggle } from '../../aria/togglegroup/toggle.js';
 import type { Layer } from '../../internal/layer.js';
 import type { Messages } from '../../internal/messages.js';
-import { Legend } from './legend.js';
-import type { SeriesModel } from './model.js';
+import { Legend, type LegendItem } from './legend.js';
 import type { cartesianChartStyles } from './styles.js';
-import type { Zoom } from './zoom.js';
-import { ZoomControls } from './zoomcontrols.js';
 
 type ChartFooterProps = Readonly<{
   /** The legend's items, or none when the chart has no legend to show. */
-  legendItems: readonly SeriesModel[] | undefined;
+  legendItems: readonly LegendItem[] | undefined;
   visible: ReadonlySet<string>;
   onToggle: (key: string, isVisible: boolean) => void;
   onHighlight: (key: string | undefined) => void;
   legendTitle: string | undefined;
   legendActions: ReactNode;
-  /** The zoom, when its controls stand, and why a range cannot be chosen now, if it cannot. */
-  zoom: Zoom | undefined;
-  zoomDisabledReason: string | undefined;
+  /** The chart's own controls, before the app's: the zoom's. */
+  controls?: ReactNode;
+  /** The picture beside the choice of the chart. */
+  chartIcon: ReactNode;
   /** Whether the chart offers its table, and whether the table shows now. */
   hasTableView: boolean;
   isTableShown: boolean;
   onTableShownChange: (isShown: boolean) => void;
-  messages: Messages['chart'];
+  messages: Pick<
+    Messages['chart'],
+    'legendLabel' | 'viewLabel' | 'chartLabel' | 'tableLabel'
+  >;
   layer: Layer;
   styles: ReturnType<typeof cartesianChartStyles>;
 }>;
 
 /**
- * The row under the drawing: the legend, and at its end the zoom's controls, the app's
+ * The row under the drawing: the legend, and at its end the chart's own controls, the app's
  * `legendActions` and the choice of Chart or Table, which shows the chart's data as a table in the
  * drawing's place. Each choice keeps its words, and the one pressed says which view stands.
  */
@@ -43,8 +44,8 @@ export const ChartFooter = ({
   onHighlight,
   legendTitle,
   legendActions,
-  zoom,
-  zoomDisabledReason,
+  controls,
+  chartIcon,
   hasTableView,
   isTableShown,
   onTableShownChange,
@@ -66,14 +67,7 @@ export const ChartFooter = ({
       />
     )}
     <div className={styles.footerEnd()}>
-      {zoom !== undefined && (
-        <ZoomControls
-          zoom={zoom}
-          disabledReason={zoomDisabledReason}
-          messages={messages}
-          styles={styles}
-        />
-      )}
+      {controls}
       {legendActions}
       {hasTableView && (
         <ToggleGroup
@@ -83,7 +77,7 @@ export const ChartFooter = ({
           onSelectionChange={(keys) => onTableShownChange(keys.has('table'))}
         >
           <Toggle id='chart'>
-            <IconChartLine aria-hidden className={styles.viewIcon()} />
+            {chartIcon}
             {messages.chartLabel}
           </Toggle>
           <Toggle id='table'>

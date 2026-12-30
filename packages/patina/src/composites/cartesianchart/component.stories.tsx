@@ -267,6 +267,31 @@ export const PinnedTooltip: Story = {
   },
 };
 
+/** The pinned tooltip goes along when its crosshair moves, as the chart takes a new width. */
+export const PinnedTooltipFollows: Story = {
+  render: (args) => (
+    <div data-frame style={{ width: 640 }}>
+      <CartesianChart {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await waitFor(() => expect(linePaths(canvasElement)).toHaveLength(2));
+    await userEvent.tab();
+    await userEvent.keyboard('{End}{Enter}');
+    const dialog = await page.findByRole('dialog');
+    await waitFor(() => expect(dialog).toHaveFocus());
+    const before = dialog.getBoundingClientRect().left;
+    canvasElement
+      .querySelector<HTMLElement>('[data-frame]')
+      ?.style.setProperty('width', '440px');
+    await waitFor(() =>
+      expect(before - dialog.getBoundingClientRect().left).toBeGreaterThan(150),
+    );
+    await expect(dialog).toHaveFocus();
+  },
+};
+
 /** A legend item hides its series, and the y axis fits what is left. */
 export const LegendToggles: Story = {
   play: async ({ canvas, canvasElement }) => {

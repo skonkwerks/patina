@@ -1,15 +1,16 @@
+import type { ReactNode } from 'react';
 import { ToggleButton, ToggleButtonGroup } from 'react-aria-components';
 
 import type { Layer } from '../../internal/layer.js';
-import type { SeriesModel } from './model.js';
-import { SeriesKey } from './serieskey.js';
 import { type cartesianChartStyles, legendItemStyles } from './styles.js';
 
 type Styles = ReturnType<typeof cartesianChartStyles>;
 
+/** One item of a chart's legend: what it toggles, and what it shows, its key and its words. */
+export type LegendItem = Readonly<{ key: string; content: ReactNode }>;
+
 type LegendProps = Readonly<{
-  /** The series that lead a legend item: none linked to another. */
-  items: readonly SeriesModel[];
+  items: readonly LegendItem[];
   visible: ReadonlySet<string>;
   onToggle: (key: string, isVisible: boolean) => void;
   onHighlight: (key: string | undefined) => void;
@@ -20,10 +21,10 @@ type LegendProps = Readonly<{
 }>;
 
 /**
- * The legend under the plot: each series' key and name, a toggle pressed while its series is shown,
- * which shows or hides the series and the ones linked to it. The toggles are React Aria's
+ * The legend under a chart's plot: each series' or segment's key and name, a toggle pressed while
+ * it is shown, which shows or hides it. The toggles are React Aria's
  * `ToggleButtonGroup`, a toolbar: one Tab stop, and the arrow keys move between them. Pointing at
- * an item or focusing it makes the other series give way, so its own stands out.
+ * an item or focusing it makes the others give way, so its own stands out.
  */
 export const Legend = ({
   items,
@@ -45,34 +46,28 @@ export const Legend = ({
       selectionMode='multiple'
       selectedKeys={visible}
       onSelectionChange={(selected) => {
-        for (const series of items) {
-          if (selected.has(series.key) !== visible.has(series.key)) {
-            onToggle(series.key, selected.has(series.key));
+        for (const { key } of items) {
+          if (selected.has(key) !== visible.has(key)) {
+            onToggle(key, selected.has(key));
           }
         }
       }}
       aria-label={title ?? label}
       className={styles.legendItems()}
     >
-      {items.map((series) => (
+      {items.map(({ key, content }) => (
         <ToggleButton
-          key={series.key}
-          id={series.key}
-          onHoverStart={() => onHighlight(series.key)}
+          key={key}
+          id={key}
+          onHoverStart={() => onHighlight(key)}
           onHoverEnd={() => onHighlight(undefined)}
-          onFocus={() => onHighlight(series.key)}
+          onFocus={() => onHighlight(key)}
           onBlur={() => onHighlight(undefined)}
           className={({ isSelected, isFocusVisible }) =>
             legendItemStyles({ isSelected, isFocusVisible, layer })
           }
         >
-          <SeriesKey
-            series={series}
-            className={styles.legendKey({
-              isHidden: !visible.has(series.key),
-            })}
-          />
-          <span>{series.name}</span>
+          {content}
         </ToggleButton>
       ))}
     </ToggleButtonGroup>
