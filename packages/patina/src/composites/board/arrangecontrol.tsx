@@ -2,7 +2,6 @@ import {
   IconArrowDown,
   IconArrowLeft,
   IconArrowRight,
-  IconArrowsDiagonal2,
   IconArrowUp,
   IconCheck,
   IconGripVertical,
@@ -23,6 +22,7 @@ import { useMessages } from '../../internal/messages.js';
 import { useBoardCell } from './context.js';
 import { scrollAtEdges } from './edgescroll.js';
 import type { ArrangeKind, Direction } from './places.js';
+import { ResizeGrip } from './resizegrip.js';
 import { arrangeControlStyles } from './styles.js';
 
 /** How far the pointer moves, in pixels, before a press is a drag. */
@@ -255,7 +255,7 @@ export const ArrangeControl = ({ kind }: { kind: ArrangeKind }) => {
             kind === 'move' ? (
               <IconGripVertical aria-hidden className={styles.icon()} />
             ) : (
-              <IconArrowsDiagonal2 aria-hidden className={styles.icon()} />
+              <ResizeGrip className={styles.icon()} />
             )
           }
         </IconToggle>

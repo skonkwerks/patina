@@ -84,7 +84,8 @@ export const arrangeControlStyles = tv({
       resize: {
         handle:
           '[&>button]:cursor-nwse-resize rtl:[&>button]:cursor-nesw-resize',
-        icon: 'rtl:-scale-x-100',
+        // Tucked into the item's corner, within a control large enough to take hold of.
+        icon: 'translate-1 rtl:-translate-x-1 rtl:-scale-x-100',
         arrows: 'bottom-full mb-1',
       },
     },
