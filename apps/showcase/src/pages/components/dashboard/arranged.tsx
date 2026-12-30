@@ -1,3 +1,4 @@
+import { IconPlus } from '@tabler/icons-react';
 import { type ReactNode, useState } from 'react';
 
 import {
@@ -8,7 +9,10 @@ import {
   BoardPalette,
   Button,
   CartesianChart,
+  Dialog,
+  DialogTrigger,
   parseBoardLayout,
+  Popover,
   Stat,
 } from '@skonkwerks/patina';
 
@@ -139,17 +143,31 @@ const C = () => {
   const data = { items: ITEMS, layout, onLayoutChange: change };
   return (
     <div className='flex w-full flex-col gap-4'>
-      <div className='flex flex-wrap items-start justify-between gap-4'>
-        <BoardPalette
-          {...data}
-          aria-label='Items to add'
-          emptyState={
-            <p className='text-surface-foreground-muted text-sm'>
-              Every item is on the board.
-            </p>
-          }
-          className='w-full sm:w-72'
-        />
+      <div className='flex flex-wrap justify-end gap-2'>
+        <DialogTrigger>
+          <Button>
+            <IconPlus aria-hidden className='h-4 w-4' />
+            Add item
+          </Button>
+          {/* Not modal, so that an item can be dragged from the list to the board behind it. */}
+          <Popover isNonModal placement='bottom end'>
+            <Dialog
+              title='Add to the board'
+              closeLabel='Close'
+              className='w-72'
+            >
+              <BoardPalette
+                {...data}
+                aria-label='Items to add'
+                emptyState={
+                  <p className='text-overlay-foreground-muted text-sm'>
+                    Every item is on the board.
+                  </p>
+                }
+              />
+            </Dialog>
+          </Popover>
+        </DialogTrigger>
         <Button onPress={() => change(FIRST_LAYOUT)}>Start over</Button>
       </div>
       <Board {...data} aria-label='Shop dashboard'>
