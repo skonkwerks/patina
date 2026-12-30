@@ -239,10 +239,14 @@ export type Messages = {
     durationLabel: string;
     /** The custom range's unit: "Unit of time". */
     unitLabel: string;
-    /** The absolute range's first time: "Start". */
-    startLabel: string;
-    /** The absolute range's last time: "End". */
-    endLabel: string;
+    /** The absolute range's first day: "Start date". */
+    startDateLabel: string;
+    /** The time it starts at on that day: "Start time". */
+    startTimeLabel: string;
+    /** The absolute range's last day: "End date". */
+    endDateLabel: string;
+    /** The time it ends at on that day: "End time". */
+    endTimeLabel: string;
     /**
      * Under the absolute range's times, the zone they are in, by its name in the locale ("Coordinated
      * Universal Time"): "Times in Coordinated Universal Time".
@@ -418,8 +422,10 @@ export const englishMessages: Messages = {
     customDescription: 'Set how far back the range reaches.',
     durationLabel: 'Duration',
     unitLabel: 'Unit of time',
-    startLabel: 'Start',
-    endLabel: 'End',
+    startDateLabel: 'Start date',
+    startTimeLabel: 'Start time',
+    endDateLabel: 'End date',
+    endTimeLabel: 'End time',
     zoneText: (zone) => `Times in ${zone}`,
     applyLabel: 'Apply',
     cancelLabel: 'Cancel',

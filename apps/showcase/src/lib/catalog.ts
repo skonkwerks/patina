@@ -327,6 +327,21 @@ export const catalog: readonly CatalogEntry[] = [
     page: '/components/dates',
     section: 'Calendars',
   },
+  {
+    name: 'TimeRangePicker',
+    aliases: [
+      'time range',
+      'date range picker',
+      'relative time',
+      'absolute time',
+      'date time range picker',
+      'time filter',
+      'period',
+      'last 7 days',
+    ],
+    page: '/components/timerange',
+    section: 'Relative and absolute ranges',
+  },
   // Forms
   {
     name: 'Form',
@@ -709,19 +724,6 @@ export const catalog: readonly CatalogEntry[] = [
     aliases: ['spark line', 'trend line', 'mini chart', 'micro chart', 'trend'],
     page: '/components/dashboard',
     section: 'Figures with their trends',
-  },
-  {
-    name: 'TimeRangePicker',
-    aliases: [
-      'time range',
-      'date range picker',
-      'relative time',
-      'time filter',
-      'period',
-      'last 7 days',
-    ],
-    page: '/components/dashboard',
-    section: 'Trend over a time range',
   },
   // People
   {

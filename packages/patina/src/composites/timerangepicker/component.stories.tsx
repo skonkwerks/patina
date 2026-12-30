@@ -49,7 +49,7 @@ type Story = StoryObj<typeof meta>;
 const segmentsOf = (body: HTMLElement, name: string) =>
   within(within(body).getByRole('group', { name })).getAllByRole('spinbutton');
 
-/** One segment of the date field a label names: 0 the month, 3 the hour. */
+/** One segment of the field a label names: 0 the month, or the hour. */
 const segmentOf = (body: HTMLElement, name: string, index: number) => {
   const segment = segmentsOf(body, name)[index];
   if (segment === undefined) {
@@ -149,17 +149,23 @@ export const AbsoluteRange: Story = {
     const body = canvasElement.ownerDocument.body;
     await userEvent.click(page.getByRole('button', { name: 'Apply' }));
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(segmentOf(body, 'Start', 0)).toHaveFocus();
+    await expect(segmentOf(body, 'Start date', 0)).toHaveFocus();
 
-    await userEvent.keyboard('12012026930a');
-    await userEvent.click(segmentOf(body, 'End', 0));
-    await userEvent.keyboard('12012026800a');
+    // The times start filled in: the first day's midnight, and the end of the last.
+    await userEvent.keyboard('12012026');
+    await expect(segmentOf(body, 'Start time', 2)).toHaveTextContent('AM');
+    await userEvent.click(segmentOf(body, 'Start time', 0));
+    await userEvent.keyboard('930a');
+    await userEvent.click(segmentOf(body, 'End date', 0));
+    await userEvent.keyboard('12012026');
+    await expect(segmentOf(body, 'End time', 2)).toHaveTextContent('PM');
+    await userEvent.click(segmentOf(body, 'End time', 0));
+    await userEvent.keyboard('800a');
     await userEvent.click(page.getByRole('button', { name: 'Apply' }));
     const reversed = 'The start must come before the end.';
     await expect(page.getByText(reversed)).toBeVisible();
-    await expect(segmentOf(body, 'End', 0)).toHaveFocus();
+    await expect(segmentOf(body, 'End time', 0)).toHaveFocus();
 
-    await userEvent.click(segmentOf(body, 'End', 3));
     await userEvent.keyboard('5{ArrowRight}{ArrowRight}p');
     await expect(page.queryByText(reversed)).toBeNull();
     await userEvent.click(page.getByRole('button', { name: 'Apply' }));
@@ -201,14 +207,60 @@ export const InAnotherTimeZone: Story = {
     ).toBeVisible();
     // Midnight in New York, where UTC would show 5 AM.
     const body = canvasElement.ownerDocument.body;
-    await expect(segmentOf(body, 'Start', 3)).toHaveAttribute(
+    await expect(segmentOf(body, 'Start time', 0)).toHaveAttribute(
       'aria-valuenow',
       '12',
     );
-    await expect(segmentOf(body, 'Start', 5)).toHaveTextContent('AM');
+    await expect(segmentOf(body, 'Start time', 2)).toHaveTextContent('AM');
     await userEvent.click(page.getByRole('button', { name: 'Apply' }));
     await expect(canvas.getByRole('status')).toHaveTextContent(
       JSON.stringify(args.initial),
+    );
+  },
+};
+
+/**
+ * The calendar shows two months, the range's end in the second: its days are picked there, keeping
+ * the times set, and a day typed out of view brings its month in.
+ */
+export const TwoMonths: Story = {
+  args: {
+    ranges: 'absolute',
+    initial: {
+      type: 'absolute',
+      startDate: '2026-11-20T09:30:00.000Z',
+      endDate: '2026-12-02T17:00:00.000Z',
+    },
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const body = canvasElement.ownerDocument.body;
+    const months = () =>
+      page.getAllByRole('grid').map((grid) => grid.getAttribute('aria-label'));
+    await userEvent.click(canvas.getByRole('button', { name: /^Time range/ }));
+    await expect(months()).toEqual([
+      expect.stringContaining('November 2026'),
+      expect.stringContaining('December 2026'),
+    ]);
+    await userEvent.click(
+      page.getByRole('button', { name: /November 24, 2026/ }),
+    );
+    await userEvent.click(
+      page.getByRole('button', { name: /December 9, 2026/ }),
+    );
+    await userEvent.click(segmentOf(body, 'End date', 0));
+    await userEvent.keyboard('03');
+    await userEvent.keyboard('092027');
+    await expect(months()).toContainEqual(
+      expect.stringContaining('March 2027'),
+    );
+    await userEvent.click(page.getByRole('button', { name: 'Apply' }));
+    await expect(canvas.getByRole('status')).toHaveTextContent(
+      JSON.stringify({
+        type: 'absolute',
+        startDate: '2026-11-24T09:30:00.000Z',
+        endDate: '2027-03-09T17:00:00.000Z',
+      }),
     );
   },
 };
@@ -224,10 +276,10 @@ export const DatesOnly: Story = {
     ).toBeNull();
     await expect(page.queryByText(/^Times in/)).toBeNull();
     const body = canvasElement.ownerDocument.body;
-    await expect(segmentsOf(body, 'Start')).toHaveLength(3);
-    await userEvent.click(segmentOf(body, 'Start', 0));
+    await expect(page.queryByRole('group', { name: 'Start time' })).toBeNull();
+    await userEvent.click(segmentOf(body, 'Start date', 0));
     await userEvent.keyboard('12012026');
-    await userEvent.click(segmentOf(body, 'End', 0));
+    await userEvent.click(segmentOf(body, 'End date', 0));
     await userEvent.keyboard('12072026');
     await userEvent.click(page.getByRole('button', { name: 'Apply' }));
     await expect(canvas.getByRole('status')).toHaveTextContent(
@@ -255,7 +307,7 @@ export const RelativeOnly: Story = {
     await expect(
       page.getByRole('radio', { name: 'Last 24 hours' }),
     ).toBeChecked();
-    await expect(page.queryByRole('group', { name: 'Start' })).toBeNull();
+    await expect(page.queryByRole('group', { name: 'Start date' })).toBeNull();
   },
 };
 

@@ -40,14 +40,14 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Actions:** `Button`, `IconButton`, `LinkButton`, `Toggle`, `IconToggle`, `ToggleGroup`, `SplitButton`, `ActionMenu`, `Menu`, `Toolbar`, `Link`, `FileTrigger`, `FilePicker`.
 - **Text and numbers:** `TextField`, `TextArea`, `TextDropArea`, `NumberField`, `SearchField`, `TokenField`.
 - **Selectors:** `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`, `Select`, `ComboBox`, `MultiSelect`, `ListBox`, `TagGroup`, `Slider`, `StarRating`.
-- **Dates and times:** `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`.
+- **Dates and times:** `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`, and `TimeRangePicker` (the range a page's charts and queries cover: relative, such as the last 7 days, absolute between two times, or a choice of both; its value after Cloudscape's `DateRangePicker`, and `timeRangeBounds` to turn it into a chart's `xAxis` `min` and `max`).
 - **Colors:** `ColorPicker`, `ColorArea`, `ColorWheel`, `ColorSlider`, `ColorField`, `ColorSwatch`, `ColorSwatchPicker`, `ColorLabelPicker`.
 - **Forms:** `Form`, which lays out the fields, the outcome of the last write and the actions, and checks every field on submit, and `InfoButton`, the help control beside a field's label.
 - **Collections:** `Table`, `GridList` (with `GridListRow` and `GridListTile`), `Tree`, `TextFilter`, `Pagination`, `CollectionPreferences`, the `useCollection` hook that searches, sorts and pages a table's rows, `PropertyList`, `RowTile` and `InlineMetadata`.
 - **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `Hero` (a page's opening section: a headline, a lead and the ways in over a decorative backdrop), `Breadcrumbs`, `NavigationTree`, `Tabs`, `Disclosure`, `Separator`, `ThemeMode`, `ThemePicker` (with `themeInUse` and `BUILT_IN_THEMES`), `CommandPalette` and `ScrollArea` (a small area that scrolls under a thin scrollbar Patina draws).
 - **Overlays:** `Dialog`, `DialogModal`, `AlertDialog`, `Confirmation` (an alert dialog's content, inside a dialog of its own, or a question in place of other content inside a dialog that goes on), `Stepper`, `Popover` and `Tooltip`.
 - **Status:** `Alert`, `ToastRegion` (with `showToast`), `Chip`, `Count`, `StateDetails`, `EmptyState`, `LoadStatus`, `LoadFailure`, `Spinner` (with `SpinnerProvider` for a spinner of your own), `PendingStatus`, `ProgressBar`, `Meter` and `Gauge`.
-- **Dashboard:** `Stat` in a `StatGroup` (a label, a value and a description: independent figures in a `grid` that wraps, each stat as wide as its content, so a figure keeps its size and a stat that does not fit goes on to the next line; a `list`; or `plain`, for a lead figure), `Pipeline` (things moving through stages in order, each with its count, in a row once each stage has room), `SegmentedBar` (a whole's parts, with a legend that names each), `Board` with its `BoardItem`s and a `BoardPalette` (a dashboard a person arranges: charts, tables or figures that they move, resize, take off and add back, by drag, keyboard or presses alone, with a layout your app saves as JSON and reads back with `parseBoardLayout`; a chart with `isFullHeight` fills its item), `CartesianChart` (series over time, numbers or categories: lines, areas, columns, bands, scatters and bubbles, with error bars, thresholds and zones, areas and columns stacked, columns as horizontal bars, zoom by a drag or from the keyboard, a crosshair and tooltip from the pointer and the keyboard, a pinned tooltip, a legend of toggles, a table view and a row for filters such as a time range or the series shown; its interface after Cloudscape's), `Sparkline` (a trend under a figure, its latest value marked), and `TimeRangePicker` (the range a page's charts and queries cover: relative, such as the last 7 days, absolute between two times, or a choice of both; its value after Cloudscape's `DateRangePicker`, and `timeRangeBounds` to turn it into a chart's `xAxis` `min` and `max`).
+- **Dashboard:** `Stat` in a `StatGroup` (a label, a value and a description: independent figures in a `grid` that wraps, each stat as wide as its content, so a figure keeps its size and a stat that does not fit goes on to the next line; a `list`; or `plain`, for a lead figure), `Pipeline` (things moving through stages in order, each with its count, in a row once each stage has room), `SegmentedBar` (a whole's parts, with a legend that names each), `Board` with its `BoardItem`s and a `BoardPalette` (a dashboard a person arranges: charts, tables or figures that they move, resize, take off and add back, by drag, keyboard or presses alone, with a layout your app saves as JSON and reads back with `parseBoardLayout`; a chart with `isFullHeight` fills its item), `CartesianChart` (series over time, numbers or categories: lines, areas, columns, bands, scatters and bubbles, with error bars, thresholds and zones, areas and columns stacked, columns as horizontal bars, zoom by a drag or from the keyboard, a crosshair and tooltip from the pointer and the keyboard, a pinned tooltip, a legend of toggles, a table view and a row for filters such as a time range or the series shown; its interface after Cloudscape's) and `Sparkline` (a trend under a figure, its latest value marked).
 - **People:** `Avatar`, a person's picture, initials or icon with a dot for presence (in a shape as well as a color), and `AvatarGroup`.
 - **Media and files:** `MediaViewer`, `MediaViewerDialog`, `MediaStrip`, `Carousel`, `ZoomablePicture`, `ImageOverlay`, `IconMark`, `PanScroll`, `DropZone`, `DropTarget`, and the `useDragAndDrop` and `useFileDrop` hooks.
 
@@ -218,6 +218,49 @@ The sidebar holds the app's header, its groups of items, and a footer whose last
 A page shows its help, an item's details, or an edit form in the shell's side panel with `useSidePanel`, keeps it open while a write started from it is pending with `useSidePanelHold`, and closes it when what it shows is gone with `useCloseSidePanelWhenGone`. The panel is not modal, and it pushes the page aside rather than covering it. It is 24rem wide; set `--side-panel-width` to change that. A modal task uses `DialogModal`, centered or, with `placement='right'`, as the modal drawer at the right edge.
 
 **On a phone:** an app that sets `hasPhoneLayout` on its `AppShell` takes the iPhone's shape below a tablet's width (48rem); without it, as an owner tool leaves it, a narrow window shows less of the same layout. The sidebar leaves the row for a tab bar along the bottom: each `SidebarItem` marked `isTab` is a tab, its icon over its short name (`tabLabel`, or its label), current on its page and every page below it, and each a Tab stop of its own, as a phone's bottom navigation is; the last tab, Menu, opens every place of the sidebar in a sheet, which closes when the page changes, so give the sidebar the page shown as `selectedRoute` (for a router that loads a page before showing it, the page it has resolved, such as TanStack Router's `resolvedLocation.pathname`). A dialog that navigates closes once the navigation has finished, not as it starts: a router that puts every scrolled element's position back once the new page renders (TanStack Router's `scrollRestoration`) would set a sheet closing meanwhile back up, and leave it stuck over the page. The menu waits by itself; a `CommandPalette` waits when its `onAction` returns the navigation's promise (in TanStack Router, `navigate()`'s), holding open with the pending spinner on the command; and a dialog of your own holds open while it awaits the navigation (`isDismissDisabled`), then closes. `topBar` is a bar over the page for the app's brand and controls, on a phone alone, and the page's `pageActions` stand in its first row from a tablet up. The Menu's words are `menuLabel` and `menuCloseLabel`, or `Messages`' `appShell`. Every dialog inside the shell opens as a sheet from the bottom edge on a phone, which a swipe down closes where the dialog is dismissable, and keeps the shape it opened in until it closes. The tablet's width is Patina's own `tablet:` variant, apart from your Tailwind breakpoints.
+
+## A time range for charts and queries
+
+`TimeRangePicker` chooses the range a page covers: relative to now (the last 7 days), absolute (between two dates and times), or a choice of both. Your app holds the value, and `timeRangeBounds` turns it into a start and an end.
+
+```tsx
+import { TimeRangePicker, timeRangeBounds } from '@skonkwerks/patina';
+import type { RelativeTimeOption, TimeRange } from '@skonkwerks/patina';
+
+const RANGES: RelativeTimeOption[] = [
+  { type: 'relative', key: '24h', amount: 24, unit: 'hour' },
+  { type: 'relative', key: '7d', amount: 7, unit: 'day' },
+];
+
+const Orders = () => {
+  const [range, setRange] = useState<TimeRange | null>({
+    type: 'relative',
+    key: '7d',
+    amount: 7,
+    unit: 'day',
+  });
+  const bounds =
+    range === null ? undefined : timeRangeBounds(range, { timeZone: 'UTC' });
+  return (
+    <>
+      <TimeRangePicker
+        label='Time range'
+        relativeOptions={RANGES}
+        value={range}
+        onChange={setRange}
+      />
+      <OrdersChart start={bounds?.start} end={bounds?.end} />
+    </>
+  );
+};
+```
+
+- **The value** is plain data, so save it as JSON. A relative range stays relative: opened tomorrow, the last 7 days are tomorrow's. An absolute range is written in UTC.
+- **The kinds.** `ranges='relative'` or `ranges='absolute'` offers one kind; both are offered by default. A person can also give a relative range of their own, any number of any unit.
+- **The time zone.** The times are typed and shown in `timeZone`, UTC by default, and the picker names it. Give `timeRangeBounds` the same one.
+- **Dates alone.** `isDateOnly` leaves the times out and writes calendar dates. The last day is included.
+- **Limits.** `validate` returns the reason a range cannot be used, such as one that is too long, or nothing. It is checked on Apply.
+- **With a chart.** Put the picker in a `CartesianChart`'s `filter={{ additionalFilters }}`, and give the bounds to its `xAxis` as `min` and `max`. For several charts, put one picker above them all.
 
 ## A dashboard people arrange
 

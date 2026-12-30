@@ -24,6 +24,7 @@ import { Route as ComponentsOverlaysRouteImport } from './routes/components/over
 import { Route as ComponentsPeopleRouteImport } from './routes/components/people';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
+import { Route as ComponentsTimerangeRouteImport } from './routes/components/timerange';
 import { Route as TrackerIndexRouteImport } from './routes/tracker/index';
 import { Route as TrackerSettingsRouteImport } from './routes/tracker/settings';
 import { Route as TrackerProjectsIndexRouteImport } from './routes/tracker/projects/index';
@@ -104,6 +105,11 @@ const ComponentsTextRoute = ComponentsTextRouteImport.update({
   path: '/components/text',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsTimerangeRoute = ComponentsTimerangeRouteImport.update({
+  id: '/components/timerange',
+  path: '/components/timerange',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const TrackerIndexRoute = TrackerIndexRouteImport.update({
   id: '/tracker/',
   path: '/tracker/',
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/components/people': typeof ComponentsPeopleRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/timerange': typeof ComponentsTimerangeRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
   '/tracker/': typeof TrackerIndexRoute;
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/components/people': typeof ComponentsPeopleRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/timerange': typeof ComponentsTimerangeRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components': typeof ComponentsIndexRoute;
   '/tracker': typeof TrackerIndexRoute;
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/components/people': typeof ComponentsPeopleRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/timerange': typeof ComponentsTimerangeRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
   '/tracker/': typeof TrackerIndexRoute;
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/components/people'
     | '/components/status'
     | '/components/text'
+    | '/components/timerange'
     | '/tracker/settings'
     | '/components/'
     | '/tracker/'
@@ -228,6 +238,7 @@ export interface FileRouteTypes {
     | '/components/people'
     | '/components/status'
     | '/components/text'
+    | '/components/timerange'
     | '/tracker/settings'
     | '/components'
     | '/tracker'
@@ -249,6 +260,7 @@ export interface FileRouteTypes {
     | '/components/people'
     | '/components/status'
     | '/components/text'
+    | '/components/timerange'
     | '/tracker/settings'
     | '/components/'
     | '/tracker/'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   ComponentsPeopleRoute: typeof ComponentsPeopleRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
+  ComponentsTimerangeRoute: typeof ComponentsTimerangeRoute;
   TrackerSettingsRoute: typeof TrackerSettingsRoute;
   ComponentsIndexRoute: typeof ComponentsIndexRoute;
   TrackerIndexRoute: typeof TrackerIndexRoute;
@@ -385,6 +398,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsTextRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/timerange': {
+      id: '/components/timerange';
+      path: '/components/timerange';
+      fullPath: '/components/timerange';
+      preLoaderRoute: typeof ComponentsTimerangeRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/tracker/': {
       id: '/tracker/';
       path: '/tracker';
@@ -431,6 +451,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsPeopleRoute: ComponentsPeopleRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
   ComponentsTextRoute: ComponentsTextRoute,
+  ComponentsTimerangeRoute: ComponentsTimerangeRoute,
   TrackerSettingsRoute: TrackerSettingsRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,
   TrackerIndexRoute: TrackerIndexRoute,

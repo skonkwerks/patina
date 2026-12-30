@@ -1,21 +1,26 @@
 import {
   type CalendarDate,
-  type CalendarDateTime,
   Time,
   toCalendarDate,
   toCalendarDateTime,
+  toTime,
   toZoned,
 } from '@internationalized/date';
 
-import { readDate } from './dates.js';
+import { readDate, readInstant } from './dates.js';
 import type {
+  AbsoluteTimeRange,
   RelativeTimeOption,
   TimeRange,
   TimeRangeKinds,
   TimeUnit,
 } from './types.js';
 
-/** The range being chosen in the open picker, before Apply makes it the value. */
+/**
+ * The range being chosen in the open picker, before Apply makes it the value. An absolute range's
+ * days and times are apart, as its fields are. The times start filled in, at the first day's midnight
+ * and the last day's end, so picking days is enough.
+ */
 export type PendingRange = Readonly<{
   kind: TimeRange['type'];
   /** The relative option chosen, by its key, or the custom range's key. */
@@ -23,9 +28,16 @@ export type PendingRange = Readonly<{
   /** The custom range's amount; `null` while its field is empty. */
   amount: number | null;
   unit: TimeUnit;
-  start: CalendarDateTime | null;
-  end: CalendarDateTime | null;
+  startDate: CalendarDate | null;
+  startTime: Time | null;
+  endDate: CalendarDate | null;
+  endTime: Time | null;
+  /** The absolute range the picker opened on, for an end that is left as it was. */
+  opened: AbsoluteTimeRange | null;
 }>;
+
+/** The last time of a day, which stands for its end. */
+const DAY_END = new Time(23, 59, 59, 999);
 
 /** A key for the custom range that none of the options has. */
 export const customKey = (options: readonly RelativeTimeOption[]) => {
@@ -66,17 +78,25 @@ export const pendingFrom = (
       key: option?.key ?? custom,
       amount: value.amount,
       unit: value.unit,
-      start: null,
-      end: null,
+      startDate: null,
+      startTime: new Time(),
+      endDate: null,
+      endTime: DAY_END,
+      opened: null,
     };
   }
+  const start = value === null ? null : readDate(value.startDate, timeZone);
+  const end = value === null ? null : readDate(value.endDate, timeZone);
   return {
     kind,
     key: options[0]?.key ?? custom,
     amount: null,
     unit: 'day',
-    start: value === null ? null : readDate(value.startDate, timeZone),
-    end: value === null ? null : readDate(value.endDate, timeZone),
+    startDate: start && toCalendarDate(start),
+    startTime: start === null ? new Time() : toTime(start),
+    endDate: end && toCalendarDate(end),
+    endTime: end === null ? DAY_END : toTime(end),
+    opened: value,
   };
 };
 
@@ -84,54 +104,56 @@ export const pendingFrom = (
 export const isAmount = (amount: number) =>
   Number.isInteger(amount) && amount >= 1;
 
-/**
- * Whether a range's start comes too late for its end: dates only, on a later day; with times, at
- * or after the end.
- */
-export const isReversed = (
-  start: CalendarDateTime | null,
-  end: CalendarDateTime,
-  isDateOnly: boolean,
-) =>
-  start !== null &&
-  (isDateOnly
-    ? toCalendarDate(start).compare(toCalendarDate(end)) > 0
-    : start.compare(end) >= 0);
+/** Whether an end date comes before the start's. One day may be a range. */
+export const isDateReversed = (
+  { startDate }: PendingRange,
+  endDate: CalendarDate,
+) => startDate !== null && startDate.compare(endDate) > 0;
 
 /**
- * An end as typed, to the minute. A range includes its end, so the last minute of a day stands for
- * the end of that day, its last millisecond.
+ * The instant of a day and time on the zone's clock. One left as the picker opened on it keeps the
+ * instant it was read from: where clocks go back, one time on the clock is two instants.
  */
-export const endAt = (end: CalendarDateTime) =>
-  end.set(
-    end.hour === 23 && end.minute === 59
-      ? { second: 59, millisecond: 999 }
+const instantOf = (
+  date: CalendarDate,
+  time: Time,
+  opened: string | undefined,
+  timeZone: string,
+) => {
+  const dateTime = toCalendarDateTime(date, time);
+  const read = opened === undefined ? null : readDate(opened, timeZone);
+  return opened !== undefined && read?.compare(dateTime) === 0
+    ? readInstant(opened, timeZone)
+    : toZoned(dateTime, timeZone).toDate().getTime();
+};
+
+/** Whether, on a range of one day, an end time is not after the start's, in the zone. */
+export const isTimeReversed = (
+  { startDate, startTime, endDate, opened }: PendingRange,
+  endTime: Time,
+  timeZone: string,
+) =>
+  startDate !== null &&
+  endDate !== null &&
+  startTime !== null &&
+  startDate.compare(endDate) === 0 &&
+  instantOf(startDate, startTime, opened?.startDate, timeZone) >=
+    instantOf(endDate, endTime, opened?.endDate, timeZone);
+
+/**
+ * An end time as typed, to the minute. A range includes its end, so the last minute of a day stands
+ * for the end of that day, its last millisecond.
+ */
+export const endTimeAt = (time: Time) =>
+  time.set(
+    time.hour === 23 && time.minute === 59
+      ? { second: DAY_END.second, millisecond: DAY_END.millisecond }
       : { second: 0, millisecond: 0 },
   );
 
 /**
- * The days a calendar picked, kept with the times already set; with none set, the start at
- * midnight and the end at the end of its day.
- */
-export const withDays = (
-  pending: PendingRange,
-  days: Readonly<{ start: CalendarDate; end: CalendarDate }>,
-): PendingRange => {
-  const dayOf = ({ year, month, day }: CalendarDate) => ({ year, month, day });
-  return {
-    ...pending,
-    start:
-      pending.start?.set(dayOf(days.start)) ?? toCalendarDateTime(days.start),
-    end:
-      pending.end?.set(dayOf(days.end)) ??
-      endAt(toCalendarDateTime(days.end, new Time(23, 59))),
-  };
-};
-
-/**
  * The pending range as the picker's value, or `null` for one that cannot be applied, which its
- * fields say (`isAmount`, `isReversed`, a date missing). Dates are written in UTC
- * (`toAbsoluteString`), or as calendar dates when `isDateOnly`.
+ * fields say (`isAmount`, `isDateReversed`, `isTimeReversed`, a date or a time missing). Dates are written in UTC, or as calendar dates when `isDateOnly`.
  */
 export const pendingValue = (
   pending: PendingRange,
@@ -150,13 +172,33 @@ export const pendingValue = (
       ? { type: 'relative', amount, unit }
       : null;
   }
-  const { start, end } = pending;
-  if (start === null || end === null || isReversed(start, end, isDateOnly)) {
+  const { startDate, startTime, endDate, endTime, opened } = pending;
+  if (
+    startDate === null ||
+    endDate === null ||
+    isDateReversed(pending, endDate)
+  ) {
     return null;
   }
-  const write = (date: CalendarDateTime) =>
-    isDateOnly
-      ? toCalendarDate(date).toString()
-      : toZoned(date, timeZone).toAbsoluteString();
-  return { type: 'absolute', startDate: write(start), endDate: write(end) };
+  if (isDateOnly) {
+    return {
+      type: 'absolute',
+      startDate: startDate.toString(),
+      endDate: endDate.toString(),
+    };
+  }
+  if (
+    startTime === null ||
+    endTime === null ||
+    isTimeReversed(pending, endTime, timeZone)
+  ) {
+    return null;
+  }
+  const write = (date: CalendarDate, time: Time, from: string | undefined) =>
+    new Date(instantOf(date, time, from, timeZone)).toISOString();
+  return {
+    type: 'absolute',
+    startDate: write(startDate, startTime, opened?.startDate),
+    endDate: write(endDate, endTime, opened?.endDate),
+  };
 };

@@ -1,15 +1,33 @@
-import { toCalendarDate, toCalendarDateTime } from '@internationalized/date';
+import {
+  type CalendarDate,
+  Time,
+  toCalendarDate,
+  today,
+  toTime,
+} from '@internationalized/date';
+import { useState } from 'react';
 
 import { CalendarLayerContext } from '../../aria/calendar/context.js';
 import { DateField } from '../../aria/datefield/index.js';
 import { RangeCalendar } from '../../aria/rangecalendar/index.js';
+import { TimeField } from '../../aria/timefield/index.js';
 import type { Messages } from '../../internal/messages.js';
-import { endAt, isReversed, type PendingRange, withDays } from './pending.js';
+import { useIsNarrow } from '../../internal/phone.js';
+import {
+  endTimeAt,
+  isDateReversed,
+  isTimeReversed,
+  type PendingRange,
+} from './pending.js';
 import type { timeRangePickerStyles } from './styles.js';
+
+/** The first year of four digits: a year still being typed is below it. */
+const FULL_YEAR = 1000;
 
 type AbsoluteRangeProps = Readonly<{
   pending: PendingRange;
   isDateOnly: boolean;
+  timeZone: string;
   /** The zone the times are in, by its name in the locale; unset for dates alone. */
   zoneName: string | undefined;
   words: Messages['timeRange'];
@@ -18,75 +36,111 @@ type AbsoluteRangeProps = Readonly<{
 }>;
 
 /**
- * The absolute range: a calendar to pick its days, and its start and end to type, with their times
- * unless it takes dates alone, and the zone the times are in under them. Picking days keeps the
- * times already set. Both are required, and the end is judged against the start.
+ * The absolute range: a calendar to pick its days, two months of it where the window has room, and
+ * under it the start and the end to type, each a date and, unless the picker takes dates alone, a
+ * time, with the zone the times are in. Picking or typing a day leaves the times as they are. Every
+ * field is required, and the end is judged against the start.
  */
 const C = ({
   pending,
   isDateOnly,
+  timeZone,
   zoneName,
   words,
   onChange,
   styles,
 }: AbsoluteRangeProps) => {
-  const { start, end } = pending;
-  const granularity = isDateOnly ? 'day' : 'minute';
+  const { startDate, startTime, endDate, endTime } = pending;
+  const isNarrow = useIsNarrow();
+  // The day the calendar keeps in view. It opens on the range's end, or today, in the last month it
+  // shows, so the days before it are in view too; it then follows the day moved to or typed.
+  const [shownDate, setShownDate] = useState(() => endDate ?? today(timeZone));
+  const show = (date: CalendarDate | null) => {
+    if (date !== null && date.year >= FULL_YEAR) {
+      setShownDate(date);
+    }
+  };
   return (
     <div className={styles.pane()}>
       <CalendarLayerContext value='overlay'>
         <RangeCalendar
           aria-label={words.absoluteLabel}
+          visibleDuration={{ months: isNarrow ? 1 : 2 }}
+          selectionAlignment='end'
+          focusedValue={shownDate}
+          onFocusChange={(date) => setShownDate(toCalendarDate(date))}
           value={
-            start !== null && end !== null
-              ? { start: toCalendarDate(start), end: toCalendarDate(end) }
+            startDate !== null && endDate !== null
+              ? { start: startDate, end: endDate }
               : null
           }
           onChange={(days) =>
-            onChange(
-              withDays(pending, {
-                start: toCalendarDate(days.start),
-                end: toCalendarDate(days.end),
-              }),
-            )
-          }
-        />
-      </CalendarLayerContext>
-      <div className={styles.dates()}>
-        <DateField
-          label={words.startLabel}
-          isRequired
-          granularity={granularity}
-          value={start}
-          onChange={(date) =>
             onChange({
               ...pending,
-              start: date === null ? null : toCalendarDateTime(date),
+              startDate: toCalendarDate(days.start),
+              endDate: toCalendarDate(days.end),
             })
           }
+          className={styles.calendar()}
         />
+      </CalendarLayerContext>
+      <div className={styles.dates({ hasTimes: !isDateOnly })}>
         <DateField
-          label={words.endLabel}
+          label={words.startDateLabel}
+          isRequired
+          value={startDate}
+          onChange={(date) => {
+            show(date);
+            onChange({ ...pending, startDate: date });
+          }}
+        />
+        {!isDateOnly && (
+          <TimeField
+            label={words.startTimeLabel}
+            isRequired
+            value={startTime}
+            onChange={(time) => onChange({ ...pending, startTime: time })}
+          />
+        )}
+        <DateField
+          label={words.endDateLabel}
           isRequired
           validate={(date) =>
-            isReversed(start, endAt(toCalendarDateTime(date)), isDateOnly)
+            isDateReversed(pending, toCalendarDate(date))
               ? words.reversedErrorText
               : null
           }
-          validationDependencies={[start]}
-          granularity={granularity}
-          value={end}
-          onChange={(date) =>
-            onChange({
-              ...pending,
-              end: date === null ? null : endAt(toCalendarDateTime(date)),
-            })
-          }
+          validationDependencies={[startDate]}
+          value={endDate}
+          onChange={(date) => {
+            show(date);
+            onChange({ ...pending, endDate: date });
+          }}
         />
-        {zoneName !== undefined && (
-          <p className={styles.zone()}>{words.zoneText(zoneName)}</p>
+        {!isDateOnly && (
+          <TimeField
+            label={words.endTimeLabel}
+            isRequired
+            validate={(time) =>
+              isTimeReversed(
+                pending,
+                time instanceof Time ? time : toTime(time),
+                timeZone,
+              )
+                ? words.reversedErrorText
+                : null
+            }
+            validationDependencies={[startDate, startTime, endDate]}
+            value={endTime}
+            onChange={(time) =>
+              onChange({ ...pending, endTime: time && endTimeAt(time) })
+            }
+          />
         )}
       </div>
+      {zoneName !== undefined && (
+        <p className={styles.zone()}>{words.zoneText(zoneName)}</p>
+      )}
     </div>
   );
 };

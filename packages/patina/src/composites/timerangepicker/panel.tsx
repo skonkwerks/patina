@@ -1,4 +1,4 @@
-import { toZoned } from '@internationalized/date';
+import { toCalendarDateTime, toZoned } from '@internationalized/date';
 import { useState } from 'react';
 
 import { Button } from '../../aria/button/index.js';
@@ -68,8 +68,10 @@ const C = ({
       setRefusal(reason);
     }
   };
+  const { startDate, startTime } = pending;
   return (
     <Form
+      className={styles.form({ isAbsolute: pending.kind === 'absolute' })}
       onSubmit={apply}
       errorText={
         refusal === undefined ? undefined : (
@@ -120,15 +122,19 @@ const C = ({
         <AbsoluteRange
           pending={pending}
           isDateOnly={isDateOnly}
+          timeZone={timeZone}
           zoneName={
             isDateOnly
               ? undefined
               : zoneNameOf(
                   timeZone,
                   locale,
-                  pending.start === null
+                  startDate === null
                     ? openedAt
-                    : toZoned(pending.start, timeZone).toDate(),
+                    : toZoned(
+                        toCalendarDateTime(startDate, startTime ?? undefined),
+                        timeZone,
+                      ).toDate(),
                 )
           }
           words={words}

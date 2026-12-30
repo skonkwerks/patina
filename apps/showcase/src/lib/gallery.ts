@@ -22,6 +22,12 @@ export const galleryGroups = [
     description: 'Date and time fields, date pickers, calendars',
   },
   {
+    href: '/components/timerange',
+    title: 'Time range',
+    description:
+      'The range a page of charts covers, relative to now or between two times',
+  },
+  {
     href: '/components/colors',
     title: 'Colors',
     description: 'Color pickers, areas, wheels, sliders and swatches',

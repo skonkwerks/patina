@@ -1,6 +1,7 @@
 import {
   IconAppWindow,
   IconCalendar,
+  IconCalendarTime,
   IconChartBar,
   IconClick,
   IconColorSwatch,
@@ -46,6 +47,7 @@ const galleryIcons: Record<(typeof galleryGroups)[number]['href'], ReactNode> =
     '/components/text': <IconTextSize aria-hidden />,
     '/components/choices': <IconSelect aria-hidden />,
     '/components/dates': <IconCalendar aria-hidden />,
+    '/components/timerange': <IconCalendarTime aria-hidden />,
     '/components/colors': <IconColorSwatch aria-hidden />,
     '/components/forms': <IconForms aria-hidden />,
     '/components/collections': <IconTable aria-hidden />,

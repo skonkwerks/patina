@@ -1,15 +1,15 @@
-import { CalendarDate, CalendarDateTime } from '@internationalized/date';
+import { CalendarDate, Time } from '@internationalized/date';
 import { describe, expect, it } from 'vitest';
 
 import {
   customKey,
-  endAt,
+  endTimeAt,
+  isTimeReversed,
   pendingFrom,
   type PendingRange,
   pendingValue,
-  withDays,
 } from './pending.js';
-import type { RelativeTimeOption } from './types.js';
+import type { AbsoluteTimeRange, RelativeTimeOption } from './types.js';
 
 const OPTIONS: readonly RelativeTimeOption[] = [
   { type: 'relative', key: '24h', amount: 24, unit: 'hour' },
@@ -34,8 +34,11 @@ describe('pendingFrom', () => {
       key: '24h',
       amount: null,
       unit: 'day',
-      start: null,
-      end: null,
+      startDate: null,
+      startTime: new Time(),
+      endDate: null,
+      endTime: new Time(23, 59, 59, 999),
+      opened: null,
     });
     expect(pendingFrom(null, OPTIONS, 'absolute', 'UTC').kind).toBe('absolute');
   });
@@ -73,55 +76,73 @@ describe('pendingFrom', () => {
       NEW_YORK,
     );
     expect(pending.kind).toBe('absolute');
-    expect(pending.start?.toString()).toBe('2026-12-01T00:00:00');
-    expect(pending.end?.toString()).toBe('2026-12-02T00:00:00');
+    expect(pending.startDate?.toString()).toBe('2026-12-01');
+    expect(pending.startTime?.toString()).toBe('00:00:00');
+    expect(pending.endDate?.toString()).toBe('2026-12-02');
+    expect(pending.endTime?.toString()).toBe('00:00:00');
   });
 });
 
+/** The first days of December 2026. */
+const day = (number: number) => new CalendarDate(2026, 12, number);
+
 const absolute = (
-  start: CalendarDateTime | null,
-  end: CalendarDateTime | null,
+  startDate: CalendarDate | null,
+  startTime: Time | null,
+  endDate: CalendarDate | null,
+  endTime: Time | null,
 ): PendingRange => ({
   kind: 'absolute',
   key: '24h',
   amount: null,
   unit: 'day',
-  start,
-  end,
+  startDate,
+  startTime,
+  endDate,
+  endTime,
+  opened: null,
 });
 
-describe('withDays', () => {
-  const days = {
-    start: new CalendarDate(2026, 12, 1),
-    end: new CalendarDate(2026, 12, 7),
+describe('a range left as the picker opened on it', () => {
+  const reapplied = (startDate: string, endDate: string) => {
+    const value: AbsoluteTimeRange = { type: 'absolute', startDate, endDate };
+    const pending = pendingFrom(value, OPTIONS, 'both', NEW_YORK);
+    return [value, pendingValue(pending, OPTIONS, false, NEW_YORK)] as const;
   };
 
-  it('starts at midnight and ends at the end of its day when no time is set', () => {
-    const { start, end } = withDays(absolute(null, null), days);
-    expect(start?.toString()).toBe('2026-12-01T00:00:00');
-    expect(end?.toString()).toBe('2026-12-07T23:59:59.999');
+  it('keeps its seconds', () => {
+    const [value, applied] = reapplied(
+      '2026-12-01T14:00:10.000Z',
+      '2026-12-01T14:00:40.000Z',
+    );
+    expect(applied).toEqual(value);
   });
 
-  it('keeps the times already set', () => {
-    const { start, end } = withDays(
-      absolute(
-        new CalendarDateTime(2026, 11, 3, 9, 30),
-        new CalendarDateTime(2026, 11, 4, 17, 0),
-      ),
-      days,
+  it('keeps its instants in the hour that comes twice when clocks go back', () => {
+    // 1:45 AM, then 1:15 AM half an hour later.
+    const [value, applied] = reapplied(
+      '2026-11-01T05:45:00.000Z',
+      '2026-11-01T06:15:00.000Z',
     );
-    expect(start?.toString()).toBe('2026-12-01T09:30:00');
-    expect(end?.toString()).toBe('2026-12-07T17:00:00');
+    expect(applied).toEqual(value);
   });
 });
 
-describe('endAt', () => {
+describe('isTimeReversed', () => {
+  it('judges the instants in the hour clocks skip', () => {
+    // 2:45 AM does not exist on this day: it is 3:45 AM.
+    const march = new CalendarDate(2026, 3, 8);
+    const pending = absolute(march, new Time(2, 45), march, null);
+    expect(isTimeReversed(pending, new Time(3, 15), NEW_YORK)).toBe(true);
+    expect(isTimeReversed(pending, new Time(3, 15), 'UTC')).toBe(false);
+  });
+});
+
+describe('endTimeAt', () => {
   it('ends the day at its last minute, and any other minute as it starts', () => {
-    const picked = new CalendarDateTime(2026, 12, 7, 23, 59, 59, 999);
-    expect(endAt(new CalendarDateTime(2026, 12, 7, 23, 59))).toEqual(picked);
-    expect(endAt(picked.set({ hour: 17, minute: 0 })).toString()).toBe(
-      '2026-12-07T17:00:00',
-    );
+    const last = new Time(23, 59, 59, 999);
+    expect(endTimeAt(new Time(23, 59))).toEqual(last);
+    expect(endTimeAt(last.set({ hour: 17, minute: 0 }))).toEqual(new Time(17));
   });
 });
 
@@ -131,8 +152,11 @@ describe('pendingValue', () => {
     key,
     amount,
     unit: 'hour',
-    start: null,
-    end: null,
+    startDate: null,
+    startTime: null,
+    endDate: null,
+    endTime: null,
+    opened: null,
   });
 
   it('gives a chosen option with its key', () => {
@@ -157,27 +181,30 @@ describe('pendingValue', () => {
     }
   });
 
-  it('needs both dates, the start before the end', () => {
-    const nine = new CalendarDateTime(2026, 12, 1, 9);
-    const five = new CalendarDateTime(2026, 12, 1, 17);
+  it('needs every date and time, the start before the end', () => {
+    const [nine, five] = [new Time(9), new Time(17)];
+    for (const pending of [
+      absolute(day(1), nine, null, five),
+      absolute(day(1), null, day(1), five),
+      absolute(day(1), five, day(1), nine),
+      absolute(day(1), nine, day(1), nine),
+      absolute(day(2), nine, day(1), five),
+    ]) {
+      expect(pendingValue(pending, OPTIONS, false, 'UTC')).toBeNull();
+    }
     expect(
-      pendingValue(absolute(nine, null), OPTIONS, false, 'UTC'),
-    ).toBeNull();
-    expect(
-      pendingValue(absolute(five, nine), OPTIONS, false, 'UTC'),
-    ).toBeNull();
-    expect(
-      pendingValue(absolute(nine, nine), OPTIONS, false, 'UTC'),
-    ).toBeNull();
+      pendingValue(absolute(day(1), five, day(2), nine), OPTIONS, false, 'UTC'),
+    ).toEqual({
+      type: 'absolute',
+      startDate: '2026-12-01T17:00:00.000Z',
+      endDate: '2026-12-02T09:00:00.000Z',
+    });
   });
 
   it('writes the dates in UTC from the zone’s clock', () => {
     expect(
       pendingValue(
-        absolute(
-          new CalendarDateTime(2026, 12, 1, 0),
-          new CalendarDateTime(2026, 12, 1, 18, 30),
-        ),
+        absolute(day(1), new Time(), day(1), new Time(18, 30)),
         OPTIONS,
         false,
         NEW_YORK,
@@ -190,20 +217,15 @@ describe('pendingValue', () => {
   });
 
   it('writes calendar dates for dates only, one day being a range', () => {
-    const first = new CalendarDateTime(2026, 12, 1, 0);
-    const later = new CalendarDateTime(2026, 12, 1, 23, 59);
-    expect(pendingValue(absolute(first, later), OPTIONS, true, 'UTC')).toEqual({
+    expect(
+      pendingValue(absolute(day(1), null, day(1), null), OPTIONS, true, 'UTC'),
+    ).toEqual({
       type: 'absolute',
       startDate: '2026-12-01',
       endDate: '2026-12-01',
     });
     expect(
-      pendingValue(
-        absolute(new CalendarDateTime(2026, 12, 2, 0), first),
-        OPTIONS,
-        true,
-        'UTC',
-      ),
+      pendingValue(absolute(day(2), null, day(1), null), OPTIONS, true, 'UTC'),
     ).toBeNull();
   });
 });

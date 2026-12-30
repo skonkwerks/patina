@@ -15,7 +15,7 @@ const subscribe = (onChange: () => void) => {
 };
 
 /** Whether the window is narrower than a tablet, as a phone's is, kept current as it is resized. */
-const useIsNarrow = (): boolean =>
+export const useIsNarrow = (): boolean =>
   useSyncExternalStore(
     subscribe,
     () => !window.matchMedia(TABLET_UP).matches,

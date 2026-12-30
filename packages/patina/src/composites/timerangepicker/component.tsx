@@ -77,7 +77,8 @@ export type TimeRangePickerProps = (
 /**
  * A time range for a page's charts and queries, after Cloudscape's `DateRangePicker`: a relative
  * range that ends now (the app's options, such as the last 7 days, or a custom amount and unit), an
- * absolute range between two times (a calendar, and a start and an end to type), or both, with a
+ * absolute range between two times (a calendar of two months, and a start and an end to type, each a
+ * date and a time), or both, with a
  * choice between them. A trigger shows the range in words; a popover holds the choice until Apply.
  * Its value is plain data (`TimeRange`); `timeRangeBounds` turns it into the start and end a chart's
  * `xAxis` and the page's query take.
