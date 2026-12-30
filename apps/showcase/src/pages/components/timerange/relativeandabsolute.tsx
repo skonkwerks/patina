@@ -52,8 +52,9 @@ const C = () => {
     isTimeZone,
   );
   return (
-    <div className='flex w-80 max-w-full flex-col gap-2'>
+    <div className='flex w-full flex-col gap-2'>
       <TimeRangePicker
+        className='w-120 max-w-full'
         label='Time range'
         description='Every chart on the page follows it.'
         relativeOptions={RANGES}

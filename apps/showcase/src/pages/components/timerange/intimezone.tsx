@@ -12,8 +12,9 @@ const C = () => {
     endDate: '2026-12-04T22:00:00.000Z',
   });
   return (
-    <div className='flex w-80 max-w-full flex-col gap-2'>
+    <div className='flex w-full flex-col gap-2'>
       <TimeRangePicker
+        className='w-120 max-w-full'
         label='Opening hours'
         ranges='absolute'
         timeZone='America/New_York'

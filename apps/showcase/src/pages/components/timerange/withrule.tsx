@@ -21,8 +21,9 @@ const MOST_DAYS = 31;
 const C = () => {
   const [range, setRange] = useState<TimeRange | null>(null);
   return (
-    <div className='flex w-80 max-w-full flex-col gap-2'>
+    <div className='flex w-full flex-col gap-2'>
       <TimeRangePicker
+        className='w-120 max-w-full'
         label='Orders placed'
         relativeOptions={RANGES}
         validate={(next) => {
