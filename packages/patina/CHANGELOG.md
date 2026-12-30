@@ -1,5 +1,18 @@
 # @skonkwerks/patina
 
+## 0.1.4
+
+### Patch Changes
+
+- aab3449: Add `Board`, `BoardItem` and `BoardPalette`: a dashboard whose charts, tables and figures a person moves, resizes, removes and adds, with the mouse, a finger, the keyboard or presses alone. The layout is plain data the app saves, `parseBoardLayout` reads it back, and a narrower screen keeps its own arrangement. The board shows its cells while an item is moved or resized, with the ones it will take lit. `IconToggle` takes a `ref`.
+- d110b3d: Add the Cobalt theme, a vivid blue on cool slate in the light mode and on neutral near-black in the dark: `themes/cobalt.css`, taken with `data-patina-theme='cobalt'` and listed in `BUILT_IN_THEMES`. An app that offers `BUILT_IN_THEMES` as it is and imports the themes' stylesheets one by one imports this one too.
+- a84fcdd: Add `PieChart`: the few parts of a whole as a pie, or as a donut with a figure in its middle, with props that follow Cloudscape's `PieChart` and match `CartesianChart`. Its legend names every segment with its value and percentage and shows or hides it, its tooltip follows the pointer and the arrow keys and can be pinned, a table shows the same values, and a segment too small to see is drawn at the least size that shows. Its words are the new `pieChart` group of `Messages`.
+
+  In a narrow `CartesianChart`, the choice of Chart and Table goes under the legend instead of over its items. After a refresh, its crosshair, its pinned tooltip and a legend's highlight do not come back for data that went away, a hidden series missing from one refresh stays hidden, and series asked for through the `ref` before there are any are shown once they come. A pinned tooltip follows its mark when new data or a new size moves it.
+
+- 0da665c: `TimeRangePicker` lays an absolute range out as Cloudscape's does: two months side by side, over the start date, start time, end date and end time in one row. On a narrow window it shows one month and two rows. The calendar opens with the range's end, or today, in its last month, and follows a date as it is typed. The times start at midnight and the end of the day. A range that is applied unchanged keeps its exact instants. In a window too short for it, the open picker scrolls between its choice of kind and its buttons, which stay in view, rather than running out of its panel. The words `timeRange.startLabel` and `timeRange.endLabel` are now `startDateLabel` and `endDateLabel`, with `startTimeLabel` and `endTimeLabel` added: an app that translates them renames the two and gives the new ones.
+- 70dcd32: `TimeRangePicker` shows and takes an absolute range's times on the person's own clock, with a choice of UTC beside them; the choice is only for typing and reading, and `onChange` always reports the times in UTC. Changing the clock keeps the instants. **With no `timeZone`, the picker starts on local time, where it was in UTC:** an app whose chart keeps its axis in UTC holds the choice with `timeZone` and the new `onTimeZoneChange` and gives it to the chart's `xAxis.timeZone` too, or sets `timeZone='UTC'` to keep the picker as it was. `timeRangeBounds` also takes `local`. Added words: `timeRange.zoneLabel`, `localZoneLabel` and `utcZoneLabel`.
+
 ## 0.1.3
 
 ### Patch Changes
