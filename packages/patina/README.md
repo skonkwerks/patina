@@ -366,7 +366,8 @@ const Dashboard = () => {
 
 - **Saving.** The layout is plain data. `onLayoutChange` is called once a change is finished, not at each step of a drag, so save it there, in the browser or on your server. `parseBoardLayout` takes what you saved, as text or already parsed, and gives your first layout when there is none or it cannot be read. An item your app no longer has is left out.
 - **Widths.** The board has six columns: two are a third of the width, three are half. Set `columns` for another number, and settle on it early, since a saved layout counts in columns. Under 720 pixels the board has half as many, and under 440 one; each keeps an arrangement of its own, so a person who rearranges it on a phone finds the desktop as they left it.
-- **Charts.** Give a `CartesianChart` `isFullHeight`, and it fills its item and follows its size.
+- **Charts.** Give a `CartesianChart` or a `PieChart` `isFullHeight`, and it fills its item and follows its size. Its controls, the choice of Chart or Table and the zoom's, stand under it beside the legend. `hasChartMenu` on the `BoardItem` folds them into one menu in the title bar instead, and the drawing takes their room.
+- **The title bar.** `info` stands right beside the title, such as an `InfoButton` that opens what the chart measures; `badges` come after it, such as a `Chip` that says the numbers are sample data; `actions` are at the end.
 - **The items not on the board** wait in `BoardPalette`. Place it where you like: beside the board, in a side panel, or in a `Popover` with `isNonModal`, which leaves the board free to be dropped on. Without one, `allowsRemoving={false}` on each `BoardItem` keeps a person from removing what they could not bring back. `addToBoard` and `removeFromBoard` are for controls of your own.
 - **To show and not change it,** give the board `isReadOnly`.
 

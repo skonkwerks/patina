@@ -47,9 +47,15 @@ export const boardItemStyles = tv({
   slots: {
     root: 'bg-surface border-surface-border relative flex h-full flex-col rounded-lg border',
     header: 'flex min-h-11 items-center gap-1 px-2 pt-1.5',
-    title:
-      'text-surface-foreground min-w-0 flex-1 truncate text-sm font-semibold',
+    // Where the bar is narrow the badges go under the title, and only then is a long title cut.
+    titleRow: 'flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5',
+    titleGroup: 'flex max-w-full min-w-0 items-center gap-1',
+    title: 'text-surface-foreground min-w-0 truncate text-sm font-semibold',
+    info: 'flex shrink-0 items-center',
+    badges: 'flex min-w-0 items-center gap-1 overflow-hidden',
     actions: 'flex shrink-0 items-center gap-1',
+    // Its place in the bar holds only the menu.
+    chartMenu: 'contents',
     // The padding also leaves room for a focus ring and a chart's top label, which stand past their
     // boxes and which the scrolling box would cut.
     content: 'text-surface-foreground min-h-0 flex-1 overflow-auto p-3',
@@ -61,7 +67,7 @@ export const boardItemStyles = tv({
     },
     // With no move control before it, the title lines up with the content.
     isReadOnly: {
-      true: { title: 'ps-1' },
+      true: { titleRow: 'ps-1' },
       // The resize control has the corner to itself.
       false: { content: 'pb-7' },
     },

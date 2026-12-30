@@ -20,6 +20,8 @@ type ViewInput = Readonly<{
   isZoomable: boolean;
   hasZoomControls: boolean;
   hasTableView: boolean;
+  /** Whether the chart's own controls stand in its holder's menu, not under the drawing. */
+  hasMenu: boolean;
   isTableShown: boolean;
 }>;
 
@@ -67,6 +69,7 @@ export const chartView = ({
   isZoomable,
   hasZoomControls,
   hasTableView,
+  hasMenu,
   isTableShown,
 }: ViewInput): ChartView => {
   const hasData = models.some(hasValues);
@@ -105,7 +108,6 @@ export const chartView = ({
       hasData &&
       (hasLegendShown ||
         hasLegendActions ||
-        hasZoomControlsShown ||
-        hasTableView),
+        (!hasMenu && (hasZoomControlsShown || hasTableView))),
   };
 };

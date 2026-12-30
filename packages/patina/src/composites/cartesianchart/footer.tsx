@@ -66,6 +66,7 @@ export const ChartFooter = ({
         styles={styles}
       />
     )}
+    {/* With nothing in it, it takes no room from the legend. */}
     <div className={styles.footerEnd()}>
       {controls}
       {legendActions}

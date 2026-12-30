@@ -32,6 +32,8 @@ export type Messages = {
     resizeLabel: (title: string) => string;
     /** The control that takes an item off the board: "Remove Sales". */
     removeLabel: (title: string) => string;
+    /** The menu of a chart's controls in an item's title bar: "Chart options for Sales". */
+    chartMenuLabel: (title: string) => string;
     /** The control that puts an item from the palette on the board: "Add Sales". */
     addLabel: (title: string) => string;
     /** The four steps that move an item: "Move left". */
@@ -108,6 +110,8 @@ export type Messages = {
     zoomNarrowReason: string;
     /** The button that shows the full range again: "Reset zoom". */
     resetZoomLabel: string;
+    /** In a chart's menu, the action that stops choosing a range: "Cancel zoom". */
+    cancelZoomLabel: string;
     /** Why that button cannot be pressed while the chart is not zoomed: "The full range is shown". */
     resetZoomReason: string;
     /**
@@ -357,6 +361,7 @@ export const englishMessages: Messages = {
     moveLabel: (title) => `Move ${title}`,
     resizeLabel: (title) => `Resize ${title}`,
     removeLabel: (title) => `Remove ${title}`,
+    chartMenuLabel: (title) => `Chart options for ${title}`,
     addLabel: (title) => `Add ${title}`,
     leftLabel: 'Move left',
     rightLabel: 'Move right',
@@ -398,6 +403,7 @@ export const englishMessages: Messages = {
     zoomTableReason: 'Show the chart to zoom',
     zoomNarrowReason: 'There is no narrower range',
     resetZoomLabel: 'Reset zoom',
+    cancelZoomLabel: 'Cancel zoom',
     resetZoomReason: 'The full range is shown',
     zoomEnteredText: 'Choose where the range starts. Press Enter to set it.',
     zoomStartedText: (start) =>

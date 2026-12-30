@@ -1,5 +1,6 @@
 import { IconChartLine } from '@tabler/icons-react';
 import {
+  use,
   useEffect,
   useId,
   useImperativeHandle,
@@ -9,7 +10,9 @@ import {
 } from 'react';
 import { useLocale } from 'react-aria-components';
 
+import { ChartMenuContext } from '../../internal/chartmenu.js';
 import { useMessages } from '../../internal/messages.js';
+import { ChartMenu } from './chartmenu.js';
 import { LEAST_TO_ZOOM } from './crosshair.js';
 import { ChartDrawing } from './drawing.js';
 import { ChartFilters } from './filters.js';
@@ -90,6 +93,7 @@ export const CartesianChart = ({
   const { locale, direction } = useLocale();
   const isRightToLeft = direction === 'rtl';
   const messages = useMessages().chart;
+  const menuPlace = use(ChartMenuContext);
   const idPrefix = useId().replace(/[^\w-]/g, '');
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -186,6 +190,7 @@ export const CartesianChart = ({
     isZoomable,
     hasZoomControls,
     hasTableView,
+    hasMenu: menuPlace !== undefined,
     isTableShown,
   });
   const { isTableView, hasFooter, hasLegendShown } = view;
@@ -193,15 +198,20 @@ export const CartesianChart = ({
     isZoomable &&
     view.isInteractive &&
     geometry.positions.length >= LEAST_TO_ZOOM;
+  const enterZoomMode = () => {
+    if (canChooseRange) {
+      setIsTableShown(false);
+      zoom.enter();
+    }
+  };
+  const showTable = (isTable: boolean) => {
+    zoom.exit();
+    setIsTableShown(isTable);
+  };
   useImperativeHandle(ref, () => ({
     setVisibleSeries: (wanted) => show(wanted),
     showAllSeries: () => show('all'),
-    enterZoomMode: () => {
-      if (canChooseRange) {
-        setIsTableShown(false);
-        zoom.enter();
-      }
-    },
+    enterZoomMode,
     exitZoomMode: zoom.exit,
     resetZoom: zoom.reset,
   }));
@@ -214,7 +224,13 @@ export const CartesianChart = ({
   }, [isChoosingInPlot, plotRef]);
   const keepFocus = useKeepFocus(
     rootRef,
-    [view.isInteractive, hasFooter, hasLegendShown, isTableView].join(),
+    [
+      view.isInteractive,
+      hasFooter,
+      hasLegendShown,
+      isTableView,
+      menuPlace !== undefined,
+    ].join(),
   );
   const styles = useMemo(
     () =>
@@ -305,6 +321,20 @@ export const CartesianChart = ({
           className={styles.live()}
         />
       )}
+      {menuPlace !== undefined && (
+        <ChartMenu
+          place={menuPlace}
+          hasTableView={hasTableView}
+          isTableShown={isTableShown}
+          onTableShownChange={showTable}
+          messages={messages}
+          zoomActions={
+            view.hasZoomControlsShown
+              ? { zoom, canChooseRange, onEnter: enterZoomMode, messages }
+              : undefined
+          }
+        />
+      )}
       {hasFooter && (
         <ChartFooter
           legendItems={
@@ -334,7 +364,8 @@ export const CartesianChart = ({
           legendTitle={legendTitle}
           legendActions={legendActions}
           controls={
-            view.hasZoomControlsShown && (
+            view.hasZoomControlsShown &&
+            menuPlace === undefined && (
               <ZoomControls
                 zoom={zoom}
                 disabledReason={
@@ -352,12 +383,9 @@ export const CartesianChart = ({
           chartIcon={
             <IconChartLine aria-hidden className={styles.viewIcon()} />
           }
-          hasTableView={hasTableView}
+          hasTableView={hasTableView && menuPlace === undefined}
           isTableShown={isTableShown}
-          onTableShownChange={(isTable) => {
-            zoom.exit();
-            setIsTableShown(isTable);
-          }}
+          onTableShownChange={showTable}
           messages={messages}
           layer={layer}
           styles={styles}

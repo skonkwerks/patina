@@ -3,12 +3,17 @@ import { useState } from 'react';
 import { I18nProvider } from 'react-aria-components';
 import { expect, fn, type Mock, waitFor, within } from 'storybook/test';
 
+import { Dialog, DialogTrigger } from '../../aria/dialog/index.js';
+import { Popover } from '../../aria/popover/index.js';
+import { Chip } from '../../chip/index.js';
 import { EmptyState } from '../../emptystate/index.js';
 import { dragData, sendDragEvent } from '../../internal/dragdrop.testing.js';
 import { nextFrame, nextFrames } from '../../internal/frame.testing.js';
 import { Stat } from '../../stat/index.js';
 import { dragBy } from '../carousel/drag.testing.js';
 import { CartesianChart } from '../cartesianchart/index.js';
+import { InfoButton } from '../infobutton/index.js';
+import { PieChart } from '../piechart/index.js';
 import {
   Board,
   type BoardEntry,
@@ -519,5 +524,201 @@ export const Empty: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByText('Nothing on the board')).toBeVisible();
     await expect(canvas.getAllByRole('listitem')).toHaveLength(4);
+  },
+};
+
+const TITLED_ITEMS: readonly BoardEntry[] = [
+  { id: 'delivery', title: 'Delivery time' },
+  { id: 'endings', title: 'How orders end' },
+];
+
+const TITLED_LAYOUT: BoardLayout = [
+  { id: 'delivery', column: 0, row: 0, columnSpan: 2, rowSpan: 4 },
+  { id: 'endings', column: 2, row: 0, columnSpan: 2, rowSpan: 4 },
+];
+
+/** Two charts whose titles say what they measure, with their controls in the title bar or not. */
+const TitledSample = ({ hasChartMenu }: { hasChartMenu: boolean }) => (
+  <Board
+    items={TITLED_ITEMS}
+    layout={TITLED_LAYOUT}
+    onLayoutChange={() => undefined}
+    columns={4}
+    aria-label='Shop'
+  >
+    {({ id, title }) => (
+      <BoardItem
+        hasChartMenu={hasChartMenu}
+        info={
+          <DialogTrigger>
+            <InfoButton aria-label={`About ${title}`} />
+            <Popover placement='bottom start'>
+              <Dialog
+                title={`About ${title}`}
+                closeLabel='Close'
+                className='max-w-72'
+              >
+                Orders of the last seven days.
+              </Dialog>
+            </Popover>
+          </DialogTrigger>
+        }
+        badges={id === 'endings' && <Chip tone='warning'>Sample data</Chip>}
+      >
+        {id === 'delivery' ? (
+          <CartesianChart
+            aria-label='Delivery time by day'
+            isFullHeight
+            isZoomable
+            series={[
+              { type: 'line', name: 'p50', data: [24, 31, 28, 35, 42] },
+              { type: 'line', name: 'p95', data: [44, 51, 48, 65, 72] },
+            ]}
+            xAxis={{ type: 'category', categories: DAYS.slice(0, 5) }}
+            emptyState='No deliveries this week'
+          />
+        ) : (
+          <PieChart
+            aria-label='How orders end'
+            isFullHeight
+            series={{
+              type: 'donut',
+              name: 'Orders',
+              data: [
+                { id: 'delivered', name: 'Delivered to the door', y: 119 },
+                { id: 'returned', name: 'Returned within a week', y: 25 },
+                { id: 'cancelled', name: 'Cancelled by the shop', y: 6 },
+                { id: 'other', name: 'Other', y: 2 },
+              ],
+            }}
+            emptyState='No orders this week'
+          />
+        )}
+      </BoardItem>
+    )}
+  </Board>
+);
+
+/**
+ * An item's `info` and `badges` stand beside its title. Each chart's controls stand under it, level
+ * with the legend's foot, and a legend's words stay on one line.
+ */
+export const TitleBar: Story = {
+  render: () => <TitledSample hasChartMenu={false} />,
+  play: async ({ canvas }) => {
+    const item = within(canvas.getByRole('group', { name: 'How orders end' }));
+    const title = item.getByRole('heading').getBoundingClientRect();
+    const info = item
+      .getByRole('button', { name: 'About How orders end' })
+      .getBoundingClientRect();
+    const badge = item.getByText('Sample data').getBoundingClientRect();
+    await expect(info.left - title.right).toBeLessThan(12);
+    await expect(badge.left).toBeGreaterThanOrEqual(info.right);
+    const names = [
+      'Delivered to the door',
+      'Returned within a week',
+      'Cancelled by the shop',
+    ];
+    for (const name of names) {
+      const entry = await item.findByRole('button', {
+        name: new RegExp(`^${name}`),
+      });
+      await expect(entry.getBoundingClientRect().height).toBeLessThan(28);
+    }
+    const legend = item
+      .getByRole('toolbar', { name: 'Legend' })
+      .getBoundingClientRect();
+    const view = item
+      .getByRole('radiogroup', { name: 'View' })
+      .getBoundingClientRect();
+    await expect(view.bottom).toBeGreaterThanOrEqual(legend.bottom);
+  },
+};
+
+/**
+ * With `hasChartMenu`, a chart's controls are one menu in the title bar, and only its legend stands
+ * under it. Zoom, chosen there while the table shows, brings the chart back and puts the focus on
+ * the plot.
+ */
+export const ChartMenu: Story = {
+  render: () => <TitledSample hasChartMenu />,
+  play: async ({ canvas, userEvent }) => {
+    const page = within(document.body);
+    await expect(canvas.queryByRole('radiogroup')).toBeNull();
+    await expect(canvas.queryByRole('button', { name: 'Zoom' })).toBeNull();
+    const choose = async (item: string, role: string, name: string) => {
+      await userEvent.click(
+        canvas.getByRole('button', { name: `Chart options for ${item}` }),
+      );
+      await userEvent.click(await page.findByRole(role, { name }));
+      await waitFor(() => expect(page.queryByRole('menu')).toBeNull());
+    };
+    await choose('How orders end', 'menuitemradio', 'Table');
+    await expect(
+      canvas.getByRole('grid', { name: 'How orders end' }),
+    ).toBeVisible();
+
+    await choose('Delivery time', 'menuitemradio', 'Table');
+    await expect(
+      canvas.getByRole('grid', { name: 'Delivery time by day' }),
+    ).toBeVisible();
+    await choose('Delivery time', 'menuitem', 'Zoom');
+    const plot = canvas.getByRole('application', {
+      name: 'Delivery time by day',
+    });
+    await waitFor(() => expect(plot).toHaveFocus());
+    // While a range is being chosen, the menu offers to stop.
+    await choose('Delivery time', 'menuitem', 'Cancel zoom');
+    await choose('Delivery time', 'menuitem', 'Zoom');
+    await waitFor(() => expect(plot).toHaveFocus());
+    await userEvent.keyboard('{Home}{Enter}{ArrowRight}{ArrowRight}{Enter}');
+    await choose('Delivery time', 'menuitem', 'Reset zoom');
+    await expect(
+      canvas.getByRole('button', { name: 'Chart options for Delivery time' }),
+    ).toHaveFocus();
+  },
+};
+
+/** In a narrow item with every control, a badge goes under the title, and neither runs over a control. */
+export const NarrowTitleBar: Story = {
+  render: () => (
+    <Board
+      items={TITLED_ITEMS}
+      layout={[
+        { id: 'delivery', column: 0, row: 0, columnSpan: 1, rowSpan: 2 },
+      ]}
+      onLayoutChange={() => undefined}
+      columns={4}
+      aria-label='Shop'
+    >
+      {() => (
+        <BoardItem
+          hasChartMenu
+          info={<InfoButton aria-label='About Delivery time' />}
+          badges={<Chip>Sample data from last week</Chip>}
+        >
+          <CartesianChart
+            aria-label='Delivery time by day'
+            isFullHeight
+            series={[{ type: 'line', name: 'p50', data: [24, 31, 28] }]}
+            xAxis={{ type: 'category', categories: DAYS.slice(0, 3) }}
+            emptyState='No deliveries this week'
+          />
+        </BoardItem>
+      )}
+    </Board>
+  ),
+  play: async ({ canvas }) => {
+    const chip = canvas.getByText('Sample data from last week');
+    const menu = await canvas.findByRole('button', {
+      name: 'Chart options for Delivery time',
+    });
+    const title = canvas.getByRole('heading', { name: 'Delivery time' });
+    await expect(title.clientWidth).toBeGreaterThan(60);
+    await expect(chip.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      title.getBoundingClientRect().bottom,
+    );
+    const end = chip.parentElement?.getBoundingClientRect().right ?? Infinity;
+    await expect(end).toBeLessThanOrEqual(menu.getBoundingClientRect().left);
   },
 };

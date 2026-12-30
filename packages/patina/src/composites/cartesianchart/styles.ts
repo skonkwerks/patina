@@ -91,9 +91,10 @@ export const cartesianChartStyles = tv({
       'size-3.5 transition-transform group-data-[expanded]/parts:rotate-90 motion-reduce:transition-none rtl:-scale-x-100',
     tooltipFooter:
       'border-overlay-border text-overlay-foreground-muted border-t pt-2 text-xs',
-    // The row under the drawing: the legend, and the table view's button at its end, which goes under
-    // the legend where the widest item leaves it no room.
-    footer: 'flex flex-wrap items-start gap-x-4 gap-y-2',
+    // The row under the drawing: the legend, and the chart's controls at its end, level with its foot,
+    // which go under the legend where the widest item leaves them no room. It is a container, so an
+    // item knows the row's width (`cqw`).
+    footer: '@container flex flex-wrap items-start gap-x-4 gap-y-2',
     legend: 'flex max-w-full flex-1 flex-col gap-1.5',
     legendTitle: 'text-xs font-medium',
     legendItems: 'flex flex-wrap gap-x-4 gap-y-1',
@@ -104,7 +105,8 @@ export const cartesianChartStyles = tv({
     zoomBand: 'pointer-events-none absolute border-current/60 bg-current/10',
     // The zoom's controls, the app's actions, then the choice of the chart or its table, at the end
     // of the legend's row.
-    footerEnd: 'ms-auto flex flex-wrap items-center gap-2',
+    footerEnd:
+      'ms-auto flex flex-wrap items-center justify-end gap-2 self-end empty:hidden',
     viewIcon: '-ms-0.5 me-1.5 size-4',
     // The pinned tooltip: the tooltip's look, on a popover the focus moves into.
     pinned: 'max-w-[calc(100vw-2rem)] p-3 text-sm',
@@ -251,11 +253,12 @@ export const cartesianChartStyles = tv({
 /**
  * A legend item: a toggle with the series' key and name. While its series is hidden its words
  * take the layer's quieter text, which keeps 4.5:1, its name is struck through and its key fades: the item is not
- * disabled, so its words keep their contrast.
+ * disabled, so its words keep their contrast. An item is as wide as its words, and wraps them only
+ * when they are wider than the whole row.
  */
 export const legendItemStyles = tv({
   extend: focusRing,
-  base: 'inline-flex cursor-default items-center gap-2 rounded-sm px-1 py-0.5 text-sm select-none',
+  base: 'inline-flex w-max max-w-[100cqw] cursor-default items-center gap-2 rounded-sm px-1 py-0.5 text-start text-sm select-none',
   variants: {
     isSelected: { true: '', false: '' },
     layer: { canvas: '', surface: '', overlay: '' },

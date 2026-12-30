@@ -1,5 +1,6 @@
 import { IconChartDonut } from '@tabler/icons-react';
 import {
+  use,
   useEffect,
   useImperativeHandle,
   useMemo,
@@ -8,9 +9,11 @@ import {
 } from 'react';
 import { useLocale } from 'react-aria-components';
 
+import { ChartMenuContext } from '../../internal/chartmenu.js';
 import { warnInDevelopment } from '../../internal/devwarning.js';
 import { useMessages } from '../../internal/messages.js';
 import { PendingStatus } from '../../spinner/pendingstatus.js';
+import { ChartMenu } from '../cartesianchart/chartmenu.js';
 import { ChartFooter } from '../cartesianchart/footer.js';
 import { useKeepFocus } from '../cartesianchart/keepfocus.js';
 import { usePlotSize } from '../cartesianchart/plotsize.js';
@@ -85,6 +88,7 @@ export const PieChart = ({
 }: PieChartProps) => {
   const { locale, direction } = useLocale();
   const words = useMessages().pieChart;
+  const menuPlace = use(ChartMenuContext);
   const rootRef = useRef<HTMLDivElement>(null);
 
   const data = series?.data ?? NO_SEGMENTS;
@@ -209,8 +213,9 @@ export const PieChart = ({
     setHighlighted(undefined);
   }
   const hasLegendShown = legendSegments.length > 0;
+  const hasViewChoice = hasTableView && menuPlace === undefined;
   const hasFooter =
-    hasData && (hasLegendShown || Boolean(legendActions) || hasTableView);
+    hasData && (hasLegendShown || Boolean(legendActions) || hasViewChoice);
 
   const isScrollable = chartMinWidth !== undefined;
   const keepFocus = useKeepFocus(
@@ -219,6 +224,7 @@ export const PieChart = ({
       slices.length > 0,
       hasFooter,
       isTableView,
+      hasViewChoice,
       ...legendSegments.map((segment) => segment.key),
     ].join(),
   );
@@ -290,6 +296,15 @@ export const PieChart = ({
           />
         )}
       </div>
+      {menuPlace !== undefined && (
+        <ChartMenu
+          place={menuPlace}
+          hasTableView={hasTableView}
+          isTableShown={isTableShown}
+          onTableShownChange={setIsTableShown}
+          messages={words}
+        />
+      )}
       {hasFooter && (
         <ChartFooter
           legendItems={
@@ -321,7 +336,7 @@ export const PieChart = ({
           chartIcon={
             <IconChartDonut aria-hidden className={styles.viewIcon()} />
           }
-          hasTableView={hasTableView}
+          hasTableView={hasViewChoice}
           isTableShown={isTableShown}
           onTableShownChange={setIsTableShown}
           messages={words}

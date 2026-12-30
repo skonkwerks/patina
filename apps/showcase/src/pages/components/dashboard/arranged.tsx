@@ -9,8 +9,10 @@ import {
   BoardPalette,
   Button,
   CartesianChart,
+  Chip,
   Dialog,
   DialogTrigger,
+  InfoButton,
   parseBoardLayout,
   Popover,
   Stat,
@@ -22,7 +24,12 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const dollars = (value: number) => `$${String(value)}k`;
 
-type SampleItem = BoardEntry & { content: ReactNode };
+type SampleItem = BoardEntry & {
+  content: ReactNode;
+  /** What the item measures, behind the info button beside its title. */
+  about?: string;
+  badge?: string;
+};
 
 const ITEMS: readonly SampleItem[] = [
   {
@@ -59,6 +66,8 @@ const ITEMS: readonly SampleItem[] = [
     id: 'channels',
     title: 'Orders by channel',
     description: 'Web and store, stacked',
+    about:
+      'Orders placed each day, on the web and in the store. An order counts on the day it is placed.',
     columnSpan: 3,
     rowSpan: 3,
     minRowSpan: 2,
@@ -102,6 +111,8 @@ const ITEMS: readonly SampleItem[] = [
     id: 'delivery',
     title: 'Delivery time',
     description: 'The typical day this week',
+    about: 'Half of the orders arrive within this time.',
+    badge: 'Sample data',
     columnSpan: 3,
     rowSpan: 3,
     minRowSpan: 2,
@@ -171,7 +182,35 @@ const C = () => {
         <Button onPress={() => change(FIRST_LAYOUT)}>Start over</Button>
       </div>
       <Board {...data} aria-label='Shop dashboard'>
-        {(item) => <BoardItem level={3}>{item.content}</BoardItem>}
+        {(item) => (
+          <BoardItem
+            level={3}
+            hasChartMenu={item.about !== undefined}
+            info={
+              item.about !== undefined && (
+                <DialogTrigger>
+                  <InfoButton aria-label={`About ${item.title}`} />
+                  <Popover placement='bottom start'>
+                    <Dialog
+                      title={`About ${item.title}`}
+                      closeLabel='Close'
+                      className='max-w-72'
+                    >
+                      {item.about}
+                    </Dialog>
+                  </Popover>
+                </DialogTrigger>
+              )
+            }
+            badges={
+              item.badge !== undefined && (
+                <Chip tone='warning'>{item.badge}</Chip>
+              )
+            }
+          >
+            {item.content}
+          </BoardItem>
+        )}
       </Board>
     </div>
   );
