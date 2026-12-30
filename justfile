@@ -41,15 +41,14 @@ version: on-release-branch ci-local
     pnpm changeset version
 
 # Publishes the package's version to npm when npm does not have it yet, after the full check, tags the commit `@skonkwerks/patina@<version>`, and sends the tag to GitHub: on main with everything committed and pushed, logged in to npm (`npm login`, and a one-time code when the account has one). npm shows the version some minutes after it takes it. Run again, it publishes nothing twice and sends a tag that did not go.
-publish: on-clean-main ci-local && send-release-tag
+publish: on-clean-main can-push-to-github ci-local && send-release-tag
     pnpm changeset publish
 
-# Sends the tag of the package's version, which `publish` made, to GitHub, and says how to when it cannot. It signs in with SKONKWERKS_GITHUB_TOKEN when that is set, given to git for this one push and kept nowhere, and with git's own saved login otherwise. It never asks for a password, which GitHub does not take.
+# Runs `git push origin` with what it is given. It signs in with SKONKWERKS_GITHUB_TOKEN when that is set, given to git for this one push and kept nowhere, and with git's own saved login otherwise. It never asks for a password, which GitHub does not take.
 [private]
-send-release-tag:
+push-to-github +args:
     #!/usr/bin/env bash
     set -euo pipefail
-    tag="@skonkwerks/patina@$(node -p 'require("./packages/patina/package.json").version')"
     export GIT_TERMINAL_PROMPT=0
     if [ -n "${SKONKWERKS_GITHUB_TOKEN:-}" ]; then
       auth=$(printf 'x-access-token:%s' "$SKONKWERKS_GITHUB_TOKEN" | base64 | tr -d '\n')
@@ -57,7 +56,30 @@ send-release-tag:
       export GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0=
       export GIT_CONFIG_KEY_1=http.https://github.com/.extraheader GIT_CONFIG_VALUE_1="AUTHORIZATION: basic $auth"
     fi
-    if ! git push origin "refs/tags/$tag"; then
+    git push origin {{args}}
+
+# Fails when this terminal cannot push to GitHub, before `publish` uploads anything: a rehearsal of a push, which sends nothing.
+[private]
+can-push-to-github:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! just push-to-github --dry-run --quiet HEAD:refs/heads/main; then
+      if [ -n "${SKONKWERKS_GITHUB_TOKEN:-}" ]; then
+        echo "GitHub did not take SKONKWERKS_GITHUB_TOKEN: it may have expired, or may not be allowed to push here." >&2
+      else
+        echo "SKONKWERKS_GITHUB_TOKEN is not set in this terminal. If your shell's profile sets it, open a new terminal." >&2
+      fi
+      echo "Nothing was published." >&2
+      exit 1
+    fi
+
+# Sends the tag of the package's version, which `publish` made, to GitHub, and says how to when it cannot.
+[private]
+send-release-tag:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tag="@skonkwerks/patina@$(node -p 'require("./packages/patina/package.json").version')"
+    if ! just push-to-github "refs/tags/$tag"; then
       echo "The version is published, but its tag is not on GitHub. Set SKONKWERKS_GITHUB_TOKEN to a token that can push here, then run: just send-release-tag" >&2
       exit 1
     fi
