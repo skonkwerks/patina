@@ -8,7 +8,7 @@ import {
 } from 'react-aria-components';
 
 import { IconButton } from '../../aria/iconbutton/index.js';
-import { Popover } from '../../aria/popover/index.js';
+import { ScrollingPopover } from '../../aria/popover/scrolling.js';
 import { selectTriggerStyles } from '../../aria/select/index.js';
 import type { TimeZone } from '../../internal/chart/scale.js';
 import { useDescriptionId } from '../../internal/descriptionid.js';
@@ -187,7 +187,11 @@ export const TimeRangePicker = ({
               {text ?? placeholder ?? words.placeholder}
             </span>
           </AriaButton>
-          <Popover placement='bottom start' className={styles.popover()}>
+          <ScrollingPopover
+            placement='bottom start'
+            className={styles.popover()}
+            scrollerClassName={styles.scroller()}
+          >
             <AriaDialog aria-label={name} className={styles.dialog()}>
               {({ close }) => (
                 <TimeRangePanel
@@ -214,7 +218,7 @@ export const TimeRangePicker = ({
                 />
               )}
             </AriaDialog>
-          </Popover>
+          </ScrollingPopover>
         </DialogTrigger>
         {hasClear && (
           <IconButton

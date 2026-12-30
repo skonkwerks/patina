@@ -23,11 +23,12 @@ export const stateDetailsControlStyles = tv({
   ],
 });
 
-/** The popover that holds the words, held to the window and scrolling within it. */
+/** The popover that holds the words, held to the window and scrolling within it (`scroller`). */
 export const stateDetailsStyles = tv({
   slots: {
     icon: 'size-4',
-    popover: 'max-w-sm overflow-auto p-3',
+    popover: 'max-w-sm',
+    scroller: 'p-3',
   },
 });
 

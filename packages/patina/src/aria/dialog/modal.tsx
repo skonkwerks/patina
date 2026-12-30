@@ -12,6 +12,7 @@ import {
 
 import { OverlayContextBoundary } from '../../internal/overlaycontextboundary.js';
 import { PhoneLayoutContext } from '../../internal/phone.js';
+import { ScrollBars } from '../../scrollbars/bars.js';
 import { dialogSheetStyles, dialogStyles } from './component.js';
 import { DialogPlacementContext, DismissDisabledContext } from './context.js';
 import SheetFocusGate from './sheetfocusgate.js';
@@ -78,6 +79,7 @@ export const DialogModal = ({
     setHeld({ isOpen, isPhone: isOpen ? isPhoneNow : held.isPhone });
   }
   const isPhone = isOpen && !held.isOpen ? isPhoneNow : held.isPhone;
+  const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
   const holdsOpen = isDismissDisabled || !isDismissable;
   // What the modal's frame gives its contents: where it stands, whether it may be dismissed, and
   // none of what it was opened from.
@@ -136,7 +138,18 @@ export const DialogModal = ({
     >
       {/* The children (a Dialog) go inside the Modal, not the overlay; the overlay is the scrim. */}
       <Modal className={styles.modal({ className })}>
-        {(renderProps) => inside(renderProps, placement)}
+        {(renderProps) =>
+          placement === 'center' ? (
+            <>
+              <div ref={setScroller} className={styles.scroller()}>
+                {inside(renderProps, placement)}
+              </div>
+              <ScrollBars scroller={scroller} layer='overlay' />
+            </>
+          ) : (
+            inside(renderProps, placement)
+          )
+        }
       </Modal>
     </ModalOverlay>
   );

@@ -18,13 +18,14 @@ export const sidePanelStyles = tv({
     // open panel: a border on the panel would leave its content box a pixel narrower than the
     // frame, cutting the content's last pixel and letting a focus at its end scroll it sideways.
     // The frame keeps its width while the panel's animates, so the content never reflows.
-    frame: `border-overlay-border flex h-full ${PANEL_WIDTH} flex-col border-s`,
+    frame: `border-overlay-border relative flex h-full ${PANEL_WIDTH} flex-col border-s`,
     header:
       'border-overlay-border flex min-h-14 shrink-0 items-center justify-between gap-3 border-b px-5 py-2',
     // A long title wraps rather than being cut: it names what the panel is about.
     title: 'min-w-0 text-lg font-semibold break-words',
     closeIcon: 'size-4',
-    body: 'min-h-0 flex-1 overflow-y-auto p-5',
+    // Its scrollbar is Patina's (`ScrollBars`), over the padding at its end.
+    body: 'scrollbar-drawn min-h-0 flex-1 overflow-auto p-5',
   },
   variants: {
     isOpen: {

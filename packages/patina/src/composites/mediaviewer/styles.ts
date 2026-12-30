@@ -22,18 +22,20 @@ export const mediaViewerStyles = tv({
     captionLine: 'flex h-8 shrink-0 items-center gap-3',
     caption: 'min-w-0 flex-1 truncate text-sm',
     actions: 'flex shrink-0 items-center gap-2',
+    // The details' size, and what their scrollbar, which Patina draws (`ScrollBars`), stands in.
+    detailsFrame: 'relative flex shrink-0 flex-col',
     details: [
       focusVisibleRing(),
-      'shrink-0 overflow-y-auto rounded-sm text-sm',
+      'scrollbar-drawn drawn-scrollbars:pe-3 min-h-0 flex-1 overflow-auto rounded-sm text-sm',
     ],
   },
   variants: {
     // Under the caption line, one height for every slide; or beside the carousel at the viewer's
     // end, one width for every slide, as high as the viewer.
     detailsPlacement: {
-      below: { details: 'h-[var(--media-viewer-details-height,6rem)]' },
+      below: { detailsFrame: 'h-[var(--media-viewer-details-height,6rem)]' },
       end: {
-        details: 'w-[var(--media-viewer-details-width,20rem)] max-w-[40%]',
+        detailsFrame: 'w-[var(--media-viewer-details-width,20rem)] max-w-[40%]',
       },
     },
   },

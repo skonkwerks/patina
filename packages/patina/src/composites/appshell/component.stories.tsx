@@ -5,6 +5,8 @@ import { Button } from '../../aria/button/index.js';
 import { showToast, toastQueue } from '../../aria/toast/index.js';
 import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { TABLET_UP } from '../../internal/phone.js';
+import { drawnBarsFaults } from '../../scrollbars/bars.testing.js';
+import { useSidePanel } from '../sidepanel/index.js';
 import { AppShell } from './component.js';
 import { PhoneShell, Shell } from './demo.testing.js';
 
@@ -74,6 +76,54 @@ export const FrameFitsThePanel: Story = {
     });
     await waitFor(() => expect(panel.scrollWidth).toBe(panel.clientWidth));
     await expect(panel.clientWidth).toBe(384);
+  },
+};
+
+/** A page whose help is longer than the panel is high. */
+const PageWithLongHelp = () => {
+  const help = useSidePanel<true>();
+  return (
+    <>
+      <Button
+        onPress={({ target }) =>
+          help.open(true, { title: 'Long help', trigger: target })
+        }
+      >
+        Show the help
+      </Button>
+      {help.render(
+        <>
+          <div className='h-[200rem]'>How projects work</div>
+          {/* A control at its end, so the keyboard reaches the scroll. */}
+          <Button>Contact support</Button>
+        </>,
+      )}
+    </>
+  );
+};
+
+/** Content longer than the panel scrolls under its title, under Patina's scrollbar. */
+export const LongPanelScrolls: Story = {
+  render: () => (
+    <div className='h-[34rem]'>
+      <AppShell sidebar={<nav aria-label='Places' />} panelCloseLabel='Close'>
+        <PageWithLongHelp />
+      </AppShell>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Show the help' }),
+    );
+    const panel = await canvas.findByRole('complementary', {
+      name: 'Long help',
+    });
+    await waitFor(() => expect(panel.clientWidth).toBe(384));
+    const body = within(panel).getByText('How projects work').parentElement;
+    if (!body) {
+      throw new Error('The panel has no body.');
+    }
+    await expect(await drawnBarsFaults(body)).toEqual([]);
   },
 };
 

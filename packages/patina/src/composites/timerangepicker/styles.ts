@@ -16,11 +16,14 @@ export const timeRangePickerStyles = tv({
     placeholder: 'text-input-placeholder min-w-0 flex-1 truncate text-start',
     // In a window too short for it, the pane scrolls between the choice of kind and the buttons,
     // which stay in view; the popover scrolls only once the pane is at its least height. The pane
-    // reaches past its content on each side, so its edge does not cut a focus ring.
-    popover: 'flex max-w-[calc(100vw-1rem)] flex-col overflow-auto',
+    // reaches past its content on each side, so its edge does not cut a focus ring, and at its end
+    // over the dialog's padding, where its scrollbar stands.
+    popover: 'max-w-[calc(100vw-1rem)]',
+    scroller: 'flex flex-col',
     dialog: 'flex min-h-0 max-w-full flex-col p-4 outline-0',
     form: 'min-h-0 max-w-full',
-    pane: '-m-1 flex min-h-32 flex-col gap-4 overflow-y-auto p-1',
+    paneFrame: 'relative -my-1 -ms-1 -me-4 flex min-h-32 flex-col',
+    pane: 'scrollbar-drawn flex min-h-0 flex-1 flex-col gap-4 overflow-auto py-1 ps-1 pe-4',
     custom: 'flex items-start gap-3',
     duration: 'w-28 shrink-0',
     unit: 'min-w-0 flex-1',

@@ -1,5 +1,5 @@
 import { IconX } from '@tabler/icons-react';
-import { type ReactNode, use, useEffect, useRef } from 'react';
+import { type ReactNode, use, useEffect, useRef, useState } from 'react';
 import {
   Dialog as AriaDialog,
   type DialogProps as AriaDialogProps,
@@ -9,6 +9,7 @@ import {
 import { tv } from 'tailwind-variants';
 
 import { focusPageHeading } from '../../header/index.js';
+import { ScrollBars } from '../../scrollbars/bars.js';
 import { IconButton } from '../iconbutton/index.js';
 import { DialogPlacementContext, DismissDisabledContext } from './context.js';
 
@@ -17,6 +18,8 @@ export const dialogStyles = tv({
     overlay: 'bg-scrim fixed inset-0 z-50 flex',
     modal:
       'bg-overlay border-overlay-border text-overlay-foreground w-full max-w-md border shadow-xl outline-0',
+    // What scrolls in the centered modal, under the scrollbar Patina draws (`ScrollBars`).
+    scroller: 'scrollbar-drawn flex min-h-0 flex-1 flex-col overflow-auto',
     dialog: 'flex flex-col outline-0',
     header: 'flex shrink-0 items-start justify-between gap-3',
     // The rest of the dialog's height under the header, when the dialog has a set height (the modal
@@ -36,18 +39,18 @@ export const dialogStyles = tv({
     placement: {
       center: {
         overlay: 'items-center justify-center p-4',
-        modal: 'max-h-[90vh] overflow-y-auto rounded-lg',
+        modal: 'relative flex max-h-[90vh] flex-col overflow-hidden rounded-lg',
         dialog: 'gap-4 p-5',
       },
       right: {
         overlay: 'items-stretch justify-end',
         modal:
           'flex h-full max-h-full flex-col overflow-hidden border-y-0 border-e-0',
-        dialog: 'min-h-0 flex-1',
+        dialog: 'relative min-h-0 flex-1',
         header: 'border-overlay-border border-b p-5',
-        body: 'overflow-y-auto p-5',
+        body: 'scrollbar-drawn overflow-auto p-5',
       },
-      // A sheet on a phone: under the grab handle, the dialog scrolls inside the sheet once the
+      // A sheet on a phone, which keeps the browser's own scrollbar, a touch screen's: under the grab handle, the dialog scrolls inside the sheet once the
       // sheet is fully up (React Aria's `data-expanded`), and keeps clear of the home indicator
       // and, while it is open, the keyboard.
       sheet: {
@@ -158,6 +161,8 @@ export const Dialog = ({
   const styles = dialogStyles({ placement });
   // On a phone the dialog is the sheet's content, React Aria's dialog that the sheet slides by.
   const Root = placement === 'sheet' ? SheetContent : AriaDialog;
+  // The drawer's body, which scrolls under its header.
+  const [body, setBody] = useState<HTMLDivElement | null>(null);
   // What the write did, recorded by its `close` and read once as the dialog leaves; nothing
   // renders from it, and a new opening mounts a new dialog.
   const isOpenerRemoved = useRef(false);
@@ -201,7 +206,7 @@ export const Dialog = ({
               </IconButton>
             </div>
           </div>
-          <div className={styles.body()}>
+          <div ref={setBody} className={styles.body()}>
             {typeof children === 'function'
               ? children({
                   close: (options) => {
@@ -211,6 +216,9 @@ export const Dialog = ({
                 })
               : children}
           </div>
+          {placement === 'right' && (
+            <ScrollBars scroller={body} layer='overlay' />
+          )}
         </>
       )}
     </Root>

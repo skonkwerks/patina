@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { Dialog as AriaDialog, DialogTrigger } from 'react-aria-components';
 
 import { ButtonBase } from '../../aria/button/base.js';
-import { Popover } from '../../aria/popover/index.js';
+import { ScrollingPopover } from '../../aria/popover/scrolling.js';
 import type { StatusTone } from '../../internal/statustone.js';
 import {
   stateDetailsControlStyles,
@@ -79,14 +79,21 @@ export const StateDetails = ({
       >
         {toneIcon(tone, styles.icon())}
       </ButtonBase>
-      <Popover placement='bottom start' className={styles.popover()}>
+      <ScrollingPopover
+        placement='bottom start'
+        className={styles.popover()}
+        scrollerClassName={styles.scroller()}
+      >
         <AriaDialog
           aria-label={ariaLabel}
           className={stateDetailsDialogStyles()}
+          // A Tab stop, which React Aria's dialog is not, so the keyboard can always scroll the
+          // words around it: from a link in them, Shift+Tab comes back to it.
+          render={(props) => <section {...props} tabIndex={0} />}
         >
           {children}
         </AriaDialog>
-      </Popover>
+      </ScrollingPopover>
     </DialogTrigger>
   );
 };

@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 
+import type { Layer } from '../../internal/layer.js';
+import { ScrollBars } from '../../scrollbars/bars.js';
 import {
   Carousel,
   type CarouselBaseProps,
@@ -54,6 +56,11 @@ export type MediaViewerProps<T extends CarouselItem> =
        * another), and its carousel takes what the caption line and the details leave.
        */
       className?: string;
+      /**
+       * The layer the viewer stands on, whose muted text color draws the details' scrollbar:
+       * `surface` unless given.
+       */
+      layer?: Layer;
     };
 
 /**
@@ -79,16 +86,21 @@ export const MediaViewer = <T extends CarouselItem>({
   renderDetails,
   detailsPlacement = 'below',
   className,
+  layer,
   ...carousel
 }: MediaViewerProps<T>) => {
   const { current } = carousel.state;
   const keyboard = useCarouselKeyboard(carousel.state, carousel.isPending);
   const styles = mediaViewerStyles({ detailsPlacement });
+  const [area, setArea] = useState<HTMLDivElement | null>(null);
   const details = renderDetails && (
     // A Tab stop, so a longer text can be scrolled from the keyboard: an area that scrolls is
     // reachable by the keyboard only when it takes the focus, and not every browser makes it.
-    <div tabIndex={0} className={styles.details()}>
-      {current && renderDetails(current)}
+    <div className={styles.detailsFrame()}>
+      <div ref={setArea} tabIndex={0} className={styles.details()}>
+        {current && renderDetails(current)}
+      </div>
+      <ScrollBars scroller={area} layer={layer} />
     </div>
   );
   return (

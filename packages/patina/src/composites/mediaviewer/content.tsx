@@ -91,6 +91,7 @@ const C = <T extends CarouselItem>({
         state={state}
         aria-label={title}
         role='group'
+        layer='overlay'
         className={styles.viewer()}
       />
     </Dialog>

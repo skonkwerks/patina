@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useRef } from 'react';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../aria/button/index.js';
@@ -181,6 +182,37 @@ export const NamedForTheKeyboard: Story = {
     await expect(within(region).getByText('Line 1')).toBeInTheDocument();
     await userEvent.tab();
     await expect(region).toHaveFocus();
+    await waitFor(() => expect(bars).toHaveAttribute('data-shown'));
+  },
+};
+
+/** A named area, and a button that focuses it from code, through its `ref`. */
+const FocusedFromCode = () => {
+  const area = useRef<HTMLDivElement>(null);
+  return (
+    <div className='flex flex-col gap-2'>
+      <Button onPress={() => area.current?.focus({ preventScroll: true })}>
+        Read the notes
+      </Button>
+      <ScrollArea ref={area} aria-label='Release notes' className='h-48 w-64'>
+        <Lines />
+      </ScrollArea>
+    </div>
+  );
+};
+
+/** Its `ref` is the element that scrolls: an app focuses a named area, or scrolls it, from code. */
+export const FocusedByTheApp: Story = {
+  render: () => <FocusedFromCode />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const { bars } = partsOf(canvasElement);
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Read the notes' }),
+    );
+    const region = canvas.getByRole('region', { name: 'Release notes' });
+    await expect(region).toHaveFocus();
+    // The bars follow the same element.
+    region.scrollTop = 100;
     await waitFor(() => expect(bars).toHaveAttribute('data-shown'));
   },
 };

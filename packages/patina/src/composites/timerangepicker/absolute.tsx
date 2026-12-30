@@ -16,6 +16,7 @@ import type { TimeZone } from '../../internal/chart/scale.js';
 import type { Messages } from '../../internal/messages.js';
 import { useIsNarrow } from '../../internal/phone.js';
 import { zoneNamed } from './dates.js';
+import Pane from './pane.js';
 import {
   endTimeAt,
   inZone,
@@ -71,7 +72,7 @@ const C = ({
     }
   };
   return (
-    <div className={styles.pane()}>
+    <Pane styles={styles}>
       <CalendarLayerContext value='overlay'>
         <RangeCalendar
           // Drawn afresh on another clock, so the range's end is again in the last month shown.
@@ -179,7 +180,7 @@ const C = ({
           <p className={styles.zoneName()}>{words.zoneText(zoneName)}</p>
         </div>
       )}
-    </div>
+    </Pane>
   );
 };
 

@@ -24,7 +24,7 @@ import { CalendarLayerContext } from '../calendar/context.js';
 import { Calendar } from '../calendar/index.js';
 import { DateInput } from '../datefield/input.js';
 import { iconButtonStyles } from '../iconbutton/index.js';
-import { Popover } from '../popover/index.js';
+import { ScrollingPopover } from '../popover/scrolling.js';
 
 /**
  * The parts of `DatePicker` inside its box: the segments, the button that opens the calendar, and
@@ -38,7 +38,8 @@ export const datePickerStyles = tv({
       'flex min-w-0 flex-1 [scrollbar-width:none] items-center overflow-x-auto px-3 whitespace-nowrap',
     button: 'me-1 size-6 outline-offset-0',
     buttonIcon: 'h-4 w-4',
-    popover: 'max-w-[calc(100vw-2rem)] overflow-auto p-3',
+    popover: 'max-w-[calc(100vw-2rem)]',
+    scroller: 'p-3',
     dialog: 'outline-0',
   },
 });
@@ -132,14 +133,17 @@ export const DatePicker = <T extends DateValue>({
               </AriaButton>
             </Group>
             <FieldError className={parts.error()}>{errorMessage}</FieldError>
-            <Popover className={styles.popover()}>
+            <ScrollingPopover
+              className={styles.popover()}
+              scrollerClassName={styles.scroller()}
+            >
               {/* React Aria names the dialog from the field's label, through the dialog's context. */}
               <AriaDialog className={styles.dialog()}>
                 <CalendarLayerContext value='overlay'>
                   <Calendar />
                 </CalendarLayerContext>
               </AriaDialog>
-            </Popover>
+            </ScrollingPopover>
           </>
         );
       }}

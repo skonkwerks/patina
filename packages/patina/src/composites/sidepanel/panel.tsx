@@ -1,8 +1,10 @@
 import { IconX } from '@tabler/icons-react';
-import { useCallback, useId } from 'react';
+import { use, useCallback, useId } from 'react';
 
 import { IconButton } from '../../aria/iconbutton/index.js';
+import { ScrollBars } from '../../scrollbars/bars.js';
 import {
+  SidePanelTargetContext,
   useSidePanelActions,
   useSidePanelId,
   useSidePanelState,
@@ -30,6 +32,7 @@ export type SidePanelProps = {
 export const SidePanel = ({ closeLabel }: SidePanelProps) => {
   const { isOpen, title, isHeld } = useSidePanelState();
   const { close, setContentTarget } = useSidePanelActions();
+  const body = use(SidePanelTargetContext);
   const panelId = useSidePanelId();
   const titleId = useId();
   // Escape anywhere in the panel closes it, once the control the person is in has had its turn.
@@ -125,6 +128,7 @@ export const SidePanel = ({ closeLabel }: SidePanelProps) => {
             </IconButton>
           </div>
           <div ref={setContentTarget} className={styles.body()} />
+          <ScrollBars scroller={body} layer='overlay' />
         </div>
       )}
     </aside>

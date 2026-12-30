@@ -1,4 +1,5 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, type Ref, useMemo, useState } from 'react';
+import { mergeRefs } from 'react-aria';
 
 import { ScrollBars, type ScrollBarsProps } from './bars.js';
 import { scrollAreaStyles } from './styles.js';
@@ -18,6 +19,12 @@ export type ScrollAreaProps = {
   'aria-label'?: string;
   /** The id of the element that names the area, in place of `aria-label`. */
   'aria-labelledby'?: string;
+  /**
+   * The viewport, the element that scrolls: to focus a named area from code
+   * (`focus({ preventScroll: true })`), or to read or set where it is scrolled to. An area without
+   * a name takes no focus.
+   */
+  ref?: Ref<HTMLDivElement>;
 };
 
 /**
@@ -37,14 +44,20 @@ export const ScrollArea = ({
   layer,
   'aria-label': label,
   'aria-labelledby': labelledBy,
+  ref,
 }: ScrollAreaProps) => {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
+  // Memoized, so a render does not detach the viewport from the bars and attach it again.
+  const viewportRef = useMemo(
+    () => mergeRefs<HTMLDivElement>(setViewport, ref),
+    [ref],
+  );
   const isFocusable = label !== undefined || labelledBy !== undefined;
   const styles = scrollAreaStyles({ isFocusable });
   return (
     <div className={styles.root({ className })}>
       <div
-        ref={setViewport}
+        ref={viewportRef}
         role={isFocusable ? 'region' : undefined}
         tabIndex={isFocusable ? 0 : undefined}
         aria-label={label}

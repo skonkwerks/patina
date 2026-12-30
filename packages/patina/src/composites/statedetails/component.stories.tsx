@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { Chip } from '../../chip/index.js';
+import { nextFrames } from '../../internal/frame.testing.js';
+import { drawnBarsFaults } from '../../scrollbars/bars.testing.js';
 import { StateDetails } from './index.js';
 
 const meta = {
@@ -97,4 +99,33 @@ export const BesideAChip: Story = {
       <StateDetails {...args} />
     </div>
   ),
+};
+
+/** A text longer than the window has room for scrolls in the popover, under Patina's scrollbar. */
+export const LongText: Story = {
+  args: {
+    children: Array.from({ length: 80 }, (_, index) => (
+      <p key={index}>{`File ${String(index + 1)} could not be read.`}</p>
+    )),
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Why it failed' }),
+    );
+    const page = within(canvasElement.ownerDocument.body);
+    const dialog = await page.findByRole('dialog', { name: 'Why it failed' });
+    // The dialog holds the focus inside what scrolls, so the keyboard scrolls it at once.
+    await waitFor(() => expect(dialog).toHaveFocus());
+    const scroller = dialog.parentElement;
+    if (!scroller) {
+      throw new Error('The words stand in no scroller.');
+    }
+    await expect(await drawnBarsFaults(scroller)).toEqual([]);
+    // Placed again, as when the window is resized, it stays where it was scrolled to.
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const { scrollTop } = scroller;
+    view.dispatchEvent(new Event('resize'));
+    await nextFrames(view);
+    await expect(Math.abs(scroller.scrollTop - scrollTop)).toBeLessThan(1);
+  },
 };

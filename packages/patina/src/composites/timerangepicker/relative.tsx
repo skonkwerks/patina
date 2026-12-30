@@ -6,6 +6,7 @@ import { Radio, RadioGroup } from '../../aria/radiogroup/index.js';
 import { Select } from '../../aria/select/index.js';
 import type { Messages } from '../../internal/messages.js';
 import { relativeText, unitText } from './format.js';
+import Pane from './pane.js';
 import type { PendingRange } from './pending.js';
 import type { timeRangePickerStyles } from './styles.js';
 import type { RelativeTimeOption, TimeUnit } from './types.js';
@@ -55,7 +56,7 @@ const C = ({
     text: unitText(unit, pending.amount ?? PLURAL_AMOUNT, locale),
   }));
   return (
-    <div className={styles.pane()}>
+    <Pane styles={styles}>
       <RadioGroup
         label={words.relativeOptionsLabel}
         value={pending.key}
@@ -109,7 +110,7 @@ const C = ({
           </Select>
         </div>
       )}
-    </div>
+    </Pane>
   );
 };
 

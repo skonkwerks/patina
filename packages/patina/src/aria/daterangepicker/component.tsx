@@ -27,7 +27,7 @@ import {
   datePickerStyles,
 } from '../datepicker/index.js';
 import { iconButtonStyles } from '../iconbutton/index.js';
-import { Popover } from '../popover/index.js';
+import { ScrollingPopover } from '../popover/scrolling.js';
 import { RangeCalendar } from '../rangecalendar/index.js';
 
 /**
@@ -133,14 +133,17 @@ export const DateRangePicker = <T extends DateValue>({
               </AriaButton>
             </Group>
             <FieldError className={parts.error()}>{errorMessage}</FieldError>
-            <Popover className={styles.popover()}>
+            <ScrollingPopover
+              className={styles.popover()}
+              scrollerClassName={styles.scroller()}
+            >
               {/* React Aria names the dialog from the field's label, through the dialog's context. */}
               <AriaDialog className={styles.dialog()}>
                 <CalendarLayerContext value='overlay'>
                   <RangeCalendar />
                 </CalendarLayerContext>
               </AriaDialog>
-            </Popover>
+            </ScrollingPopover>
           </>
         );
       }}

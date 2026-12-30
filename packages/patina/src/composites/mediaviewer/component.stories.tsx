@@ -10,6 +10,7 @@ import { IconToggle } from '../../aria/togglegroup/index.js';
 import { Header } from '../../header/index.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
 import { announcerCleared } from '../../internal/liveannouncer.testing.js';
+import { drawnBarsFaults } from '../../scrollbars/bars.testing.js';
 import { useCarouselState } from '../carousel/index.js';
 import {
   carouselText,
@@ -241,7 +242,7 @@ export const Inline: Story = {
     if (!area) {
       throw new Error('The details have no area.');
     }
-    await expect(area.scrollHeight).toBeGreaterThan(area.clientHeight);
+    await expect(await drawnBarsFaults(area)).toEqual([]);
     area.focus();
     await expect(area).toHaveFocus();
   },
@@ -469,9 +470,9 @@ const boxOf = (element: Element) => {
   return { x, y, width, height };
 };
 
-/** The modal around a dialog, which is its box. */
+/** The modal around a dialog and what scrolls in it, which is its box. */
 const modalOf = (dialog: HTMLElement) => {
-  const modal = dialog.parentElement;
+  const modal = dialog.parentElement?.parentElement;
   if (!modal) {
     throw new Error('The dialog stands in no modal.');
   }

@@ -8,6 +8,7 @@ import { Header } from '../../header/index.js';
 import { nextFrames } from '../../internal/frame.testing.js';
 import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { PhoneLayoutContext, usePhoneLayout } from '../../internal/phone.js';
+import { drawnBarsFaults } from '../../scrollbars/bars.testing.js';
 import { Button } from '../button/index.js';
 import { IconButton } from '../iconbutton/index.js';
 import { MenuItem } from '../menu/index.js';
@@ -299,6 +300,45 @@ const properties = [
 ];
 
 /**
+ * A dialog taller than 90% of the window scrolls whole, its header with it, under Patina's
+ * scrollbar, which stands over the padding at its end. Its content keeps its own height.
+ */
+export const TallerThanTheWindow: Story = {
+  args: { title: 'Terms' },
+  render: (args) => (
+    <DialogTrigger>
+      <Button>Read the terms</Button>
+      <DialogModal>
+        <Dialog {...args}>
+          <div data-testid='terms' className='h-[150vh] overflow-hidden'>
+            <Body />
+          </div>
+        </Dialog>
+      </DialogModal>
+    </DialogTrigger>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Read the terms' }),
+    );
+    const dialog = await page.findByRole('dialog', { name: 'Terms' });
+    const scroller = dialog.parentElement;
+    if (!scroller) {
+      throw new Error('The dialog stands in no scroller.');
+    }
+    await expect(await drawnBarsFaults(scroller)).toEqual([]);
+    await expect(scroller.clientHeight).toBeLessThanOrEqual(
+      view.innerHeight * 0.9,
+    );
+    await expect(
+      within(dialog).getByTestId('terms').getBoundingClientRect().height,
+    ).toBeCloseTo(view.innerHeight * 1.5, 0);
+  },
+};
+
+/**
  * The modal drawer: the window's full height at the right edge, for a set of fields about one
  * thing. Its title and close control stay at the top while its body scrolls.
  */
@@ -333,6 +373,14 @@ export const ModalDrawer: Story = {
       name: 'Project properties',
     });
     const close = within(dialog).getByRole('button', { name: 'Close' });
+    // Its body scrolls under Patina's scrollbar once it holds more than the window's height.
+    const body = close
+      .closest('section')
+      ?.querySelector<HTMLElement>('.scrollbar-drawn');
+    if (!body) {
+      throw new Error('The drawer has no body that scrolls.');
+    }
+    await expect(await drawnBarsFaults(body)).toEqual([]);
     // Scrolled to its last field, the drawer still shows its title and close control.
     within(dialog).getByRole('textbox', { name: 'Notes' }).scrollIntoView();
     await waitFor(() =>
