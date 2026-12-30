@@ -667,10 +667,13 @@ export const catalog: readonly CatalogEntry[] = [
     parts: ['BoardItem', 'BoardPalette'],
     aliases: [
       'dashboard layout',
+      'dashboard builder',
       'draggable grid',
+      'drag and drop dashboard',
       'grid layout',
       'widgets',
       'items palette',
+      'saved layout',
       'rearrange charts',
       'resizable panels',
     ],

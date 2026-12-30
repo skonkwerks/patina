@@ -219,6 +219,61 @@ A page shows its help, an item's details, or an edit form in the shell's side pa
 
 **On a phone:** an app that sets `hasPhoneLayout` on its `AppShell` takes the iPhone's shape below a tablet's width (48rem); without it, as an owner tool leaves it, a narrow window shows less of the same layout. The sidebar leaves the row for a tab bar along the bottom: each `SidebarItem` marked `isTab` is a tab, its icon over its short name (`tabLabel`, or its label), current on its page and every page below it, and each a Tab stop of its own, as a phone's bottom navigation is; the last tab, Menu, opens every place of the sidebar in a sheet, which closes when the page changes, so give the sidebar the page shown as `selectedRoute` (for a router that loads a page before showing it, the page it has resolved, such as TanStack Router's `resolvedLocation.pathname`). A dialog that navigates closes once the navigation has finished, not as it starts: a router that puts every scrolled element's position back once the new page renders (TanStack Router's `scrollRestoration`) would set a sheet closing meanwhile back up, and leave it stuck over the page. The menu waits by itself; a `CommandPalette` waits when its `onAction` returns the navigation's promise (in TanStack Router, `navigate()`'s), holding open with the pending spinner on the command; and a dialog of your own holds open while it awaits the navigation (`isDismissDisabled`), then closes. `topBar` is a bar over the page for the app's brand and controls, on a phone alone, and the page's `pageActions` stand in its first row from a tablet up. The Menu's words are `menuLabel` and `menuCloseLabel`, or `Messages`' `appShell`. Every dialog inside the shell opens as a sheet from the bottom edge on a phone, which a swipe down closes where the dialog is dismissable, and keeps the shape it opened in until it closes. The tablet's width is Patina's own `tablet:` variant, apart from your Tailwind breakpoints.
 
+## A dashboard people arrange
+
+`Board` lets a person move, resize, remove and add the charts, tables and figures of a dashboard. Your app holds two things: the items there are, and the layout, which says which of them are on the board and where.
+
+```tsx
+import {
+  Board,
+  BoardItem,
+  BoardPalette,
+  parseBoardLayout,
+} from '@skonkwerks/patina';
+import type { BoardEntry, BoardLayout } from '@skonkwerks/patina';
+
+const ITEMS: BoardEntry[] = [
+  { id: 'revenue', title: 'Revenue', columnSpan: 4, rowSpan: 3, minRowSpan: 2 },
+  { id: 'returns', title: 'Returns' },
+];
+
+const FIRST_LAYOUT: BoardLayout = [
+  { id: 'revenue', column: 0, row: 0, columnSpan: 4, rowSpan: 3 },
+];
+
+const Dashboard = () => {
+  const [layout, setLayout] = useState(() =>
+    parseBoardLayout(localStorage.getItem('dashboard'), FIRST_LAYOUT),
+  );
+  const board = {
+    items: ITEMS,
+    layout,
+    onLayoutChange: (next: BoardLayout) => {
+      setLayout(next);
+      localStorage.setItem('dashboard', JSON.stringify(next));
+    },
+  };
+  return (
+    <>
+      <BoardPalette {...board} aria-label='Items to add' />
+      <Board {...board} aria-label='Sales dashboard'>
+        {(item) => (
+          <BoardItem>
+            {item.id === 'revenue' ? <RevenueChart /> : <Returns />}
+          </BoardItem>
+        )}
+      </Board>
+    </>
+  );
+};
+```
+
+- **Saving.** The layout is plain data. `onLayoutChange` is called once a change is finished, not at each step of a drag, so save it there, in the browser or on your server. `parseBoardLayout` takes what you saved, as text or already parsed, and gives your first layout when there is none or it cannot be read. An item your app no longer has is left out.
+- **Widths.** The board has six columns: two are a third of the width, three are half. Set `columns` for another number, and settle on it early, since a saved layout counts in columns. Under 720 pixels the board has half as many, and under 440 one; each keeps an arrangement of its own, so a person who rearranges it on a phone finds the desktop as they left it.
+- **Charts.** Give a `CartesianChart` `isFullHeight`, and it fills its item and follows its size.
+- **The items not on the board** wait in `BoardPalette`. Place it where you like: beside the board, in a side panel, or in a `Popover` with `isNonModal`, which leaves the board free to be dropped on. Without one, `allowsRemoving={false}` on each `BoardItem` keeps a person from removing what they could not bring back. `addToBoard` and `removeFromBoard` are for controls of your own.
+- **To show and not change it,** give the board `isReadOnly`.
+
 ## Looks
 
 Every button-like component (`Button`, `IconButton`, `LinkButton`, `Toggle`, `IconToggle`) takes the same look props: `variant` (`solid`, `outline`, `ghost`, `link`), `tone` (`neutral`, `primary`, `destructive`), `size` (`sm`, `md`, `lg`) and `radius` (`md`, `full`). A component that shows a state takes a status `tone` instead: `neutral`, `info`, `success`, `warning` or `error`. A control that shows only an icon is an `IconButton` or an `IconToggle`, whose type requires an `aria-label`. A control of your own that Patina does not have draws the shared keyboard focus ring by extending `focusRing` (or `focusVisibleRing`, for an element with no React Aria state that says when the keyboard focuses it). A look extended with `tailwind-variants` (`tv({ extend: buttonStyles, ... })`) takes a class that changes one of the look's own in `compoundVariants`: a variant of your own comes before the look's, whose class then wins and drops yours. The [naming spec](https://github.com/skonkwerks/patina/blob/main/CONTRIBUTING.md#naming-spec) gives the rules every name follows, the color tokens, and the look props with their defaults.
