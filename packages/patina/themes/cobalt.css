@@ -1,0 +1,131 @@
+/*
+ * Cobalt: a vivid blue on cool slate in the light mode, and on neutral near-black in the dark.
+ *
+ * Its colors began as a shadcn/ui palette, whose names the comments give (`muted`, `card`). A
+ * color marked "adjusted" is one of them moved to reach the contract's contrast or chart checks,
+ * and one marked "added" fills a role that palette lacks.
+ *
+ * The token contract (`@skonkwerks/patina/patina.css`) mapped to colors: each token's light value
+ * as `--patina-light-*` and its dark one as `--patina-dark-*`, which `theme.css` takes as the
+ * tokens' values by the mode. A page takes the theme with `data-patina-theme='cobalt'` on <html>,
+ * and its dark mode with the `dark` class; a part of the page takes another theme by its own
+ * attribute, and the dark mode by the class, at any depth: the nearest of each decides. Every text
+ * color reaches 4.5:1 on its fill, the control edge and the focus ring 3:1, and the chart palette
+ * keeps its neighbors apart for every reader, as the contract asks; Patina's Themes story checks
+ * them. A theme of an app's own: copy this file, give the theme its own name, and change the
+ * colors.
+ */
+[data-patina-theme='cobalt'] {
+  /* The light mode. */
+  --patina-light-canvas: #f8fafc; /* background */
+  --patina-light-canvas-foreground: #0f172a; /* foreground */
+  --patina-light-canvas-foreground-muted: #607087; /* muted-foreground, adjusted */
+  --patina-light-canvas-border: #e2e8f0; /* border */
+  --patina-light-surface: #ffffff; /* card */
+  --patina-light-surface-foreground: #0f172a; /* foreground */
+  --patina-light-surface-foreground-muted: #607087; /* muted-foreground, adjusted */
+  --patina-light-surface-border: #e2e8f0; /* border */
+  --patina-light-surface-hover: #f1f5f9; /* accent */
+  --patina-light-overlay: #ffffff; /* popover */
+  --patina-light-overlay-foreground: #0f172a; /* foreground */
+  --patina-light-overlay-foreground-muted: #607087; /* muted-foreground, adjusted */
+  --patina-light-overlay-border: #e2e8f0; /* border */
+  --patina-light-overlay-hover: #f1f5f9; /* accent */
+  --patina-light-input: #ffffff; /* card */
+  --patina-light-input-foreground: #0f172a; /* foreground */
+  --patina-light-input-placeholder: #607087; /* muted-foreground, adjusted */
+  --patina-light-input-border: #e2e8f0; /* input */
+  --patina-light-input-readonly: #f8fafc; /* background */
+  --patina-light-input-readonly-foreground: #0f172a; /* foreground */
+  --patina-light-control-border: #7a8aa2; /* added, from muted-foreground */
+  --patina-light-primary: #2563eb; /* primary */
+  --patina-light-primary-foreground: #ffffff; /* primary-foreground */
+  --patina-light-primary-hover: #1d4ed8; /* added */
+  --patina-light-neutral: #f1f5f9; /* secondary */
+  --patina-light-neutral-foreground: #1e293b; /* secondary-foreground */
+  --patina-light-neutral-hover: #e2e8f0; /* border */
+  --patina-light-destructive: #d92c32; /* destructive, adjusted */
+  --patina-light-destructive-foreground: #ffffff; /* primary-foreground */
+  --patina-light-destructive-hover: #b91c1c; /* added */
+  --patina-light-destructive-tint: #ef4444; /* destructive */
+  --patina-light-info: #2563eb; /* primary */
+  --patina-light-info-foreground: #ffffff; /* primary-foreground */
+  --patina-light-info-tint: #3b82f6; /* ring */
+  --patina-light-success: #047857; /* chart-2, adjusted */
+  --patina-light-success-foreground: #ffffff; /* primary-foreground */
+  --patina-light-success-tint: #10b981; /* chart-2 */
+  --patina-light-warning: #b45309; /* chart-3, adjusted */
+  --patina-light-warning-foreground: #ffffff; /* primary-foreground */
+  --patina-light-warning-tint: #f59e0b; /* chart-3 */
+  --patina-light-error: #d92c32; /* destructive, adjusted */
+  --patina-light-error-foreground: #ffffff; /* primary-foreground */
+  --patina-light-error-tint: #ef4444; /* destructive */
+  --patina-light-focus-ring: #3b82f6; /* ring */
+  --patina-light-scrim: rgb(15 23 42 / 0.5);
+  /* The chart palette, in the contract's eight hue roles (blue, orange, aqua, yellow, magenta,
+     green, violet, red), from the theme's own colors where it has them. */
+  --patina-light-chart-1: #2563eb; /* chart-1 */
+  --patina-light-chart-2: #ec5602; /* added */
+  --patina-light-chart-3: #04a3aa; /* added */
+  --patina-light-chart-4: #f59e0b; /* chart-3 */
+  --patina-light-chart-5: #ec4899; /* chart-5 */
+  --patina-light-chart-6: #068d61; /* chart-2, adjusted */
+  --patina-light-chart-7: #6366f1; /* chart-4 */
+  --patina-light-chart-8: #ef4444; /* destructive */
+
+  /* The dark mode. */
+  --patina-dark-canvas: #0a0a0a; /* background */
+  --patina-dark-canvas-foreground: #ededed; /* foreground */
+  --patina-dark-canvas-foreground-muted: #a1a1aa; /* muted-foreground */
+  --patina-dark-canvas-border: #262626; /* border */
+  --patina-dark-surface: #121212; /* card */
+  --patina-dark-surface-foreground: #ededed; /* foreground */
+  --patina-dark-surface-foreground-muted: #a1a1aa; /* muted-foreground */
+  --patina-dark-surface-border: #262626; /* border */
+  --patina-dark-surface-hover: #1f1f1f; /* accent */
+  --patina-dark-overlay: #121212; /* popover */
+  --patina-dark-overlay-foreground: #ededed; /* foreground */
+  --patina-dark-overlay-foreground-muted: #a1a1aa; /* muted-foreground */
+  --patina-dark-overlay-border: #262626; /* border */
+  --patina-dark-overlay-hover: #1f1f1f; /* accent */
+  --patina-dark-input: #121212; /* card */
+  --patina-dark-input-foreground: #ededed; /* foreground */
+  --patina-dark-input-placeholder: #a1a1aa; /* muted-foreground */
+  --patina-dark-input-border: #262626; /* input */
+  --patina-dark-input-readonly: #1f1f1f; /* muted */
+  --patina-dark-input-readonly-foreground: #d4d4d4; /* added */
+  --patina-dark-control-border: #717171; /* added */
+  --patina-dark-primary: #3b82f6; /* primary */
+  --patina-dark-primary-foreground: #0a0a0a; /* background, as white is too faint here */
+  --patina-dark-primary-hover: #60a5fa; /* added */
+  --patina-dark-neutral: #1f1f1f; /* secondary */
+  --patina-dark-neutral-foreground: #f5f5f5; /* secondary-foreground */
+  --patina-dark-neutral-hover: #2e2e2e; /* added */
+  --patina-dark-destructive: #ef4444; /* destructive */
+  --patina-dark-destructive-foreground: #0a0a0a; /* background, as white is too faint here */
+  --patina-dark-destructive-hover: #f87171; /* added */
+  --patina-dark-destructive-tint: #ef4444; /* destructive */
+  --patina-dark-info: #3b82f6; /* primary */
+  --patina-dark-info-foreground: #0a0a0a; /* background, as white is too faint here */
+  --patina-dark-info-tint: #3b82f6; /* ring */
+  --patina-dark-success: #34d399; /* added */
+  --patina-dark-success-foreground: #0a0a0a; /* background, as white is too faint here */
+  --patina-dark-success-tint: #34d399; /* added */
+  --patina-dark-warning: #fbbf24; /* chart-3 */
+  --patina-dark-warning-foreground: #0a0a0a; /* background, as white is too faint here */
+  --patina-dark-warning-tint: #fbbf24; /* chart-3 */
+  --patina-dark-error: #ef4444; /* destructive */
+  --patina-dark-error-foreground: #0a0a0a; /* background, as white is too faint here */
+  --patina-dark-error-tint: #ef4444; /* destructive */
+  --patina-dark-focus-ring: #3b82f6; /* ring */
+  --patina-dark-scrim: rgb(0 0 0 / 0.7);
+  /* The chart palette, in the same hue roles. */
+  --patina-dark-chart-1: #3b82f6; /* chart-1 */
+  --patina-dark-chart-2: #ea5b18; /* added */
+  --patina-dark-chart-3: #08b5a2; /* chart-2, adjusted */
+  --patina-dark-chart-4: #c49405; /* chart-3, adjusted */
+  --patina-dark-chart-5: #e968ac; /* chart-5, adjusted */
+  --patina-dark-chart-6: #3bb360; /* added */
+  --patina-dark-chart-7: #818cf8; /* chart-4 */
+  --patina-dark-chart-8: #ef4444; /* destructive */
+}

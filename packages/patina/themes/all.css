@@ -4,6 +4,7 @@
  * under its own `data-patina-theme`. An app that offers one imports that theme's file alone.
  */
 @import './catppuccin.css';
+@import './cobalt.css';
 @import './nord.css';
 @import './patina.css';
 @import './primer.css';

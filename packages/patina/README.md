@@ -110,7 +110,7 @@ Build the interface with `@skonkwerks/patina`. Read https://reactpatina.com/llms
 
 ## Themes
 
-Every color a component draws is one of the tokens [`patina.css`](https://github.com/skonkwerks/patina/blob/main/packages/patina/patina.css) lists, each with what it is for and the contrast it must reach. `theme.css` maps them to `--patina-clr-*` variables, which take each mode's value from the theme's `--patina-light-*` and `--patina-dark-*`. Five themes are built in, each in `@skonkwerks/patina/themes/`:
+Every color a component draws is one of the tokens [`patina.css`](https://github.com/skonkwerks/patina/blob/main/packages/patina/patina.css) lists, each with what it is for and the contrast it must reach. `theme.css` maps them to `--patina-clr-*` variables, which take each mode's value from the theme's `--patina-light-*` and `--patina-dark-*`. Six themes are built in, each in `@skonkwerks/patina/themes/`:
 
 | Theme      | `data-patina-theme` | Its look                                             |
 | ---------- | ------------------- | ---------------------------------------------------- |
@@ -119,10 +119,11 @@ Every color a component draws is one of the tokens [`patina.css`](https://github
 | Nord       | `nord`              | Nord's Snow Storm and Polar Night, cool and muted    |
 | Rosé Pine  | `rosepine`          | Rosé Pine's Dawn and Moon, warm, with an iris accent |
 | Primer     | `primer`            | GitHub's Primer colors, crisp, with a blue accent    |
+| Cobalt     | `cobalt`            | A vivid blue on cool slate, and on near-black        |
 
 Each reaches the contract's contrast in both modes: every text 4.5:1 on its fill, and a control's edge and the focus ring 3:1 on every layer. A part of the page takes another theme by its own `data-patina-theme`, and the dark mode by the `dark` class, at any depth: the nearest of each decides.
 
-**Letting people choose:** your app decides which themes it offers and which is the default, and holds the choice, as it holds the mode for `ThemeMode`; Patina stores nothing. `ThemePicker` is a color-swatch button whose menu lists the themes, and `themeInUse` gives the theme in use: the person's choice while the app offers it, and the default until they choose or once their choice is gone. Remember the choice where your app keeps its other preferences, and set the theme in use as `data-patina-theme` on `<html>`. Import the stylesheet of every theme offered, or `themes/all.css` for all five.
+**Letting people choose:** your app decides which themes it offers and which is the default, and holds the choice, as it holds the mode for `ThemeMode`; Patina stores nothing. `ThemePicker` is a color-swatch button whose menu lists the themes, and `themeInUse` gives the theme in use: the person's choice while the app offers it, and the default until they choose or once their choice is gone. Remember the choice where your app keeps its other preferences, and set the theme in use as `data-patina-theme` on `<html>`. Import the stylesheet of every theme offered, or `themes/all.css` for all six.
 
 ```tsx
 import { useLayoutEffect, useState } from 'react';

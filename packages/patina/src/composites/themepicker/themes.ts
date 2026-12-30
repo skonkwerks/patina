@@ -17,6 +17,7 @@ export const BUILT_IN_THEMES = [
   { id: 'nord', name: 'Nord' },
   { id: 'rosepine', name: 'Rosé Pine' },
   { id: 'primer', name: 'Primer' },
+  { id: 'cobalt', name: 'Cobalt' },
 ] as const satisfies readonly ThemeOption[];
 
 /**

@@ -65,7 +65,7 @@ const scriptThemeIds = () => {
     new URL('../../public/thememode.js', import.meta.url),
     'utf8',
   );
-  const list = /\[((?:\s*'[a-z]+',?)+)\s*\]\.indexOf\(theme\)/.exec(script);
+  const list = /\[((?:\s*'[a-z]+',?)+)\s*\]\.indexOf\(\s*theme\b/.exec(script);
   return [...(list?.[1] ?? '').matchAll(/'([a-z]+)'/g)].map(
     (match) => match[1] ?? '',
   );
