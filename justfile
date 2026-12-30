@@ -44,14 +44,21 @@ version: on-release-branch ci-local
 publish: on-clean-main ci-local && send-release-tag
     pnpm changeset publish
 
-# Sends the tag of the package's version, which `publish` made, to GitHub, and says how to when it cannot.
+# Sends the tag of the package's version, which `publish` made, to GitHub, and says how to when it cannot. It signs in with SKONKWERKS_GITHUB_TOKEN when that is set, given to git for this one push and kept nowhere, and with git's own saved login otherwise. It never asks for a password, which GitHub does not take.
 [private]
 send-release-tag:
     #!/usr/bin/env bash
     set -euo pipefail
     tag="@skonkwerks/patina@$(node -p 'require("./packages/patina/package.json").version')"
+    export GIT_TERMINAL_PROMPT=0
+    if [ -n "${SKONKWERKS_GITHUB_TOKEN:-}" ]; then
+      auth=$(printf 'x-access-token:%s' "$SKONKWERKS_GITHUB_TOKEN" | base64 | tr -d '\n')
+      export GIT_CONFIG_COUNT=2
+      export GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0=
+      export GIT_CONFIG_KEY_1=http.https://github.com/.extraheader GIT_CONFIG_VALUE_1="AUTHORIZATION: basic $auth"
+    fi
     if ! git push origin "refs/tags/$tag"; then
-      echo "The version is published, but its tag is not on GitHub. Send it with: git push origin 'refs/tags/$tag'" >&2
+      echo "The version is published, but its tag is not on GitHub. Set SKONKWERKS_GITHUB_TOKEN to a token that can push here, then run: just send-release-tag" >&2
       exit 1
     fi
 
@@ -65,12 +72,17 @@ on-release-branch:
       exit 1
     fi
 
-# Fails unless the checkout is on main with everything committed: a release is published from main alone, and this runs before the full check.
+# Fails unless the checkout is on main with everything committed and GitHub's main at the same commit: a release is published from main alone, and this runs before the full check.
 [private]
 on-clean-main:
     #!/usr/bin/env bash
     set -euo pipefail
     if [ "$(git rev-parse --abbrev-ref HEAD)" != main ] || [ -n "$(git status --porcelain)" ]; then
       echo "Publish from main with everything committed." >&2
+      exit 1
+    fi
+    pushed=$(GIT_TERMINAL_PROMPT=0 git ls-remote origin refs/heads/main | cut -f1)
+    if [ "$pushed" != "$(git rev-parse HEAD)" ]; then
+      echo "GitHub's main is not at this commit: push main (or pull it) first, then publish." >&2
       exit 1
     fi
