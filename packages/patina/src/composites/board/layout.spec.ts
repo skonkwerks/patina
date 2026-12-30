@@ -64,7 +64,11 @@ describe('a narrower board', () => {
     expect(summary(turned, 4)).toEqual(summary(layout, 4));
     expect(summary(turned, 2)).toEqual(summary(layout, 2));
     // An item added since then goes under the ones arranged there.
-    const added = addToBoard(turned, { id: 'returns', title: '' }, { items });
+    const added = addToBoard(
+      turned,
+      { id: 'returns', title: '' },
+      { items, columns: 4 },
+    );
     expect(summary(added, 1).at(-1)).toBe('returns 0,4 x1');
   });
 
@@ -105,15 +109,24 @@ describe('adding and removing', () => {
     }
     const without = removeFromBoard(layout, 'sales');
     expect(summary(without, 4)).toEqual(['orders 0,0 x1']);
-    const added = addToBoard(without, sales, { items });
+    const added = addToBoard(without, sales, { items, columns: 4 });
     expect(summary(added, 4)).toEqual(['orders 0,0 x1', 'sales 1,0 x2']);
-    expect(addToBoard(added, sales, { items })).toBe(added);
+    expect(addToBoard(added, sales, { items, columns: 4 })).toBe(added);
     const narrow = addToBoard(
       added,
       { id: 'returns', title: '' },
       { items, columns: 3 },
     );
     expect(narrow.at(-1)).toMatchObject({ column: 0, row: 2 });
+  });
+});
+
+describe('an item that names no width', () => {
+  it('takes a third of the board', () => {
+    const plain = { id: 'plain', title: 'Plain' };
+    const widthAt = (columns?: number) =>
+      addToBoard([], plain, { items: [plain], columns })[0]?.columnSpan;
+    expect([undefined, 12, 4, 1].map(widthAt)).toEqual([2, 4, 1, 1]);
   });
 });
 

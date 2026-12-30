@@ -16,7 +16,7 @@ import type {
 } from './types.js';
 
 /** How many columns a board has at its full width when the app does not say. */
-export const DEFAULT_COLUMNS = 4;
+export const DEFAULT_COLUMNS = 6;
 
 /** The width, in pixels, under which the board has half its columns. */
 const HALF_BELOW = 720;
@@ -58,7 +58,11 @@ export const startSpansOf = (
       columns,
       Math.max(
         least.columnSpan,
-        scaled(entry.columnSpan ?? 1, columns, fullColumns),
+        scaled(
+          entry.columnSpan ?? Math.round(fullColumns / 3),
+          columns,
+          fullColumns,
+        ),
       ),
     ),
     rowSpan: Math.max(least.rowSpan, entry.rowSpan ?? 2),

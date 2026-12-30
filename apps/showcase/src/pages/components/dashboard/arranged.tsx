@@ -116,7 +116,10 @@ const ITEMS: readonly SampleItem[] = [
   },
 ];
 
-/** What a person starts with; delivery time waits in the list. */
+/**
+ * What a person starts with; delivery time waits in the list. Of the board's six columns, two are a
+ * third of the width, three are half and four are two thirds.
+ */
 const FIRST_LAYOUT: BoardLayout = [
   { id: 'revenue', column: 0, row: 0, columnSpan: 4, rowSpan: 3 },
   { id: 'channels', column: 0, row: 3, columnSpan: 4, rowSpan: 3 },
@@ -133,8 +136,7 @@ const C = () => {
     setLayout(next);
     writeStorage('patina.sample.board', JSON.stringify(next));
   };
-  // Six columns: two are a third of the width, three are half and four are two thirds.
-  const data = { items: ITEMS, layout, onLayoutChange: change, columns: 6 };
+  const data = { items: ITEMS, layout, onLayoutChange: change };
   return (
     <div className='flex w-full flex-col gap-4'>
       <div className='flex flex-wrap items-start justify-between gap-4'>

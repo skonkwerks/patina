@@ -81,7 +81,7 @@ const Sample = ({
   initial = LAYOUT,
   isReadOnly = false,
   hasPalette = false,
-  columns,
+  columns = 4,
   onSave,
 }: SampleProps) => {
   const [layout, setLayout] = useState(initial);

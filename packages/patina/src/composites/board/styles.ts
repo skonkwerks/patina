@@ -83,9 +83,10 @@ export const arrangeControlStyles = tv({
       move: { handle: '[&>button]:cursor-grab', arrows: 'top-full mt-1' },
       resize: {
         handle:
-          '[&>button]:cursor-nwse-resize rtl:[&>button]:cursor-nesw-resize',
-        // Tucked into the item's corner, within a control large enough to take hold of.
-        icon: 'translate-1 rtl:-translate-x-1 rtl:-scale-x-100',
+          'group/grip [&>button]:cursor-nwse-resize [&>button]:hover:bg-transparent rtl:[&>button]:cursor-nesw-resize',
+        // Tucked into the item's corner, within a control large enough to take hold of. The lines
+        // brighten under the pointer and while it is in use; a fill would stand past the corner.
+        icon: 'text-surface-foreground-muted group-hover/grip:text-surface-foreground group-has-aria-pressed/grip:text-surface-foreground translate-1 transition-colors rtl:-translate-x-1 rtl:-scale-x-100',
         arrows: 'bottom-full mb-1',
       },
     },

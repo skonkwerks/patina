@@ -33,7 +33,7 @@ export type BoardEntry = Readonly<{
   title: string;
   /** What the item shows, in a phrase, under its title in the palette. */
   description?: string;
-  /** How many columns it takes when it is added: 1 by default. */
+  /** How many columns it takes when it is added: a third of the board's by default. */
   columnSpan?: number;
   /** How many rows it takes when it is added: 2 by default. */
   rowSpan?: number;
@@ -55,8 +55,9 @@ export type BoardData<Entry extends BoardEntry = BoardEntry> = Readonly<{
    */
   onLayoutChange: (layout: BoardLayout) => void;
   /**
-   * How many columns the board has at its full width: 4 by default. Under 720 pixels it has half as
-   * many, and under 440 it has one.
+   * How many columns the board has at its full width: 6 by default, of which two are a third and
+   * three are half. Under 720 pixels it has half as many, and under 440 it has one. A saved layout
+   * counts in these columns, so an app settles on a number before people save.
    */
   columns?: number;
 }>;
