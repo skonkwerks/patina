@@ -1,4 +1,4 @@
-import { type ReactNode, use, useId, useState } from 'react';
+import { type ReactNode, type Ref, use, useId, useState } from 'react';
 import {
   ToggleButton as AriaToggleButton,
   type ToggleButtonProps as AriaToggleButtonProps,
@@ -19,6 +19,8 @@ export type IconToggleProps = Omit<
     'aria-label': string;
     /** The icon, given the state so it can show it (a heart that fills when on). */
     children: (state: { isSelected: boolean }) => ReactNode;
+    /** The button element. */
+    ref?: Ref<HTMLButtonElement>;
   } & (
     | { isPending?: false; pendingText?: undefined }
     | {

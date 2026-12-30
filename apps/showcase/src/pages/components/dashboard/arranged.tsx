@@ -1,0 +1,161 @@
+import { type ReactNode, useState } from 'react';
+
+import {
+  Board,
+  type BoardEntry,
+  BoardItem,
+  type BoardLayout,
+  BoardPalette,
+  Button,
+  CartesianChart,
+  parseBoardLayout,
+  Stat,
+} from '@skonkwerks/patina';
+
+import { readStorage, writeStorage } from '../../../lib/storage.js';
+
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+const dollars = (value: number) => `$${String(value)}k`;
+
+type SampleItem = BoardEntry & { content: ReactNode };
+
+const ITEMS: readonly SampleItem[] = [
+  {
+    id: 'revenue',
+    title: 'Revenue',
+    description: 'By day, against last week',
+    columnSpan: 3,
+    rowSpan: 3,
+    minRowSpan: 2,
+    content: (
+      <CartesianChart
+        aria-label='Revenue by day'
+        isFullHeight
+        series={[
+          {
+            type: 'area',
+            name: 'This week',
+            data: [24, 31, 28, 35, 42, 51, 38],
+          },
+          {
+            type: 'line',
+            name: 'Last week',
+            data: [22, 27, 30, 31, 36, 44, 37],
+            dashStyle: 'Dash',
+          },
+        ]}
+        xAxis={{ type: 'category', categories: DAYS }}
+        yAxis={{ valueFormatter: dollars }}
+        emptyState='No sales this week'
+      />
+    ),
+  },
+  {
+    id: 'channels',
+    title: 'Orders by channel',
+    description: 'Web and store, stacked',
+    columnSpan: 3,
+    rowSpan: 3,
+    minRowSpan: 2,
+    content: (
+      <CartesianChart
+        aria-label='Orders by channel and day'
+        isFullHeight
+        series={[
+          {
+            type: 'column',
+            name: 'Web',
+            data: [120, 141, 133, 158, 190, 242, 205],
+          },
+          {
+            type: 'column',
+            name: 'Store',
+            data: [64, 58, 71, 69, 98, 131, 112],
+          },
+        ]}
+        stacking='normal'
+        xAxis={{ type: 'category', categories: DAYS }}
+        emptyState='No orders this week'
+      />
+    ),
+  },
+  {
+    id: 'returns',
+    title: 'Returns',
+    description: 'This week',
+    columnSpan: 2,
+    content: <Stat label='This week' value='12' />,
+  },
+  {
+    id: 'visitors',
+    title: 'Visitors',
+    description: 'This week',
+    columnSpan: 2,
+    content: <Stat label='This week' value='4,310' />,
+  },
+  {
+    id: 'delivery',
+    title: 'Delivery time',
+    description: 'The typical day this week',
+    columnSpan: 3,
+    rowSpan: 3,
+    minRowSpan: 2,
+    content: (
+      <CartesianChart
+        aria-label='Delivery time by day'
+        isFullHeight
+        series={[
+          { type: 'line', name: 'p50', data: [24, 22, 26, 25, 31, 38, 29] },
+        ]}
+        xAxis={{ type: 'category', categories: DAYS }}
+        yAxis={{ valueFormatter: (minutes) => `${String(minutes)} min` }}
+        emptyState='No deliveries this week'
+      />
+    ),
+  },
+];
+
+/** What a person starts with; delivery time waits in the list. */
+const FIRST_LAYOUT: BoardLayout = [
+  { id: 'revenue', column: 0, row: 0, columnSpan: 4, rowSpan: 3 },
+  { id: 'channels', column: 0, row: 3, columnSpan: 4, rowSpan: 3 },
+  { id: 'returns', column: 4, row: 0, columnSpan: 2, rowSpan: 2 },
+  { id: 'visitors', column: 4, row: 2, columnSpan: 2, rowSpan: 2 },
+];
+
+/** A board whose arrangement this browser keeps, and the list of what is not on it. */
+const C = () => {
+  const [layout, setLayout] = useState(() =>
+    parseBoardLayout(readStorage('patina.sample.board'), FIRST_LAYOUT),
+  );
+  const change = (next: BoardLayout) => {
+    setLayout(next);
+    writeStorage('patina.sample.board', JSON.stringify(next));
+  };
+  // Six columns: two are a third of the width, three are half and four are two thirds.
+  const data = { items: ITEMS, layout, onLayoutChange: change, columns: 6 };
+  return (
+    <div className='flex w-full flex-col gap-4'>
+      <div className='flex flex-wrap items-start justify-between gap-4'>
+        <BoardPalette
+          {...data}
+          aria-label='Items to add'
+          emptyState={
+            <p className='text-surface-foreground-muted text-sm'>
+              Every item is on the board.
+            </p>
+          }
+          className='w-full sm:w-72'
+        />
+        <Button onPress={() => change(FIRST_LAYOUT)}>Start over</Button>
+      </div>
+      <Board {...data} aria-label='Shop dashboard'>
+        {(item) => <BoardItem level={3}>{item.content}</BoardItem>}
+      </Board>
+    </div>
+  );
+};
+C.displayName = 'Arranged';
+
+export default C;

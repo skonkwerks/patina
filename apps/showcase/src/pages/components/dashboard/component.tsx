@@ -1,5 +1,6 @@
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import Arranged from './arranged.js';
 import FigureTrends from './figuretrends.js';
 import LeadFigure from './leadfigure.js';
 import PartsOfAWhole from './partsofawhole.js';
@@ -25,6 +26,13 @@ const DashboardPage = () => (
       description='The number that matters most, with the rest beside it'
     >
       <LeadFigure />
+    </Example>
+    <Example
+      title='A board people arrange'
+      description='Charts and figures that are moved, resized, taken off and added back, and kept for the next visit'
+      hint='Drag an item by its handle, or by its corner to resize it. The board’s cells light up as you do, so you can count how much of the width the item takes: two of the six columns are a third. Or press the handle and use the arrow keys or the arrows. Remove an item and it goes to the list, from which it is dragged or added. Narrow the window: the board has fewer columns, and remembers its own arrangement for them. Your arrangement is saved in this browser.'
+    >
+      <Arranged />
     </Example>
     <Example
       title='Trend over a time range'

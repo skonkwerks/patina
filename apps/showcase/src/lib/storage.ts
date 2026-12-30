@@ -12,7 +12,9 @@ export type StorageKey =
   /** The color theme the visitor chose, by its `data-patina-theme` id, stored as written. */
   | 'patina.theme.name'
   /** Whether the sidebar is the collapsed rail, as JSON. */
-  | 'patina.sidebar.collapsed';
+  | 'patina.sidebar.collapsed'
+  /** The dashboard page's sample board, as the visitor arranged it, as JSON. */
+  | 'patina.sample.board';
 
 /**
  * Where a value lives: `local` for a device preference, `session` for state that belongs to this

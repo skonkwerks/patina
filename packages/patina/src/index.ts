@@ -54,6 +54,7 @@ export * from './composites/actionmenu/index.js';
 export * from './composites/alert/index.js';
 export * from './composites/alertdialog/index.js';
 export * from './composites/appshell/index.js';
+export * from './composites/board/index.js';
 export * from './composites/carousel/index.js';
 export * from './composites/cartesianchart/index.js';
 export * from './composites/collection/index.js';

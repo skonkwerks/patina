@@ -663,6 +663,21 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Parts of a whole',
   },
   {
+    name: 'Board',
+    parts: ['BoardItem', 'BoardPalette'],
+    aliases: [
+      'dashboard layout',
+      'draggable grid',
+      'grid layout',
+      'widgets',
+      'items palette',
+      'rearrange charts',
+      'resizable panels',
+    ],
+    page: '/components/dashboard',
+    section: 'A board people arrange',
+  },
+  {
     name: 'CartesianChart',
     aliases: [
       'chart',

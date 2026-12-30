@@ -24,6 +24,51 @@ export type Messages = {
     /** The name of the avatar that stands for the ones not shown, by their number: "4 more". */
     moreLabel: (count: number) => string;
   };
+  /** `Board` and `BoardPalette`. */
+  board: {
+    /** The control that moves an item, by its title: "Move Sales". */
+    moveLabel: (title: string) => string;
+    /** The control that resizes an item: "Resize Sales". */
+    resizeLabel: (title: string) => string;
+    /** The control that takes an item off the board: "Remove Sales". */
+    removeLabel: (title: string) => string;
+    /** The control that puts an item from the palette on the board: "Add Sales". */
+    addLabel: (title: string) => string;
+    /** The four steps that move an item: "Move left". */
+    leftLabel: string;
+    /** "Move right". */
+    rightLabel: string;
+    /** "Move up". */
+    upLabel: string;
+    /** "Move down". */
+    downLabel: string;
+    /** The four steps that resize an item: "Narrower". */
+    narrowerLabel: string;
+    /** "Wider". */
+    widerLabel: string;
+    /** "Shorter". */
+    shorterLabel: string;
+    /** "Taller". */
+    tallerLabel: string;
+    /** The control that keeps the change: "Done". */
+    finishLabel: string;
+    /** Said as an item is held for the arrow keys: how to move it, keep the change and cancel. */
+    stepsText: string;
+    /** Said at each step of a move, both counted from 1: "Sales: column 2, row 1". */
+    placeText: (title: string, column: number, row: number) => string;
+    /** Said at each step of a resize: "Sales: 2 wide, 3 tall". */
+    sizeText: (title: string, columns: number, rows: number) => string;
+    /** Said when an item can go no further, or be no larger or smaller: "No further that way". */
+    edgeText: string;
+    /** Said once the change is kept: "Sales is in place". */
+    finishedText: (title: string) => string;
+    /** Said once the change is cancelled: "Cancelled". */
+    cancelledText: string;
+    /** Said once an item is added: "Sales added to the board". */
+    addedText: (title: string) => string;
+    /** Said once an item is removed: "Sales removed from the board". */
+    removedText: (title: string) => string;
+  };
   /** `CartesianChart`. */
   chart: {
     /** What assistive technology calls the chart's plot, after its name: "chart". */
@@ -256,6 +301,32 @@ export const englishMessages: Messages = {
     moreLabel: (count) =>
       `${new Intl.NumberFormat('en-US').format(count)} more`,
   },
+  board: {
+    moveLabel: (title) => `Move ${title}`,
+    resizeLabel: (title) => `Resize ${title}`,
+    removeLabel: (title) => `Remove ${title}`,
+    addLabel: (title) => `Add ${title}`,
+    leftLabel: 'Move left',
+    rightLabel: 'Move right',
+    upLabel: 'Move up',
+    downLabel: 'Move down',
+    narrowerLabel: 'Narrower',
+    widerLabel: 'Wider',
+    shorterLabel: 'Shorter',
+    tallerLabel: 'Taller',
+    finishLabel: 'Done',
+    stepsText:
+      'Use the arrow keys. Press Enter to finish, or Escape to cancel.',
+    placeText: (title, column, row) =>
+      `${title}: column ${String(column)}, row ${String(row)}`,
+    sizeText: (title, columns, rows) =>
+      `${title}: ${String(columns)} wide, ${String(rows)} tall`,
+    edgeText: 'No further that way',
+    finishedText: (title) => `${title} is in place`,
+    cancelledText: 'Cancelled',
+    addedText: (title) => `${title} added to the board`,
+    removedText: (title) => `${title} removed from the board`,
+  },
   chart: {
     roleDescription: 'chart',
     legendLabel: 'Legend',
@@ -398,6 +469,7 @@ export const overrideMessages = (
 ): Messages => ({
   appShell: overrideGroup(base.appShell, given?.appShell),
   avatarGroup: overrideGroup(base.avatarGroup, given?.avatarGroup),
+  board: overrideGroup(base.board, given?.board),
   chart: overrideGroup(base.chart, given?.chart),
   collection: overrideGroup(base.collection, given?.collection),
   collectionPreferences: overrideGroup(
