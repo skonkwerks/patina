@@ -14,7 +14,9 @@ export type StorageKey =
   /** Whether the sidebar is the collapsed rail, as JSON. */
   | 'patina.sidebar.collapsed'
   /** The dashboard page's sample board, as the visitor arranged it, as JSON. */
-  | 'patina.sample.board';
+  | 'patina.sample.board'
+  /** The clock chosen in the sample time range picker: `local` or `UTC`. */
+  | 'patina.sample.timezone';
 
 /**
  * Where a value lives: `local` for a device preference, `session` for state that belongs to this

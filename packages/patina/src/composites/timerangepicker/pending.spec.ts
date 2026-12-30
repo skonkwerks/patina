@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   customKey,
   endTimeAt,
+  inZone,
   isTimeReversed,
   pendingFrom,
   type PendingRange,
@@ -38,7 +39,8 @@ describe('pendingFrom', () => {
       startTime: new Time(),
       endDate: null,
       endTime: new Time(23, 59, 59, 999),
-      opened: null,
+      startAt: null,
+      endAt: null,
     });
     expect(pendingFrom(null, OPTIONS, 'absolute', 'UTC').kind).toBe('absolute');
   });
@@ -100,7 +102,8 @@ const absolute = (
   startTime,
   endDate,
   endTime,
-  opened: null,
+  startAt: null,
+  endAt: null,
 });
 
 describe('a range left as the picker opened on it', () => {
@@ -125,6 +128,53 @@ describe('a range left as the picker opened on it', () => {
       '2026-11-01T06:15:00.000Z',
     );
     expect(applied).toEqual(value);
+  });
+});
+
+describe('inZone', () => {
+  it('shows the same instants on the other clock, and back', () => {
+    const start = absolute(day(1), new Time(22), day(2), new Time(9, 30));
+    const inUtc = inZone(start, NEW_YORK, 'UTC');
+    expect(inUtc).toMatchObject({
+      startDate: day(2),
+      startTime: new Time(3),
+      endDate: day(2),
+      endTime: new Time(14, 30),
+    });
+    expect(inZone(inUtc, 'UTC', NEW_YORK)).toMatchObject({
+      startDate: day(1),
+      startTime: new Time(22),
+      endDate: day(2),
+      endTime: new Time(9, 30),
+    });
+  });
+
+  it('keeps the instants typed in the hour that comes twice when clocks go back', () => {
+    // 1:30 AM, then 1:15 AM three quarters of an hour later.
+    const november = new CalendarDate(2026, 11, 1);
+    const typed = absolute(
+      november,
+      new Time(5, 30),
+      november,
+      new Time(6, 15),
+    );
+    const local = inZone(typed, 'UTC', NEW_YORK);
+    expect(local.startTime).toEqual(new Time(1, 30));
+    expect(local.endTime).toEqual(new Time(1, 15));
+    const range = {
+      type: 'absolute',
+      startDate: '2026-11-01T05:30:00.000Z',
+      endDate: '2026-11-01T06:15:00.000Z',
+    };
+    expect(pendingValue(local, OPTIONS, false, NEW_YORK)).toEqual(range);
+    const back = inZone(local, NEW_YORK, 'UTC');
+    expect(back.endTime).toEqual(new Time(6, 15));
+    expect(pendingValue(back, OPTIONS, false, 'UTC')).toEqual(range);
+  });
+
+  it('keeps the time of an end with no date', () => {
+    const none = absolute(null, new Time(), null, new Time(23, 59, 59, 999));
+    expect(inZone(none, NEW_YORK, 'UTC')).toEqual(none);
   });
 });
 
@@ -156,7 +206,8 @@ describe('pendingValue', () => {
     startTime: null,
     endDate: null,
     endTime: null,
-    opened: null,
+    startAt: null,
+    endAt: null,
   });
 
   it('gives a chosen option with its key', () => {

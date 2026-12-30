@@ -11,7 +11,7 @@ const TimeRangePage = () => (
     <Example
       title='Relative and absolute ranges'
       description='A choice of both, and the start and end a query would take'
-      hint='Choose one of the ranges that end now, or Absolute range for two dates and times: pick the days in the calendar, or type them. Nothing changes until Apply. For the picker in a chart’s filter row, see the trend on the Dashboard page.'
+      hint='Choose one of the ranges that end now, or Absolute range for two dates and times: pick the days in the calendar, or type them, on your own clock or in UTC. That choice is only for typing and reading: the picker always gives the app UTC, as the last line under it shows. This page remembers it for your next visit. Nothing changes until Apply. For the picker in a chart’s filter row, see the trend on the Dashboard page.'
     >
       <RelativeAndAbsolute />
     </Example>
@@ -23,9 +23,9 @@ const TimeRangePage = () => (
       <RelativeOnly />
     </Example>
     <Example
-      title='Absolute ranges in a time zone'
+      title='Absolute ranges in one time zone'
       description='Two times on a New York shop’s clock, saved in UTC'
-      hint='The picker names the zone under the times, so nobody has to guess whose clock they are on.'
+      hint='The picker names the zone under the times, and offers no other, since the hours are the shop’s.'
     >
       <InTimeZone />
     </Example>

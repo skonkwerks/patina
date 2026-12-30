@@ -7,6 +7,7 @@ import {
   type TimeRange,
   timeRangeBounds,
   TimeRangePicker,
+  type TimeZone,
 } from '@skonkwerks/patina';
 
 const HOUR = 60 * 60 * 1000;
@@ -43,10 +44,9 @@ const C = () => {
     amount: 12,
     unit: 'hour',
   });
+  const [timeZone, setTimeZone] = useState<TimeZone>('local');
   const bounds =
-    range === null
-      ? undefined
-      : timeRangeBounds(range, { timeZone: 'UTC', now: NOW });
+    range === null ? undefined : timeRangeBounds(range, { timeZone, now: NOW });
   const inRange = (points: typeof P50) =>
     bounds === undefined
       ? points
@@ -63,7 +63,7 @@ const C = () => {
       // The summary is the whole day's, so it is given only while the whole day is shown.
       aria-description={
         p95.length === P95.length
-          ? 'The p95 rose above the 60 minute target from 11 AM to 4 PM, peaking at 88 minutes at 1 PM.'
+          ? 'The p95 rose above the 60 minute target three hours into the day, peaked at 88 minutes two hours later and stayed above it until the eighth hour.'
           : undefined
       }
       filter={{
@@ -72,6 +72,8 @@ const C = () => {
             aria-label='Time range'
             value={range}
             onChange={setRange}
+            timeZone={timeZone}
+            onTimeZoneChange={setTimeZone}
             relativeOptions={RANGES}
             className='w-72 max-w-full'
           />
@@ -82,7 +84,8 @@ const C = () => {
       emptyState='No orders packed in this range'
       xAxis={{
         type: 'datetime',
-        title: 'Time (UTC)',
+        title: timeZone === 'UTC' ? 'Time (UTC)' : 'Time (local)',
+        timeZone,
         min: bounds?.start,
         max: bounds?.end,
       }}

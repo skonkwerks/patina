@@ -14,7 +14,8 @@ export type RelativeTimeRange = Readonly<{
 }>;
 
 /**
- * A range between two fixed times, as ISO 8601 strings: instants in UTC
+ * A range between two fixed times, as ISO 8601 strings: instants always in UTC, whichever clock the
+ * times were typed on
  * (`2026-12-01T00:00:00.000Z`), or calendar dates (`2026-12-01`) when the picker takes dates only
  * (`isDateOnly`), the end date included.
  */

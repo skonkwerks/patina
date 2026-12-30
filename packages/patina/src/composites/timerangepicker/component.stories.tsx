@@ -39,7 +39,12 @@ const PickerWithValue = ({
 const meta = {
   title: 'Composites/TimeRangePicker',
   component: PickerWithValue,
-  args: { 'aria-label': 'Time range', relativeOptions: OPTIONS },
+  // A fixed zone, so what a story types is the same wherever it runs.
+  args: {
+    'aria-label': 'Time range',
+    relativeOptions: OPTIONS,
+    timeZone: 'UTC',
+  },
 } satisfies Meta<typeof PickerWithValue>;
 
 export default meta;
@@ -213,6 +218,52 @@ export const InAnotherTimeZone: Story = {
     );
     await expect(segmentOf(body, 'Start time', 2)).toHaveTextContent('AM');
     await userEvent.click(page.getByRole('button', { name: 'Apply' }));
+    await expect(canvas.getByRole('status')).toHaveTextContent(
+      JSON.stringify(args.initial),
+    );
+  },
+};
+
+/**
+ * With no zone given, the times are on the person's own clock, and they may choose UTC's: the times
+ * change and the range does not. Cancel leaves the zone as it was, and Apply keeps it.
+ */
+export const LocalTimeOrUtc: Story = {
+  args: {
+    timeZone: undefined,
+    initial: {
+      type: 'absolute',
+      startDate: '2026-12-02T05:00:00.000Z',
+      endDate: '2026-12-04T17:30:00.000Z',
+    },
+  },
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const body = canvasElement.ownerDocument.body;
+    const trigger = canvas.getByRole('button', { name: /^Time range/ });
+    const local = trigger.textContent;
+    const localHour = new Date('2026-12-02T05:00:00.000Z').getHours() % 12;
+    const chooseUtc = async () => {
+      await userEvent.click(trigger);
+      await expect(
+        page.getByRole('radio', { name: 'Local time' }),
+      ).toBeChecked();
+      await expect(segmentOf(body, 'Start time', 0)).toHaveTextContent(
+        String(localHour === 0 ? 12 : localHour),
+      );
+      await userEvent.click(page.getByRole('radio', { name: 'UTC' }));
+      await expect(segmentOf(body, 'Start time', 0)).toHaveTextContent('5');
+      await expect(
+        page.getByText('Times in Coordinated Universal Time'),
+      ).toBeVisible();
+    };
+    await chooseUtc();
+    await userEvent.click(page.getByRole('button', { name: 'Cancel' }));
+    await expect(trigger).toHaveTextContent(local);
+
+    await chooseUtc();
+    await userEvent.click(page.getByRole('button', { name: 'Apply' }));
+    await expect(trigger).toHaveTextContent(/5:00\sAM.*5:30\sPM UTC$/u);
     await expect(canvas.getByRole('status')).toHaveTextContent(
       JSON.stringify(args.initial),
     );

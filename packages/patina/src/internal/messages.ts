@@ -247,6 +247,12 @@ export type Messages = {
     endDateLabel: string;
     /** The time it ends at on that day: "End time". */
     endTimeLabel: string;
+    /** The name of the choice of whose clock an absolute range's times are on: "Time zone". */
+    zoneLabel: string;
+    /** The choice of the person's own zone: "Local time". */
+    localZoneLabel: string;
+    /** The choice of Coordinated Universal Time: "UTC". */
+    utcZoneLabel: string;
     /**
      * Under the absolute range's times, the zone they are in, by its name in the locale ("Coordinated
      * Universal Time"): "Times in Coordinated Universal Time".
@@ -426,6 +432,9 @@ export const englishMessages: Messages = {
     startTimeLabel: 'Start time',
     endDateLabel: 'End date',
     endTimeLabel: 'End time',
+    zoneLabel: 'Time zone',
+    localZoneLabel: 'Local time',
+    utcZoneLabel: 'UTC',
     zoneText: (zone) => `Times in ${zone}`,
     applyLabel: 'Apply',
     cancelLabel: 'Cancel',

@@ -1,5 +1,6 @@
 import {
   type CalendarDate,
+  fromAbsolute,
   Time,
   toCalendarDate,
   toCalendarDateTime,
@@ -9,7 +10,6 @@ import {
 
 import { readDate, readInstant } from './dates.js';
 import type {
-  AbsoluteTimeRange,
   RelativeTimeOption,
   TimeRange,
   TimeRangeKinds,
@@ -32,8 +32,14 @@ export type PendingRange = Readonly<{
   startTime: Time | null;
   endDate: CalendarDate | null;
   endTime: Time | null;
-  /** The absolute range the picker opened on, for an end that is left as it was. */
-  opened: AbsoluteTimeRange | null;
+  /**
+   * The start's instant, in milliseconds, while it is known: from the value, or from another zone's
+   * clock. `null` once a person edits the start, whose instant its day and time then give. The clock
+   * alone cannot say it where clocks go back, since one time there is two instants.
+   */
+  startAt: number | null;
+  /** The end's instant, as `startAt`. */
+  endAt: number | null;
 }>;
 
 /** The last time of a day, which stands for its end. */
@@ -82,7 +88,8 @@ export const pendingFrom = (
       startTime: new Time(),
       endDate: null,
       endTime: DAY_END,
-      opened: null,
+      startAt: null,
+      endAt: null,
     };
   }
   const start = value === null ? null : readDate(value.startDate, timeZone);
@@ -96,7 +103,8 @@ export const pendingFrom = (
     startTime: start === null ? new Time() : toTime(start),
     endDate: end && toCalendarDate(end),
     endTime: end === null ? DAY_END : toTime(end),
-    opened: value,
+    startAt: value && start && readInstant(value.startDate, timeZone),
+    endAt: value && end && readInstant(value.endDate, timeZone),
   };
 };
 
@@ -110,26 +118,52 @@ export const isDateReversed = (
   endDate: CalendarDate,
 ) => startDate !== null && startDate.compare(endDate) > 0;
 
-/**
- * The instant of a day and time on the zone's clock. One left as the picker opened on it keeps the
- * instant it was read from: where clocks go back, one time on the clock is two instants.
- */
+/** An end's instant, in milliseconds: the known one, or its day and time on the zone's clock. */
 const instantOf = (
   date: CalendarDate,
   time: Time,
-  opened: string | undefined,
+  known: number | null,
   timeZone: string,
-) => {
-  const dateTime = toCalendarDateTime(date, time);
-  const read = opened === undefined ? null : readDate(opened, timeZone);
-  return opened !== undefined && read?.compare(dateTime) === 0
-    ? readInstant(opened, timeZone)
-    : toZoned(dateTime, timeZone).toDate().getTime();
+) =>
+  known ?? toZoned(toCalendarDateTime(date, time), timeZone).toDate().getTime();
+
+/**
+ * The range on another zone's clock, at the same instants. An end with no date yet keeps its time,
+ * which is no instant, so a range still starts at a midnight.
+ */
+export const inZone = (
+  pending: PendingRange,
+  from: string,
+  to: string,
+): PendingRange => {
+  const moved = (
+    date: CalendarDate | null,
+    time: Time | null,
+    known: number | null,
+  ) => {
+    if (date === null || time === null) {
+      return { date, time, at: null };
+    }
+    const at = instantOf(date, time, known, from);
+    const shown = fromAbsolute(at, to);
+    return { date: toCalendarDate(shown), time: toTime(shown), at };
+  };
+  const start = moved(pending.startDate, pending.startTime, pending.startAt);
+  const end = moved(pending.endDate, pending.endTime, pending.endAt);
+  return {
+    ...pending,
+    startDate: start.date,
+    startTime: start.time,
+    startAt: start.at,
+    endDate: end.date,
+    endTime: end.time,
+    endAt: end.at,
+  };
 };
 
 /** Whether, on a range of one day, an end time is not after the start's, in the zone. */
 export const isTimeReversed = (
-  { startDate, startTime, endDate, opened }: PendingRange,
+  { startDate, startTime, startAt, endDate, endAt }: PendingRange,
   endTime: Time,
   timeZone: string,
 ) =>
@@ -137,8 +171,8 @@ export const isTimeReversed = (
   endDate !== null &&
   startTime !== null &&
   startDate.compare(endDate) === 0 &&
-  instantOf(startDate, startTime, opened?.startDate, timeZone) >=
-    instantOf(endDate, endTime, opened?.endDate, timeZone);
+  instantOf(startDate, startTime, startAt, timeZone) >=
+    instantOf(endDate, endTime, endAt, timeZone);
 
 /**
  * An end time as typed, to the minute. A range includes its end, so the last minute of a day stands
@@ -172,7 +206,7 @@ export const pendingValue = (
       ? { type: 'relative', amount, unit }
       : null;
   }
-  const { startDate, startTime, endDate, endTime, opened } = pending;
+  const { startDate, startTime, endDate, endTime } = pending;
   if (
     startDate === null ||
     endDate === null ||
@@ -194,11 +228,11 @@ export const pendingValue = (
   ) {
     return null;
   }
-  const write = (date: CalendarDate, time: Time, from: string | undefined) =>
-    new Date(instantOf(date, time, from, timeZone)).toISOString();
+  const write = (date: CalendarDate, time: Time, known: number | null) =>
+    new Date(instantOf(date, time, known, timeZone)).toISOString();
   return {
     type: 'absolute',
-    startDate: write(startDate, startTime, opened?.startDate),
-    endDate: write(endDate, endTime, opened?.endDate),
+    startDate: write(startDate, startTime, pending.startAt),
+    endDate: write(endDate, endTime, pending.endAt),
   };
 };

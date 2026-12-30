@@ -37,7 +37,7 @@ const DashboardPage = () => (
     <Example
       title='Trend over a time range'
       description='Two lines against a target over the range chosen in the chart’s filter row, the hour still in progress dashed'
-      hint='Choose a shorter range: the chart keeps only its hours. The sample’s clock stands at 8 PM UTC on December 1, 2026. In the chart, the arrow keys move the crosshair and Enter pins the tooltip. Drag across it to zoom, or use its Zoom button.'
+      hint='Choose a shorter range: the chart keeps only its hours. The sample’s clock stands at 8 PM UTC on December 1, 2026. Its times are on your own clock, or in UTC if you choose it under Absolute range. In the chart, the arrow keys move the crosshair and Enter pins the tooltip. Drag across it to zoom, or use its Zoom button.'
     >
       <Trend />
     </Example>

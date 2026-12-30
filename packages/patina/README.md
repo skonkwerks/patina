@@ -225,7 +225,11 @@ A page shows its help, an item's details, or an edit form in the shell's side pa
 
 ```tsx
 import { TimeRangePicker, timeRangeBounds } from '@skonkwerks/patina';
-import type { RelativeTimeOption, TimeRange } from '@skonkwerks/patina';
+import type {
+  RelativeTimeOption,
+  TimeRange,
+  TimeZone,
+} from '@skonkwerks/patina';
 
 const RANGES: RelativeTimeOption[] = [
   { type: 'relative', key: '24h', amount: 24, unit: 'hour' },
@@ -239,8 +243,9 @@ const Orders = () => {
     amount: 7,
     unit: 'day',
   });
+  const [timeZone, setTimeZone] = useState<TimeZone>('local');
   const bounds =
-    range === null ? undefined : timeRangeBounds(range, { timeZone: 'UTC' });
+    range === null ? undefined : timeRangeBounds(range, { timeZone });
   return (
     <>
       <TimeRangePicker
@@ -248,16 +253,35 @@ const Orders = () => {
         relativeOptions={RANGES}
         value={range}
         onChange={setRange}
+        timeZone={timeZone}
+        onTimeZoneChange={setTimeZone}
       />
-      <OrdersChart start={bounds?.start} end={bounds?.end} />
+      <OrdersChart
+        start={bounds?.start}
+        end={bounds?.end}
+        timeZone={timeZone}
+      />
     </>
   );
 };
 ```
 
-- **The value** is plain data, so save it as JSON. A relative range stays relative: opened tomorrow, the last 7 days are tomorrow's. An absolute range is written in UTC.
+- **The value is always in UTC.** Local time or UTC is only how a person types and reads an absolute range's times. Whichever they choose, `onChange` gives your app the same instants, written in UTC, so nothing you store or send to a server depends on the choice.
+- **It is plain data,** so save it as JSON. A relative range has no times: opened tomorrow, the last 7 days are tomorrow's.
 - **The kinds.** `ranges='relative'` or `ranges='absolute'` offers one kind; both are offered by default. A person can also give a relative range of their own, any number of any unit.
-- **The time zone.** The times are typed and shown in `timeZone`, UTC by default, and the picker names it. Give `timeRangeBounds` the same one.
+- **Local time or UTC.** The picker starts on the person's own clock and offers UTC. With a chart on the page, hold the choice, `'local'` or `'UTC'`, and give it to all three: the picker (`timeZone` with `onTimeZoneChange`), `timeRangeBounds`, and the chart's `xAxis.timeZone`, whose own default is UTC. A `timeZone` with no `onTimeZoneChange`, such as `America/New_York` for a shop's hours, is fixed.
+- **Remembering the choice.** Patina stores nothing. To start the next visit on the clock a person chose, save it in `onTimeZoneChange` and read it back as the first `timeZone`:
+
+```tsx
+const [timeZone, setTimeZone] = useState<TimeZone>(() =>
+  localStorage.getItem('timezone') === 'UTC' ? 'UTC' : 'local',
+);
+const changeTimeZone = (next: TimeZone) => {
+  setTimeZone(next);
+  localStorage.setItem('timezone', next);
+};
+```
+
 - **Dates alone.** `isDateOnly` leaves the times out and writes calendar dates. The last day is included.
 - **Limits.** `validate` returns the reason a range cannot be used, such as one that is too long, or nothing. It is checked on Apply.
 - **With a chart.** Put the picker in a `CartesianChart`'s `filter={{ additionalFilters }}`, and give the bounds to its `xAxis` as `min` and `max`. For several charts, put one picker above them all.

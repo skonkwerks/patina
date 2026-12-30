@@ -1,6 +1,6 @@
 import { fromAbsolute } from '@internationalized/date';
 
-import { DATE_ONLY, readInstant, UNIT_FIELD } from './dates.js';
+import { DATE_ONLY, readInstant, UNIT_FIELD, zoneNamed } from './dates.js';
 import type { TimeRange } from './types.js';
 
 /**
@@ -14,13 +14,18 @@ export type TimeRangeBounds = Readonly<{ start: number; end: number }>;
  * query. A relative range ends `now` and reaches back on the time zone's calendar, so the last
  * month from March 31 starts on the last day of February, and a day across a clock change is 23
  * or 25 hours. An absolute range of dates runs from its start date's midnight to the last
- * millisecond of its end date, in the time zone, which is the picker's own `timeZone`. A string
+ * millisecond of its end date, in the time zone, which is the picker's own `timeZone`: an IANA name, or
+ * `local` for the person's. A string
  * that is neither an ISO date nor an ISO time with its offset gives `NaN`.
  */
 export const timeRangeBounds = (
   range: TimeRange,
-  { timeZone, now = Date.now() }: Readonly<{ timeZone: string; now?: number }>,
+  {
+    timeZone: zone,
+    now = Date.now(),
+  }: Readonly<{ timeZone: string; now?: number }>,
 ): TimeRangeBounds => {
+  const timeZone = zoneNamed(zone);
   if (range.type === 'relative') {
     const start = fromAbsolute(now, timeZone).subtract({
       [UNIT_FIELD[range.unit]]: range.amount,

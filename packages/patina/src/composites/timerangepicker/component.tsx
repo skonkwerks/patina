@@ -1,5 +1,5 @@
 import { IconCalendarEvent, IconX } from '@tabler/icons-react';
-import { useId, useRef } from 'react';
+import { useId, useRef, useState } from 'react';
 import {
   Button as AriaButton,
   Dialog as AriaDialog,
@@ -10,6 +10,7 @@ import {
 import { IconButton } from '../../aria/iconbutton/index.js';
 import { Popover } from '../../aria/popover/index.js';
 import { selectTriggerStyles } from '../../aria/select/index.js';
+import type { TimeZone } from '../../internal/chart/scale.js';
 import { useDescriptionId } from '../../internal/descriptionid.js';
 import { fieldStyles } from '../../internal/field.js';
 import {
@@ -17,6 +18,7 @@ import {
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
 import { useMessages } from '../../internal/messages.js';
+import { zoneNamed } from './dates.js';
 import { absoluteText, relativeText } from './format.js';
 import TimeRangePanel from './panel.js';
 import { timeRangePickerStyles } from './styles.js';
@@ -50,11 +52,19 @@ export type TimeRangePickerProps = (
     /** Whether an absolute range is of dates alone, with no times, written as calendar dates. */
     isDateOnly?: boolean;
     /**
-     * The zone an absolute range's times are typed and shown in, and named in; `UTC` by default.
-     * The value's instants are always written in UTC. Give `timeRangeBounds` the same zone, and
-     * show the chart's axis in it.
+     * The clock an absolute range's times are typed and shown on. It is for the person alone:
+     * `onChange` always reports those times in UTC, whichever clock is chosen. `local` is the
+     * person's own zone, `UTC` is UTC, and an IANA name such as `America/New_York` is that zone,
+     * fixed. Left out, the picker starts on `local`, offers the choice of `UTC`, and keeps the
+     * choice until it leaves the page. Give `timeRangeBounds` and a chart's `xAxis` the same zone.
      */
     timeZone?: string;
+    /**
+     * Called when Apply changes the clock, for an app that holds the choice: it gives it back as
+     * `timeZone`, and saves it if the next visit should start on it. With `timeZone` and without
+     * this, the clock is fixed.
+     */
+    onTimeZoneChange?: (timeZone: TimeZone) => void;
     /**
      * The app's own rule for a range, checked on Apply: the reason it cannot be, or nothing. The
      * reason stays above the buttons until the next Apply.
@@ -80,7 +90,8 @@ export type TimeRangePickerProps = (
  * absolute range between two times (a calendar of two months, and a start and an end to type, each a
  * date and a time), or both, with a
  * choice between them. A trigger shows the range in words; a popover holds the choice until Apply.
- * Its value is plain data (`TimeRange`); `timeRangeBounds` turns it into the start and end a chart's
+ * An absolute range's times are on the person's own clock or UTC's, as they choose, and are saved in
+ * UTC either way. Its value is plain data (`TimeRange`); `timeRangeBounds` turns it into the start and end a chart's
  * `xAxis` and the page's query take.
  */
 export const TimeRangePicker = ({
@@ -89,7 +100,8 @@ export const TimeRangePicker = ({
   relativeOptions = [],
   ranges = 'both',
   isDateOnly = false,
-  timeZone = 'UTC',
+  timeZone,
+  onTimeZoneChange,
   validate,
   isClearable = true,
   isDisabled = false,
@@ -104,6 +116,12 @@ export const TimeRangePicker = ({
 }: TimeRangePickerProps) => {
   const { locale } = useLocale();
   const words = useMessages().timeRange;
+  const [ownZone, setOwnZone] = useState<TimeZone>('local');
+  const zone = timeZone ?? ownZone;
+  const hasZoneChoice =
+    timeZone === undefined ||
+    (onTimeZoneChange !== undefined &&
+      (timeZone === 'local' || timeZone === 'UTC'));
   const triggerRef = useRef<HTMLButtonElement>(null);
   const id = useId();
   const [triggerId, labelId, valueId, errorId] = [
@@ -124,7 +142,7 @@ export const TimeRangePicker = ({
       ? undefined
       : value.type === 'relative'
         ? relativeText(value, locale, words.lastText)
-        : absoluteText(value, locale, timeZone, words.rangeText);
+        : absoluteText(value, locale, zoneNamed(zone), words.rangeText);
   const { descriptionId, 'aria-describedby': describedBy } = useDescriptionId(
     description,
     hasError ? errorId : undefined,
@@ -177,11 +195,17 @@ export const TimeRangePicker = ({
                   options={relativeOptions}
                   kinds={ranges}
                   isDateOnly={isDateOnly}
-                  timeZone={timeZone}
+                  timeZone={zone}
+                  hasZoneChoice={hasZoneChoice}
                   locale={locale}
                   validate={validate}
                   words={words}
-                  onApply={(range) => {
+                  onApply={(range, nextZone) => {
+                    if (hasZoneChoice && nextZone !== zone) {
+                      const next = nextZone === 'UTC' ? 'UTC' : 'local';
+                      setOwnZone(next);
+                      onTimeZoneChange?.(next);
+                    }
                     onChange(range);
                     close();
                   }}

@@ -26,7 +26,8 @@ export const timeRangePickerStyles = tv({
     unit: 'min-w-0 flex-1',
     calendar: 'self-center',
     dates: 'grid grid-cols-2 items-start gap-x-2 gap-y-3',
-    zone: 'text-overlay-foreground-muted text-xs',
+    zone: 'flex flex-wrap items-center gap-x-3 gap-y-2',
+    zoneName: 'text-overlay-foreground-muted text-xs',
     error: 'text-error text-sm',
   },
   variants: {

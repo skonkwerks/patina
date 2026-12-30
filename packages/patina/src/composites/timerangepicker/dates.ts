@@ -1,5 +1,6 @@
 import {
   type CalendarDateTime,
+  getLocalTimeZone,
   parseAbsolute,
   parseDate,
   toCalendarDateTime,
@@ -10,6 +11,10 @@ import type { TimeUnit } from './types.js';
 
 /** An ISO calendar date with no time, such as `2026-12-01`. */
 export const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** A time zone by its IANA name, with `local` for the person's own. */
+export const zoneNamed = (timeZone: string) =>
+  timeZone === 'local' ? getLocalTimeZone() : timeZone;
 
 /** The field of a duration that counts each unit. */
 export const UNIT_FIELD = {
