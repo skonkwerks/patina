@@ -88,9 +88,8 @@ export { DialogTrigger } from 'react-aria-components';
 /** How a write started from a dialog closes it. */
 export type DialogCloseOptions = {
   /**
-   * The write removed the control that opened the dialog (a day archived through its own menu, a
-   * row deleted through its own Delete), so the focus goes to the page's heading once the dialog
-   * has gone, not back to that control.
+   * Whether the action removed the element that opened the dialog, such as when its item is
+   * deleted. Focus moves to the page heading instead. Defaults to `false`.
    */
   isOpenerRemoved?: boolean;
 };

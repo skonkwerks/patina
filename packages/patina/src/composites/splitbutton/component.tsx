@@ -14,33 +14,26 @@ export type SplitButtonProps = Omit<
   ButtonProps,
   'variant' | 'tone' | 'radius' | 'className' | 'tooltip'
 > & {
-  /** The menu part's name: what its menu sets, such as "Run options". It says the shown value in words when `menuContent` shows one. */
-  menuLabel: string;
-  /** The menu the menu part opens: a `Menu` of `MenuItem`s. */
-  menu: ReactElement;
   /**
-   * What the menu part shows in place of the chevron, such as the value its menu sets ("3×").
-   * Left out, the menu part is an icon button with a chevron.
+   * The accessible name of the menu button, such as "Run options". Include the current value when
+   * `menuContent` displays one.
    */
+  menuLabel: string;
+  /** The `Menu` that the menu button opens. */
+  menu: ReactElement;
+  /** Content of the menu button that replaces the chevron, such as the current value. */
   menuContent?: ReactNode;
   /**
-   * Wraps the action for an action a wrapper carries out on its press, such as a `FilePicker` that
-   * opens the system's file dialog. The menu part stays outside the wrapper. The action is wrapped
-   * for the split button's whole life, so it is never remounted and never drops its focus. A wrapper
-   * carries out any press, one on a button disabled by its reason included, so the wrapper itself
-   * must refuse the press while the action cannot be pressed: give `FilePicker` `isDisabled` while
-   * the action has a `disabledReason` or `isDisabled`.
+   * Wraps the main button, such as in a `FilePicker`. Set `isDisabled` on the `FilePicker` whenever
+   * the button is disabled. Use the same wrapper for every render.
    */
   wrapAction?: (action: ReactElement) => ReactNode;
 };
 
 /**
- * The primary action of where it stands, with a menu beside it that sets how the action is carried
- * out, such as how many times. The two parts are joined for the eye alone: each is a button with its
- * own name and focus, so the wrapper has no role and no name. The button's props go to the action,
- * which is the part that says why it cannot be pressed (`disabledReason`) and that it is at work
- * (`isPending`). The menu part stays open to a change while the action only waits for something,
- * and is disabled with the action while it is at work; it is never disabled by itself.
+ * A primary button combined with a menu of related options or actions. Other properties, such as
+ * `onPress` and `disabledReason`, apply to the main button. While `isPending` is `true`, both
+ * buttons are disabled.
  */
 export const SplitButton = ({
   menu,

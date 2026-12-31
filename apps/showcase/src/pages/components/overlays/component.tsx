@@ -33,6 +33,7 @@ const OverlaysPage = () => (
       title='Confirmations'
       description='Questions before a write that cannot be taken back'
       hint='Press Delete, then Yes: the dialog holds while the write runs, then closes, and a toast says it is done.'
+      docs='alertdialog'
     >
       <DeleteProject />
       <ReplaceKey />

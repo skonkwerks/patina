@@ -9,10 +9,8 @@ import { infoButtonStyles } from './styles.js';
 export type InfoButtonProps = Omit<IconButtonProps, 'children' | 'size'>;
 
 /**
- * The info control: a small icon button with the info icon, in the ghost neutral look every icon
- * control has, so it reads as "more information" by its icon, not by a status color (a status tone
- * says how a thing stands, never what a control does). The caller decides what pressing it does
- * (open the help panel, a popover, ...).
+ * An icon button with an information icon, for help on a page, section or field. The application
+ * determines what it opens, such as the side panel or a popover.
  */
 export const InfoButton = (props: InfoButtonProps) => {
   const styles = infoButtonStyles();

@@ -2,24 +2,22 @@ import { Button } from '../../aria/button/index.js';
 import { Alert } from '../alert/index.js';
 
 export type LoadFailureProps = {
-  /** Why the read failed, in words. */
+  /** The error message. */
   message: string;
-  /** The retry control's label, such as "Retry". */
+  /** The label of the retry button. */
   retryLabel: string;
-  /** Reads again. */
+  /** Called when the user presses the retry button. */
   onRetry: () => void;
   /**
-   * The read is running again: Retry shows its spinner, keeps the focus, and ignores a second
-   * press. Keep the failure on screen while it runs; never swap it for a working status.
+   * Whether the data is being loaded again. The retry button displays a progress indicator. Keep
+   * the error displayed during this time, so that the button retains focus. Defaults to `false`.
    */
   isRetrying?: boolean;
 };
 
 /**
- * A failed read with the way to read again: the one notice for a page, a section, or a list that
- * could not be read, and for a failed refresh above what stays on screen. A list's `error` takes it.
- * A read that succeeds removes the notice and its Retry, so when Retry held the focus the caller
- * moves the focus to the content's heading.
+ * An error with a retry button, for data that could not be loaded. Pass it to the `error` property
+ * of `Table` or `GridList`. When a retry succeeds, move focus to the heading of the content.
  */
 export const LoadFailure = ({
   message,

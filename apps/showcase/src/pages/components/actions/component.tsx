@@ -141,12 +141,14 @@ const ActionsPage = () => (
       title='Split button'
       description='A run that a menu sets the count of'
       hint='Choose a count in the menu, then press Run.'
+      docs='splitbutton'
     >
       <CountedRun />
     </Example>
     <Example
       title='Menus'
       description="A menu opened from a button, and a row's menu"
+      docs='actionmenu'
     >
       <Menus />
     </Example>

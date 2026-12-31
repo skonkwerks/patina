@@ -1,3 +1,6 @@
+import { actionMenuDoc } from './actionmenu.js';
+import { alertDoc } from './alert.js';
+import { alertDialogDoc } from './alertdialog.js';
 import { appShellDoc } from './appshell.js';
 import { areaChartDoc } from './areachart.js';
 import { areaRangeChartDoc } from './arearangechart.js';
@@ -10,11 +13,14 @@ import { collectionPreferencesDoc } from './collectionpreferences.js';
 import { columnChartDoc } from './columnchart.js';
 import { commandPaletteDoc } from './commandpalette.js';
 import { dropZoneDoc } from './dropzone.js';
+import { emptyStateDoc } from './emptystate.js';
 import { filePickerDoc } from './filepicker.js';
 import { gaugeDoc } from './gauge.js';
 import { headerDoc } from './header.js';
+import { infoButtonDoc } from './infobutton.js';
 import { laneChartDoc } from './lanechart.js';
 import { lineChartDoc } from './linechart.js';
+import { loadStatusDoc } from './loadstatus.js';
 import { mediaStripDoc } from './mediastrip.js';
 import { mediaViewerDoc } from './mediaviewer.js';
 import { multiSelectDoc } from './multiselect.js';
@@ -28,8 +34,10 @@ import { selectionTrayDoc } from './selectiontray.js';
 import { sidebarDoc } from './sidebar.js';
 import { useSidePanelDoc } from './sidepanel.js';
 import { sparklineDoc } from './sparkline.js';
+import { splitButtonDoc } from './splitbutton.js';
 import { starRatingDoc } from './starrating.js';
 import { statDoc } from './stat.js';
+import { stateDetailsDoc } from './statedetails.js';
 import { stepperDoc } from './stepper.js';
 import { textDropAreaDoc } from './textdroparea.js';
 import { textFilterDoc } from './textfilter.js';
@@ -80,6 +88,14 @@ export const componentDocs: readonly ComponentDoc[] = [
   textDropAreaDoc,
   mediaStripDoc,
   starRatingDoc,
+  alertDoc,
+  alertDialogDoc,
+  emptyStateDoc,
+  loadStatusDoc,
+  stateDetailsDoc,
+  actionMenuDoc,
+  splitButtonDoc,
+  infoButtonDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

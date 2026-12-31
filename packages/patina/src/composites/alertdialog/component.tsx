@@ -10,34 +10,26 @@ export type { AlertDialogCloseOptions };
 
 export type AlertDialogProps = Omit<Question, 'onAction'> &
   Pick<DialogModalProps, 'isOpen' | 'defaultOpen' | 'onOpenChange'> & {
-    /** The dialog's title and accessible name: for a confirmation, the name of the thing alone. */
+    /** The title, which is also the accessible name. */
     title: string;
-    /** Accessible name of the icon-only close control in the title row, such as "Close". */
+    /** The accessible name of the close button. */
     closeLabel: string;
     /**
-     * The confirmed write is running: the action shows the pending spinner and ignores presses,
-     * and nothing dismisses the dialog (not Escape, the scrim, the close control or Cancel).
+     * Whether the action is running. The confirm button displays a progress indicator, and the
+     * dialog cannot be dismissed. Defaults to `false`.
      */
     isPending?: boolean;
     /**
-     * Confirms: starts the write, and is given `close`, which the caller calls once the write has
-     * succeeded (an action with no write calls it at once), with `isOpenerRemoved` when that success
-     * removed the control that opened the dialog. On a failure the dialog stays open with
-     * `errorText`, so the outcome lands where the person confirmed.
+     * Called when the user confirms. The dialog stays open until the application calls `close`,
+     * typically after the action succeeds. Pass `{ isOpenerRemoved: true }` when the action removes
+     * the element that opened the dialog, so that focus moves to the page heading.
      */
     onAction: (close: (options?: AlertDialogCloseOptions) => void) => void;
   };
 
 /**
- * A confirmation in a modal of its own: React Aria's alert dialog, named by its title and described
- * by its question, with the write's outcome and Cancel and the action. While `isPending`, nothing
- * dismisses it (not Escape, the scrim, the close control or Cancel), so the write's outcome always
- * lands in it. Put it in a `DialogTrigger` beside the control that opens it, or open it from state
- * with `isOpen` and `onOpenChange`; the focus returns to the opener when it closes.
- *
- * A write that removes its opener closes the dialog with `{ isOpenerRemoved: true }`, and the
- * dialog gives the focus to the page's heading once it has gone (`focusPageHeading`), so the
- * focus never falls to the document and no application writes that step itself.
+ * A modal dialog that asks the user to confirm an action. Open it with a `DialogTrigger`, or
+ * control it with `isOpen` and `onOpenChange`.
  */
 export const AlertDialog = ({
   title,

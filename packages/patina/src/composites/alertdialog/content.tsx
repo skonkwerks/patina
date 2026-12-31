@@ -2,7 +2,9 @@ import type { DialogCloseOptions } from '../../aria/dialog/index.js';
 import { Confirmation } from './confirmation.js';
 import type { Question } from './question.js';
 
-/** How a confirmed write closes its confirmation: a `Dialog`'s close options. */
+/**
+ * The options of the `close` function that `onAction` receives.
+ */
 export type AlertDialogCloseOptions = DialogCloseOptions;
 
 type ContentProps = Omit<Question, 'onAction'> & {

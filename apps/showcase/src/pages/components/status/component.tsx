@@ -29,6 +29,7 @@ const StatusPage = () => (
       title='Alerts'
       description='The in-page notice in each tone'
       hint='Dismiss the last notice with its close control or Later, then bring it back.'
+      docs='alert'
     >
       <div className='flex w-full flex-col gap-3'>
         <Alert tone='info'>The import runs overnight.</Alert>
@@ -74,6 +75,7 @@ const StatusPage = () => (
       title='Chips, counts and details'
       description='States, a count, and the reasons behind states'
       hint='Press the icon beside a state to read why it is so.'
+      docs='statedetails'
     >
       <div className='flex flex-col gap-3'>
         <div className='flex flex-wrap items-center gap-2'>
@@ -114,6 +116,7 @@ const StatusPage = () => (
       title='Empty, reading and failed'
       description='An empty list, a first read, and a failed read'
       hint='Press Retry: it shows its spinner while the read runs, and here the read fails again.'
+      docs='loadstatus'
     >
       <div className='grid w-full gap-6 md:grid-cols-2'>
         <EmptyState

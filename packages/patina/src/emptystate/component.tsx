@@ -3,18 +3,17 @@ import type { ReactNode } from 'react';
 import { emptyStateStyles } from './styles.js';
 
 export type EmptyStateProps = {
-  /** What is empty, as a short statement: "No models registered". */
+  /** A short statement, such as "No projects". */
   title: string;
-  /** What will appear here and what to do next, one line. It never implies an error. */
+  /** One sentence about what appears here or how to add it. */
   description?: string;
-  /** The relevant next actions, such as the button that creates the first item. */
+  /** Actions, such as a button that creates the first item. */
   actions?: ReactNode;
 };
 
 /**
- * The one empty state: a title, an optional line of guidance, and optional actions, centered. It
- * draws no frame of its own; the collection that is empty (a `GridList`) provides the frame. Shown
- * only when a query has succeeded with nothing in it, never while loading or after a failure.
+ * A message for a collection without items. Display it only after the data is loaded successfully.
+ * `Table` and `GridList` render it from their `emptyState` property.
  */
 export const EmptyState = ({
   title,

@@ -42,7 +42,15 @@ export type ComponentSlug =
   | 'dropzone'
   | 'textdroparea'
   | 'mediastrip'
-  | 'starrating';
+  | 'starrating'
+  | 'alert'
+  | 'alertdialog'
+  | 'emptystate'
+  | 'loadstatus'
+  | 'statedetails'
+  | 'actionmenu'
+  | 'splitbutton'
+  | 'infobutton';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

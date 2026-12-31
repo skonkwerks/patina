@@ -6,24 +6,17 @@ import { type ButtonStyleProps, buttonStyles } from './styles.js';
 
 export type ButtonProps = Omit<AriaButtonProps, 'className'> &
   ButtonStyleProps & {
-    /** Layout only: the button's place in its parent, such as a margin. */
+    /** Additional class names for layout, such as margins. */
     className?: string;
     /**
-     * Why the button cannot be pressed now. While it is given, the button is disabled, stays
-     * focusable, and says why on hover and focus, so a caller gives the reason alone and no
-     * `isDisabled` beside it. Its own press and click do nothing, but a React Aria trigger around
-     * it (a menu's, a dialog's) still opens on a press, so a button with a reason stands outside
-     * any trigger. `isDisabled` by itself is for a button with nothing to say, such as one that
-     * waits while a sibling's write is pending. The button carries its own tooltip trigger
-     * (`ButtonTooltip`), so no `TooltipTrigger` is put around it.
+     * The explanation of why the button is disabled, displayed in a tooltip on hover and focus.
+     * Setting it disables the button, which stays focusable. Do not place such a button in a
+     * trigger, such as `DialogTrigger`, because pressing it still opens the overlay.
      */
     disabledReason?: string;
-    /**
-     * A short hint shown on hover and focus while the button can be pressed, such as what it does
-     * when its label alone may not say. While it is disabled, `disabledReason` shows instead.
-     */
+    /** Text displayed in a tooltip on hover and focus while the button is enabled. */
     tooltip?: string;
-    /** React 19 ref prop, for a caller that moves focus to or from the button. */
+    /** A ref to the button element. */
     ref?: Ref<HTMLButtonElement>;
   };
 

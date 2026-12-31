@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as ComponentsIndexRouteImport } from './routes/components/index';
+import { Route as ComponentsActionmenuRouteImport } from './routes/components/actionmenu';
 import { Route as ComponentsActionsRouteImport } from './routes/components/actions';
+import { Route as ComponentsAlertRouteImport } from './routes/components/alert';
+import { Route as ComponentsAlertdialogRouteImport } from './routes/components/alertdialog';
 import { Route as ComponentsAppshellRouteImport } from './routes/components/appshell';
 import { Route as ComponentsAreachartRouteImport } from './routes/components/areachart';
 import { Route as ComponentsArearangechartRouteImport } from './routes/components/arearangechart';
@@ -29,12 +32,15 @@ import { Route as ComponentsCommandpaletteRouteImport } from './routes/component
 import { Route as ComponentsDashboardRouteImport } from './routes/components/dashboard';
 import { Route as ComponentsDatesRouteImport } from './routes/components/dates';
 import { Route as ComponentsDropzoneRouteImport } from './routes/components/dropzone';
+import { Route as ComponentsEmptystateRouteImport } from './routes/components/emptystate';
 import { Route as ComponentsFilepickerRouteImport } from './routes/components/filepicker';
 import { Route as ComponentsFormsRouteImport } from './routes/components/forms';
 import { Route as ComponentsGaugeRouteImport } from './routes/components/gauge';
 import { Route as ComponentsHeaderRouteImport } from './routes/components/header';
+import { Route as ComponentsInfobuttonRouteImport } from './routes/components/infobutton';
 import { Route as ComponentsLanechartRouteImport } from './routes/components/lanechart';
 import { Route as ComponentsLinechartRouteImport } from './routes/components/linechart';
+import { Route as ComponentsLoadstatusRouteImport } from './routes/components/loadstatus';
 import { Route as ComponentsMediaRouteImport } from './routes/components/media';
 import { Route as ComponentsMediastripRouteImport } from './routes/components/mediastrip';
 import { Route as ComponentsMediaviewerRouteImport } from './routes/components/mediaviewer';
@@ -52,8 +58,10 @@ import { Route as ComponentsSelectiontrayRouteImport } from './routes/components
 import { Route as ComponentsSidebarRouteImport } from './routes/components/sidebar';
 import { Route as ComponentsSidepanelRouteImport } from './routes/components/sidepanel';
 import { Route as ComponentsSparklineRouteImport } from './routes/components/sparkline';
+import { Route as ComponentsSplitbuttonRouteImport } from './routes/components/splitbutton';
 import { Route as ComponentsStarratingRouteImport } from './routes/components/starrating';
 import { Route as ComponentsStatRouteImport } from './routes/components/stat';
+import { Route as ComponentsStatedetailsRouteImport } from './routes/components/statedetails';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
 import { Route as ComponentsStepperRouteImport } from './routes/components/stepper';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
@@ -83,9 +91,24 @@ const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
   path: '/components/',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsActionmenuRoute = ComponentsActionmenuRouteImport.update({
+  id: '/components/actionmenu',
+  path: '/components/actionmenu',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsActionsRoute = ComponentsActionsRouteImport.update({
   id: '/components/actions',
   path: '/components/actions',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsAlertRoute = ComponentsAlertRouteImport.update({
+  id: '/components/alert',
+  path: '/components/alert',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsAlertdialogRoute = ComponentsAlertdialogRouteImport.update({
+  id: '/components/alertdialog',
+  path: '/components/alertdialog',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsAppshellRoute = ComponentsAppshellRouteImport.update({
@@ -177,6 +200,11 @@ const ComponentsDropzoneRoute = ComponentsDropzoneRouteImport.update({
   path: '/components/dropzone',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsEmptystateRoute = ComponentsEmptystateRouteImport.update({
+  id: '/components/emptystate',
+  path: '/components/emptystate',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsFilepickerRoute = ComponentsFilepickerRouteImport.update({
   id: '/components/filepicker',
   path: '/components/filepicker',
@@ -197,6 +225,11 @@ const ComponentsHeaderRoute = ComponentsHeaderRouteImport.update({
   path: '/components/header',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsInfobuttonRoute = ComponentsInfobuttonRouteImport.update({
+  id: '/components/infobutton',
+  path: '/components/infobutton',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsLanechartRoute = ComponentsLanechartRouteImport.update({
   id: '/components/lanechart',
   path: '/components/lanechart',
@@ -205,6 +238,11 @@ const ComponentsLanechartRoute = ComponentsLanechartRouteImport.update({
 const ComponentsLinechartRoute = ComponentsLinechartRouteImport.update({
   id: '/components/linechart',
   path: '/components/linechart',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsLoadstatusRoute = ComponentsLoadstatusRouteImport.update({
+  id: '/components/loadstatus',
+  path: '/components/loadstatus',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsMediaRoute = ComponentsMediaRouteImport.update({
@@ -293,6 +331,11 @@ const ComponentsSparklineRoute = ComponentsSparklineRouteImport.update({
   path: '/components/sparkline',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsSplitbuttonRoute = ComponentsSplitbuttonRouteImport.update({
+  id: '/components/splitbutton',
+  path: '/components/splitbutton',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsStarratingRoute = ComponentsStarratingRouteImport.update({
   id: '/components/starrating',
   path: '/components/starrating',
@@ -301,6 +344,11 @@ const ComponentsStarratingRoute = ComponentsStarratingRouteImport.update({
 const ComponentsStatRoute = ComponentsStatRouteImport.update({
   id: '/components/stat',
   path: '/components/stat',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsStatedetailsRoute = ComponentsStatedetailsRouteImport.update({
+  id: '/components/statedetails',
+  path: '/components/statedetails',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsStatusRoute = ComponentsStatusRouteImport.update({
@@ -399,7 +447,10 @@ const TrackerProjectsProjectIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
+  '/components/actionmenu': typeof ComponentsActionmenuRoute;
   '/components/actions': typeof ComponentsActionsRoute;
+  '/components/alert': typeof ComponentsAlertRoute;
+  '/components/alertdialog': typeof ComponentsAlertdialogRoute;
   '/components/appshell': typeof ComponentsAppshellRoute;
   '/components/areachart': typeof ComponentsAreachartRoute;
   '/components/arearangechart': typeof ComponentsArearangechartRoute;
@@ -417,12 +468,15 @@ export interface FileRoutesByFullPath {
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/dropzone': typeof ComponentsDropzoneRoute;
+  '/components/emptystate': typeof ComponentsEmptystateRoute;
   '/components/filepicker': typeof ComponentsFilepickerRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/header': typeof ComponentsHeaderRoute;
+  '/components/infobutton': typeof ComponentsInfobuttonRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
+  '/components/loadstatus': typeof ComponentsLoadstatusRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
@@ -440,8 +494,10 @@ export interface FileRoutesByFullPath {
   '/components/sidebar': typeof ComponentsSidebarRoute;
   '/components/sidepanel': typeof ComponentsSidepanelRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
+  '/components/splitbutton': typeof ComponentsSplitbuttonRoute;
   '/components/starrating': typeof ComponentsStarratingRoute;
   '/components/stat': typeof ComponentsStatRoute;
+  '/components/statedetails': typeof ComponentsStatedetailsRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/stepper': typeof ComponentsStepperRoute;
   '/components/text': typeof ComponentsTextRoute;
@@ -464,7 +520,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
+  '/components/actionmenu': typeof ComponentsActionmenuRoute;
   '/components/actions': typeof ComponentsActionsRoute;
+  '/components/alert': typeof ComponentsAlertRoute;
+  '/components/alertdialog': typeof ComponentsAlertdialogRoute;
   '/components/appshell': typeof ComponentsAppshellRoute;
   '/components/areachart': typeof ComponentsAreachartRoute;
   '/components/arearangechart': typeof ComponentsArearangechartRoute;
@@ -482,12 +541,15 @@ export interface FileRoutesByTo {
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/dropzone': typeof ComponentsDropzoneRoute;
+  '/components/emptystate': typeof ComponentsEmptystateRoute;
   '/components/filepicker': typeof ComponentsFilepickerRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/header': typeof ComponentsHeaderRoute;
+  '/components/infobutton': typeof ComponentsInfobuttonRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
+  '/components/loadstatus': typeof ComponentsLoadstatusRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
@@ -505,8 +567,10 @@ export interface FileRoutesByTo {
   '/components/sidebar': typeof ComponentsSidebarRoute;
   '/components/sidepanel': typeof ComponentsSidepanelRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
+  '/components/splitbutton': typeof ComponentsSplitbuttonRoute;
   '/components/starrating': typeof ComponentsStarratingRoute;
   '/components/stat': typeof ComponentsStatRoute;
+  '/components/statedetails': typeof ComponentsStatedetailsRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/stepper': typeof ComponentsStepperRoute;
   '/components/text': typeof ComponentsTextRoute;
@@ -530,7 +594,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
+  '/components/actionmenu': typeof ComponentsActionmenuRoute;
   '/components/actions': typeof ComponentsActionsRoute;
+  '/components/alert': typeof ComponentsAlertRoute;
+  '/components/alertdialog': typeof ComponentsAlertdialogRoute;
   '/components/appshell': typeof ComponentsAppshellRoute;
   '/components/areachart': typeof ComponentsAreachartRoute;
   '/components/arearangechart': typeof ComponentsArearangechartRoute;
@@ -548,12 +615,15 @@ export interface FileRoutesById {
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/dropzone': typeof ComponentsDropzoneRoute;
+  '/components/emptystate': typeof ComponentsEmptystateRoute;
   '/components/filepicker': typeof ComponentsFilepickerRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/header': typeof ComponentsHeaderRoute;
+  '/components/infobutton': typeof ComponentsInfobuttonRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
+  '/components/loadstatus': typeof ComponentsLoadstatusRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
@@ -571,8 +641,10 @@ export interface FileRoutesById {
   '/components/sidebar': typeof ComponentsSidebarRoute;
   '/components/sidepanel': typeof ComponentsSidepanelRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
+  '/components/splitbutton': typeof ComponentsSplitbuttonRoute;
   '/components/starrating': typeof ComponentsStarratingRoute;
   '/components/stat': typeof ComponentsStatRoute;
+  '/components/statedetails': typeof ComponentsStatedetailsRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/stepper': typeof ComponentsStepperRoute;
   '/components/text': typeof ComponentsTextRoute;
@@ -597,7 +669,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | '/'
+    | '/components/actionmenu'
     | '/components/actions'
+    | '/components/alert'
+    | '/components/alertdialog'
     | '/components/appshell'
     | '/components/areachart'
     | '/components/arearangechart'
@@ -615,12 +690,15 @@ export interface FileRouteTypes {
     | '/components/dashboard'
     | '/components/dates'
     | '/components/dropzone'
+    | '/components/emptystate'
     | '/components/filepicker'
     | '/components/forms'
     | '/components/gauge'
     | '/components/header'
+    | '/components/infobutton'
     | '/components/lanechart'
     | '/components/linechart'
+    | '/components/loadstatus'
     | '/components/media'
     | '/components/mediastrip'
     | '/components/mediaviewer'
@@ -638,8 +716,10 @@ export interface FileRouteTypes {
     | '/components/sidebar'
     | '/components/sidepanel'
     | '/components/sparkline'
+    | '/components/splitbutton'
     | '/components/starrating'
     | '/components/stat'
+    | '/components/statedetails'
     | '/components/status'
     | '/components/stepper'
     | '/components/text'
@@ -662,7 +742,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo;
   to:
     | '/'
+    | '/components/actionmenu'
     | '/components/actions'
+    | '/components/alert'
+    | '/components/alertdialog'
     | '/components/appshell'
     | '/components/areachart'
     | '/components/arearangechart'
@@ -680,12 +763,15 @@ export interface FileRouteTypes {
     | '/components/dashboard'
     | '/components/dates'
     | '/components/dropzone'
+    | '/components/emptystate'
     | '/components/filepicker'
     | '/components/forms'
     | '/components/gauge'
     | '/components/header'
+    | '/components/infobutton'
     | '/components/lanechart'
     | '/components/linechart'
+    | '/components/loadstatus'
     | '/components/media'
     | '/components/mediastrip'
     | '/components/mediaviewer'
@@ -703,8 +789,10 @@ export interface FileRouteTypes {
     | '/components/sidebar'
     | '/components/sidepanel'
     | '/components/sparkline'
+    | '/components/splitbutton'
     | '/components/starrating'
     | '/components/stat'
+    | '/components/statedetails'
     | '/components/status'
     | '/components/stepper'
     | '/components/text'
@@ -727,7 +815,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/components/actionmenu'
     | '/components/actions'
+    | '/components/alert'
+    | '/components/alertdialog'
     | '/components/appshell'
     | '/components/areachart'
     | '/components/arearangechart'
@@ -745,12 +836,15 @@ export interface FileRouteTypes {
     | '/components/dashboard'
     | '/components/dates'
     | '/components/dropzone'
+    | '/components/emptystate'
     | '/components/filepicker'
     | '/components/forms'
     | '/components/gauge'
     | '/components/header'
+    | '/components/infobutton'
     | '/components/lanechart'
     | '/components/linechart'
+    | '/components/loadstatus'
     | '/components/media'
     | '/components/mediastrip'
     | '/components/mediaviewer'
@@ -768,8 +862,10 @@ export interface FileRouteTypes {
     | '/components/sidebar'
     | '/components/sidepanel'
     | '/components/sparkline'
+    | '/components/splitbutton'
     | '/components/starrating'
     | '/components/stat'
+    | '/components/statedetails'
     | '/components/status'
     | '/components/stepper'
     | '/components/text'
@@ -793,7 +889,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
+  ComponentsActionmenuRoute: typeof ComponentsActionmenuRoute;
   ComponentsActionsRoute: typeof ComponentsActionsRoute;
+  ComponentsAlertRoute: typeof ComponentsAlertRoute;
+  ComponentsAlertdialogRoute: typeof ComponentsAlertdialogRoute;
   ComponentsAppshellRoute: typeof ComponentsAppshellRoute;
   ComponentsAreachartRoute: typeof ComponentsAreachartRoute;
   ComponentsArearangechartRoute: typeof ComponentsArearangechartRoute;
@@ -811,12 +910,15 @@ export interface RootRouteChildren {
   ComponentsDashboardRoute: typeof ComponentsDashboardRoute;
   ComponentsDatesRoute: typeof ComponentsDatesRoute;
   ComponentsDropzoneRoute: typeof ComponentsDropzoneRoute;
+  ComponentsEmptystateRoute: typeof ComponentsEmptystateRoute;
   ComponentsFilepickerRoute: typeof ComponentsFilepickerRoute;
   ComponentsFormsRoute: typeof ComponentsFormsRoute;
   ComponentsGaugeRoute: typeof ComponentsGaugeRoute;
   ComponentsHeaderRoute: typeof ComponentsHeaderRoute;
+  ComponentsInfobuttonRoute: typeof ComponentsInfobuttonRoute;
   ComponentsLanechartRoute: typeof ComponentsLanechartRoute;
   ComponentsLinechartRoute: typeof ComponentsLinechartRoute;
+  ComponentsLoadstatusRoute: typeof ComponentsLoadstatusRoute;
   ComponentsMediaRoute: typeof ComponentsMediaRoute;
   ComponentsMediastripRoute: typeof ComponentsMediastripRoute;
   ComponentsMediaviewerRoute: typeof ComponentsMediaviewerRoute;
@@ -834,8 +936,10 @@ export interface RootRouteChildren {
   ComponentsSidebarRoute: typeof ComponentsSidebarRoute;
   ComponentsSidepanelRoute: typeof ComponentsSidepanelRoute;
   ComponentsSparklineRoute: typeof ComponentsSparklineRoute;
+  ComponentsSplitbuttonRoute: typeof ComponentsSplitbuttonRoute;
   ComponentsStarratingRoute: typeof ComponentsStarratingRoute;
   ComponentsStatRoute: typeof ComponentsStatRoute;
+  ComponentsStatedetailsRoute: typeof ComponentsStatedetailsRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
   ComponentsStepperRoute: typeof ComponentsStepperRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
@@ -873,11 +977,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsIndexRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/actionmenu': {
+      id: '/components/actionmenu';
+      path: '/components/actionmenu';
+      fullPath: '/components/actionmenu';
+      preLoaderRoute: typeof ComponentsActionmenuRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/actions': {
       id: '/components/actions';
       path: '/components/actions';
       fullPath: '/components/actions';
       preLoaderRoute: typeof ComponentsActionsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/alert': {
+      id: '/components/alert';
+      path: '/components/alert';
+      fullPath: '/components/alert';
+      preLoaderRoute: typeof ComponentsAlertRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/alertdialog': {
+      id: '/components/alertdialog';
+      path: '/components/alertdialog';
+      fullPath: '/components/alertdialog';
+      preLoaderRoute: typeof ComponentsAlertdialogRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/appshell': {
@@ -999,6 +1124,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsDropzoneRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/emptystate': {
+      id: '/components/emptystate';
+      path: '/components/emptystate';
+      fullPath: '/components/emptystate';
+      preLoaderRoute: typeof ComponentsEmptystateRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/filepicker': {
       id: '/components/filepicker';
       path: '/components/filepicker';
@@ -1027,6 +1159,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsHeaderRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/infobutton': {
+      id: '/components/infobutton';
+      path: '/components/infobutton';
+      fullPath: '/components/infobutton';
+      preLoaderRoute: typeof ComponentsInfobuttonRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/lanechart': {
       id: '/components/lanechart';
       path: '/components/lanechart';
@@ -1039,6 +1178,13 @@ declare module '@tanstack/react-router' {
       path: '/components/linechart';
       fullPath: '/components/linechart';
       preLoaderRoute: typeof ComponentsLinechartRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/loadstatus': {
+      id: '/components/loadstatus';
+      path: '/components/loadstatus';
+      fullPath: '/components/loadstatus';
+      preLoaderRoute: typeof ComponentsLoadstatusRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/media': {
@@ -1160,6 +1306,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsSparklineRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/splitbutton': {
+      id: '/components/splitbutton';
+      path: '/components/splitbutton';
+      fullPath: '/components/splitbutton';
+      preLoaderRoute: typeof ComponentsSplitbuttonRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/starrating': {
       id: '/components/starrating';
       path: '/components/starrating';
@@ -1172,6 +1325,13 @@ declare module '@tanstack/react-router' {
       path: '/components/stat';
       fullPath: '/components/stat';
       preLoaderRoute: typeof ComponentsStatRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/statedetails': {
+      id: '/components/statedetails';
+      path: '/components/statedetails';
+      fullPath: '/components/statedetails';
+      preLoaderRoute: typeof ComponentsStatedetailsRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/status': {
@@ -1305,7 +1465,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComponentsActionmenuRoute: ComponentsActionmenuRoute,
   ComponentsActionsRoute: ComponentsActionsRoute,
+  ComponentsAlertRoute: ComponentsAlertRoute,
+  ComponentsAlertdialogRoute: ComponentsAlertdialogRoute,
   ComponentsAppshellRoute: ComponentsAppshellRoute,
   ComponentsAreachartRoute: ComponentsAreachartRoute,
   ComponentsArearangechartRoute: ComponentsArearangechartRoute,
@@ -1323,12 +1486,15 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsDashboardRoute: ComponentsDashboardRoute,
   ComponentsDatesRoute: ComponentsDatesRoute,
   ComponentsDropzoneRoute: ComponentsDropzoneRoute,
+  ComponentsEmptystateRoute: ComponentsEmptystateRoute,
   ComponentsFilepickerRoute: ComponentsFilepickerRoute,
   ComponentsFormsRoute: ComponentsFormsRoute,
   ComponentsGaugeRoute: ComponentsGaugeRoute,
   ComponentsHeaderRoute: ComponentsHeaderRoute,
+  ComponentsInfobuttonRoute: ComponentsInfobuttonRoute,
   ComponentsLanechartRoute: ComponentsLanechartRoute,
   ComponentsLinechartRoute: ComponentsLinechartRoute,
+  ComponentsLoadstatusRoute: ComponentsLoadstatusRoute,
   ComponentsMediaRoute: ComponentsMediaRoute,
   ComponentsMediastripRoute: ComponentsMediastripRoute,
   ComponentsMediaviewerRoute: ComponentsMediaviewerRoute,
@@ -1346,8 +1512,10 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsSidebarRoute: ComponentsSidebarRoute,
   ComponentsSidepanelRoute: ComponentsSidepanelRoute,
   ComponentsSparklineRoute: ComponentsSparklineRoute,
+  ComponentsSplitbuttonRoute: ComponentsSplitbuttonRoute,
   ComponentsStarratingRoute: ComponentsStarratingRoute,
   ComponentsStatRoute: ComponentsStatRoute,
+  ComponentsStatedetailsRoute: ComponentsStatedetailsRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
   ComponentsStepperRoute: ComponentsStepperRoute,
   ComponentsTextRoute: ComponentsTextRoute,

@@ -18,12 +18,10 @@ export const iconButtonStyles = tv({
 });
 
 export type IconButtonProps = Omit<ButtonProps, 'aria-label' | 'tooltip'> & {
-  /** Required: a button that shows only an icon has no visible text, so this is its whole accessible name. */
+  /** The accessible name. Required because the button has no visible text. */
   'aria-label': string;
   /**
-   * Shows its name (`aria-label`) as its tooltip on hover and focus while it has no disabled reason
-   * to show, for a control whose icon alone may not say what pressing it does, such as a sidebar
-   * toggle.
+   * Whether the accessible name is displayed in a tooltip on hover and focus. Defaults to `false`.
    */
   hasTooltip?: boolean;
 };

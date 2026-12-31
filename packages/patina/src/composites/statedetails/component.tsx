@@ -15,23 +15,23 @@ import {
   stateDetailsStyles,
 } from './styles.js';
 
-/** The tones a state's details can carry: a failure, something to attend to, or a note. */
+/**
+ * The tones of `StateDetails`.
+ */
 export type StateDetailsTone = Extract<
   StatusTone,
   'error' | 'warning' | 'info'
 >;
 
 export type StateDetailsProps = {
-  /** What the control opens, such as "Details" or "Why it failed". It names the control and the popover. */
+  /** The accessible name of the button and the popover, such as "Why it failed". */
   'aria-label': string;
-  /** How grave the details are, which the icon and its color say. */
+  /** The severity, which determines the icon and its color. */
   tone: StateDetailsTone;
-  /** The words: why the state is what it is. */
+  /** The content of the popover. */
   children: ReactNode;
   /**
-   * Shows the control's name (`aria-label`) as its tooltip on hover and focus. On by default: the
-   * control shows only a tone icon, which says how grave the details are but not that pressing it
-   * opens them. An application that names the state beside it in words may turn it off.
+   * Whether the accessible name is displayed in a tooltip on hover and focus. Defaults to `true`.
    */
   hasTooltip?: boolean;
 };
@@ -49,10 +49,8 @@ const toneIcon = (tone: StateDetailsTone, className: string): ReactNode => {
 };
 
 /**
- * What a state has to say, kept out of the line that shows the state: a small icon in the state's
- * tone that opens a popover with the words. A row shows its state as a chip and puts the reason
- * here, so a long message never widens or lengthens the row. The words open on a press, never on
- * hover alone; the popover closes on Escape or a press outside it, and focus returns to the icon.
+ * An icon button that opens a popover with the details of a status, such as the reason for a
+ * failure. Place it next to the status, such as a `Chip` in a table row.
  */
 export const StateDetails = ({
   'aria-label': ariaLabel,

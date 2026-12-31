@@ -14,31 +14,30 @@ import { alertStyles } from './styles.js';
 export type { StatusTone };
 
 export type AlertProps = {
-  /** What the notice means: a failure (`error`), something to attend to (`warning`), an outcome (`success`), information (`info`, the default), or a plain note (`neutral`). */
+  /**
+   * The type of message, which determines the color, the icon and the live region. Defaults to
+   * `info`.
+   */
   tone?: StatusTone;
-  /** A short heading, when the words need one. */
+  /** A short heading. */
   title?: ReactNode;
-  /** The words of the notice. */
+  /** The message. */
   children?: ReactNode;
-  /** The notice's actions, such as Retry: buttons under the words. */
+  /** Buttons under the message, such as a retry button. */
   actions?: ReactNode;
-  /** An icon in place of the tone's own, such as a mark that says more than the tone does. */
+  /** An icon that replaces the default icon of the tone. */
   icon?: ReactNode;
-  /** Layout only, such as a margin; merged last, so it wins over the notice's own classes. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 } & (
   | { onDismiss?: undefined; closeLabel?: undefined }
   | {
       /**
-       * Shows a round close control that calls this; the caller then removes the notice. Any tone may
-       * be dismissed: whether a notice offers it is the caller's call, made by passing `onDismiss`
-       * or not (a failure that should stay until the next attempt simply gets none). The close
-       * control holds the focus when it is pressed, and leaves with the notice, so the caller moves
-       * the focus to a place that stays: the heading of what the notice was about, or the control
-       * that started what it reports.
+       * Called when the user presses the close button, which is displayed when this is set. Remove
+       * the alert, and move focus to an element that remains on the page.
        */
       onDismiss: () => void;
-      /** The close control's name, such as "Dismiss", as a dialog's `closeLabel`: it shows only an icon. */
+      /** The accessible name of the close button. Required with `onDismiss`. */
       closeLabel: string;
     }
 );
@@ -59,9 +58,9 @@ const toneIcon = (tone: StatusTone): ReactNode => {
 };
 
 /**
- * The one in-page notice: a failure, a warning, information, or an outcome, with its icon, its
- * surface, its live-region role, and its action area, so every notice reads alike. A warning or a
- * failure is announced as an alert; information, a success, or a neutral note as a status.
+ * A message in the page, such as an error, a warning or a confirmation. It is announced when it is
+ * added to the page: `error` and `warning` interrupt as `role="alert"`, and other tones wait as
+ * `role="status"`.
  */
 export const Alert = ({
   tone = 'info',
