@@ -535,6 +535,41 @@ export const TurnsAsTheSetMoves: Story = {
   },
 };
 
+/** How long the page is held up mid-turn: many frames, as while an app draws much at once. */
+const STALL_MS = 80;
+
+/**
+ * The page stalls while a turn is on its way, and a picture arrives before the one shown just
+ * after: the turn goes on as fast as its spring was going, not as far as the slide moved over the
+ * long frame, so it settles with its usual slight overshoot.
+ */
+export const SteadyAfterAStall: Story = {
+  render: () => <WindowCarousel />,
+  play: async ({ canvas, canvasElement }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const carousel = carouselNamed(canvasElement);
+    const press = (name: string) =>
+      canvas.getByRole('button', { name }).click();
+    await settled(carousel);
+    press('Next, one leaves');
+    await nextFrames(view);
+    const stalled = view.performance.now() + STALL_MS;
+    while (view.performance.now() < stalled) {
+      // Held up.
+    }
+    await nextFrame(view);
+    press('Add a picture at the start');
+    const end = view.performance.now() + TURN_MS;
+    let furthest = 0;
+    while (view.performance.now() < end) {
+      await nextFrame(view);
+      furthest = Math.min(furthest, slideOffset(carousel));
+    }
+    await expect(furthest).toBeGreaterThan(-SETTLING_GIVE);
+    await settled(carousel);
+  },
+};
+
 /**
  * At either end, Previous or Next cannot be pressed and says why, at once on focus and hover, and
  * stays focusable: the press that reaches the last slide keeps the focus on Next. The reason shows

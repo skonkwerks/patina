@@ -1,5 +1,4 @@
 import {
-  animate,
   motion,
   useDragControls,
   useMotionValue,
@@ -8,6 +7,7 @@ import {
 import {
   type ReactNode,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -25,21 +25,10 @@ import {
   turnStart,
 } from './rules.js';
 import type { CarouselItem } from './state.js';
+import { useStripSpring } from './strip.js';
 import { carouselStyles } from './styles.js';
 import type { CarouselShape, CarouselSlideState } from './types.js';
 import { CAROUSEL_OWN_DRAG } from './types.js';
-
-/**
- * The spring a turn and a drag that springs back move with: quick, and settling after a slight
- * overshoot (its damping ratio is about 0.7), so a turn to an end shows a sliver past it for a
- * moment, as a drag past an end gives.
- */
-const SPRING = {
-  type: 'spring',
-  mass: 1.5,
-  stiffness: 300,
-  damping: 30,
-} as const;
 
 /** How much a drag past an end gives, as a fraction of the pointer's travel, before it springs back. */
 const END_GIVE = 0.1;
@@ -102,6 +91,8 @@ const C = <T extends CarouselItem>({
   const [width, setWidth] = useState(0);
   const x = useMotionValue(0);
   const opacity = useMotionValue(0);
+  const springTo = useStripSpring(x);
+  const moveStrip = useEffectEvent(springTo);
   // The strip's drag is started here, not by Motion's own listener, so a press that a slide's
   // element keeps for itself (`CAROUSEL_OWN_DRAG`) starts none.
   const dragControls = useDragControls();
@@ -184,11 +175,7 @@ const C = <T extends CarouselItem>({
     const start = isTurn
       ? turnStart(from, index, width, isRightToLeft)
       : undefined;
-    const velocity = start === undefined ? x.getVelocity() : 0;
-    if (start !== undefined || shift !== 0) {
-      x.jump(start ?? x.get() + shift);
-    }
-    animate(x, target, { ...SPRING, velocity });
+    moveStrip(target, { start, shift });
   }, [id, index, items, width, isRightToLeft, reduceMotion, x, opacity]);
   const first = Math.max(index - 1, 0);
   return (
@@ -278,7 +265,7 @@ const C = <T extends CarouselItem>({
               if (reduceMotion) {
                 x.jump(target);
               } else {
-                void animate(x, target, SPRING);
+                springTo(target);
               }
             }}
           >
