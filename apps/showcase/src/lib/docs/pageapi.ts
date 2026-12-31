@@ -52,6 +52,9 @@ export const pageApi = (api: PackageApi, doc: ComponentDoc): PageApi => {
   };
 };
 
+/** Whether a page is about a hook, which has a signature and no properties. */
+export const isHook = (doc: ComponentDoc) => /^use[A-Z]/.test(doc.name);
+
 /** Where each type of a component is described, as seen from a page. */
 export const typeLinks = (
   api: PackageApi,

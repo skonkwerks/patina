@@ -27,7 +27,7 @@ export const zoomablePictureDoc: ComponentDoc = {
     },
     {
       title: 'Loading the full size on demand',
-      text: '`onFullSizeWanted` is called when the picture is zoomed in beyond the resolution of `src`. The preview remains visible until `fullSizeSrc` has loaded.',
+      text: '`onFullSizeWanted` is called when the picture is first displayed beyond the resolution of `src`, such as when it is zoomed in. The preview remains visible until `fullSizeSrc` has loaded.',
       file: 'fullsize',
     },
     {

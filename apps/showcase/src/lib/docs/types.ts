@@ -25,7 +25,12 @@ export type ComponentSlug =
   | 'carousel'
   | 'mediaviewer'
   | 'zoomablepicture'
-  | 'selectiontray';
+  | 'selectiontray'
+  | 'usecollection'
+  | 'pagination'
+  | 'textfilter'
+  | 'collectionpreferences'
+  | 'multiselect';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

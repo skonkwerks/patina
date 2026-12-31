@@ -4,6 +4,7 @@ import { Link, Page } from '@skonkwerks/patina';
 
 import { Trail } from '../../../layout/trail.js';
 import { usageLead } from '../../../lib/docs/markdown.js';
+import { isHook } from '../../../lib/docs/pageapi.js';
 import { componentDocs, variantsOf } from '../../../lib/docs/registry.js';
 import type {
   ComponentDoc,
@@ -43,11 +44,14 @@ const contentsOf = (
     {
       title: 'API',
       parts: [
-        { title: doc.name },
-        ...(doc.parts ?? []).map(({ name }) => ({ title: name })),
-        ...(api.types.length > 0 ? [{ title: 'Types' }] : []),
-        ...(api.functions.length > 0 ? [{ title: 'Functions' }] : []),
-      ],
+        { title: doc.name, isShown: !isHook(doc) },
+        ...(doc.parts ?? []).map(({ name }) => ({
+          title: name,
+          isShown: true,
+        })),
+        { title: 'Functions', isShown: api.functions.length > 0 },
+        { title: 'Types', isShown: api.types.length > 0 },
+      ].filter((part) => part.isShown),
       isShown: true,
     },
     { title: 'Localization', isShown: doc.words !== undefined },

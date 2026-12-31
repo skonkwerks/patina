@@ -60,6 +60,7 @@ const ChoicesPage = () => (
     <Example
       title='Multiple selects'
       description='Teams, from a list that can be searched'
+      docs='multiselect'
     >
       <Teams />
     </Example>

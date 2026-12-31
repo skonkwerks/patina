@@ -20,6 +20,7 @@ import { Route as ComponentsBubblechartRouteImport } from './routes/components/b
 import { Route as ComponentsCarouselRouteImport } from './routes/components/carousel';
 import { Route as ComponentsCartesianchartRouteImport } from './routes/components/cartesianchart';
 import { Route as ComponentsChoicesRouteImport } from './routes/components/choices';
+import { Route as ComponentsCollectionpreferencesRouteImport } from './routes/components/collectionpreferences';
 import { Route as ComponentsCollectionsRouteImport } from './routes/components/collections';
 import { Route as ComponentsColorsRouteImport } from './routes/components/colors';
 import { Route as ComponentsColumnchartRouteImport } from './routes/components/columnchart';
@@ -31,8 +32,10 @@ import { Route as ComponentsLanechartRouteImport } from './routes/components/lan
 import { Route as ComponentsLinechartRouteImport } from './routes/components/linechart';
 import { Route as ComponentsMediaRouteImport } from './routes/components/media';
 import { Route as ComponentsMediaviewerRouteImport } from './routes/components/mediaviewer';
+import { Route as ComponentsMultiselectRouteImport } from './routes/components/multiselect';
 import { Route as ComponentsNavigationRouteImport } from './routes/components/navigation';
 import { Route as ComponentsOverlaysRouteImport } from './routes/components/overlays';
+import { Route as ComponentsPaginationRouteImport } from './routes/components/pagination';
 import { Route as ComponentsPeopleRouteImport } from './routes/components/people';
 import { Route as ComponentsPiechartRouteImport } from './routes/components/piechart';
 import { Route as ComponentsPipelineRouteImport } from './routes/components/pipeline';
@@ -43,9 +46,11 @@ import { Route as ComponentsSparklineRouteImport } from './routes/components/spa
 import { Route as ComponentsStatRouteImport } from './routes/components/stat';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
+import { Route as ComponentsTextfilterRouteImport } from './routes/components/textfilter';
 import { Route as ComponentsTimelinechartRouteImport } from './routes/components/timelinechart';
 import { Route as ComponentsTimerangeRouteImport } from './routes/components/timerange';
 import { Route as ComponentsTimerangepickerRouteImport } from './routes/components/timerangepicker';
+import { Route as ComponentsUsecollectionRouteImport } from './routes/components/usecollection';
 import { Route as ComponentsZoomablepictureRouteImport } from './routes/components/zoomablepicture';
 import { Route as TrackerIndexRouteImport } from './routes/tracker/index';
 import { Route as TrackerSettingsRouteImport } from './routes/tracker/settings';
@@ -109,6 +114,12 @@ const ComponentsChoicesRoute = ComponentsChoicesRouteImport.update({
   path: '/components/choices',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsCollectionpreferencesRoute =
+  ComponentsCollectionpreferencesRouteImport.update({
+    id: '/components/collectionpreferences',
+    path: '/components/collectionpreferences',
+    getParentRoute: () => rootRouteImport,
+  } as any);
 const ComponentsCollectionsRoute = ComponentsCollectionsRouteImport.update({
   id: '/components/collections',
   path: '/components/collections',
@@ -164,6 +175,11 @@ const ComponentsMediaviewerRoute = ComponentsMediaviewerRouteImport.update({
   path: '/components/mediaviewer',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsMultiselectRoute = ComponentsMultiselectRouteImport.update({
+  id: '/components/multiselect',
+  path: '/components/multiselect',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsNavigationRoute = ComponentsNavigationRouteImport.update({
   id: '/components/navigation',
   path: '/components/navigation',
@@ -172,6 +188,11 @@ const ComponentsNavigationRoute = ComponentsNavigationRouteImport.update({
 const ComponentsOverlaysRoute = ComponentsOverlaysRouteImport.update({
   id: '/components/overlays',
   path: '/components/overlays',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsPaginationRoute = ComponentsPaginationRouteImport.update({
+  id: '/components/pagination',
+  path: '/components/pagination',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsPeopleRoute = ComponentsPeopleRouteImport.update({
@@ -224,6 +245,11 @@ const ComponentsTextRoute = ComponentsTextRouteImport.update({
   path: '/components/text',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsTextfilterRoute = ComponentsTextfilterRouteImport.update({
+  id: '/components/textfilter',
+  path: '/components/textfilter',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsTimelinechartRoute = ComponentsTimelinechartRouteImport.update({
   id: '/components/timelinechart',
   path: '/components/timelinechart',
@@ -240,6 +266,11 @@ const ComponentsTimerangepickerRoute =
     path: '/components/timerangepicker',
     getParentRoute: () => rootRouteImport,
   } as any);
+const ComponentsUsecollectionRoute = ComponentsUsecollectionRouteImport.update({
+  id: '/components/usecollection',
+  path: '/components/usecollection',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsZoomablepictureRoute =
   ComponentsZoomablepictureRouteImport.update({
     id: '/components/zoomablepicture',
@@ -279,6 +310,7 @@ export interface FileRoutesByFullPath {
   '/components/carousel': typeof ComponentsCarouselRoute;
   '/components/cartesianchart': typeof ComponentsCartesianchartRoute;
   '/components/choices': typeof ComponentsChoicesRoute;
+  '/components/collectionpreferences': typeof ComponentsCollectionpreferencesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colors': typeof ComponentsColorsRoute;
   '/components/columnchart': typeof ComponentsColumnchartRoute;
@@ -290,8 +322,10 @@ export interface FileRoutesByFullPath {
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
+  '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
+  '/components/pagination': typeof ComponentsPaginationRoute;
   '/components/people': typeof ComponentsPeopleRoute;
   '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/pipeline': typeof ComponentsPipelineRoute;
@@ -302,9 +336,11 @@ export interface FileRoutesByFullPath {
   '/components/stat': typeof ComponentsStatRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/components/timerangepicker': typeof ComponentsTimerangepickerRoute;
+  '/components/usecollection': typeof ComponentsUsecollectionRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
@@ -323,6 +359,7 @@ export interface FileRoutesByTo {
   '/components/carousel': typeof ComponentsCarouselRoute;
   '/components/cartesianchart': typeof ComponentsCartesianchartRoute;
   '/components/choices': typeof ComponentsChoicesRoute;
+  '/components/collectionpreferences': typeof ComponentsCollectionpreferencesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colors': typeof ComponentsColorsRoute;
   '/components/columnchart': typeof ComponentsColumnchartRoute;
@@ -334,8 +371,10 @@ export interface FileRoutesByTo {
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
+  '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
+  '/components/pagination': typeof ComponentsPaginationRoute;
   '/components/people': typeof ComponentsPeopleRoute;
   '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/pipeline': typeof ComponentsPipelineRoute;
@@ -346,9 +385,11 @@ export interface FileRoutesByTo {
   '/components/stat': typeof ComponentsStatRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/components/timerangepicker': typeof ComponentsTimerangepickerRoute;
+  '/components/usecollection': typeof ComponentsUsecollectionRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components': typeof ComponentsIndexRoute;
@@ -368,6 +409,7 @@ export interface FileRoutesById {
   '/components/carousel': typeof ComponentsCarouselRoute;
   '/components/cartesianchart': typeof ComponentsCartesianchartRoute;
   '/components/choices': typeof ComponentsChoicesRoute;
+  '/components/collectionpreferences': typeof ComponentsCollectionpreferencesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colors': typeof ComponentsColorsRoute;
   '/components/columnchart': typeof ComponentsColumnchartRoute;
@@ -379,8 +421,10 @@ export interface FileRoutesById {
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
+  '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
+  '/components/pagination': typeof ComponentsPaginationRoute;
   '/components/people': typeof ComponentsPeopleRoute;
   '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/pipeline': typeof ComponentsPipelineRoute;
@@ -391,9 +435,11 @@ export interface FileRoutesById {
   '/components/stat': typeof ComponentsStatRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/components/timerangepicker': typeof ComponentsTimerangepickerRoute;
+  '/components/usecollection': typeof ComponentsUsecollectionRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
@@ -414,6 +460,7 @@ export interface FileRouteTypes {
     | '/components/carousel'
     | '/components/cartesianchart'
     | '/components/choices'
+    | '/components/collectionpreferences'
     | '/components/collections'
     | '/components/colors'
     | '/components/columnchart'
@@ -425,8 +472,10 @@ export interface FileRouteTypes {
     | '/components/linechart'
     | '/components/media'
     | '/components/mediaviewer'
+    | '/components/multiselect'
     | '/components/navigation'
     | '/components/overlays'
+    | '/components/pagination'
     | '/components/people'
     | '/components/piechart'
     | '/components/pipeline'
@@ -437,9 +486,11 @@ export interface FileRouteTypes {
     | '/components/stat'
     | '/components/status'
     | '/components/text'
+    | '/components/textfilter'
     | '/components/timelinechart'
     | '/components/timerange'
     | '/components/timerangepicker'
+    | '/components/usecollection'
     | '/components/zoomablepicture'
     | '/tracker/settings'
     | '/components/'
@@ -458,6 +509,7 @@ export interface FileRouteTypes {
     | '/components/carousel'
     | '/components/cartesianchart'
     | '/components/choices'
+    | '/components/collectionpreferences'
     | '/components/collections'
     | '/components/colors'
     | '/components/columnchart'
@@ -469,8 +521,10 @@ export interface FileRouteTypes {
     | '/components/linechart'
     | '/components/media'
     | '/components/mediaviewer'
+    | '/components/multiselect'
     | '/components/navigation'
     | '/components/overlays'
+    | '/components/pagination'
     | '/components/people'
     | '/components/piechart'
     | '/components/pipeline'
@@ -481,9 +535,11 @@ export interface FileRouteTypes {
     | '/components/stat'
     | '/components/status'
     | '/components/text'
+    | '/components/textfilter'
     | '/components/timelinechart'
     | '/components/timerange'
     | '/components/timerangepicker'
+    | '/components/usecollection'
     | '/components/zoomablepicture'
     | '/tracker/settings'
     | '/components'
@@ -502,6 +558,7 @@ export interface FileRouteTypes {
     | '/components/carousel'
     | '/components/cartesianchart'
     | '/components/choices'
+    | '/components/collectionpreferences'
     | '/components/collections'
     | '/components/colors'
     | '/components/columnchart'
@@ -513,8 +570,10 @@ export interface FileRouteTypes {
     | '/components/linechart'
     | '/components/media'
     | '/components/mediaviewer'
+    | '/components/multiselect'
     | '/components/navigation'
     | '/components/overlays'
+    | '/components/pagination'
     | '/components/people'
     | '/components/piechart'
     | '/components/pipeline'
@@ -525,9 +584,11 @@ export interface FileRouteTypes {
     | '/components/stat'
     | '/components/status'
     | '/components/text'
+    | '/components/textfilter'
     | '/components/timelinechart'
     | '/components/timerange'
     | '/components/timerangepicker'
+    | '/components/usecollection'
     | '/components/zoomablepicture'
     | '/tracker/settings'
     | '/components/'
@@ -547,6 +608,7 @@ export interface RootRouteChildren {
   ComponentsCarouselRoute: typeof ComponentsCarouselRoute;
   ComponentsCartesianchartRoute: typeof ComponentsCartesianchartRoute;
   ComponentsChoicesRoute: typeof ComponentsChoicesRoute;
+  ComponentsCollectionpreferencesRoute: typeof ComponentsCollectionpreferencesRoute;
   ComponentsCollectionsRoute: typeof ComponentsCollectionsRoute;
   ComponentsColorsRoute: typeof ComponentsColorsRoute;
   ComponentsColumnchartRoute: typeof ComponentsColumnchartRoute;
@@ -558,8 +620,10 @@ export interface RootRouteChildren {
   ComponentsLinechartRoute: typeof ComponentsLinechartRoute;
   ComponentsMediaRoute: typeof ComponentsMediaRoute;
   ComponentsMediaviewerRoute: typeof ComponentsMediaviewerRoute;
+  ComponentsMultiselectRoute: typeof ComponentsMultiselectRoute;
   ComponentsNavigationRoute: typeof ComponentsNavigationRoute;
   ComponentsOverlaysRoute: typeof ComponentsOverlaysRoute;
+  ComponentsPaginationRoute: typeof ComponentsPaginationRoute;
   ComponentsPeopleRoute: typeof ComponentsPeopleRoute;
   ComponentsPiechartRoute: typeof ComponentsPiechartRoute;
   ComponentsPipelineRoute: typeof ComponentsPipelineRoute;
@@ -570,9 +634,11 @@ export interface RootRouteChildren {
   ComponentsStatRoute: typeof ComponentsStatRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
+  ComponentsTextfilterRoute: typeof ComponentsTextfilterRoute;
   ComponentsTimelinechartRoute: typeof ComponentsTimelinechartRoute;
   ComponentsTimerangeRoute: typeof ComponentsTimerangeRoute;
   ComponentsTimerangepickerRoute: typeof ComponentsTimerangepickerRoute;
+  ComponentsUsecollectionRoute: typeof ComponentsUsecollectionRoute;
   ComponentsZoomablepictureRoute: typeof ComponentsZoomablepictureRoute;
   TrackerSettingsRoute: typeof TrackerSettingsRoute;
   ComponentsIndexRoute: typeof ComponentsIndexRoute;
@@ -660,6 +726,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsChoicesRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/collectionpreferences': {
+      id: '/components/collectionpreferences';
+      path: '/components/collectionpreferences';
+      fullPath: '/components/collectionpreferences';
+      preLoaderRoute: typeof ComponentsCollectionpreferencesRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/collections': {
       id: '/components/collections';
       path: '/components/collections';
@@ -737,6 +810,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsMediaviewerRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/multiselect': {
+      id: '/components/multiselect';
+      path: '/components/multiselect';
+      fullPath: '/components/multiselect';
+      preLoaderRoute: typeof ComponentsMultiselectRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/navigation': {
       id: '/components/navigation';
       path: '/components/navigation';
@@ -749,6 +829,13 @@ declare module '@tanstack/react-router' {
       path: '/components/overlays';
       fullPath: '/components/overlays';
       preLoaderRoute: typeof ComponentsOverlaysRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/pagination': {
+      id: '/components/pagination';
+      path: '/components/pagination';
+      fullPath: '/components/pagination';
+      preLoaderRoute: typeof ComponentsPaginationRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/people': {
@@ -821,6 +908,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsTextRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/textfilter': {
+      id: '/components/textfilter';
+      path: '/components/textfilter';
+      fullPath: '/components/textfilter';
+      preLoaderRoute: typeof ComponentsTextfilterRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/timelinechart': {
       id: '/components/timelinechart';
       path: '/components/timelinechart';
@@ -840,6 +934,13 @@ declare module '@tanstack/react-router' {
       path: '/components/timerangepicker';
       fullPath: '/components/timerangepicker';
       preLoaderRoute: typeof ComponentsTimerangepickerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/usecollection': {
+      id: '/components/usecollection';
+      path: '/components/usecollection';
+      fullPath: '/components/usecollection';
+      preLoaderRoute: typeof ComponentsUsecollectionRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/zoomablepicture': {
@@ -891,6 +992,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsCarouselRoute: ComponentsCarouselRoute,
   ComponentsCartesianchartRoute: ComponentsCartesianchartRoute,
   ComponentsChoicesRoute: ComponentsChoicesRoute,
+  ComponentsCollectionpreferencesRoute: ComponentsCollectionpreferencesRoute,
   ComponentsCollectionsRoute: ComponentsCollectionsRoute,
   ComponentsColorsRoute: ComponentsColorsRoute,
   ComponentsColumnchartRoute: ComponentsColumnchartRoute,
@@ -902,8 +1004,10 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsLinechartRoute: ComponentsLinechartRoute,
   ComponentsMediaRoute: ComponentsMediaRoute,
   ComponentsMediaviewerRoute: ComponentsMediaviewerRoute,
+  ComponentsMultiselectRoute: ComponentsMultiselectRoute,
   ComponentsNavigationRoute: ComponentsNavigationRoute,
   ComponentsOverlaysRoute: ComponentsOverlaysRoute,
+  ComponentsPaginationRoute: ComponentsPaginationRoute,
   ComponentsPeopleRoute: ComponentsPeopleRoute,
   ComponentsPiechartRoute: ComponentsPiechartRoute,
   ComponentsPipelineRoute: ComponentsPipelineRoute,
@@ -914,9 +1018,11 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsStatRoute: ComponentsStatRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
   ComponentsTextRoute: ComponentsTextRoute,
+  ComponentsTextfilterRoute: ComponentsTextfilterRoute,
   ComponentsTimelinechartRoute: ComponentsTimelinechartRoute,
   ComponentsTimerangeRoute: ComponentsTimerangeRoute,
   ComponentsTimerangepickerRoute: ComponentsTimerangepickerRoute,
+  ComponentsUsecollectionRoute: ComponentsUsecollectionRoute,
   ComponentsZoomablepictureRoute: ComponentsZoomablepictureRoute,
   TrackerSettingsRoute: TrackerSettingsRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,

@@ -17,7 +17,7 @@ export const carouselDoc: ComponentDoc = {
       need: 'A caption, actions and details for each item',
       use: '`MediaViewer`',
     },
-    { need: 'All items visible at once', use: '`MediaStrip` or `Collection`' },
+    { need: 'All items visible at once', use: '`MediaStrip` or `GridList`' },
     { need: 'Steps of a process', use: '`Stepper`' },
   ],
   examples: [

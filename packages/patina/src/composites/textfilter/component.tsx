@@ -6,33 +6,30 @@ import {
 } from '../../aria/searchfield/index.js';
 import { textFilterStyles } from './styles.js';
 
-/** How long the typing pauses before the count is announced, as Cloudscape waits. */
+/** How long the typing pauses before the count is announced. */
 const ANNOUNCE_AFTER_MS = 2000;
 
 /** A count announced, and the search it was announced for. */
 type Announcement = Readonly<{ text: string; value: string }>;
 
 export type TextFilterProps = Pick<SearchFieldProps, 'placeholder'> & {
-  /** What the box searches, as its visible label: "Find invoices". */
+  /** The visible label, such as "Find invoices". */
   label: string;
-  /** The text searched for, held by the app (controlled), as Cloudscape's. */
+  /** The search text. */
   value: string;
-  /** The text changed: typed, or cleared by the clear control or Escape. */
+  /** Called when the text changes or is cleared. */
   onChange: (value: string) => void;
   /**
-   * How many rows match, in the app's words ("3 matches"): shown after the box while it holds
-   * text, as the box's description, and announced politely once the typing pauses.
+   * The number of matches as text, such as "3 matches". Displayed after the field while it contains
+   * text.
    */
   countText?: string;
 };
 
 /**
- * The search box over a table's rows, as Cloudscape's text filter: Patina's `SearchField` under
- * its visible label, and the count of matches after it while it holds text. The count is the box's
- * description, and it is announced politely two seconds after the typing pauses, so a person typing
- * hears it once rather than after every key. As Cloudscape's, it offers no past entries of its
- * own. It stands in a table's `filter` slot, for a table that holds every row; `useCollection`
- * gives it its props.
+ * A search field for the rows of a collection, with the number of matches after it. The number is
+ * announced two seconds after the last change, so that it does not interrupt typing. Pass it to
+ * the `filter` slot of `Table`, with the properties from `useCollection`.
  */
 export const TextFilter = ({
   label,

@@ -1,5 +1,6 @@
 import type { Property } from '../properties.js';
 import { builtOn } from '../reactaria.js';
+import { isHook } from './pageapi.js';
 import type { ComponentDoc, PageApi, PropertyLayout } from './types.js';
 
 /** An example's code as its page shows it: without the line that names it for React's tools. */
@@ -89,7 +90,7 @@ export const componentMarkdown = (
       ? undefined
       : `All other properties, interaction, accessibility and localization: ${site}/components/${doc.base}.md`,
     doc.inherited,
-    `### ${doc.name}`,
+    isHook(doc) ? undefined : `### ${doc.name}`,
     listed(doc.properties, api.properties),
     (doc.parts ?? []).flatMap(({ name, summary, properties }) => [
       `### ${name}`,
@@ -99,6 +100,12 @@ export const componentMarkdown = (
         api.parts.find((part) => part.name === name)?.properties ?? [],
       ),
     ]),
+    api.functions.length === 0 ? undefined : '### Functions',
+    api.functions.flatMap(({ name, summary, signature }) => [
+      `#### ${name}`,
+      summary,
+      fence(signature),
+    ]),
     api.types.length === 0 ? undefined : '### Types',
     api.types.flatMap(({ name, summary, definition, properties }) => [
       `#### ${name}`,
@@ -107,12 +114,6 @@ export const componentMarkdown = (
       ...(properties.length === 0
         ? []
         : [properties.map(propertyLine).join('\n')]),
-    ]),
-    api.functions.length === 0 ? undefined : '### Functions',
-    api.functions.flatMap(({ name, summary, signature }) => [
-      `#### ${name}`,
-      summary,
-      fence(signature),
     ]),
     doc.words === undefined
       ? undefined

@@ -180,6 +180,18 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'A table with search, sorting, pages and preferences',
   },
   {
+    name: 'useCollection',
+    aliases: [
+      'table search',
+      'client side sorting',
+      'collection hook',
+      'filter and sort',
+      'data grid',
+    ],
+    page: '/components/collections',
+    section: 'A table with search, sorting, pages and preferences',
+  },
+  {
     name: 'Pagination',
     aliases: ['pager', 'paging', 'page numbers', 'pages'],
     page: '/components/collections',

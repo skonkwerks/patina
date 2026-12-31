@@ -9,40 +9,43 @@ import { pagePlaces } from './pages.js';
 import { paginationPageStyles, paginationStyles } from './styles.js';
 
 export type PaginationProps = {
-  /** What the pages are of, as the list's name: "Invoice pages". */
+  /** The accessible name, such as "Invoice pages". */
   'aria-label': string;
-  /** How many pages there are; with none, page 1 is shown and both arrows are disabled. */
+  /** The number of pages. */
   pageCount: number;
-  /** The page shown, counted from 1, held by the app (controlled). */
+  /** The current page, starting at `1` (controlled). */
   page?: number;
-  /** The page shown first, counted from 1, held by the pagination (uncontrolled). By default 1. */
+  /** The initial page, starting at `1` (uncontrolled). Defaults to 1. */
   defaultPage?: number;
-  /** A page was chosen: by its number, or by an arrow. */
+  /** Called when the user selects a page. */
   onChange?: (page: number) => void;
-  /** The arrow to the page before; by default the words in force ("Previous page"). */
+  /**
+   * The accessible name of the previous button. Defaults to the `pagination.previousLabel` message.
+   */
   previousLabel?: string;
-  /** The arrow to the page after; by default the words in force ("Next page"). */
+  /** The accessible name of the next button. Defaults to the `pagination.nextLabel` message. */
   nextLabel?: string;
-  /** A page's button, named by its number; by default the words in force ("Page 3"). */
+  /**
+   * Returns the accessible name of a page button. Defaults to the `pagination.pageLabel` message.
+   */
   pageLabel?: (page: number) => string;
   /**
-   * Why the arrow to the page before cannot be pressed on the first page; by default the words in
-   * force ("This is the first page").
+   * The explanation on the disabled previous button. Defaults to the `pagination.firstPageReason`
+   * message.
    */
   firstPageReason?: string;
   /**
-   * Why the arrow to the page after cannot be pressed on the last page; by default the words in
-   * force ("This is the last page").
+   * The explanation on the disabled next button. Defaults to the `pagination.lastPageReason`
+   * message.
    */
   lastPageReason?: string;
 };
 
 /**
- * Moves between the pages of what the rows hold, as Cloudscape's pagination: the arrows, the first
- * and the last page, and up to seven places between them around the current one, an ellipsis
- * taking one for each run of pages left out. The current page is marked (`aria-current`). It
- * stands in a table's `pagination` slot, for a table that holds every row; `useCollection` gives
- * it its props.
+ * Navigates between the pages of a collection with previous and next buttons and page numbers. The
+ * first and last pages are always displayed, with up to seven positions between them around the
+ * current page; omitted pages are replaced by an ellipsis. Pass it to the `pagination` slot of
+ * `Table`, with the properties from `useCollection`.
  */
 export const Pagination = ({
   'aria-label': ariaLabel,

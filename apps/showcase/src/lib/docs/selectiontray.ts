@@ -15,9 +15,9 @@ export const selectionTrayDoc: ComponentDoc = {
   alternatives: [
     {
       need: 'Selection within one table or list',
-      use: 'The selection and actions of `Collection`',
+      use: 'The selection of `Table` or `GridList`',
     },
-    { need: 'A brief message with an action', use: '`Toast`' },
+    { need: 'A brief message with an action', use: '`showToast`' },
     { need: 'Form values', use: '`MultiSelect`' },
   ],
   examples: [

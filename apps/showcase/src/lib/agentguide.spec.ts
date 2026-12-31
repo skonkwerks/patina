@@ -57,7 +57,10 @@ describe('the guide for agents', () => {
         new RegExp(`^#+ ${heading}\\n\\n[^#\\n].{20}`, 'm').test(text);
       return [
         ...(isDescribed(name) ? [] : [`${name}: no description`]),
-        ...(text.includes(`type ${name}Props`) ? [] : [`${name}: no props`]),
+        // A hook has a signature, and no props.
+        ...(text.includes(`type ${name}Props`) || /^use[A-Z]/.test(name)
+          ? []
+          : [`${name}: no props`]),
         ...parts
           .filter((part) => !isDescribed(part))
           .map((part) => `${name}: ${part} has no description`),

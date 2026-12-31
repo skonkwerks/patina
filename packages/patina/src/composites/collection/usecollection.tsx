@@ -12,86 +12,101 @@ import { focusPageHeading } from '../../header/index.js';
 import { useMessages } from '../../internal/messages.js';
 import { compareByField, matchRows, pageRows, sortRows } from './rows.js';
 
-export type UseCollectionOptions<T extends object> = {
+/** The search of `useCollection`. */
+export type UseCollectionFiltering<T extends object> = {
+  /** The fields to search. Defaults to all fields with a string or number value. */
+  fields?: readonly (keyof T)[];
   /**
-   * What the table shows when there are no rows at all: required, since only the app can say what
-   * is empty and what to do about it.
+   * The empty state displayed when no row matches. For a custom button that calls `clearSearch`,
+   * set `emptyState` on `Table` instead. Defaults to the `collection` messages with a button that
+   * clears the search.
    */
-  emptyState: TableEmptyState;
-  /** How the search looks, as Cloudscape's `filtering`. */
-  filtering?: {
-    /** The fields a search looks in; by default every field whose value is text or a number. */
-    fields?: readonly (keyof T)[];
-    /**
-     * What the table shows when the search matches no row; by default the words in force ("No
-     * matches", "Nothing matches the search.") and a Clear search button. An app's own gives the
-     * person a way to clear the search with `clearSearch`.
-     */
-    noMatchState?: TableEmptyState;
-  };
-  /** How the rows sort, as Cloudscape's `sorting`. */
-  sorting?: {
-    /** The sort the rows start in; by default none. */
-    defaultSortDescriptor?: SortDescriptor;
-    /**
-     * Orders two rows by a column, ascending; by default by the field the column's `id` names,
-     * numbers and dates as numbers and the rest as text in the locale's order.
-     */
-    compare?: (a: T, b: T, column: Key) => number;
-  };
-  /** Pages of rows, as Cloudscape's `pagination`; without it, one page holds every row. */
-  pagination?: {
-    /** How many rows a page holds. */
-    pageSize: number;
-  };
+  noMatchState?: TableEmptyState;
 };
 
-export type UseCollectionResult<T extends object> = {
-  /** The rows the table shows: matched, sorted, and the page's. */
-  items: T[];
-  /** How many rows the search matches; every row while there is none. */
-  matchCount: number;
-  /** For the `Table`: its empty or no-match state, and its sort. */
-  tableProps: {
-    emptyState: TableEmptyState;
-    sortDescriptor: SortDescriptor | undefined;
-    onSortChange: (sort: SortDescriptor) => void;
-  };
-  /** For the `TextFilter`, beside its `label`: the text, and the count of matches. */
-  filterProps: {
-    value: string;
-    onChange: (value: string) => void;
-    countText: string;
-  };
-  /** For the `Pagination`, beside its `aria-label`: the page and how many there are. */
-  paginationProps: {
-    page: number;
-    pageCount: number;
-    onChange: (page: number) => void;
-  };
+/** The sorting of `useCollection`. */
+export type UseCollectionSorting<T extends object> = {
+  /** The initial sort. Defaults to the order of `items`. */
+  defaultSortDescriptor?: SortDescriptor;
   /**
-   * Empties the search and gives the focus to the page's heading, as a no-match state's clear
-   * button does: the button goes with the no-match state once the rows come back, and the focus
-   * goes to something that stays, so it never falls to the document.
+   * Compares two rows by a column, in ascending order. Defaults to the field with the `id` of the
+   * column: numbers and dates by value, text in the order of the current locale.
+   */
+  compare?: (a: T, b: T, column: Key) => number;
+};
+
+/** The pagination of `useCollection`. */
+export type UseCollectionPagination = {
+  /** The number of rows per page. */
+  pageSize: number;
+};
+
+/** The options of `useCollection`. */
+export type UseCollectionOptions<T extends object> = {
+  /** The empty state displayed when `items` is empty. */
+  emptyState: TableEmptyState;
+  /** Configures the search. */
+  filtering?: UseCollectionFiltering<T>;
+  /** Configures the sorting. */
+  sorting?: UseCollectionSorting<T>;
+  /** Enables pagination. Without it, all rows are on one page. */
+  pagination?: UseCollectionPagination;
+};
+
+/** The value returned by `useCollection`. */
+export type UseCollectionResult<T extends object> = {
+  /** The rows of the current page, filtered and sorted. */
+  items: T[];
+  /** The number of rows that match the search, on all pages. */
+  matchCount: number;
+  /** The properties for `Table`. */
+  tableProps: UseCollectionTableProps;
+  /** The properties for `TextFilter`. Add a `label`. */
+  filterProps: UseCollectionFilterProps;
+  /** The properties for `Pagination`. Add an `aria-label`. */
+  paginationProps: UseCollectionPaginationProps;
+  /**
+   * Clears the search and moves focus to the page heading, because the button that calls it is
+   * removed with the empty state.
    */
   clearSearch: () => void;
 };
 
+/** The properties that `useCollection` returns for `Table`. */
+export type UseCollectionTableProps = {
+  /** The empty state: `emptyState`, or `noMatchState` during a search. */
+  emptyState: TableEmptyState;
+  /** The current sort. */
+  sortDescriptor: SortDescriptor | undefined;
+  /** Changes the sort and returns to the first page. */
+  onSortChange: (sort: SortDescriptor) => void;
+};
+
+/** The properties that `useCollection` returns for `TextFilter`. */
+export type UseCollectionFilterProps = {
+  /** The search text. */
+  value: string;
+  /** Changes the search text and returns to the first page. */
+  onChange: (value: string) => void;
+  /** The number of matches as text, such as "3 matches". */
+  countText: string;
+};
+
+/** The properties that `useCollection` returns for `Pagination`. */
+export type UseCollectionPaginationProps = {
+  /** The current page, starting at `1`. */
+  page: number;
+  /** The number of pages. */
+  pageCount: number;
+  /** Changes the page. */
+  onChange: (page: number) => void;
+};
+
 /**
- * Searches, sorts and pages a table's rows in the browser, as Cloudscape's `useCollection`, for a
- * table that holds every row: give it the rows, and give its props to the `Table`, the
- * `TextFilter` and the `Pagination`. The search and the sort take effect once the app places a
- * `TextFilter` or a column that `allowsSorting`; the rows are paged with `pagination`.
- *
- * - A search matches a row with a field that holds its text, as React Aria's `useFilter` compares
- *   text in the locale (case and accents aside), and counts the matches in the words in force.
- * - A new search or sort goes back to the first page. A page past the last, when the rows shrink,
- *   becomes the last, and stays so when they grow again.
- * - With no rows at all the table shows the app's `emptyState`; with rows but none the search
- *   matches, the no-match state.
- *
- * It holds no selection. A table that lets the person select rows keeps the selection itself, and
- * never acts on a row the search hides.
+ * Filters, sorts and paginates rows in the browser, for a table whose data is loaded in full.
+ * Spread the returned properties on `Table`, `TextFilter` and `Pagination`. The search ignores
+ * case and accents. A new search or sort returns to the first page. The hook does not manage
+ * selection.
  */
 export const useCollection = <T extends object>(
   items: readonly T[],

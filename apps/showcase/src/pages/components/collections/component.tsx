@@ -22,6 +22,7 @@ const CollectionsPage = () => (
       title='A table with search, sorting, pages and preferences'
       description='Orders searched, sorted and paged in the browser'
       hint='Type a customer to search, press a heading to sort, and open the gear for the preferences.'
+      docs='usecollection'
     >
       <OrdersTable />
     </Example>

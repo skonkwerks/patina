@@ -30,8 +30,8 @@ export type ZoomablePictureProps = {
    */
   fullSizeSrc?: string;
   /**
-   * Called once when the picture is first zoomed in beyond the resolution of `src`. Provide
-   * `fullSizeSrc` in response.
+   * Called once when the picture is first displayed beyond the resolution of `src`, such as when it
+   * is zoomed in. Provide `fullSizeSrc` in response.
    */
   onFullSizeWanted?: () => void;
   /** Called when `src` cannot be loaded. */

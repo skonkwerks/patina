@@ -158,39 +158,40 @@ export type Messages = {
   };
   /** `useCollection`, for the table, its `TextFilter` and its `Pagination`. */
   collection: {
-    /** The no-match state's title, when a search matches no row: "No matches". */
+    /** The title displayed when no row matches the search: "No matches". */
     noMatchTitle: string;
-    /** The no-match state's line: "Nothing matches the search." */
+    /** The description displayed when no row matches the search: "Nothing matches the search.". */
     noMatchDescription: string;
-    /** The no-match state's button, which empties the search: "Clear search". */
+    /** The label of the button that clears the search: "Clear search". */
     clearSearchLabel: string;
-    /** How many rows a search matches, after the search box: "3 matches", "1,234 matches". */
+    /** The number of rows that match the search. */
     countText: (count: number) => string;
   };
   /** `CollectionPreferences`: its gear, and the form it opens in the side panel. */
   collectionPreferences: {
-    /** The gear's name, and the side panel's title: "Preferences". */
+    /** The label of the button and the title of the side panel: "Preferences". */
     triggerLabel: string;
-    /** The page size's group: "Page size". */
+    /** The label of the page size options: "Page size". */
     pageSizeLabel: string;
-    /** One page size, named by its number of rows: "1 row", "20 rows". */
+    /** The label of a page size. */
     pageSizeOptionLabel: (size: number) => string;
-    /** Wrapped lines, as what is so when checked: "Wrapped lines". */
+    /** The label of the line wrapping option: "Wrapped lines". */
     wrappedLinesLabel: string;
+    /** The description of the line wrapping option. */
     wrappedLinesDescription: string;
-    /** Striped rows, as what is so when checked: "Striped rows". */
+    /** The label of the striped rows option: "Striped rows". */
     stripedRowsLabel: string;
+    /** The description of the striped rows option. */
     stripedRowsDescription: string;
-    /** Compact rows, as what is so when checked: "Compact rows". */
+    /** The label of the compact rows option: "Compact rows". */
     compactRowsLabel: string;
+    /** The description of the compact rows option. */
     compactRowsDescription: string;
-    /** The form's actions: "Cancel" and "Save". */
+    /** The label of the cancel button. */
     cancelLabel: string;
+    /** The label of the save button. */
     saveLabel: string;
-    /**
-     * Why Save cannot be pressed while what the form shows is what is stored: "Nothing has
-     * changed".
-     */
+    /** The explanation on the disabled save button: "Nothing has changed". */
     nothingChangedReason: string;
   };
   /** `LaneChart`'s own words; it shares the rest with the other charts (`chart`). */
@@ -241,15 +242,15 @@ export type Messages = {
   };
   /** `Pagination`. */
   pagination: {
-    /** The arrow to the page before: "Previous page". */
+    /** The label of the previous button: "Previous page". */
     previousLabel: string;
-    /** The arrow to the page after: "Next page". */
+    /** The label of the next button: "Next page". */
     nextLabel: string;
-    /** A page's button, named by its number: "Page 3". */
+    /** The label of a page button: "Page 3". */
     pageLabel: (page: number) => string;
-    /** Why the arrow to the page before cannot be pressed: "This is the first page". */
+    /** The explanation on the disabled previous button: "This is the first page". */
     firstPageReason: string;
-    /** Why the arrow to the page after cannot be pressed: "This is the last page". */
+    /** The explanation on the disabled next button: "This is the last page". */
     lastPageReason: string;
   };
   /** `PieChart`'s words. */

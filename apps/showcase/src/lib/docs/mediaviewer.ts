@@ -17,7 +17,7 @@ export const mediaViewerDoc: ComponentDoc = {
     { need: 'A single picture', use: '`ZoomablePicture`' },
     {
       need: 'An overview of many pictures',
-      use: '`MediaStrip` or `Collection`',
+      use: '`MediaStrip` or `GridList`',
     },
   ],
   examples: [

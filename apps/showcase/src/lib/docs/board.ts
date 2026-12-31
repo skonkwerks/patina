@@ -14,7 +14,10 @@ export const boardDoc: ComponentDoc = {
   ],
   alternatives: [
     { need: 'A fixed arrangement', use: 'CSS grid' },
-    { need: 'A uniform collection of records', use: '`Collection`' },
+    {
+      need: 'A uniform collection of records',
+      use: '`Table` or `GridList` with `useCollection`',
+    },
     { need: 'Reordering a list', use: '`GridList` with drag and drop' },
   ],
   examples: [

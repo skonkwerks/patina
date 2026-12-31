@@ -1,12 +1,14 @@
 /**
- * A table's preferences, as the app holds and stores them: the page size, and the table's looks
- * (`Table`'s `allowsWrapping`, `isStriped` and `isCompact`). The form offers each one the app
- * holds, so an app leaves out a preference it doesn't offer.
+ * The display preferences of a table. Omit a property to omit its control. The object is
+ * serializable as JSON.
  */
 export type CollectionPreferencesValue = Readonly<{
-  /** How many rows a page holds, for `useCollection`'s `pagination.pageSize`. */
+  /** The number of rows per page, for `pagination.pageSize` of `useCollection`. */
   pageSize?: number;
+  /** Whether text wraps in cells, for `allowsWrapping` of `Table`. */
   allowsWrapping?: boolean;
+  /** Whether alternating rows are shaded, for `isStriped` of `Table`. */
   isStriped?: boolean;
+  /** Whether rows have a reduced height, for `isCompact` of `Table`. */
   isCompact?: boolean;
 }>;

@@ -53,7 +53,7 @@ export type SearchFieldProps = Omit<
      * without one shows a value: its faint edge alone does not mark where an empty box stands.
      */
     label?: string;
-    /** A short hint, never a label: what the search covers, such as "Search components". */
+    /** Placeholder text, such as an example value. It does not replace a label. */
     placeholder?: string;
     /** Layout only: the field's place and width in its parent. */
     className?: string;

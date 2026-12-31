@@ -5,11 +5,14 @@ import { boardDoc } from './board.js';
 import { bubbleChartDoc } from './bubblechart.js';
 import { carouselDoc } from './carousel.js';
 import { cartesianChartDoc } from './cartesianchart.js';
+import { collectionPreferencesDoc } from './collectionpreferences.js';
 import { columnChartDoc } from './columnchart.js';
 import { gaugeDoc } from './gauge.js';
 import { laneChartDoc } from './lanechart.js';
 import { lineChartDoc } from './linechart.js';
 import { mediaViewerDoc } from './mediaviewer.js';
+import { multiSelectDoc } from './multiselect.js';
+import { paginationDoc } from './pagination.js';
 import { pieChartDoc } from './piechart.js';
 import { pipelineDoc } from './pipeline.js';
 import { scatterChartDoc } from './scatterchart.js';
@@ -17,9 +20,11 @@ import { segmentedBarDoc } from './segmentedbar.js';
 import { selectionTrayDoc } from './selectiontray.js';
 import { sparklineDoc } from './sparkline.js';
 import { statDoc } from './stat.js';
+import { textFilterDoc } from './textfilter.js';
 import { timelineChartDoc } from './timelinechart.js';
 import { timeRangePickerDoc } from './timerangepicker.js';
 import type { ComponentDoc } from './types.js';
+import { useCollectionDoc } from './usecollection.js';
 import { zoomablePictureDoc } from './zoomablepicture.js';
 
 /** The components that have a page of their own, each after the page it is part of. */
@@ -46,6 +51,11 @@ export const componentDocs: readonly ComponentDoc[] = [
   mediaViewerDoc,
   zoomablePictureDoc,
   selectionTrayDoc,
+  useCollectionDoc,
+  paginationDoc,
+  textFilterDoc,
+  collectionPreferencesDoc,
+  multiSelectDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

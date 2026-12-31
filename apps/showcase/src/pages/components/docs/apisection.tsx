@@ -1,5 +1,6 @@
 import { Link } from '@skonkwerks/patina';
 
+import { isHook } from '../../../lib/docs/pageapi.js';
 import type {
   ComponentDoc,
   ComponentSource,
@@ -89,15 +90,17 @@ export const ApiSection = ({
           <InlineText text={doc.inherited} />
         </p>
       )}
-      <Subsection title={doc.name}>
-        <PropertyReference
-          name={doc.name}
-          layout={doc.properties}
-          properties={api.properties}
-          source={source}
-          idPrefix='properties'
-        />
-      </Subsection>
+      {!isHook(doc) && (
+        <Subsection title={doc.name}>
+          <PropertyReference
+            name={doc.name}
+            layout={doc.properties}
+            properties={api.properties}
+            source={source}
+            idPrefix='properties'
+          />
+        </Subsection>
+      )}
       {doc.parts?.map(({ name, summary, properties }) => (
         <Subsection key={name} title={name}>
           <p className='text-canvas-foreground max-w-prose text-sm leading-6'>
@@ -114,6 +117,28 @@ export const ApiSection = ({
           />
         </Subsection>
       ))}
+      {api.functions.length > 0 && (
+        <Subsection title='Functions'>
+          <Reference
+            groups={api.functions.map(({ name, summary }) => ({
+              id: `function-${sectionId(name)}`,
+              title: name,
+              isOpen: true,
+              content: (
+                <div className='flex flex-col gap-3 px-4 py-3 text-sm leading-6'>
+                  <p className='max-w-prose'>
+                    <InlineText text={summary} />
+                  </p>
+                  <CodeBlock
+                    code={source.functions[name] ?? []}
+                    label={`Signature of ${name}`}
+                  />
+                </div>
+              ),
+            }))}
+          />
+        </Subsection>
+      )}
       {api.types.length > 0 && (
         <Subsection title='Types'>
           <Reference
@@ -148,28 +173,6 @@ export const ApiSection = ({
                 ),
               }),
             )}
-          />
-        </Subsection>
-      )}
-      {api.functions.length > 0 && (
-        <Subsection title='Functions'>
-          <Reference
-            groups={api.functions.map(({ name, summary }) => ({
-              id: `function-${sectionId(name)}`,
-              title: name,
-              isOpen: true,
-              content: (
-                <div className='flex flex-col gap-3 px-4 py-3 text-sm leading-6'>
-                  <p className='max-w-prose'>
-                    <InlineText text={summary} />
-                  </p>
-                  <CodeBlock
-                    code={source.functions[name] ?? []}
-                    label={`Signature of ${name}`}
-                  />
-                </div>
-              ),
-            }))}
           />
         </Subsection>
       )}

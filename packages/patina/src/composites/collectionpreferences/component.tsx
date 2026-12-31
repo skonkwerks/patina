@@ -7,39 +7,31 @@ import PreferencesForm from './form.js';
 import type { CollectionPreferencesValue } from './types.js';
 
 export type CollectionPreferencesProps = {
-  /** The preferences in force, held and stored by the app (controlled). */
+  /** The current preferences. The form displays a control for each property that is set. */
   preferences: CollectionPreferencesValue;
   /**
-   * The person saved new preferences: the app takes them in at once, into its state and browser
-   * storage, as a device's preferences are kept. The panel closes as Save is pressed, so a store
-   * that is a server write, with a pending Save and a failure to show, is not served.
+   * Called when the user saves the form. Store the preferences synchronously, such as in browser
+   * storage, because the panel closes immediately.
    */
   onConfirm: (preferences: CollectionPreferencesValue) => void;
   /**
-   * The page sizes the person chooses among, for a `preferences` with a `pageSize`, the size in
-   * force among them: a size not among them leaves the page size with nothing chosen.
+   * The page sizes to select from, which must include the current `pageSize`. Without it, the page
+   * size is not displayed.
    */
   pageSizeOptions?: readonly number[];
   /**
-   * The gear's name, which says whose preferences it opens where a page has more than one table:
-   * "Invoice preferences". By default the words in force ("Preferences").
+   * The accessible name of the button. Set it when a page contains several tables. Defaults to the
+   * `collectionPreferences.triggerLabel` message.
    */
   'aria-label'?: string;
-  /** The side panel's title, naming what the preferences are of. By default the gear's name. */
+  /** The title of the side panel. Defaults to the accessible name of the button. */
   title?: string;
 };
 
 /**
- * A table's preferences, as Cloudscape's: a gear in the table's `preferences` slot that opens them
- * in the shell's side panel, beside the table, where a form of several preferences belongs. The
- * panel holds a form of the preferences the app holds: the page size, a radio group of the app's
- * sizes; wrapped lines, striped rows and compact rows, each a checkbox.
- * Save gives the app the new preferences and closes the panel; Cancel, Escape and the panel's
- * close drop the changes, and the focus goes back to the gear; while nothing has changed, Save
- * says so. Its words are the words in force; the gear's name and the panel's title are also given
- * per use, for a page with more than one table, and the form's own words, the same for every
- * table, per use through an `I18nProvider` around it. It needs the app shell, whose side panel it
- * opens.
+ * A button that opens the display preferences of a table in the side panel: the page size, line
+ * wrapping, striped rows and compact rows. Changes take effect when they are saved. Pass it to the
+ * `preferences` slot of `Table`. It requires an `AppShell`, which contains the side panel.
  */
 export const CollectionPreferences = ({
   preferences,

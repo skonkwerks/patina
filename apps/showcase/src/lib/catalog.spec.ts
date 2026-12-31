@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
+import { readPackageApi } from '../../agentguide.js';
 import { catalog, notInGallery } from './catalog.js';
 import { sectionId } from './gallery.js';
 
@@ -83,8 +84,13 @@ describe('the catalog', () => {
     expect([...exported].filter((name) => !listed.includes(name))).toEqual([]);
   });
 
-  it('lists only components the package exports, each once', () => {
-    expect(listed.filter((name) => !exported.has(name))).toEqual([]);
+  it('lists only components and hooks the package exports, each once', () => {
+    const hooks = [...readPackageApi().exported].filter((name) =>
+      /^use[A-Z]/.test(name),
+    );
+    expect(
+      listed.filter((name) => !exported.has(name) && !hooks.includes(name)),
+    ).toEqual([]);
     expect(listed.filter((name, at) => listed.indexOf(name) !== at)).toEqual(
       [],
     );

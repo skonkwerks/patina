@@ -26,61 +26,59 @@ import {
   multiSelectTriggerStyles,
 } from './styles.js';
 
-export type MultiSelectOption = { id: string; label: string };
+/** An option of a `MultiSelect`. */
+export type MultiSelectOption = {
+  /** A unique identifier, used in `selectedKeys`. */
+  id: string;
+  /** The display text, which is also searched. */
+  label: string;
+};
 
 export type MultiSelectProps = (
   | {
-      /** The field's visible label, such as "Tags": it names the trigger and the list. */
+      /** The visible label, which is also the accessible name of the list. */
       label: string;
       'aria-label'?: undefined;
     }
   | {
       label?: undefined;
-      /** The field's name without a visible label, for a field in a toolbar. */
+      /** The accessible name. Required without a visible `label`. */
       'aria-label': string;
     }
 ) &
   FieldHeaderProps & {
-    /** What the closed trigger shows: the caller's summary of the choice, or of an empty one. */
+    /** The text of the closed field, such as the names or the number of the selected options. */
     summary: string;
-    /** The accessible name of the search field inside. */
+    /** The accessible name of the search field. */
     searchLabel: string;
-    /** What the list says when the search matches no option. */
+    /** The text displayed when no option matches the search. */
     noMatchesLabel: string;
-    /** The name of the button under the list that empties the choice. */
+    /** The label of the button that clears the selection. */
     clearLabel: string;
-    /** Why Clear cannot be pressed while nothing is chosen, such as "Nothing is chosen". */
+    /** The explanation on the clear button when nothing is selected. */
     clearDisabledReason: string;
-    /** The choices, in the order the list shows them. */
+    /** The options, in display order. */
     options: readonly MultiSelectOption[];
     /**
-     * The chosen options' ids, as React Aria's `Selection`. The object `onSelectionChange` gives is
-     * stored and passed back unchanged, so React Aria keeps its range anchor; arrays for actions or
-     * the summary are derived from it separately. `onSelectionChange` never gives `'all'`: select
-     * all gives an explicit set of every option's id, or, under a search, the earlier choice plus
-     * the options shown, so an option the search hides is never chosen by it. A caller's `'all'` is
-     * read as every option's id.
+     * The `id`s of the selected options, or `all`. Store the value from `onSelectionChange`
+     * unchanged.
      */
     selectedKeys: Selection;
     /**
-     * Called with the chosen options' ids, never `'all'`: select all gives every option's id, or
-     * under a search those it shows, added to the earlier choice.
+     * Called with the `id`s of the selected options. The value is never `all`: selecting all
+     * options during a search adds only those displayed.
      */
     onSelectionChange: (keys: Selection) => void;
-    /** Whether the choice is locked, such as while a write that uses it is pending. */
+    /** Whether the field is disabled. Defaults to `false`. */
     isDisabled?: boolean;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * Choose any number of options from a list that can be searched, under the shared field header: a
- * button that says what is chosen, opening a popover with a search field over a multiple-selection
- * list, and Clear under the list, which empties the choice with one press. Clear is always there,
- * so pressing it never takes the focus away: while nothing is chosen, it says why it cannot be
- * pressed. The search only narrows what the list shows; the choice is the caller's, unchanged. The
- * button is named by the label and described by the `description`, which the field wires itself, as
- * it is not one React Aria field.
+ * Selects any number of options from a searchable list in a popover. The closed field displays a
+ * summary of the selection, and a button clears it. The search filters the displayed options and
+ * does not affect the selection.
  */
 export const MultiSelect = ({
   label,

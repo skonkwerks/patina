@@ -9,7 +9,7 @@ import { sectionId } from '../gallery.js';
 import { componentApi } from '../properties.js';
 import { codeText } from './code.js';
 import { inlineParts } from './inline.js';
-import { pageApi } from './pageapi.js';
+import { isHook, pageApi } from './pageapi.js';
 import { componentDocs } from './registry.js';
 import type { PropertyLayout } from './types.js';
 
@@ -51,6 +51,18 @@ describe.each(componentDocs)('the page $slug', (doc) => {
         .map(({ name }) => name);
       expect(layout.main).toEqual(expect.arrayContaining(required));
     }
+  });
+
+  it('recommends only what the package exports, or a property of its own', () => {
+    const named = doc.alternatives.flatMap(({ use }) =>
+      [...use.matchAll(/`([a-z]*[A-Z]\w*)`/g)].map(([, name = '']) => name),
+    );
+    const own = componentApi(source, doc.name).properties.map(
+      ({ name }) => name,
+    );
+    expect(
+      named.filter((name) => !source.exported.has(name) && !own.includes(name)),
+    ).toEqual([]);
   });
 
   it('says what every function does', () => {
@@ -111,7 +123,9 @@ describe.each(componentDocs)('the page $slug', (doc) => {
       expect(new Set(code.flat().map(([kind]) => kind)).size).toBeGreaterThan(
         3,
       );
-      expect(codeText(code)).toContain(`<${doc.name}`);
+      expect(codeText(code)).toContain(
+        isHook(doc) ? `${doc.name}(` : `<${doc.name}`,
+      );
       expect(codeText(code)).not.toContain('displayName');
     }
     for (const { type } of described.flatMap(({ properties }) => properties)) {
