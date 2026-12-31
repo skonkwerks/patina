@@ -98,7 +98,12 @@ export type ZoomablePictureProps = {
  * (`onError`, `onFullSizeError`), and can draw on the picture (`children`), following its zoom and
  * pan. The app can hold its view (`view` and `onViewChange`), so that pictures shown side by side
  * zoom and pan as one. It fills the box it is given; a box with no height shows nothing. Its pan is
- * React Aria's `useMove`; its controls are `IconButton`s whose names show as tooltips.
+ * React Aria's `useMove`; its controls are `IconButton`s whose names show as tooltips. In a
+ * `Carousel` or a `MediaViewer`, the frame draws them, in its bottom end corner, for the slide it
+ * shows, so they stand still while the slides turn, and keep the focus on a turn to the slide
+ * beside; a slide with no
+ * `ZoomablePicture` has none. Pictures in one slide that share a view (the same `view` and the same
+ * `onViewChange`) have one set there; ones that do not each keep their own.
  */
 export const ZoomablePicture = (props: ZoomablePictureProps) => (
   <Picture {...props} />

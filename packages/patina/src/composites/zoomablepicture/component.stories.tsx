@@ -4,8 +4,9 @@ import { I18nProvider } from 'react-aria-components';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
+import { Dialog, DialogModal, DialogTrigger } from '../../aria/dialog/index.js';
 import { TextField } from '../../aria/textfield/index.js';
-import { nextFrames } from '../../internal/frame.testing.js';
+import { nextFrame, nextFrames } from '../../internal/frame.testing.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
 import { pause } from '../../internal/time.testing.js';
 import {
@@ -348,12 +349,11 @@ export const InACarousel: Story = {
     const status = within(carousel).getByRole('status');
     const room = roomNamed(canvasElement, 'One');
     // The controls are drawn once the room is measured.
-    const zoomIn = await within(room.parentElement ?? room).findByRole(
-      'button',
-      { name: 'Zoom in' },
-    );
+    const zoomIn = await within(carousel).findByRole('button', {
+      name: 'Zoom in',
+    });
     await waitFor(() =>
-      expect(within(room.parentElement ?? room).getByText(/%$/)).toBeVisible(),
+      expect(within(carousel).getByText(/^\d+%$/)).toBeVisible(),
     );
     await userEvent.click(zoomIn);
     await userEvent.click(zoomIn);
@@ -382,7 +382,7 @@ export const InACarousel: Story = {
     await expect(room.scrollLeft).toBeGreaterThan(panned);
     // A drag that starts on the controls, here on the scale in words, drags no carousel either.
     const releaseOnControls = await dragSideways(
-      within(room.parentElement ?? room).getByText(/%$/),
+      within(carousel).getByText(/^\d+%$/),
       -room.getBoundingClientRect().width * 0.4,
     );
     await releaseOnControls();
@@ -403,6 +403,200 @@ export const InACarousel: Story = {
     room.focus();
     await userEvent.keyboard('{ArrowRight}');
     await expect(status).toHaveTextContent('2 of 3');
+  },
+};
+
+/**
+ * A slide of the mixed set: a picture, two that share one view, two that each hold their own, one
+ * whose dialog shows a picture, or a stand-in for a video.
+ */
+type MixedItem = Readonly<{
+  id: string;
+  kind: 'picture' | 'shared' | 'separate' | 'dialog' | 'video';
+}>;
+
+const MIXED: readonly MixedItem[] = [
+  { id: 'first', kind: 'picture' },
+  { id: 'second', kind: 'picture' },
+  { id: 'video', kind: 'video' },
+  { id: 'shared', kind: 'shared' },
+  { id: 'separate', kind: 'separate' },
+  { id: 'dialog', kind: 'dialog' },
+];
+
+const MixedSlide = ({ item }: { item: MixedItem }) => {
+  const [view, setView] = useState<ZoomablePictureView | null>(null);
+  const [isAlone, setIsAlone] = useState(false);
+  const picture = (name: string, width = 1600) => (
+    <ZoomablePicture
+      src={FITTED}
+      alt={name}
+      width={width}
+      height={(width * 3) / 4}
+      {...(item.kind === 'shared' ? { view, onViewChange: setView } : {})}
+    />
+  );
+  switch (item.kind) {
+    case 'video':
+      return (
+        <video controls aria-label='Video' className='size-full'>
+          <track kind='captions' />
+        </video>
+      );
+    case 'shared':
+    case 'separate':
+      return (
+        <div className='grid size-full grid-cols-2 gap-2'>
+          {picture(`${item.id} left`, 800)}
+          {!isAlone && picture(`${item.id} right`)}
+          {item.kind === 'separate' && (
+            <button type='button' hidden onClick={() => setIsAlone(true)}>
+              Leave the left alone
+            </button>
+          )}
+        </div>
+      );
+    case 'dialog':
+      return (
+        <DialogTrigger>
+          <Button>Open the picture</Button>
+          <DialogModal>
+            <Dialog title='The harbor' closeLabel='Close'>
+              <div className='h-60'>{picture('In the dialog')}</div>
+            </Dialog>
+          </DialogModal>
+        </DialogTrigger>
+      );
+    case 'picture':
+      return picture(item.id);
+  }
+};
+
+const MixedGallery = () => {
+  const state = useCarouselState({ items: MIXED });
+  return (
+    <Carousel
+      {...carouselText}
+      state={state}
+      aria-label='Harbor'
+      shape={{ width: 4, height: 3 }}
+      renderSlide={(item) => <MixedSlide item={item} />}
+      className='h-[28rem] max-w-xl'
+    />
+  );
+};
+
+/**
+ * In a carousel, the frame draws the controls of the slide shown, so they stand still while the
+ * slides turn, are the same elements on the next picture, and keep the focus. They act on the
+ * picture shown. A slide with nothing to zoom has none, and the carousel takes the focus they
+ * held. Two pictures that share a view have one set, which zooms both and can always take the view
+ * out again, though the pictures fit at different scales; two that share none each keep their own,
+ * as does a picture in a dialog that a slide opens.
+ */
+export const ControlsStandStill: Story = {
+  render: () => <MixedGallery />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const carousel = canvas.getByRole('region', { name: 'Harbor' });
+    const zoomIn = () =>
+      within(carousel).queryAllByRole('button', { name: 'Zoom in' });
+    const percent = () => within(carousel).getByText(/^\d+%$/).textContent;
+    const next = within(carousel).getByRole('button', { name: 'Next' });
+    await waitFor(() => expect(zoomIn()).toHaveLength(1));
+    const [control] = zoomIn();
+    if (control === undefined) {
+      throw new Error('The carousel has no zoom controls.');
+    }
+    const fitted = percent();
+
+    // The controls take the picture's keys: zoomed in, then fitted again.
+    control.focus();
+    await userEvent.keyboard('+');
+    await expect(percent()).not.toBe(fitted);
+    await userEvent.keyboard('0');
+    await expect(percent()).toBe(fitted);
+
+    // An arrow turns the carousel from them: they do not move with the slides, and keep the focus.
+    const place = control.getBoundingClientRect().left;
+    await userEvent.keyboard('{ArrowRight}');
+    for (let frame = 0; frame < 10; frame += 1) {
+      await nextFrame(view);
+      await expect(control.getBoundingClientRect().left).toBe(place);
+    }
+    await expect(zoomIn()).toEqual([control]);
+    await expect(control).toHaveFocus();
+    // They zoom the picture now shown, and no other.
+    await userEvent.keyboard('+');
+    await expect(roomNamed(carousel, 'second')).toHaveAttribute(
+      'tabindex',
+      '0',
+    );
+    await userEvent.keyboard('0');
+
+    // A video has none, and the carousel takes the focus they held, so an arrow still turns it.
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(zoomIn()).toHaveLength(0);
+    await expect(carousel).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}');
+
+    // Two that share a view: one set, which zooms the one with the smaller fit, and then both.
+    await waitFor(() => expect(zoomIn()).toHaveLength(1));
+    const isZoomed = (name: string) =>
+      roomNamed(carousel, name).getAttribute('tabindex') === '0';
+    await userEvent.click(
+      within(carousel).getByRole('button', { name: 'Zoom in' }),
+    );
+    await expect([isZoomed('shared left'), isZoomed('shared right')]).toEqual([
+      false,
+      true,
+    ]);
+    await userEvent.click(
+      within(carousel).getByRole('button', { name: 'Actual size' }),
+    );
+    await expect([isZoomed('shared left'), isZoomed('shared right')]).toEqual([
+      true,
+      true,
+    ]);
+    await userEvent.click(
+      within(carousel).getByRole('button', { name: 'Fit' }),
+    );
+    await expect([isZoomed('shared left'), isZoomed('shared right')]).toEqual([
+      false,
+      false,
+    ]);
+
+    // Two that share none: a set each, in its own picture.
+    await userEvent.click(next);
+    await waitFor(() => expect(zoomIn()).toHaveLength(2));
+    await userEvent.click(zoomIn()[0] ?? next);
+    await expect([
+      isZoomed('separate left'),
+      isZoomed('separate right'),
+    ]).toEqual([true, false]);
+
+    // One of them leaves while the other's own controls hold the focus: the frame draws that one's
+    // controls from then on, and the carousel takes the focus the old ones held.
+    zoomIn()[0]?.focus();
+    within(carousel).getByText('Leave the left alone').click();
+    await waitFor(() => expect(zoomIn()).toHaveLength(1));
+    await expect(carousel).toHaveFocus();
+
+    // A dialog a slide opens is not in the frame: its picture has its own controls.
+    await userEvent.click(next);
+    await expect(zoomIn()).toHaveLength(0);
+    await userEvent.click(
+      within(carousel).getByRole('button', { name: 'Open the picture' }),
+    );
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole(
+      'dialog',
+      { name: 'The harbor' },
+    );
+    await within(dialog).findByRole('button', { name: 'Zoom in' });
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Close' }),
+    );
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
   },
 };
 

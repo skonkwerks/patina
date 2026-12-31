@@ -5,7 +5,7 @@ import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
 import { TextField } from '../../aria/textfield/index.js';
-import { nextFrame } from '../../internal/frame.testing.js';
+import { nextFrame, nextFrames } from '../../internal/frame.testing.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
 import { pause } from '../../internal/time.testing.js';
 import { AFTER_RELEASE_MS, dragSideways } from './drag.testing.js';
@@ -427,6 +427,111 @@ export const ChangingSet: Story = {
     await expect(status).toHaveTextContent('5 of 7');
     await expect(shownPicture()).toBe('Picture 4');
     await settled(carousel);
+  },
+};
+
+/**
+ * A carousel over a window of a long list, as an app that reads its list a day at a time holds: a
+ * turn moves the window with it, so pictures arrive or leave before the one turned to in the same
+ * commit. `Add a picture at the start` changes the place of the picture shown, and nothing else.
+ */
+const WindowCarousel = () => {
+  const [from, setFrom] = useState(4);
+  const [to, setTo] = useState(12);
+  const state = useCarouselState({
+    items: pictures(to - from + 1, from),
+    defaultCurrentId: 'picture-8',
+  });
+  /** Turns by `step`, and moves the window's start to the picture `start`. */
+  const turn = (step: -1 | 1, start: number) => {
+    state.turnBy(step);
+    setFrom(start);
+    setTo((end) => Math.max(end, start + 8));
+  };
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <Carousel
+        {...carouselText}
+        state={state}
+        aria-label='Pictures'
+        shape={{ width: 4, height: 3 }}
+        renderSlide={(picture) => <PictureSlide picture={picture} />}
+        className='w-full max-w-xl'
+      />
+      <div className='flex flex-wrap gap-2'>
+        <Button onPress={() => turn(1, from + 3)}>Next, three leave</Button>
+        <Button onPress={() => turn(1, from + 1)}>Next, one leaves</Button>
+        <Button onPress={() => turn(-1, from - 3)}>
+          Previous, three arrive
+        </Button>
+        <Button onPress={() => turn(-1, from - 1)}>
+          Previous, one arrives
+        </Button>
+        <Button onPress={() => setFrom(from - 1)}>
+          Add a picture at the start
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+/** How far the slide shown stands from its place, as a share of the frame's width. */
+const slideOffset = (carousel: HTMLElement) => {
+  const frame = frameOf(carousel).getBoundingClientRect();
+  return (
+    (currentSlide(carousel).getBoundingClientRect().left - frame.left) /
+    frame.width
+  );
+};
+
+/**
+ * Pictures arrive or leave in the same commit as a turn: Next still slides in from the right and
+ * Previous from the left, whatever the new picture's place in the new set is. A picture that
+ * arrives before the one shown while a turn is on its way does not cut the turn short; at rest, it
+ * moves nothing.
+ */
+export const TurnsAsTheSetMoves: Story = {
+  render: () => <WindowCarousel />,
+  play: async ({ canvas, canvasElement }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const carousel = carouselNamed(canvasElement);
+    const status = within(carousel).getByRole('status');
+    const press = (name: string) =>
+      canvas.getByRole('button', { name }).click();
+    await settled(carousel);
+    await expect(status).toHaveTextContent('5 of 9');
+
+    const turns = [
+      { name: 'Next, three leave', side: 1, position: '3 of 9' },
+      { name: 'Previous, three arrive', side: -1, position: '5 of 12' },
+      { name: 'Next, one leaves', side: 1, position: '5 of 11' },
+      { name: 'Previous, one arrives', side: -1, position: '5 of 12' },
+    ];
+    for (const { name, side, position } of turns) {
+      press(name);
+      await nextFrames(view);
+      await expect(slideOffset(carousel) * side).toBeGreaterThan(0.1);
+      await expect(status).toHaveTextContent(position);
+      await settled(carousel);
+      await pause(TURN_MS);
+    }
+
+    // The place alone changes while a turn is on its way: the turn goes on from where it is.
+    press('Next, one leaves');
+    await nextFrames(view);
+    const before = slideOffset(carousel);
+    press('Add a picture at the start');
+    await nextFrames(view);
+    const after = slideOffset(carousel);
+    await expect(after).toBeGreaterThan(0.02);
+    await expect(after).toBeLessThan(before);
+    await settled(carousel);
+    await pause(TURN_MS);
+
+    // At rest, it moves nothing.
+    press('Add a picture at the start');
+    await nextFrames(view);
+    await expect(Math.abs(slideOffset(carousel))).toBeLessThan(0.01);
   },
 };
 

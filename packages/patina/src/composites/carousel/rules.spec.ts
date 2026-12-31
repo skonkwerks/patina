@@ -14,6 +14,7 @@ import {
   stripPosition,
   swipeIndex,
   turnedPlace,
+  turnOrigin,
   turnStart,
 } from './rules.js';
 
@@ -261,6 +262,46 @@ describe('turnStart', () => {
     expect(turnStart(3, 4, 100, false)).toBeUndefined();
     expect(turnStart(4, 3, 100, true)).toBeUndefined();
     expect(turnStart(3, 3, 100, false)).toBeUndefined();
+  });
+});
+
+describe('turnOrigin', () => {
+  const set = (...ids: string[]) => ids.map((id) => ({ id }));
+  const items = set('a', 'b', 'c', 'd', 'e');
+
+  it('is where the slide turned from stands in the set as it is now', () => {
+    const previous = { id: 'c', index: 2, items };
+    expect(turnOrigin(previous, items, { id: 'd', index: 3 })).toBe(2);
+    // Two slides left the front with the turn: the new slide's place is lower than the old one's.
+    expect(
+      turnOrigin(previous, set('c', 'd', 'e'), { id: 'd', index: 1 }),
+    ).toBe(0);
+    // One left: both have the same place, in two sets.
+    expect(
+      turnOrigin(previous, set('b', 'c', 'd', 'e'), { id: 'd', index: 2 }),
+    ).toBe(1);
+    // Two arrived with a turn back.
+    expect(
+      turnOrigin(previous, set('y', 'z', 'a', 'b', 'c'), { id: 'b', index: 3 }),
+    ).toBe(4);
+  });
+
+  it('follows the old order when the slide turned from left with the turn', () => {
+    const previous = { id: 'c', index: 2, items };
+    expect(turnOrigin(previous, set('d', 'e'), { id: 'd', index: 0 })).toBe(-1);
+    expect(
+      turnOrigin(previous, set('y', 'z', 'a', 'b'), { id: 'b', index: 3 }),
+    ).toBe(4);
+  });
+
+  it('is none when a slide took the place of one that left, or no slide is left to go by', () => {
+    const previous = { id: 'c', index: 2, items };
+    expect(
+      turnOrigin(previous, set('a', 'b', 'd', 'e'), { id: 'd', index: 2 }),
+    ).toBeUndefined();
+    expect(
+      turnOrigin(previous, set('x', 'y'), { id: 'x', index: 0 }),
+    ).toBeUndefined();
   });
 });
 

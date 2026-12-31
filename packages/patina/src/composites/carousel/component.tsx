@@ -1,8 +1,9 @@
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
-import { type ReactNode, useEffect, useLayoutEffect, useRef } from 'react';
+import { type ReactNode, useEffectEvent, useLayoutEffect, useRef } from 'react';
 
 import { IconButton } from '../../aria/iconbutton/index.js';
 import Frame from './frame.js';
+import { useKeptFocus } from './keptfocus.js';
 import { useCarouselKeyboard } from './keyboard.js';
 import Position from './position.js';
 import { indicatorKind } from './rules.js';
@@ -135,8 +136,10 @@ export type CarouselProps<T extends CarouselItem> = CarouselBaseProps<T> &
  * focusable, so the press that reaches an end keeps the focus; a set of one has both, so the frame
  * keeps its place when the set grows. When the set changes under it, it stays on the slide it
  * shows (`useCarouselState`). Its slides are the app's, drawn by `renderSlide`; it keeps one frame
- * for all of them, so Previous and Next never move. The focus never falls to the page: when what
- * holds it goes away (a slide that turns out of view or leaves the set, the scrubber when the set
+ * for all of them, so Previous and Next never move, nor do the controls of a `ZoomablePicture` in
+ * a slide, which the frame draws over the slides for the one shown. The focus never falls to the page: when what
+ * holds it goes away (a slide that turns out of view or leaves the set, the zoom
+ * controls when the slide turned to has none, the scrubber when the set
  * shrinks to nine or fewer, Previous and Next when the set empties), the carousel itself takes it,
  * and then shows the focus ring. Motion that carries nothing (the slide's slide, the spring back)
  * is left out under reduced motion. An empty set shows an empty frame, with Previous and Next
@@ -165,11 +168,7 @@ export const Carousel = <T extends CarouselItem>({
   pendingText,
 }: CarouselProps<T>) => {
   const region = useRef<HTMLDivElement>(null);
-  // Whether the focus is in the carousel, or left it for nowhere while the person stayed. A control
-  // the carousel removes or disables takes the focus with it, and the browser says so late, as a
-  // blur toward nothing, or not at all; focus events are the only record of where the focus was,
-  // and React keeps none. A press anywhere else on the page is the person leaving.
-  const holdsFocus = useRef(false);
+  const { keepFocus, focusProps } = useKeptFocus(region);
   const { items, index, current } = state;
   const count = items.length;
   const kind = indicator === undefined ? 'none' : indicatorKind(count);
@@ -177,44 +176,11 @@ export const Carousel = <T extends CarouselItem>({
   const keyboard = useCarouselKeyboard(state, isPending);
   const styles = carouselStyles();
 
-  // A press outside the carousel moves the focus there, or to nothing when what is pressed takes
-  // none (the page's background): either way the person has left, and the carousel no longer keeps
-  // a focus it lost. A subscription to the document, which React does not render.
-  useEffect(() => {
-    const page = region.current?.ownerDocument;
-    if (page === undefined) {
-      return;
-    }
-    const onPointerDown = (event: PointerEvent) => {
-      if (
-        !(event.target instanceof Node) ||
-        !region.current?.contains(event.target)
-      ) {
-        holdsFocus.current = false;
-      }
-    };
-    page.addEventListener('pointerdown', onPointerDown, true);
-    return () => page.removeEventListener('pointerdown', onPointerDown, true);
-  }, []);
-
-  // After a change that can take away what holds the focus (the slide shown, the scrubber, or
-  // Previous and Next as the set empties), and before the browser moves a lost focus to the page:
-  // the carousel takes it, where it stands, without scrolling the page. A slide out of view is
-  // inert, and the focus left inside one is lost too.
+  // After a change that can take away what holds the focus: the slide shown, the scrubber, or
+  // Previous and Next as the set empties. The frame says when the slide's controls it draws go.
+  const onFocusAtRisk = useEffectEvent(keepFocus);
   useLayoutEffect(() => {
-    const element = region.current;
-    if (element === null || !holdsFocus.current) {
-      return;
-    }
-    const page = element.ownerDocument;
-    const active = page.activeElement;
-    const isLost =
-      active === null ||
-      active === page.body ||
-      (element.contains(active) && active.closest('[inert]') !== null);
-    if (isLost) {
-      element.focus({ preventScroll: true });
-    }
+    onFocusAtRisk();
   }, [current?.id, isEmpty, kind]);
 
   // A drag or the scrubber let go while the carousel holds still turns nothing: the frame springs
@@ -236,18 +202,7 @@ export const Carousel = <T extends CarouselItem>({
       // Not a Tab stop: it takes the focus when what held it goes away, or from a press on the frame.
       tabIndex={-1}
       className={styles.root({ className })}
-      onFocus={() => {
-        holdsFocus.current = true;
-      }}
-      onBlur={(event) => {
-        // A blur toward nothing may be the loss the effect above makes good, so it is kept.
-        if (
-          event.relatedTarget !== null &&
-          !event.currentTarget.contains(event.relatedTarget)
-        ) {
-          holdsFocus.current = false;
-        }
-      }}
+      {...focusProps}
       {...keyboard}
     >
       <div className={styles.row()}>
@@ -284,6 +239,7 @@ export const Carousel = <T extends CarouselItem>({
           allowsDragging={allowsDragging && !isPending}
           shape={shape}
           onTurn={turnTo}
+          onControlsGone={keepFocus}
         />
         <IconButton
           aria-label={nextLabel}

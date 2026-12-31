@@ -1,5 +1,6 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { use, useEffect, useEffectEvent, useRef, useState } from 'react';
 
+import { FrameContext, useFrameControls } from '../../internal/framecontext.js';
 import { CAROUSEL_OWN_DRAG } from '../carousel/index.js';
 import type { ZoomablePictureProps } from './component.js';
 import Controls from './controls.js';
@@ -35,6 +36,10 @@ const C = ({
   className,
 }: ZoomablePictureProps) => {
   const [roomSize, setRoomSize] = useState<Size>({ width: 0, height: 0 });
+  // Whether the picture stands in a carousel's frame, which then draws its controls: known once
+  // the room is measured, since a dialog a slide opens is in the slide for React and not on the page.
+  const frame = use(FrameContext);
+  const [isInFrame, setIsInFrame] = useState(false);
   // The full-size picture that loaded.
   const [loadedFullSizeSrc, setLoadedFullSizeSrc] = useState<string>();
   // Read and written in handlers and effects only, never in render: the fitted picture's own
@@ -90,6 +95,9 @@ const C = ({
   // measured, or resized, may show more of a fitted picture than it has.
   const onRoomSized = useEffectEvent((size: Size) => {
     setRoomSize(size);
+    setIsInFrame(
+      frame !== null && room.current !== null && frame.contains(room.current),
+    );
     askIfWanted(scaleIn(size));
   });
   useEffect(() => {
@@ -124,11 +132,22 @@ const C = ({
   }, [scale, isMeasured]);
 
   const gestures = useRoomGestures({ room, scale, fit, isZoomed, changeScale });
+  const controls = { scale, fit, isZoomed, onZoom: changeScale };
+  // Of pictures that share a view, the one with the smallest fit is zoomed in whenever any is, so
+  // its controls are the ones that can always take the view out again.
+  const drawsControls = useFrameControls({
+    controls: isMeasured ? (
+      <Controls {...controls} onKeyDown={gestures.onKeyDown} />
+    ) : null,
+    isInFrame,
+    sharing: view === undefined ? undefined : onViewChange,
+    order: fit,
+  });
   const showsFullSize =
     fullSizeSrc !== undefined && loadedFullSizeSrc === fullSizeSrc;
   return (
     // The keys and the drag are the picture's on its controls as on its room: while zoomed in, an
-    // arrow on Zoom in pans the picture, and a drag there drags no carousel around it.
+    // arrow on Zoom in pans the picture. Controls a carousel's frame draws take the keys with them.
     <div
       className={styles.root({ className })}
       {...{ [CAROUSEL_OWN_DRAG]: isZoomed ? '' : undefined }}
@@ -188,14 +207,7 @@ const C = ({
           {children}
         </div>
       </div>
-      {isMeasured && (
-        <Controls
-          scale={scale}
-          fit={fit}
-          isZoomed={isZoomed}
-          onZoom={changeScale}
-        />
-      )}
+      {isMeasured && drawsControls && <Controls {...controls} />}
     </div>
   );
 };

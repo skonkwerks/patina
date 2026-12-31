@@ -4,6 +4,7 @@ import {
   IconZoomOut,
   IconZoomScan,
 } from '@tabler/icons-react';
+import type { KeyboardEvent } from 'react';
 import { useLocale } from 'react-aria-components';
 
 import { IconButton } from '../../aria/iconbutton/index.js';
@@ -17,15 +18,20 @@ type ControlsProps = {
   isZoomed: boolean;
   /** Zooms to this scale, keeping the room's middle. */
   onZoom: (scale: number) => void;
+  /**
+   * The picture's keys, for controls a carousel's frame draws, outside the picture's own element:
+   * inside it, that element takes them.
+   */
+  onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void;
 };
 
 /**
  * A sidecar of `ZoomablePicture`, private to the family: its controls, floating over the room's
- * bottom end. Each is an icon whose name shows as its tooltip, since an icon alone may not say
+ * bottom end, or over a carousel's frame, which draws them for the slide it shows. Each is an icon whose name shows as its tooltip, since an icon alone may not say
  * what it does, and says why it cannot be pressed at an end: Zoom out, the scale in words, Zoom
  * in, Fit (the whole picture), and Actual size (its own pixels, one to one).
  */
-const C = ({ scale, fit, isZoomed, onZoom }: ControlsProps) => {
+const C = ({ scale, fit, isZoomed, onZoom, onKeyDown }: ControlsProps) => {
   const words = useMessages().zoomablePicture;
   const { locale } = useLocale();
   const styles = zoomablePictureStyles();
@@ -33,7 +39,7 @@ const C = ({ scale, fit, isZoomed, onZoom }: ControlsProps) => {
     scale,
   );
   return (
-    <div className={styles.controls()}>
+    <div className={styles.controls()} onKeyDown={onKeyDown}>
       <IconButton
         size='sm'
         aria-label={words.zoomOutLabel}

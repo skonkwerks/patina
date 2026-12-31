@@ -1,6 +1,7 @@
 import type { Key } from 'react-aria-components';
 
 import { type KeyTarget, usesArrowKeys } from '../../internal/keytarget.js';
+import type { CarouselItem } from './state.js';
 
 /*
  * The rules of a carousel that shows one slide of a set at a time, kept pure so they are tested:
@@ -183,6 +184,33 @@ export const stripPosition = (
 ): number => {
   const distance = index * width;
   return isRightToLeft || distance === 0 ? distance : -distance;
+};
+
+/**
+ * The place a turn comes from, in the set as it is now (`items`), when the carousel goes from the
+ * slide it showed (`previous`, with the set as it was) to the one at `next`. Slides can arrive or
+ * leave with the turn, so a place in the old set says nothing beside one in the new: it is where
+ * the slide turned from stands now; or, when that slide left with the turn, as far from the new
+ * slide as it was in the old set, which can be past an end. None when nothing turned: the slide
+ * shown left and another took its place, or the two sets have no slide to go by.
+ */
+export const turnOrigin = (
+  previous: Readonly<{
+    id: Key | undefined;
+    index: number;
+    items: readonly CarouselItem[];
+  }>,
+  items: readonly CarouselItem[],
+  next: Readonly<{ id: Key | undefined; index: number }>,
+): number | undefined => {
+  const place = items.findIndex((item) => item.id === previous.id);
+  if (place >= 0) {
+    return place;
+  }
+  const before = previous.items.findIndex((item) => item.id === next.id);
+  return before < 0 || next.index === previous.index
+    ? undefined
+    : next.index - (before - previous.index);
 };
 
 /**
