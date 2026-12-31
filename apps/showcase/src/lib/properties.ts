@@ -137,6 +137,9 @@ const merged = (forms: readonly Property[]): Property[] => {
     : [{ ...written, isRequired: forms.every((form) => form.isRequired) }];
 };
 
+/** `Omit` or `Pick` of a type, and the names it leaves out or takes. */
+const SOME_OF = /\b(Omit|Pick)<\s*(\w+)(?:<[^<>]*>)?,([^<>]*)>/g;
+
 /** A type's properties, with those of the package's types it is put together from. */
 export const propertiesOf = (api: PackageApi, name: string): Property[] => {
   const declaration = typeOf(api, name);
@@ -150,10 +153,22 @@ export const propertiesOf = (api: PackageApi, name: string): Property[] => {
     [...parameters.matchAll(/(\w+) extends/g)].map(([, each]) => each),
   );
   const { bodies, outside } = bracesOf(declaration.text.slice(head.length));
+  /** A type's properties less those an `Omit` leaves out, or those alone that a `Pick` takes. */
+  const taken = [...outside.matchAll(SOME_OF)].flatMap(
+    ([, how, type = '', keys = '']) => {
+      const named = new Set(
+        [...keys.matchAll(/'([^']+)'/g)].map(([, key]) => key),
+      );
+      return propertiesOf(api, type).filter(
+        (property) => named.has(property.name) === (how === 'Pick'),
+      );
+    },
+  );
   const all = [
     ...bodies.flatMap(membersIn),
-    ...[...outside.matchAll(/\b[A-Z]\w+\b/g)].flatMap(([type]) =>
-      own.has(type) ? [] : propertiesOf(api, type),
+    ...taken,
+    ...[...outside.replaceAll(SOME_OF, '').matchAll(/\b[A-Z]\w+\b/g)].flatMap(
+      ([type]) => (own.has(type) ? [] : propertiesOf(api, type)),
     ),
   ];
   return [...new Set(all.map((each) => each.name))].flatMap((each) =>

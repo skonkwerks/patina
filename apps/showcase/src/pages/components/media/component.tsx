@@ -17,6 +17,7 @@ const MediaPage = () => (
       title='Media viewer'
       description='Landscapes with their captions and details'
       hint='Turn it with Previous and Next, the arrow keys, a drag, or the dots.'
+      docs='mediaviewer'
     >
       <InlineViewer />
     </Example>
@@ -38,6 +39,7 @@ const MediaPage = () => (
       title='Carousel'
       description='Slides one at a time, with dots'
       hint='Turn it with Previous and Next, the arrow keys, or a drag.'
+      docs='carousel'
     >
       <PictureCarousel />
     </Example>
@@ -45,6 +47,7 @@ const MediaPage = () => (
       title='Pictures side by side'
       description='Two pictures that pan and zoom as one, under one set of controls'
       hint='Zoom in and drag either. To line one up with the other, hold Shift as you drag it, or turn on its Move on its own; Fit puts both back in line.'
+      docs='zoomablepicture'
     >
       <SideBySide />
     </Example>
@@ -52,6 +55,7 @@ const MediaPage = () => (
       title='Selection tray'
       description='Pictures picked to compare, in a tray under the page'
       hint='Pick up to four with the plus, then fold the tray, go to another page and back, compare them, or close it.'
+      docs='selectiontray'
     >
       <ComparePicks />
     </Example>

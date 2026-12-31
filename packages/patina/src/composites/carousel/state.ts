@@ -9,42 +9,41 @@ import {
   turnedPlace,
 } from './rules.js';
 
-/** A slide of a carousel: anything with an id that stays the same while the set changes. */
-export type CarouselItem = Readonly<{ id: Key }>;
+/** A slide. Extend the type with the data that the slide renders. */
+export type CarouselItem = Readonly<{
+  /** A unique identifier. It must not change when the set changes. */
+  id: Key;
+}>;
 
-/** Where a carousel is in its set, and how to turn it; `useCarouselState` holds it. */
+/** The state of a carousel, returned by `useCarouselState`. */
 export type CarouselState<T extends CarouselItem> = Readonly<{
-  /** The set, in order. */
+  /** The slides, in order. */
   items: readonly T[];
-  /** The place of the slide shown, from 0; 0 in an empty set. */
+  /** The zero-based index of the current slide. `0` for an empty set. */
   index: number;
-  /** The slide shown; none in an empty set. */
+  /** The current slide. `undefined` for an empty set. */
   current: T | undefined;
-  /** Turns one slide back (-1) or on (1); at an end, nothing. */
+  /** Moves to the previous (`-1`) or next (`1`) slide. No effect past the first or last slide. */
   turnBy: (step: -1 | 1) => void;
-  /** Turns to the slide with this id; nothing when the set has none. */
+  /** Moves to the slide with the given `id`. No effect when it does not exist. */
   turnTo: (id: Key) => void;
 }>;
 
+/** The options of `useCarouselState`. */
 export type CarouselStateOptions<T extends CarouselItem> = Readonly<{
-  /** The set, in order. It may change while the carousel shows it. */
+  /** The slides, in order. The set can change at any time. */
   items: readonly T[];
   /**
-   * The slide the carousel opens on; the first when it names none. A slide the set does not hold
-   * yet, such as one in a page still being read, is awaited: the carousel shows the first slide
-   * meanwhile, and goes to that one when it first arrives, unless the person has turned the
-   * carousel before then.
+   * The `id` of the initial slide. If the slide is not in the set yet, it is displayed when it
+   * arrives, unless the user has changed the slide. Defaults to the first slide.
    */
   defaultCurrentId?: Key;
 }>;
 
 /**
- * Where a `Carousel` (or a `MediaViewer`) is in its set, held by the component that shows it: the
- * slide shown, by identity, so a slide arriving or leaving before it does not turn the page; when
- * the slide shown leaves the set, the one now at its place is shown, and followed from there. The
- * slide it opens on is kept until it is first in the set. The component that holds it reads the
- * slide shown (`current`) and can turn the carousel itself (`turnTo`), such as from a strip of
- * thumbnails beside it.
+ * Manages the current slide of a `Carousel` or `MediaViewer`. The slide is tracked by its `id`, so
+ * adding or removing other slides does not change it. When the current slide is removed, the slide
+ * that takes its position is displayed. Use `current` to read the slide and `turnTo` to change it.
  */
 export const useCarouselState = <T extends CarouselItem>({
   items,

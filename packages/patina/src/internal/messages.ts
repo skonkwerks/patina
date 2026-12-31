@@ -403,37 +403,34 @@ export type Messages = {
   };
   /** `SelectionTray`. */
   selectionTray: {
-    /** How many are picked of the most there can be: "2 of 4". */
+    /** The number of selected items and the maximum: "2 of 4". */
     countText: (count: number, maxCount: number) => string;
-    /** What the first empty place says, by how many more fit: "Add up to 2 more". */
+    /** The text of the first placeholder: "Add up to 2 more". */
     moreText: (count: number) => string;
-    /** The control that shows and folds the items, which says which it did itself: "Picked items". */
+    /** The label of the expand button: "Picked items". */
     itemsLabel: string;
-    /** The control that clears what was picked and closes the tray: "Clear and close". */
+    /** The label of the close button: "Clear and close". */
     closeLabel: string;
-    /** Said as an item is added, with the count's words: "Harbor added, 2 of 4". */
+    /** Announced when an item is added: "Harbor added, 2 of 4". */
     addedText: (name: string, countText: string) => string;
-    /** Said as an item is removed: "Harbor removed, 1 of 4". */
+    /** Announced when an item is removed: "Harbor removed, 1 of 4". */
     removedText: (name: string, countText: string) => string;
   };
   /** `ZoomablePicture`'s controls. */
   zoomablePicture: {
-    /** One step in: "Zoom in". */
+    /** The label of the zoom in button: "Zoom in". */
     zoomInLabel: string;
-    /** One step out: "Zoom out". */
+    /** The label of the zoom out button: "Zoom out". */
     zoomOutLabel: string;
-    /** The whole picture in its room: "Fit". */
+    /** The label of the fit button: "Fit". */
     fitLabel: string;
-    /** The picture at its own size: "Actual size". */
+    /** The label of the actual size button: "Actual size". */
     actualSizeLabel: string;
-    /** Why Zoom in cannot be pressed at the largest size: "This is the largest size". */
+    /** The explanation on the disabled zoom in button: "This is the largest size". */
     largestReason: string;
-    /**
-     * Why Zoom out and Fit cannot be pressed while the whole picture is shown: "The whole picture
-     * is shown".
-     */
+    /** The explanation on the disabled zoom out and fit buttons: "The whole picture is shown". */
     fittedReason: string;
-    /** Why Actual size cannot be pressed at the actual size: "This is the actual size". */
+    /** The explanation on the disabled actual size button: "This is the actual size". */
     actualSizeReason: string;
   };
 };

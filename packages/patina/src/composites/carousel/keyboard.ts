@@ -6,18 +6,10 @@ import { arrowStep } from './rules.js';
 import type { CarouselItem, CarouselState } from './state.js';
 
 /**
- * The left and right arrow keys of an element that holds a carousel, as handlers to spread on it:
- * a `Carousel` takes them on its own region, so they turn it while the focus is anywhere in it; a
- * `MediaViewer` on its own area, its caption line and details included; and a dialog that hosts
- * one, such as `MediaViewerDialog`, on the dialog's element, so they turn it from anywhere in the
- * dialog (React Aria's `Dialog` passes no keyboard handler on, so they go on the element its
- * `render` draws). A press a control already handled (React Aria's slider, radio
- * group, or toolbar stop the keys they use), one from an element that uses the arrows itself (a
- * text field, a native select, a video's own player), one in something opened from the element, such
- * as a menu, and one with a modifier are left alone. In a
- * right-to-left layout the left arrow goes on. The press it takes is prevented, so a host around a
- * `Carousel` that takes them too does not turn it twice. While `isPending` (the carousel holds
- * still, `CarouselPending`), it takes none.
+ * Returns an `onKeyDown` handler that changes the slide with the left and right arrow keys, for an
+ * element that contains a carousel. `Carousel` and `MediaViewer` already include it. Key presses
+ * with a modifier, and those handled by a control, such as a text field, a slider or a video
+ * player, are ignored. In right-to-left locales, the direction is reversed.
  */
 export const useCarouselKeyboard = <T extends CarouselItem>(
   state: Pick<CarouselState<T>, 'turnBy'>,

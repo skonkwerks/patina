@@ -12,36 +12,24 @@ import {
 } from '../carousel/index.js';
 import { mediaViewerStyles } from './styles.js';
 
-/**
- * What a media viewer shows and says, whatever hosts it: the carousel's slides and words, and what
- * stands under it. `MediaViewer` takes it with its name and its state, and `MediaViewerDialog` with
- * its set and its title.
- */
+/** The properties shared by `MediaViewer` and `MediaViewerDialog`. */
 export type MediaViewerContentProps<T extends CarouselItem> = Omit<
   CarouselBaseProps<T>,
   'state' | 'role' | 'className'
 > & {
-  /** What the current slide is, in words, on one line under the carousel, cut at its end. */
+  /**
+   * Renders the caption of the current slide, on one line below the frame. Longer text is
+   * truncated.
+   */
   renderCaption?: (item: T) => ReactNode;
-  /**
-   * The current slide's controls, after its caption on the same line, such as its rating. A control
-   * here is drawn for each slide in turn, so it takes its value from the slide it is given.
-   */
+  /** Renders the controls of the current slide, at the end of the caption line. */
   renderActions?: (item: T) => ReactNode;
-  /**
-   * The current slide's longer text or its values, such as the prompt it was made from, or a
-   * photo's date, camera, lens and exposure, in an area of one size for every slide that scrolls
-   * past it (`detailsPlacement` says where).
-   */
+  /** Renders additional information about the current slide, in a scrollable area of fixed size. */
   renderDetails?: (item: T) => ReactNode;
   /**
-   * Where the details stand. `below` (the default): the whole width under the caption line, 6rem
-   * high, or `--media-viewer-details-height` when the caller sets it
-   * (`[--media-viewer-details-height:10rem]` in `className`) for its text's common length. `end`: a
-   * column beside the carousel and its caption line, at the viewer's end, the viewer's whole
-   * height, 20rem wide or `--media-viewer-details-width`, and never more than two fifths of the
-   * viewer, for details too long for the area under the caption line, such as a list of a photo's
-   * values.
+   * The position of the details: `below` the caption line, or at the `end` as a column beside the
+   * frame. The height below is 6rem, or `--media-viewer-details-height`; the width at the end is
+   * 20rem, or `--media-viewer-details-width`. Defaults to `below`.
    */
   detailsPlacement?: 'below' | 'end';
 };
@@ -51,34 +39,17 @@ export type MediaViewerProps<T extends CarouselItem> =
     CarouselName &
     CarouselPending &
     Pick<CarouselBaseProps<T>, 'state' | 'role'> & {
-      /**
-       * Layout and size: the viewer fills the height it is given (32rem unless the caller gives
-       * another), and its carousel takes what the caption line and the details leave.
-       */
+      /** Additional class names for the size and layout. The height is 32rem unless set. */
       className?: string;
-      /**
-       * The layer the viewer stands on, whose muted text color draws the details' scrollbar:
-       * `surface` unless given.
-       */
+      /** The surface the viewer is rendered on. Defaults to `surface`. */
       layer?: Layer;
     };
 
 /**
- * A set of pictures or videos to go through one at a time, as large as its room allows, with what
- * the current one is and what can be done with it under it: the `Carousel` (its frame, Previous and
- * Next, its position, its keys and drag, and every rule it keeps), then the caption line (the
- * caption, then the actions) and the details. It stands wherever it is put, and behaves the same:
- * inline on a page, named by the page's own heading over it (`aria-labelledby`), or in a dialog,
- * which `MediaViewerDialog` gives it, with its title and full screen. The arrow keys turn it while
- * the focus is anywhere in it, its caption line and details included, and not in a control there
- * that uses them; two viewers on a page each take only their own. While a write started from one of
- * its actions is on its way (`isPending`), it holds still, as its carousel does
- * (`CarouselPending`). The component that shows it holds where it is (`useCarouselState`), so it
- * can read the current slide and turn it. It does not fit its picture: its size is the one its
- * caller gives it, and stays the same while the slides turn, since a picture of another shape sits
- * whole inside the frame with bars, and the caption line and the details area are each one height
- * for every slide; so nothing moves between pictures of different shapes or texts of different
- * lengths, the frame, Previous, and Next included.
+ * Displays pictures or videos one at a time, with a caption, actions and details for the current
+ * one. It extends `Carousel` with the same state, navigation and keyboard interaction. The size is
+ * fixed: the frame, buttons and details keep their position when slides differ in shape or text
+ * length.
  */
 export const MediaViewer = <T extends CarouselItem>({
   renderCaption,

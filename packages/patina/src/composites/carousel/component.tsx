@@ -15,107 +15,90 @@ import type {
   CarouselSlideState,
 } from './types.js';
 
-/**
- * A carousel's accessible name, which every carousel has, without the word for a carousel: the
- * visible label it stands under (`aria-labelledby`, its id), such as the heading of its section,
- * or, without one, the name itself (`aria-label`, such as "Photos of the house").
- */
+/** The accessible name of a carousel: the `id` of a visible label, or the name itself. */
 export type CarouselName =
   | {
-      /**
-       * The name itself, for a carousel with no visible label to stand under, such as "Photos of
-       * the house".
-       */
+      /** The accessible name, such as "Photos of the house". Required without `aria-labelledby`. */
       'aria-label': string;
       'aria-labelledby'?: undefined;
     }
   | {
       'aria-label'?: undefined;
-      /** The id of the visible label the carousel stands under, such as its section's heading. */
+      /**
+       * The `id` of the visible label, such as the heading of the section. Required without
+       * `aria-label`.
+       */
       'aria-labelledby': string;
     };
 
-/** Everything a `Carousel` takes but its name. */
+/** The properties of a `Carousel` without its name. */
 export type CarouselBaseProps<T extends CarouselItem> = {
-  /** Where the carousel is, held by the component that shows it (`useCarouselState`). */
+  /** The slides and the current position, from `useCarouselState`. */
   state: CarouselState<T>;
-  /** The vocabulary's word for a carousel, which assistive technology says after its name. */
+  /** The role description of the carousel, such as "carousel". */
   'aria-roledescription': string;
   /**
-   * `region` (the default), a landmark of the page; `group` where the carousel is the content of
-   * something that is already named, such as a dialog, or where a page holds many of them.
+   * The role: `region` for a landmark, or `group` inside a named container, such as a dialog, or
+   * when a page contains many carousels. Defaults to `region`.
    */
   role?: 'region' | 'group';
   /**
-   * Draws a slide, filling the frame: a picture whole inside it (`object-contain`), or anything
-   * else. Only the current slide and its two neighbors are drawn, so a large set reads three, not
-   * every one; `isCurrent` says which is shown, so a video can play on the current slide alone.
+   * Renders a slide, which fills the frame. Only the current slide and its two neighbors are
+   * rendered.
    */
   renderSlide: (item: T, slide: CarouselSlideState) => ReactNode;
-  /** The vocabulary's word for a slide, which assistive technology says after a slide's name. */
+  /** The role description of a slide, such as "slide". */
   slideRoleDescription: string;
-  /**
-   * A slide's name, such as its picture's title; its position in words (`positionText`) when
-   * absent.
-   */
+  /** Returns the accessible name of a slide. Defaults to the text of `positionText`. */
   slideLabel?: (item: T) => string;
   /**
-   * Where the carousel is, in words, from the slide's position (from 1) and the set's count: "3 of
-   * 12". The position line says it, and the scrubber gives it as its value.
+   * Returns the position as text, such as "3 of 12", from the one-based position and the number of
+   * slides.
    */
   positionText: (position: number, count: number) => string;
-  /** The accessible name of Previous, such as the vocabulary's word for it. */
+  /** The accessible name of the previous button. */
   previousLabel: string;
-  /** The accessible name of Next. */
+  /** The accessible name of the next button. */
   nextLabel: string;
-  /** Why Previous cannot be pressed on the first slide, such as "This is the first photo". */
+  /** The explanation displayed when the previous button is disabled on the first slide. */
   previousDisabledReason: string;
-  /** Why Next cannot be pressed on the last slide. */
+  /** The explanation displayed when the next button is disabled on the last slide. */
   nextDisabledReason: string;
   /**
-   * Whether a horizontal drag or swipe turns the carousel (the default). Set it to `false` for a
-   * set in which a drag across a slide is the slide's own, such as one with a video, whose player
-   * seeks by dragging: Previous, Next, and the arrow keys still turn it.
+   * Whether a horizontal drag or swipe changes the slide. Set it to `false` for slides with their
+   * own drag interaction, such as a video player. Defaults to `true`.
    */
   allowsDragging?: boolean;
   /**
-   * The frame's shape inside the carousel's room, such as the size the pictures were made at: the
-   * frame is then the largest box of that shape the room holds; without it, the frame is the whole
-   * room. It never changes the carousel's size, which is its caller's, nor follows a slide: a slide
-   * of another shape sits whole inside the frame, with bars.
+   * The aspect ratio of the frame. The frame is the largest box with this ratio that fits the
+   * carousel. Without it, the frame fills the carousel.
    */
   shape?: CarouselShape;
-  /** The dots or the scrubber under the frame, beside the position's words; none when absent. */
+  /**
+   * Displays dots for up to nine slides, or a slider with thumbnails for more. Without it, only the
+   * position text is displayed.
+   */
   indicator?: CarouselIndicator<T>;
   /**
-   * Layout and size: the carousel fills the height it is given (20rem unless the caller gives
-   * another, such as `h-96`, or `h-auto flex-1` in a column that has a height), and its frame
-   * takes what Previous, Next, and the line under it leave.
+   * Additional class names for the size and layout. The height is 20rem unless set, such as with
+   * `h-96`.
    */
   className?: string;
 };
 
 /**
- * Whether the carousel holds still while a write started from its slide is on its way, such as a
- * delete or a rating, so the write's outcome lands on the slide it was started from: Previous and
- * Next cannot be pressed and give `pendingText` as the reason, staying focusable; the arrow keys, a
- * drag, and the scrubber leave the carousel where it is (the scrubber's thumb stays, reported
- * disabled with the same words). The app's own `turnTo` still turns it, and the set may still
- * change under it. `pendingText` is required while `isPending`, so a control that cannot be pressed
- * always says why.
+ * Prevents slide changes by the user while an operation on the current slide is in progress.
+ * `turnTo` still changes the slide.
  */
 export type CarouselPending =
   | { isPending?: false; pendingText?: string }
   | {
       /**
-       * A write started from the slide shown is on its way: the carousel holds still on it, as this
-       * type's doc says.
+       * Whether user interaction is suspended, such as while the current slide is being deleted.
+       * Defaults to `false`.
        */
       isPending: boolean;
-      /**
-       * Why Previous and Next cannot be pressed meanwhile, such as "Wait until the photo is
-       * deleted".
-       */
+      /** The explanation displayed on the disabled buttons. Required with `isPending`. */
       pendingText: string;
     };
 
@@ -124,27 +107,11 @@ export type CarouselProps<T extends CarouselItem> = CarouselBaseProps<T> &
   CarouselPending;
 
 /**
- * A set of slides shown one at a time, the same inline on a page and in a dialog: the WAI-ARIA
- * carousel (a region or a group named by the app, by a visible label or by a name of its own, with
- * its role description; each slide a group with its own role description and name), with Previous
- * and Next beside the frame and the position under it. Nothing turns on its own. It turns by
- * Previous and Next, by the left and right arrow keys while the focus is anywhere in it (not when a
- * control there uses them, such as a video's player or the scrubber), by a horizontal drag or swipe
- * past 15% of its width, which springs back short of that, and by the app through its state
- * (`turnTo`). It stops at the ends: on
- * the first slide Previous, and on the last Next, cannot be pressed, says why, and stays
- * focusable, so the press that reaches an end keeps the focus; a set of one has both, so the frame
- * keeps its place when the set grows. When the set changes under it, it stays on the slide it
- * shows (`useCarouselState`). Its slides are the app's, drawn by `renderSlide`; it keeps one frame
- * for all of them, so Previous and Next never move, nor do the controls of a `ZoomablePicture` in
- * a slide, which the frame draws over the slides for the one shown. The focus never falls to the page: when what
- * holds it goes away (a slide that turns out of view or leaves the set, the zoom
- * controls when the slide turned to has none, the scrubber when the set
- * shrinks to nine or fewer, Previous and Next when the set empties), the carousel itself takes it,
- * and then shows the focus ring. Motion that carries nothing (the slide's slide, the spring back)
- * is left out under reduced motion. An empty set shows an empty frame, with Previous and Next
- * disabled and no position. While a write started from its slide is on its way (`isPending`), it
- * holds still (`CarouselPending`).
+ * Displays one slide at a time, with previous and next buttons, a position and an optional
+ * indicator. The user changes the slide with the buttons, the left and right arrow keys, or a
+ * drag. It does not advance automatically and does not wrap around. When the set changes, the
+ * current slide is retained by its `id`. When the focused element is removed, focus moves to the
+ * carousel.
  */
 export const Carousel = <T extends CarouselItem>({
   state,

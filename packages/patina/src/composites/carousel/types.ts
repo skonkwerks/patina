@@ -3,26 +3,29 @@ import type { ReactNode } from 'react';
 import type { CarouselItem } from './state.js';
 
 /**
- * The shape a carousel keeps its frame in, inside the room its caller gives it, as a width and a
- * height in any unit (the size the pictures were made at, or 16 by 9): slides of that shape fill
- * the frame, and slides of another shape sit whole inside it with bars. The carousel's size and
- * its host's never follow a slide's shape.
+ * The aspect ratio of the frame, as a width and height in any unit. Slides with another ratio are
+ * fitted inside the frame.
  */
-export type CarouselShape = Readonly<{ width: number; height: number }>;
+export type CarouselShape = Readonly<{
+  /** The relative width. */
+  width: number;
+  /** The relative height. */
+  height: number;
+}>;
 
-/** What a slide is told as it is drawn: whether it is the one shown, or a neighbor kept ready beside it. */
-export type CarouselSlideState = Readonly<{ isCurrent: boolean }>;
+/** The state passed to `renderSlide`. */
+export type CarouselSlideState = Readonly<{
+  /** Whether the slide is displayed, rather than rendered in advance as a neighbor. */
+  isCurrent: boolean;
+}>;
 
-/**
- * The indicator under the frame, beside the position's words: a dot for each slide in a set of up
- * to nine, hidden from assistive technology, which the words already tell; past nine, a scrubber.
- */
+/** The indicator below the frame: dots for two to nine slides, or a slider for more. */
 export type CarouselIndicator<T extends CarouselItem> = Readonly<{
-  /** The scrubber's accessible name, such as the vocabulary's word for the slides ("Photo"). */
+  /** The accessible name of the slider, such as "Photo". */
   scrubberLabel: string;
   /**
-   * The small picture of a slide shown over the scrubber while the pointer is over it or drags its
-   * thumb, filling a square: the slide's thumbnail, drawn by the app as it draws its slides.
+   * Renders the square thumbnail of a slide, displayed above the slider while the pointer is over
+   * it.
    */
   renderThumbnail: (item: T) => ReactNode;
 }>;

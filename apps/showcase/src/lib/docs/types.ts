@@ -21,7 +21,11 @@ export type ComponentSlug =
   | 'stat'
   | 'pipeline'
   | 'board'
-  | 'timerangepicker';
+  | 'timerangepicker'
+  | 'carousel'
+  | 'mediaviewer'
+  | 'zoomablepicture'
+  | 'selectiontray';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

@@ -17,63 +17,52 @@ import { useTrayFocus } from './keptfocus.js';
 import { useTrayStatus } from './status.js';
 import { selectionTrayCardStyles, selectionTrayStyles } from './styles.js';
 
-/** One picked item, as its card shows it. */
+/** A selected item. */
 export type SelectionTrayItem = Readonly<{
+  /** A unique identifier within the tray. */
   id: Key;
-  /** Its name, beside its picture, and what its remove control and the tray's status call it. */
+  /** The name, displayed on the card and used in announcements. */
   name: string;
   /**
-   * Its picture, such as an `img` that fills its square (`size-full object-cover`) with no
-   * alternative text of its own (`alt=''`), since the name is beside it; a plain mark without one.
+   * The square thumbnail, such as an `img` with an empty `alt`. A generic icon is displayed without
+   * it.
    */
   picture?: ReactNode;
 }>;
 
 export type SelectionTrayProps = {
-  /** What the picked items are for: the tray's title and its name, such as "Compare". */
+  /** The title, which is also the accessible name, such as "Compare". */
   title: string;
-  /** The picked items, in the order they were picked. With none, the tray is not shown. */
+  /** The selected items, in display order. The tray is hidden when the array is empty. */
   items: readonly SelectionTrayItem[];
   /**
-   * The most items there can be: the empty places say how many more fit. The app keeps to it, such
-   * as with a `disabledReason` on the control that picks one.
+   * The maximum number of items, which determines the number of placeholders. The application must
+   * enforce it.
    */
   maxCount: number;
-  /** What is done with the items, such as a `Button` of size `sm` that says "Compare (2)". */
+  /** The primary action, such as a `Button` of size `sm`. */
   action: ReactNode;
-  /** Called with the id of the item whose card was removed; the app takes it from `items`. */
+  /** Called with the `id` of the item to remove from `items`. */
   onRemove: (id: Key) => void;
-  /**
-   * Called when the tray is closed: the app clears what was picked, and the tray goes with it. An
-   * app that asks first keeps the items until the answer, and the tray stays; its dialog then closes
-   * with `close({ isOpenerRemoved: true })`, since the control that opened it goes with the tray.
-   */
+  /** Called when the tray is closed. Clear `items` in response. */
   onClose: () => void;
-  /** Whether the cards are shown, held by the app, such as while the person changes page. */
+  /** Whether the cards are displayed (controlled). */
   isExpanded?: boolean;
-  /** Whether the cards are shown at first, when the app does not hold it: `true` unless given. */
+  /** Whether the cards are initially displayed (uncontrolled). Defaults to `true`. */
   defaultExpanded?: boolean;
-  /** Called as the person folds the tray to its title row, or opens it again. */
+  /** Called when the cards are expanded or collapsed. */
   onExpandedChange?: (isExpanded: boolean) => void;
-  /** What the tray stands on: `surface` (the default) in the shell, `overlay` in a dialog. */
+  /** The surface the tray is rendered on, which determines its colors. Defaults to `surface`. */
   layer?: Exclude<Layer, 'canvas'>;
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * What a person has picked so far for one action on all of it, such as products to compare: a bar
- * with a title, how many there are of the most there can be, the action, a control that folds it to
- * that one row, and one that closes it; under them a card for each item, with its picture, its name
- * and its remove control, and the places still empty. The app holds the items, always renders the
- * tray, and gives it an empty list to take it away: it is shown while there is something in it.
- *
- * It stands in `AppShell`'s `tray`, under the page, so it covers nothing, or at the bottom of a
- * dialog, since a modal makes the page's own inert. The cards are React Aria's tags: one Tab stop,
- * the arrow keys between them, and Delete or the remove control to remove one, after which the
- * focus goes to a card beside it. An item that comes or goes is announced politely, and adding one
- * never takes the focus. When the tray goes with the focus in it, as its close control or its action
- * empties it, the focus goes back to where it was before the tray, or to the page's heading.
+ * Displays the items selected for a common action, such as a comparison, with a card for each item
+ * and placeholders for the remaining ones. The selection is controlled. Always render the tray, so
+ * that the first item is announced; it is hidden while `items` is empty. Render it in the `tray`
+ * slot of `AppShell`, or at the bottom of a dialog.
  */
 export const SelectionTray = ({
   title,
