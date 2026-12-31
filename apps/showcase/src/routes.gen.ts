@@ -24,6 +24,7 @@ import { Route as ComponentsColumnchartRouteImport } from './routes/components/c
 import { Route as ComponentsDashboardRouteImport } from './routes/components/dashboard';
 import { Route as ComponentsDatesRouteImport } from './routes/components/dates';
 import { Route as ComponentsFormsRouteImport } from './routes/components/forms';
+import { Route as ComponentsGaugeRouteImport } from './routes/components/gauge';
 import { Route as ComponentsLanechartRouteImport } from './routes/components/lanechart';
 import { Route as ComponentsLinechartRouteImport } from './routes/components/linechart';
 import { Route as ComponentsMediaRouteImport } from './routes/components/media';
@@ -32,6 +33,8 @@ import { Route as ComponentsOverlaysRouteImport } from './routes/components/over
 import { Route as ComponentsPeopleRouteImport } from './routes/components/people';
 import { Route as ComponentsPiechartRouteImport } from './routes/components/piechart';
 import { Route as ComponentsScatterchartRouteImport } from './routes/components/scatterchart';
+import { Route as ComponentsSegmentedbarRouteImport } from './routes/components/segmentedbar';
+import { Route as ComponentsSparklineRouteImport } from './routes/components/sparkline';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
 import { Route as ComponentsTimelinechartRouteImport } from './routes/components/timelinechart';
@@ -118,6 +121,11 @@ const ComponentsFormsRoute = ComponentsFormsRouteImport.update({
   path: '/components/forms',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsGaugeRoute = ComponentsGaugeRouteImport.update({
+  id: '/components/gauge',
+  path: '/components/gauge',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsLanechartRoute = ComponentsLanechartRouteImport.update({
   id: '/components/lanechart',
   path: '/components/lanechart',
@@ -156,6 +164,16 @@ const ComponentsPiechartRoute = ComponentsPiechartRouteImport.update({
 const ComponentsScatterchartRoute = ComponentsScatterchartRouteImport.update({
   id: '/components/scatterchart',
   path: '/components/scatterchart',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsSegmentedbarRoute = ComponentsSegmentedbarRouteImport.update({
+  id: '/components/segmentedbar',
+  path: '/components/segmentedbar',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsSparklineRoute = ComponentsSparklineRouteImport.update({
+  id: '/components/sparkline',
+  path: '/components/sparkline',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsStatusRoute = ComponentsStatusRouteImport.update({
@@ -215,6 +233,7 @@ export interface FileRoutesByFullPath {
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/forms': typeof ComponentsFormsRoute;
+  '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
@@ -223,6 +242,8 @@ export interface FileRoutesByFullPath {
   '/components/people': typeof ComponentsPeopleRoute;
   '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
+  '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
+  '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
@@ -248,6 +269,7 @@ export interface FileRoutesByTo {
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/forms': typeof ComponentsFormsRoute;
+  '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
@@ -256,6 +278,8 @@ export interface FileRoutesByTo {
   '/components/people': typeof ComponentsPeopleRoute;
   '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
+  '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
+  '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
@@ -282,6 +306,7 @@ export interface FileRoutesById {
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/forms': typeof ComponentsFormsRoute;
+  '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
@@ -290,6 +315,8 @@ export interface FileRoutesById {
   '/components/people': typeof ComponentsPeopleRoute;
   '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
+  '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
+  '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
@@ -317,6 +344,7 @@ export interface FileRouteTypes {
     | '/components/dashboard'
     | '/components/dates'
     | '/components/forms'
+    | '/components/gauge'
     | '/components/lanechart'
     | '/components/linechart'
     | '/components/media'
@@ -325,6 +353,8 @@ export interface FileRouteTypes {
     | '/components/people'
     | '/components/piechart'
     | '/components/scatterchart'
+    | '/components/segmentedbar'
+    | '/components/sparkline'
     | '/components/status'
     | '/components/text'
     | '/components/timelinechart'
@@ -350,6 +380,7 @@ export interface FileRouteTypes {
     | '/components/dashboard'
     | '/components/dates'
     | '/components/forms'
+    | '/components/gauge'
     | '/components/lanechart'
     | '/components/linechart'
     | '/components/media'
@@ -358,6 +389,8 @@ export interface FileRouteTypes {
     | '/components/people'
     | '/components/piechart'
     | '/components/scatterchart'
+    | '/components/segmentedbar'
+    | '/components/sparkline'
     | '/components/status'
     | '/components/text'
     | '/components/timelinechart'
@@ -383,6 +416,7 @@ export interface FileRouteTypes {
     | '/components/dashboard'
     | '/components/dates'
     | '/components/forms'
+    | '/components/gauge'
     | '/components/lanechart'
     | '/components/linechart'
     | '/components/media'
@@ -391,6 +425,8 @@ export interface FileRouteTypes {
     | '/components/people'
     | '/components/piechart'
     | '/components/scatterchart'
+    | '/components/segmentedbar'
+    | '/components/sparkline'
     | '/components/status'
     | '/components/text'
     | '/components/timelinechart'
@@ -417,6 +453,7 @@ export interface RootRouteChildren {
   ComponentsDashboardRoute: typeof ComponentsDashboardRoute;
   ComponentsDatesRoute: typeof ComponentsDatesRoute;
   ComponentsFormsRoute: typeof ComponentsFormsRoute;
+  ComponentsGaugeRoute: typeof ComponentsGaugeRoute;
   ComponentsLanechartRoute: typeof ComponentsLanechartRoute;
   ComponentsLinechartRoute: typeof ComponentsLinechartRoute;
   ComponentsMediaRoute: typeof ComponentsMediaRoute;
@@ -425,6 +462,8 @@ export interface RootRouteChildren {
   ComponentsPeopleRoute: typeof ComponentsPeopleRoute;
   ComponentsPiechartRoute: typeof ComponentsPiechartRoute;
   ComponentsScatterchartRoute: typeof ComponentsScatterchartRoute;
+  ComponentsSegmentedbarRoute: typeof ComponentsSegmentedbarRoute;
+  ComponentsSparklineRoute: typeof ComponentsSparklineRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
   ComponentsTimelinechartRoute: typeof ComponentsTimelinechartRoute;
@@ -543,6 +582,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsFormsRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/gauge': {
+      id: '/components/gauge';
+      path: '/components/gauge';
+      fullPath: '/components/gauge';
+      preLoaderRoute: typeof ComponentsGaugeRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/lanechart': {
       id: '/components/lanechart';
       path: '/components/lanechart';
@@ -597,6 +643,20 @@ declare module '@tanstack/react-router' {
       path: '/components/scatterchart';
       fullPath: '/components/scatterchart';
       preLoaderRoute: typeof ComponentsScatterchartRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/segmentedbar': {
+      id: '/components/segmentedbar';
+      path: '/components/segmentedbar';
+      fullPath: '/components/segmentedbar';
+      preLoaderRoute: typeof ComponentsSegmentedbarRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/sparkline': {
+      id: '/components/sparkline';
+      path: '/components/sparkline';
+      fullPath: '/components/sparkline';
+      preLoaderRoute: typeof ComponentsSparklineRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/status': {
@@ -673,6 +733,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsDashboardRoute: ComponentsDashboardRoute,
   ComponentsDatesRoute: ComponentsDatesRoute,
   ComponentsFormsRoute: ComponentsFormsRoute,
+  ComponentsGaugeRoute: ComponentsGaugeRoute,
   ComponentsLanechartRoute: ComponentsLanechartRoute,
   ComponentsLinechartRoute: ComponentsLinechartRoute,
   ComponentsMediaRoute: ComponentsMediaRoute,
@@ -681,6 +742,8 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsPeopleRoute: ComponentsPeopleRoute,
   ComponentsPiechartRoute: ComponentsPiechartRoute,
   ComponentsScatterchartRoute: ComponentsScatterchartRoute,
+  ComponentsSegmentedbarRoute: ComponentsSegmentedbarRoute,
+  ComponentsSparklineRoute: ComponentsSparklineRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
   ComponentsTextRoute: ComponentsTextRoute,
   ComponentsTimelinechartRoute: ComponentsTimelinechartRoute,

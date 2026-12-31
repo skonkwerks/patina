@@ -14,7 +14,10 @@ export type ComponentSlug =
   | 'bubblechart'
   | 'piechart'
   | 'lanechart'
-  | 'timelinechart';
+  | 'timelinechart'
+  | 'segmentedbar'
+  | 'gauge'
+  | 'sparkline';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding
@@ -63,6 +66,8 @@ export type ComponentDoc = Readonly<{
       isOpen?: boolean;
     }>[];
   }>;
+  /** What it takes from the React Aria component it wraps, with a link to that one's page. */
+  inherited?: string;
   /** The types a page with a `base` describes; any other page describes all its properties use. */
   types?: readonly string[];
   /** The group of `Messages` with its own words, and code that replaces one. */

@@ -156,6 +156,7 @@ const StatusPage = () => (
     <Example
       title='Progress, meters and gauges'
       description='Progress bars, meters and gauges'
+      docs='gauge'
     >
       <div className='grid w-full gap-6 md:grid-cols-2'>
         <div className='flex flex-col gap-4'>

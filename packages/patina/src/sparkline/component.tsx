@@ -11,41 +11,48 @@ import type { Layer } from '../internal/layer.js';
 import { sparklineStyles } from './styles.js';
 
 /**
- * A value, oldest first: a number, `null` for a gap, or `{ x, y }` where the x values are uneven,
- * each x greater than the one before.
+ * A data point: a value positioned at its array index, an `{ x, y }` object for uneven intervals,
+ * or `null` for a gap.
  */
 export type SparklinePoint =
-  number | null | Readonly<{ x?: number; y: number | null }>;
+  | number
+  | null
+  | Readonly<{
+      /** The x value, in ascending order. Defaults to the index of the point. */
+      x?: number;
+      /** The value, or `null` for a gap. */
+      y: number | null;
+    }>;
 
 export type SparklineProps = {
-  /** The values, oldest first: the last is the latest, which the number beside it states. */
+  /** The data points, oldest first. The last value is highlighted. */
   data: readonly SparklinePoint[];
-  /**
-   * The trend in words, the sparkline's name for assistive technology, such as "Fell from 2 s to
-   * 400 ms over 7 days": the drawing alone says nothing to a screen reader.
-   */
+  /** The accessible name. Describe the trend, such as "Fell from 2 s to 400 ms over 7 days". */
   'aria-label': string;
   /**
-   * `line` (the default) for a measure over time; `area` for a line over a wash, for an amount;
-   * `column` for counts, each its own column from zero.
+   * The style: `line` for a measure over time, `area` for an amount, `column` for counts. Defaults
+   * to `line`.
    */
   variant?: 'line' | 'area' | 'column';
   /**
-   * The y range's ends, such as 0 and 100 for a percentage, so a small change is not stretched to
-   * the full height. By default the values' own range, from zero for columns.
+   * The lower bound of the y range. Defaults to the lowest value, or to at most `0` for columns.
    */
   min?: number;
+  /** The upper bound of the y range. Defaults to the highest value. */
   max?: number;
-  /** The height in pixels: 32 by default. The width is its container's. */
+  /** The height in pixels. The width is that of the container. Defaults to 32. */
   height?: number;
   /**
-   * The latest value's color: the chart palette's first, `var(--patina-clr-chart-1)`, by default.
-   * A token is named by its `--patina-clr-*` variable, which follows the theme and the mode.
+   * The color of the last value, such as a theme variable. Defaults to the first color of the chart
+   * palette, `var(--patina-clr-chart-1)`.
    */
   color?: string;
-  /** The layer it stands on: `surface` (the default, a card), `canvas` or `overlay`. */
+  /**
+   * The surface the component is rendered on, which determines its line and fill colors. Defaults
+   * to `surface`.
+   */
   layer?: Layer;
-  /** Layout only, such as a width or a margin. */
+  /** Additional class names for layout, such as a width. */
   className?: string;
 };
 
@@ -66,13 +73,10 @@ const span = (low: number, high: number): [number, number] =>
   low < high ? [low, high] : [low - 1, high + 1];
 
 /**
- * A trend in a line, with no axes, no labels and no tooltip, for a number such as a `Stat` beside
- * it: "Response time p50: 180 ms", and the last 7 days under it. It takes its container's width and
- * draws on the first render, with nothing to measure. A gap breaks the line, and a value with a gap
- * on each side stands as a dot. The latest value is marked in `color`, so the eye joins it to the
- * number, and in forced colors in the system's highlight; the trend's words are its name. Time runs
- * the way the locale's text does, so in a right-to-left page the latest value is at the left, as in
- * a `CartesianChart` beside it.
+ * Displays a trend as a compact line, area or column chart without axes, labels or a tooltip, such as
+ * beside a `Stat`. It fills the width of its container and is rendered without measuring, so it also
+ * renders on the server. A gap breaks the line, and the last value is highlighted. In right-to-left
+ * locales, time runs from right to left.
  */
 export const Sparkline = ({
   data,

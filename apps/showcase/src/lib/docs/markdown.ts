@@ -79,6 +79,7 @@ export const componentMarkdown = (
     doc.base === undefined
       ? undefined
       : `All other properties, interaction, accessibility and localization: ${site}/components/${doc.base}.md`,
+    doc.inherited,
     `### ${doc.name}`,
     listed(doc.properties.main),
     doc.properties.groups.flatMap(({ title, names }) => [

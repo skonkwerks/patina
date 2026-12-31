@@ -5,40 +5,38 @@ import type { Layer } from '../internal/layer.js';
 import type { StatusTone } from '../internal/statustone.js';
 import { segmentedBarStyles } from './styles.js';
 
-/** One part of the whole. */
+/** A part of the whole. */
 export type SegmentedBarSegment = Readonly<{
-  /** Stable within the bar, such as the part's key; its identity. */
+  /** A unique identifier within the bar. */
   id: string;
-  /** The part's name, such as "Delivered", which the legend shows. */
+  /** The display name in the legend. */
   label: ReactNode;
-  /** How much of the whole it is: zero or more. */
+  /** The value, zero or greater. The width of the segment is its share of the sum of all values. */
   value: number;
-  /**
-   * What the part's state means, which colors it in the bar and its swatch: `neutral`, `info`,
-   * `success`, `warning` or `error`. The legend names every part, so its color is never the only
-   * way to tell it.
-   */
+  /** The semantic color of the segment and its legend swatch. */
   tone: StatusTone;
 }>;
 
 export type SegmentedBarProps = {
-  /** The parts, in the order the bar draws them from its start. */
+  /** The segments, in display order. */
   segments: readonly SegmentedBarSegment[];
-  /** The legend's name, such as "Orders by status". */
+  /** The accessible name of the legend, such as "Orders by status". */
   'aria-label': string;
-  /** How a value is written in the legend: the locale's number format unless given. */
+  /** Formats legend values. Defaults to `Intl.NumberFormat` in the current locale. */
   formatValue?: (value: number) => string;
-  /** The layer the bar stands on: `surface` (the default), `canvas` or `overlay`. */
+  /**
+   * The surface the component is rendered on, which determines its text and track colors. Defaults
+   * to `surface`.
+   */
   layer?: Layer;
-  /** Layout only, such as a margin. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * A whole's composition: a bar of its parts, each as wide as its share, and a legend that names
- * every part with its value, a zero part included. The bar is decoration, hidden from assistive
- * technology; the legend, a named list, says it all in words, so no part is told by its color
- * alone. A part with no value takes no room in the bar; with no value in any part the bar is empty.
+ * Displays the proportions of a whole as a single horizontal bar with a legend. The bar is hidden
+ * from assistive technology; the legend is a list that names every segment with its value. Segments
+ * with a value of `0` are listed in the legend but not rendered in the bar.
  */
 export const SegmentedBar = ({
   segments,

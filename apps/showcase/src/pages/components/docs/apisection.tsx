@@ -36,6 +36,11 @@ export const ApiSection = ({
           <Link href={`/components/${base.slug}`}>{base.title}</Link>.
         </p>
       )}
+      {doc.inherited !== undefined && (
+        <p className='text-canvas-foreground max-w-prose text-sm leading-6'>
+          <InlineText text={doc.inherited} />
+        </p>
+      )}
       <Subsection title={doc.name}>
         <Reference
           headings={['Name', 'Type', 'Default']}

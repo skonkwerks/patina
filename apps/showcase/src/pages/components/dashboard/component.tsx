@@ -79,6 +79,7 @@ const DashboardPage = () => (
     <Example
       title='Sparklines'
       description='Each figure over the week that led to it, its latest value marked'
+      docs='sparkline'
     >
       <FigureTrends />
     </Example>
@@ -117,6 +118,7 @@ const DashboardPage = () => (
     <Example
       title='Segmented bar'
       description='A bar of the parts and a legend naming each, a zero included'
+      docs='segmentedbar'
     >
       <PartsOfAWhole />
     </Example>

@@ -55,52 +55,50 @@ export type GaugeProps = Omit<
   | 'formatOptions'
 > & {
   /**
-   * The ring's color. The caller decides what a value means (a load threshold is an application
-   * rule), so the tone is never derived from the value here. Color is never the only signal: a
-   * tone that means something (`warning`, `error`) is also said in words, in `valueLabel` ("84%,
-   * busy") or in text beside the gauge.
+   * The color of the ring. It is not derived from the value, because thresholds are specific to the
+   * application. State the meaning of `warning` and `error` in `valueLabel` or adjacent text as well.
    */
   tone: StatusTone;
-  /**
-   * What the ring holds instead of the number, such as an icon. It is decorative: the meter's name
-   * and value say what it shows.
-   */
+  /** Content displayed in the center instead of the percentage, such as an icon. Decorative. */
   icon?: ReactNode;
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 } & (
     | {
-        /** The short visible label under the ring, such as "GPU"; it is also the meter's name. */
+        /** The visible label below the ring, which is also the accessible name. */
         label: string;
-        /** Added to the visible `label` in the meter's accessible name, when the label alone is too short. */
+        /**
+         * The accessible name. Required without a visible `label`; with one, it is combined with it.
+         */
         'aria-label'?: string;
       }
     | {
         label?: undefined;
-        /** Required without a visible `label`: the meter's whole accessible name. */
+        /** The accessible name. Required without a visible `label`. */
         'aria-label': string;
       }
   ) &
   (
     | {
-        /** The value, from `minValue` (0) to `maxValue` (100). */
+        /** The value, between `minValue` and `maxValue`. Without it, an empty ring is displayed. */
         value: number;
-        /** The value in words for assistive technology, such as "15.3 of 95.6 GiB". */
+        /**
+         * The value as text for assistive technology, such as "15.3 of 95.6 GiB". Required without a
+         * `value`. Defaults to the percentage.
+         */
         valueLabel?: string;
       }
     | {
-        /** No value: the quantity was not observed. The ring is empty and shows a dash. */
+        /** Omitted when the value is unknown. The ring is empty and displays a dash. */
         value?: undefined;
-        /** Required without a value: what assistive technology hears instead, such as "Not reported". */
+        /** The text announced when the value is unknown, such as "Not reported". */
         valueLabel: string;
       }
   );
 
 /**
- * A small radial gauge: React Aria's `Meter` (a quantity within a known range) drawn as a ring
- * filled to the value, with the percentage in the middle. Its name is the visible `label` or
- * `aria-label`; `valueLabel` gives the value in words. A gauge with no value draws an empty ring
- * and a dash, and says `valueLabel`. Not for progress toward completion, which is a `ProgressBar`.
+ * Displays a value within a known range as a small ring with the percentage in its center. Wraps
+ * React Aria's `Meter`. For progress toward completion, use `ProgressBar`.
  */
 export const Gauge = ({
   tone,
