@@ -16,7 +16,10 @@ export const appShellStyles = tv({
     // `relative`: a visually hidden part in the page (React Aria's, or an app's `sr-only` text) is
     // placed against the main area and scrolls inside it; against the page it would stretch the
     // window's own scroll below the shell, from its place far down a long page.
+    // The page and the tray under it, which takes its room from the page and none while it is empty.
+    column: 'flex min-h-0 min-w-0 flex-1 flex-col',
     main: 'relative min-h-0 min-w-0 flex-1 overflow-auto',
+    tray: 'shrink-0',
     tabBar:
       'bg-surface border-surface-border flex shrink-0 border-t px-1 pb-[env(safe-area-inset-bottom,0px)]',
   },

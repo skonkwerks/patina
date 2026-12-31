@@ -51,6 +51,13 @@ export type AppShellProps = {
    * `className='right-[calc(var(--side-panel-offset,0px)+1rem)]'`.
    */
   notifications?: ReactNode;
+  /**
+   * What stands under every page while the person moves between them, such as a `SelectionTray`. It
+   * takes its room from the page, so it covers none of it, and none while it is empty; on a phone it
+   * stands above the tab bar. The shell sets `--tray-offset` on the document's root element to the
+   * room it takes at the bottom of the window, which a `ToastRegion` stands clear of by itself.
+   */
+  tray?: ReactNode;
 };
 
 /**

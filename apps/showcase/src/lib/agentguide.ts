@@ -268,12 +268,12 @@ These pages describe the newest source, which can be ahead of the version an app
 - Buttons take \`variant\` (\`solid\`, \`outline\`, \`ghost\`, \`link\`), \`tone\` (\`neutral\`, \`primary\`, \`destructive\`), \`size\` and \`radius\`. A component that shows a state takes a status \`tone\`: \`neutral\`, \`info\`, \`success\`, \`warning\` or \`error\`.
 - Color with the theme's tokens (\`bg-surface\`, \`text-surface-foreground\`), never a fixed color, so light, dark and every theme work.
 - Give a control that shows only an icon an \`aria-label\`.
-- Say why a button cannot be pressed with \`disabledReason\`, and show a pending one with \`isPending\`.
+- Say why a button or a toggle cannot be pressed with \`disabledReason\`, and show a pending one with \`isPending\`.
 - Give a field its \`label\` and \`description\` as props; the field draws them.
 
 ## Guide
 
-- [Guide](${SITE}/guide.md): installing, setting up, themes, looks, other languages, dates, a Content Security Policy, a time range for charts and queries, a dashboard people arrange and its saved layout, and the app shell (${namesOn('/tracker')})
+- [Guide](${SITE}/guide.md): installing, setting up, themes, looks, other languages, dates, a Content Security Policy, a time range for charts and queries, a dashboard people arrange and its saved layout, a tray of what a person has picked, pictures compared side by side, and the app shell (${namesOn('/tracker')})
 - [Themes](${SITE}/themes.md): choosing a theme, making one, dark mode, and every color token with what it is for
 - [Hooks and functions](${SITE}/reference/functions.md): \`useCollection\`, \`useSidePanel\`, \`showToast\`, \`timeRangeBounds\` and the rest
 - [Contributing](${RAW}/CONTRIBUTING.md): the naming spec for components, props and color tokens

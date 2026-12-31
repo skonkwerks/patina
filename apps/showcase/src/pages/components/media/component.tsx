@@ -1,11 +1,13 @@
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
 import ChooseFolder from './choosefolder.js';
+import ComparePicks from './comparepicks.js';
 import CoverDrop from './coverdrop.js';
 import FileList from './filelist.js';
 import FilesDropZone from './filesdropzone.js';
 import InlineViewer from './inlineviewer.js';
 import PictureCarousel from './picturecarousel.js';
+import SideBySide from './sidebyside.js';
 import SidewaysStrip from './sidewaysstrip.js';
 import StripWithViewer from './stripwithviewer.js';
 
@@ -38,6 +40,20 @@ const MediaPage = () => (
       hint='Turn it with Previous and Next, the arrow keys, or a drag.'
     >
       <PictureCarousel />
+    </Example>
+    <Example
+      title='Pictures side by side'
+      description='Two pictures that pan and zoom as one, under one set of controls'
+      hint='Zoom in and drag either. To line one up with the other, hold Shift as you drag it, or turn on its Move on its own; Fit puts both back in line.'
+    >
+      <SideBySide />
+    </Example>
+    <Example
+      title='Selection tray'
+      description='Pictures picked to compare, in a tray under the page'
+      hint='Pick up to four with the plus, then fold the tray, go to another page and back, compare them, or close it.'
+    >
+      <ComparePicks />
     </Example>
     <Example
       title='Dropping files'

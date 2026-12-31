@@ -44,7 +44,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Colors:** `ColorPicker`, `ColorArea`, `ColorWheel`, `ColorSlider`, `ColorField`, `ColorSwatch`, `ColorSwatchPicker`, `ColorLabelPicker`.
 - **Forms:** `Form`, which lays out the fields, the outcome of the last write and the actions, and checks every field on submit, and `InfoButton`, the help control beside a field's label.
 - **Collections:** `Table`, `GridList` (with `GridListRow` and `GridListTile`), `Tree`, `TextFilter`, `Pagination`, `CollectionPreferences`, the `useCollection` hook that searches, sorts and pages a table's rows, `PropertyList`, `RowTile` and `InlineMetadata` (values on one line, with an `InlineSeparator` between them: a pipe, dot, dash or slash, for a line of your own too).
-- **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `Hero` (a page's opening section: a headline, a lead and the ways in over a decorative backdrop), `Breadcrumbs`, `NavigationTree`, `Tabs` (a tab can be an icon whose name is its tooltip, and can carry a sign at its end), `Disclosure`, `Separator`, `ThemeMode`, `ThemePicker` (with `themeInUse` and `BUILT_IN_THEMES`), `CommandPalette` and `ScrollArea` (a small area that scrolls under a thin scrollbar Patina draws; its `ref` is the element that scrolls, to focus a named area from code).
+- **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `SelectionTray` (what a person has picked for one action, such as products to compare, in a bar under the page: `AppShell`'s `tray`), `Hero` (a page's opening section: a headline, a lead and the ways in over a decorative backdrop), `Breadcrumbs`, `NavigationTree`, `Tabs` (a tab can be an icon whose name is its tooltip, and can carry a sign at its end), `Disclosure`, `Separator`, `ThemeMode`, `ThemePicker` (with `themeInUse` and `BUILT_IN_THEMES`), `CommandPalette` and `ScrollArea` (a small area that scrolls under a thin scrollbar Patina draws; its `ref` is the element that scrolls, to focus a named area from code).
 - **Overlays:** `Dialog`, `DialogModal`, `AlertDialog`, `Confirmation` (an alert dialog's content, inside a dialog of its own, or a question in place of other content inside a dialog that goes on), `Stepper`, `Popover` and `Tooltip`.
 - **Status:** `Alert`, `ToastRegion` (with `showToast`), `Chip`, `Count`, `StateDetails`, `EmptyState`, `LoadStatus`, `LoadFailure`, `Spinner` (with `SpinnerProvider` for a spinner of your own), `PendingStatus`, `ProgressBar`, `Meter` and `Gauge`.
 - **Dashboard:** `Stat` in a `StatGroup` (a label, a value and a description: independent figures in a `grid` that wraps, each stat as wide as its content, so a figure keeps its size and a stat that does not fit goes on to the next line; a `list`; or `plain`, for a lead figure), `Pipeline` (things moving through stages in order, each with its count, in a row once each stage has room), `SegmentedBar` (a whole's parts, with a legend that names each), `Board` with its `BoardItem`s and a `BoardPalette` (a dashboard a person arranges: charts, tables or figures that they move, resize, take off and add back, by drag, keyboard or presses alone, with a layout your app saves as JSON and reads back with `parseBoardLayout`; a chart with `isFullHeight` fills its item), `CartesianChart` (series over time, numbers or categories: lines, areas, columns, bands, scatters and bubbles, with error bars, thresholds and zones, areas and columns stacked, columns as horizontal bars, zoom by a drag or from the keyboard, a crosshair and tooltip from the pointer and the keyboard, a pinned tooltip, a legend of toggles, a table view and a row for filters such as a time range or the series shown; its interface after Cloudscape's), `PieChart` (a whole and its few parts as a pie, or a donut with a figure in its middle, each part named with its value and percentage in a legend that shows or hides it, with a tooltip that can be pinned and a table view; its interface after Cloudscape's too) and `Sparkline` (a trend under a figure, its latest value marked).
@@ -370,6 +370,91 @@ const Dashboard = () => {
 - **The title bar.** `info` stands right beside the title, such as an `InfoButton` that opens what the chart measures; `badges` come after it, such as a `Chip` that says the numbers are sample data; `actions` are at the end.
 - **The items not on the board** wait in `BoardPalette`. Place it where you like: beside the board, in a side panel, or in a `Popover` with `isNonModal`, which leaves the board free to be dropped on. Without one, `allowsRemoving={false}` on each `BoardItem` keeps a person from removing what they could not bring back. `addToBoard` and `removeFromBoard` are for controls of your own.
 - **To show and not change it,** give the board `isReadOnly`.
+
+## A tray of what a person has picked
+
+`SelectionTray` holds what a person has picked for one action on all of it, such as products to compare, files to send or photos to print. It stands under every page in the shell's `tray`, and takes its room from the page, so it covers nothing. Your app holds what is picked, above the shell, so it stays as the person moves between pages.
+
+```tsx
+const MAX = 4;
+
+const App = () => {
+  const [picked, setPicked] = useState<Product[]>([]);
+  return (
+    <AppShell
+      sidebar={<MainSidebar />}
+      panelCloseLabel='Close'
+      tray={
+        <SelectionTray
+          title='Compare'
+          maxCount={MAX}
+          items={picked.map(({ id, name, photo }) => ({
+            id,
+            name,
+            picture: (
+              <img alt='' src={photo} className='size-full object-cover' />
+            ),
+          }))}
+          action={
+            <Button
+              size='sm'
+              variant='solid'
+              tone='primary'
+              disabledReason={
+                picked.length < 2 ? 'Pick two products or more.' : undefined
+              }
+              onPress={openComparison}
+            >
+              {`Compare (${picked.length})`}
+            </Button>
+          }
+          onRemove={(id) =>
+            setPicked((all) => all.filter((product) => product.id !== id))
+          }
+          onClose={() => setPicked([])}
+        />
+      }
+    >
+      <Outlet />
+    </AppShell>
+  );
+};
+```
+
+- **Always render it.** It shows while it has items, and says each one that comes or goes to a screen reader, the first included.
+- **Closing clears.** Its close control calls `onClose`, and your app clears what was picked, which takes the tray away. To ask first, keep the items until the answer. Folding it is apart: it leaves the title row with the action, and `isExpanded` with `onExpandedChange` lets your app remember it.
+- **When it is full,** say so on the control that picks: an `IconToggle` or a `Button` takes a `disabledReason`.
+- **In a dialog,** render another at its bottom from the same state, with `layer='overlay'`, and leave the page's in place.
+- **Notifications** in a `ToastRegion` stand above it by themselves. For something of your own at the window's bottom, the shell sets `--tray-offset` on the document's root element.
+- **Its words** are `Messages`' `selectionTray`.
+
+## Pictures side by side
+
+`ZoomablePictureGroup` puts `ZoomablePicture`s that share a view under one set of zoom controls, so they pan and zoom as one, each at the same scale of its own pixels.
+
+```tsx
+const [view, setView] = useState<ZoomablePictureView | null>(null);
+
+<ZoomablePictureGroup className='grid h-[65vh] grid-cols-2 gap-2'>
+  {photos.map((photo) => (
+    <ZoomablePicture
+      key={photo.id}
+      src={photo.src}
+      alt={photo.name}
+      width={photo.width}
+      height={photo.height}
+      view={view}
+      viewKey={photo.id}
+      onViewChange={setView}
+    />
+  ))}
+</ZoomablePictureGroup>;
+```
+
+- **Give every picture the same `view` and the same `onViewChange`.** That is what makes one set of controls of them: with a function written in place for each picture, each keeps its own. The group's `className` lays them out and gives them their height.
+- **To line one up with the others,** a person zooms in and drags it with Shift held, or presses Shift and an arrow key. That needs a `viewKey`. The view then holds how far it was moved (`offsets`), every later pan and zoom keeps it, and Fit puts them all back in line. For a touch screen, give a toggle of your own that sets `isMovedAlone` on that picture.
+- **A control of your own in the bar,** such as a toggle that shows what was found in the pictures, goes in `actions`, the same on every picture; a pipe sets it apart from the zoom controls.
+- **In a `Carousel` or a `MediaViewer`** the frame does the same for the pictures of a slide, so they need no group.
 
 ## Looks
 

@@ -319,6 +319,21 @@ export type Messages = {
     /** Under an end that is not after its start: "The start must come before the end." */
     reversedErrorText: string;
   };
+  /** `SelectionTray`. */
+  selectionTray: {
+    /** How many are picked of the most there can be: "2 of 4". */
+    countText: (count: number, maxCount: number) => string;
+    /** What the first empty place says, by how many more fit: "Add up to 2 more". */
+    moreText: (count: number) => string;
+    /** The control that shows and folds the items, which says which it did itself: "Picked items". */
+    itemsLabel: string;
+    /** The control that clears what was picked and closes the tray: "Clear and close". */
+    closeLabel: string;
+    /** Said as an item is added, with the count's words: "Harbor added, 2 of 4". */
+    addedText: (name: string, countText: string) => string;
+    /** Said as an item is removed: "Harbor removed, 1 of 4". */
+    removedText: (name: string, countText: string) => string;
+  };
   /** `ZoomablePicture`'s controls. */
   zoomablePicture: {
     /** One step in: "Zoom in". */
@@ -513,6 +528,15 @@ export const englishMessages: Messages = {
     amountErrorText: 'Enter a whole number, 1 or more.',
     reversedErrorText: 'The start must come before the end.',
   },
+  selectionTray: {
+    countText: (count, maxCount) => `${count} of ${maxCount}`,
+    moreText: (count) =>
+      count === 1 ? 'Add 1 more' : `Add up to ${count} more`,
+    itemsLabel: 'Picked items',
+    closeLabel: 'Clear and close',
+    addedText: (name, countText) => `${name} added, ${countText}`,
+    removedText: (name, countText) => `${name} removed, ${countText}`,
+  },
   zoomablePicture: {
     zoomInLabel: 'Zoom in',
     zoomOutLabel: 'Zoom out',
@@ -566,5 +590,6 @@ export const overrideMessages = (
   stat: overrideGroup(base.stat, given?.stat),
   themeMode: overrideGroup(base.themeMode, given?.themeMode),
   timeRange: overrideGroup(base.timeRange, given?.timeRange),
+  selectionTray: overrideGroup(base.selectionTray, given?.selectionTray),
   zoomablePicture: overrideGroup(base.zoomablePicture, given?.zoomablePicture),
 });

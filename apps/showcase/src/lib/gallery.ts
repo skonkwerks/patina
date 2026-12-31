@@ -74,7 +74,7 @@ export const galleryGroups = [
     href: '/components/media',
     title: 'Media and files',
     description:
-      'Media viewers, strips, carousels, drop zones and file pickers',
+      'Media viewers, strips, carousels, pictures compared, a tray of what was picked, drop zones and file pickers',
   },
 ] as const;
 

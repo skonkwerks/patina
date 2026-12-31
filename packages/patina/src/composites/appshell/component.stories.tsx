@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
-import { showToast, toastQueue } from '../../aria/toast/index.js';
+import { showToast, toastQueue, ToastRegion } from '../../aria/toast/index.js';
 import { announcerCleared } from '../../internal/liveannouncer.testing.js';
 import { TABLET_UP } from '../../internal/phone.js';
 import { drawnBarsFaults } from '../../scrollbars/bars.testing.js';
+import { SelectionTray } from '../selectiontray/index.js';
 import { useSidePanel } from '../sidepanel/index.js';
 import { AppShell } from './component.js';
 import { PhoneShell, Shell } from './demo.testing.js';
@@ -380,6 +382,68 @@ export const NotificationsClearThePanel: Story = {
 
       await userEvent.keyboard('{Escape}');
       await waitFor(() => expect(rightGap(region)).toBe(16));
+    } finally {
+      toastQueue.close(key);
+    }
+  },
+};
+
+const TrayShell = () => {
+  const [items, setItems] = useState([{ id: 'lamp', name: 'Desk lamp' }]);
+  return (
+    <div className='h-dvh'>
+      <AppShell
+        sidebar={<nav aria-label='Main' className='w-40' />}
+        panelCloseLabel='Close'
+        notifications={<ToastRegion />}
+        tray={
+          <SelectionTray
+            title='Compare'
+            items={items}
+            maxCount={4}
+            action={null}
+            onRemove={() => setItems([])}
+            onClose={() => setItems([])}
+          />
+        }
+      >
+        <div className='h-[200vh]'>A long page</div>
+      </AppShell>
+    </div>
+  );
+};
+
+/**
+ * A tray stands under the page, which gives it the room and still scrolls to its end, and a
+ * notification stands above it. Closed, it leaves the page its full height.
+ */
+export const TrayUnderThePage: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <TrayShell />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = canvasElement.ownerDocument;
+    const height = page.documentElement.clientHeight;
+    const main = canvas.getByRole('main');
+    const tray = canvas.getByRole('region', { name: 'Compare' });
+    const bottom = (element: Element) =>
+      Math.round(element.getBoundingClientRect().bottom);
+    await expect(bottom(tray)).toBe(height);
+    const top = Math.round(tray.getBoundingClientRect().top);
+    await expect(bottom(main)).toBe(top);
+    const key = showToast({ title: 'Project saved' });
+    try {
+      const region = (
+        await within(page.body).findByText('Project saved')
+      ).closest('[role="region"]');
+      if (region === null) {
+        throw new Error('The toast has no region.');
+      }
+      await waitFor(() => expect(bottom(region)).toBe(top - 16));
+      await userEvent.click(
+        canvas.getByRole('button', { name: 'Clear and close' }),
+      );
+      await expect(bottom(main)).toBe(height);
+      await waitFor(() => expect(bottom(region)).toBe(height - 16));
     } finally {
       toastQueue.close(key);
     }

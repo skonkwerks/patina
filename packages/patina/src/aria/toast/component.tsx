@@ -14,7 +14,7 @@ import { toastQueue } from './queue.js';
 import StatusIcon from './statusicon.js';
 
 export const toastRegionStyles = tv({
-  base: 'pointer-events-none fixed right-4 bottom-4 z-[100] flex w-96 max-w-[calc(100vw-2rem)] flex-col gap-2 transition-[right] duration-200 motion-reduce:transition-none',
+  base: 'pointer-events-none fixed right-4 bottom-[calc(var(--tray-offset,0px)+1rem)] z-[100] flex w-96 max-w-[calc(100vw-2rem)] flex-col gap-2 transition-[right,bottom] duration-200 motion-reduce:transition-none',
 });
 
 /** One toast's frame, which carries the shared focus ring and its tone's border. */
@@ -58,7 +58,7 @@ export type ToastRegionProps = {
  * `right-[calc(var(--side-panel-offset,0px)+1rem)]`, the room the panel takes, which the panel
  * sets on the document's root element, where it reaches the area React Aria renders into the
  * document's body; outside the shell the fallback keeps it at the right edge. So a toast never
- * covers the panel's buttons.
+ * covers the panel's buttons. It stands above the shell's `tray` by itself (`--tray-offset`).
  */
 export const ToastRegion = ({ className }: ToastRegionProps) => {
   return (

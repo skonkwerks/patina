@@ -409,6 +409,25 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Media strip',
   },
   {
+    name: 'ZoomablePicture',
+    parts: ['ZoomablePictureGroup'],
+    aliases: ['zoom', 'pan and zoom', 'image compare', 'side by side', 'pinch'],
+    page: '/components/media',
+    section: 'Pictures side by side',
+  },
+  {
+    name: 'SelectionTray',
+    aliases: [
+      'compare tray',
+      'compare bar',
+      'action bar',
+      'selection bar',
+      'basket',
+    ],
+    page: '/components/media',
+    section: 'Selection tray',
+  },
+  {
     name: 'IconMark',
     aliases: ['icon badge', 'overlay icon', 'status icon'],
     page: '/components/media',
@@ -808,6 +827,4 @@ export const notInGallery: readonly string[] = [
   'SidePanel',
   'SidePanelProvider',
   'StarRating',
-  'ZoomablePicture',
-  'ZoomablePictureGroup',
 ];

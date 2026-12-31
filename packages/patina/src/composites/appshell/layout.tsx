@@ -7,12 +7,14 @@ import { SidebarPlacementContext } from '../../internal/sidebarplacement.js';
 import { SidePanel } from '../sidepanel/index.js';
 import MenuTab from './menutab.js';
 import { appShellStyles } from './styles.js';
+import { publishTrayOffset } from './trayoffset.js';
 
 type ShellLayoutProps = {
   sidebar: ReactNode;
   children: ReactNode;
   panelCloseLabel: string;
   notifications?: ReactNode;
+  tray?: ReactNode;
   hasPhoneLayout?: boolean;
   topBar?: ReactNode;
   pageActions?: ReactNode;
@@ -26,6 +28,7 @@ const C = ({
   children,
   panelCloseLabel,
   notifications,
+  tray,
   hasPhoneLayout = false,
   topBar,
   pageActions,
@@ -54,9 +57,16 @@ const C = ({
           <header className={styles.topBar()}>{topBar}</header>
         )}
         <div className={styles.sidebar()}>{sidebar}</div>
-        <PageActionsContext value={pageActions}>
-          <main className={styles.main()}>{children}</main>
-        </PageActionsContext>
+        <div className={styles.column()}>
+          <PageActionsContext value={pageActions}>
+            <main className={styles.main()}>{children}</main>
+          </PageActionsContext>
+          {tray !== undefined && (
+            <div ref={publishTrayOffset} className={styles.tray()}>
+              {tray}
+            </div>
+          )}
+        </div>
         {phone.isPhone && (
           <div className={styles.tabBar()}>
             <SidebarPlacementContext value={{ kind: 'tabs', menuTab }}>
