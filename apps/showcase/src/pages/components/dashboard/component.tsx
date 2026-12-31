@@ -4,6 +4,7 @@ import Arranged from './arranged.js';
 import FigureTrends from './figuretrends.js';
 import LeadFigure from './leadfigure.js';
 import PartsOfAWhole from './partsofawhole.js';
+import Pie from './pie.js';
 import Ranking from './ranking.js';
 import Shares from './shares.js';
 import Spread from './spread.js';
@@ -75,6 +76,13 @@ const DashboardPage = () => (
       description='Each figure over the week that led to it, its latest value marked'
     >
       <FigureTrends />
+    </Example>
+    <Example
+      title='Pie chart'
+      description='A week’s orders by channel, each slice with its name and number beside it'
+      hint='Point at a slice for its share, or press it to pin the tooltip. Hide a channel from the legend and the others fill the whole.'
+    >
+      <Pie />
     </Example>
     <Example
       title='Donut chart'

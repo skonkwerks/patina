@@ -759,7 +759,7 @@ export const catalog: readonly CatalogEntry[] = [
       'composition',
     ],
     page: '/components/dashboard',
-    section: 'Donut chart',
+    section: 'Pie chart',
   },
   {
     name: 'LaneChart',

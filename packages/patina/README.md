@@ -309,6 +309,7 @@ const changeTimeZone = (next: TimeZone) => {
 />
 ```
 
+- **Pie or donut.** `type: 'pie'` draws a whole circle, and `'donut'` a ring with room for a figure in the middle.
 - **The figure in the middle is yours.** The chart does not change it when a person hides a part. To make it follow, hold `visibleSegments` and write the figure from the parts shown.
 - **Percentages** are of the parts shown. A part too small to see is drawn at the least size that shows, and its true value stays in the legend, the tooltip and the table.
 - **Colors.** Color every part, or none: the theme's palette is tuned for its own neighbors.
