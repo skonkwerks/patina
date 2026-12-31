@@ -32,38 +32,31 @@ export const switchStyles = tv({
 });
 
 export type SwitchProps = Omit<SwitchFieldProps, 'className' | 'children'> & {
-  /** The visible label. It names what is on and never changes with the state. */
+  /** The visible label. It must not change with the state. */
   children: string;
-  /**
-   * What turning it on does, in a sentence, under the label: the switch's description, read with
-   * it. While `isPending`, `pendingText` stands in its place.
-   */
+  /** Help text below the label. It is replaced by `pendingText` while `isPending` is `true`. */
   description?: string;
-  /** Layout only: the switch's place in its parent. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 } & (
     | { isPending?: false; pendingText?: undefined }
     | {
         /**
-         * The write the switch started is on its way. The switch shows the spinner in its thumb and
-         * is read-only meanwhile (React Aria's `isReadOnly`): presses do nothing, while it keeps the
-         * focus and shows what is stored. It moves when the write is answered and the caller passes
-         * the stored value.
+         * Whether a change is being saved. The switch displays a progress indicator and cannot be
+         * changed.
          */
         isPending: boolean;
         /**
-         * What the switch says while `isPending`, such as "Saving": it stands where the description
-         * does, as the switch's description, so assistive technology hears it with the switch.
+         * The text displayed instead of the description while `isPending` is `true`, such as
+         * "Saving". Required with `isPending`.
          */
         pendingText: string;
       }
   );
 
 /**
- * A labeled on/off switch with token styling and the shared focus ring on the track, in React
- * Aria's anatomy: a field, the button that is its label, and its description as the field's own
- * slot. A switch is for something that takes effect the moment it is pressed; a yes or no that
- * waits for a form's Save is a `Checkbox`.
+ * A setting that is either on or off and takes effect immediately. For a value that is submitted
+ * with a form, use `Checkbox`.
  */
 export const Switch = ({
   children,

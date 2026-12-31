@@ -33,20 +33,14 @@ export type MenuItemProps = Omit<
   AriaMenuItemProps,
   'className' | 'children'
 > & {
-  /**
-   * The item's label. An item whose children are not plain text gives `textValue`, which typeahead
-   * reads.
-   */
+  /** The label. Set `textValue` when it is not plain text. */
   children: ReactNode;
-  /** The item destroys something: red text, as the destructive button is. */
+  /** Whether the action is destructive. The label is displayed in red. Defaults to `false`. */
   isDestructive?: boolean;
 };
 
 /**
- * One item of a `Menu`. In a menu with a selection mode, the selected item carries a check mark
- * and every item keeps the mark's room, so the labels stay aligned. An item that opens a `Submenu`
- * ends with a chevron that points to where it opens. In a `CommandPalette`, the item whose command
- * is running ends with the pending spinner, named in words (`Messages`' `menu.runningLabel`).
+ * An item of a `Menu`. Selected items display a check mark.
  */
 export const MenuItem = ({
   isDestructive = false,

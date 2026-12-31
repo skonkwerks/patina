@@ -45,21 +45,12 @@ export type ListBoxItemProps = Omit<
   AriaListBoxItemProps,
   'className' | 'children'
 > & {
-  /**
-   * The option's label. An option whose children are not plain text gives `textValue`, which
-   * typeahead and a select's trigger read.
-   */
+  /** The label. Set `textValue` when it is not plain text. */
   children: ReactNode;
 };
 
 /**
- * One option of a `ListBox`, a `Select`, a `ComboBox` or a `MultiSelect`. Where a press toggles an
- * option (multiple selection with React Aria's default `toggle` behavior), every option shows a
- * checkbox, the mark `Checkbox` draws at a list row's size, so the list reads as a multiple choice
- * before anything is chosen. Where a press replaces the choice (single selection, or the `replace`
- * behavior), the chosen option carries the shared check, as a `MenuItem` does, and every option
- * keeps its room, so the labels stay aligned. Pass `textValue` when the children are not plain
- * text, for typeahead, filtering, the option's name, and what a `Select`'s trigger shows.
+ * An option of a `ListBox`, `Select`, `ComboBox` or `MultiSelect`.
  */
 export const ListBoxItem = ({ children, ...rest }: ListBoxItemProps) => {
   const layer = use(ListBoxLayerContext);

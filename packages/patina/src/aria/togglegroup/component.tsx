@@ -26,20 +26,13 @@ export const toggleGroupStyles = tv({
 /** The group's name: a visible label, as a field's, or only an accessible name. */
 type ToggleGroupNameProps =
   | {
-      /**
-       * The visible label above the group, drawn as a field's (with `optionalText` and `info`),
-       * for a group that stands with its own label and help, such as a setting that takes effect
-       * at once. A choice that is a value of a form is a `RadioGroup`.
-       */
+      /** The visible label. Either `label` or `aria-label` is required. */
       label: string;
       'aria-label'?: undefined;
     }
   | {
       label?: undefined;
-      /**
-       * The group's accessible name, what the choice is about, for a group with no visible
-       * label, such as one in a toolbar.
-       */
+      /** The accessible name of a group without a visible label. */
       'aria-label': string;
     };
 
@@ -50,29 +43,19 @@ export type ToggleGroupProps = Omit<
   FieldHeaderProps &
   ToggleGroupNameProps & {
     /**
-     * Single by default: one pressed at a time, never none. Multiple: any number, including none.
-     * Inside a `Toolbar`, toggles that are each on or off by themselves are `IconToggle`s or
-     * `Toggle`s in a `ToolbarGroup` instead: React Aria (3.54.0) renders a multiple group in a
-     * toolbar as a `group` with an `aria-orientation`, which ARIA does not allow, and the
-     * accessibility check fails.
+     * Whether one or several options can be selected. With `single`, one option is always selected.
+     * Do not use `multiple` in a `Toolbar`; use separate toggles in a `ToolbarGroup`. Defaults to
+     * `single`.
      */
     selectionMode?: 'single' | 'multiple';
-    /** The size of every toggle in the group. */
+    /** The size of the toggles. */
     size?: ToggleStyleProps['size'];
-    /**
-     * Layout only: the group's, or the whole field's when it has a label, a description or an
-     * `info`.
-     */
+    /** Additional class names for layout, such as margins. */
     className?: string;
   };
 
 /**
- * A segmented group of toggles: the segments touch, only the outer corners are rounded, so the
- * group reads as one control. Single-choice unless told otherwise; assistive technology hears
- * which are pressed. With a `label`, a `description` or an `info`, the shared field header stands
- * above it, as a `RadioGroup`'s, the label naming the group (with the caller's `aria-labelledby`
- * after it) and the description describing it. Its element tree is the same either way, so a
- * header that comes or goes keeps the toggles, their focus and their choice.
+ * A set of connected toggles for selecting one or several options that take effect immediately.
  */
 export const ToggleGroup = ({
   label,

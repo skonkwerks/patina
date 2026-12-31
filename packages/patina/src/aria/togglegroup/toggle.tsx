@@ -7,21 +7,22 @@ import { type ToggleStyleProps, toggleStyles } from './styles.js';
 
 export type ToggleProps = Omit<AriaToggleButtonProps, 'className'> &
   ToggleStyleProps & {
-    /** The toggle's label: its words, with an icon beside them where it helps. */
+    /** The label, optionally with an icon. */
     children: ReactNode;
     /**
-     * Why the toggle cannot be pressed now, as `Button`'s: while it is given, the toggle is
-     * disabled, stays on or off as it is, stays focusable, and says why on hover and focus, so a
-     * caller gives the reason alone and no `isDisabled` beside it. A toggle that can have a
-     * reason is always given the prop, `undefined` while there is none, and no `TooltipTrigger` is
-     * put around it: it carries its own.
+     * The explanation of why the toggle is disabled, displayed in a tooltip on hover and focus.
+     * Setting it disables the toggle, which stays focusable. Pass `undefined` when there is no
+     * reason.
      */
     disabledReason?: string | undefined;
-    /** The button element. */
+    /** A ref to the button element. */
     ref?: Ref<HTMLButtonElement>;
   };
 
-/** A toggle with a text label: on its own, or one segment of a `ToggleGroup` (which also sets its size). A toggle that shows only an icon is an `IconToggle`. */
+/**
+ * A button with a label that is either on or off. In a `ToggleGroup`, it is an option of the
+ * group.
+ */
 export const Toggle = ({ variant, size, ...props }: ToggleProps) => {
   const group = use(GroupContext);
   return (

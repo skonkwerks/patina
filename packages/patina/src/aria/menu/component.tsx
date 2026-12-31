@@ -37,18 +37,15 @@ const MENU_OFFSET_PX = 4;
 
 export type MenuProps<T extends object> = SubmenuProps<T> & {
   /**
-   * Where the menu opens relative to its trigger. React Aria flips it when there is no room.
-   * Defaults to `bottom end`: under the trigger, aligned to its end edge. A context menu takes no
-   * placement: it opens at the point React Aria gives it.
+   * The position relative to the button. The menu is moved when there is not enough space. Defaults
+   * to `bottom end`.
    */
   placement?: PopoverProps['placement'];
 };
 
 /**
- * A dropdown menu in a popover under its trigger, or, as a context menu, at the point React Aria
- * gives it (see `MenuTrigger`). Items are `MenuItem`s; `MenuSeparator` groups them. An item that
- * opens a further menu is the first child of a `SubmenuTrigger`, and the menu it opens, a
- * `Submenu`, the second.
+ * A list of actions or options in a popover. Place it in a `MenuTrigger` after the button that
+ * opens it.
  */
 export const Menu = <T extends object>({
   placement = 'bottom end',

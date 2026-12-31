@@ -38,24 +38,21 @@ export type TagGroupProps<T extends object> = Omit<
 > &
   Pick<TagListProps<T>, 'items' | 'dependencies'> &
   FieldHeaderProps & {
-    /** The visible label, such as "Labels", which names the group; a group without one carries `aria-label`. */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** An error to show under the tags, such as "Remove a label to add another". */
+    /** The error displayed under the tags. */
     errorMessage?: string;
-    /** What the group says while it has no tags, such as "No labels yet". */
+    /** The text displayed when there are no tags. */
     emptyLabel?: string;
-    /** The tags: `Tag`s, or a function that renders one for each of `items`. */
+    /** `Tag`s, or a function that renders the tag of an item. */
     children: ReactNode | ((item: T) => ReactNode);
-    /** Layout only. */
+    /** Additional class names for layout, such as margins. */
     className?: string;
   };
 
 /**
- * A labeled group of tags under the shared field header, with its error under the tags: labels a
- * person can remove, select to filter by, or press. One Tab stop, with the arrow keys between the
- * tags. Give `onRemove` to make the tags removable (with their remove control, Delete, or
- * Backspace), and a `selectionMode` to make them selectable. A label that only states something,
- * with nothing to do, is a `Chip`.
+ * A group of labels that can be removed, selected or pressed. Set `onRemove` to display remove
+ * buttons.
  */
 export const TagGroup = <T extends object>({
   label,

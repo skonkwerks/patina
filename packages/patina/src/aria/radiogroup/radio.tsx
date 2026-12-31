@@ -17,15 +17,17 @@ import { RadioMark } from '../../internal/radiomark.js';
 export const radioStyles = tv({ extend: choiceControlStyles });
 
 export type RadioProps = Omit<RadioFieldProps, 'className' | 'children'> & {
-  /** The choice's name. */
+  /** The visible label. */
   children: string;
-  /** What choosing it means, under its name. */
+  /** Help text below the label. */
   description?: string;
-  /** Layout only: the choice's place in its group. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
-/** One choice of a `RadioGroup`: its mark, its name, and what choosing it means. */
+/**
+ * An option of a `RadioGroup`.
+ */
 export const Radio = ({
   children,
   description,

@@ -31,13 +31,15 @@ export type ListBoxSectionProps<T extends object> = Omit<
   AriaListBoxSectionProps<T>,
   'className' | 'children'
 > & {
-  /** The section's heading, shown above its options; it also names the group. */
+  /** The heading, which is also the accessible name of the section. */
   title: string;
-  /** The options: `ListBoxItem`s, or a function that renders one for each of `items`. */
+  /** `ListBoxItem`s, or a function that renders the option of an item. */
   children: ReactNode | ((item: T) => ReactElement);
 };
 
-/** A titled group of options inside a `ListBox`, a `Select` or a `ComboBox`. */
+/**
+ * A group of options with a heading.
+ */
 export const ListBoxSection = <T extends object>({
   title,
   items,

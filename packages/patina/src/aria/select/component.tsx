@@ -60,31 +60,22 @@ export type SelectProps<T extends object> = Omit<
   | 'onSelectionChange'
 > &
   FieldHeaderProps & {
-    /** The visible label; a select in a toolbar may carry `aria-label` instead. */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /**
-     * A muted count inside the label, after its text and before `optionalText`, so it is read with
-     * the label; formatted by the caller from the vocabulary, such as "(4)".
-     */
+    /** The number of options as text, displayed after the label, such as "(4)". */
     count?: string;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** The choices, each drawn by `children` as one option. */
+    /** The data of the options. */
     items: Iterable<T>;
-    /** Draws one option, a `ListBoxItem`, for each of `items`. */
+    /** Renders the `ListBoxItem` of an item. */
     children: (item: T) => ReactNode;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   } & FieldPendingProps;
 
 /**
- * A labeled single-choice dropdown under the shared field header: a trigger showing the chosen
- * option, its error under it, and a list in a popover. While the choices are read (`isPending`),
- * the spinner and `pendingText` stand at the end of the label row and describe the trigger, so
- * nothing is reserved for them and the trigger does not move when they come or go. The trigger
- * shows the chosen option's text (its `textValue`, or its children when they are plain text),
- * never its other content: an option with an icon shows its words alone there, and an option
- * whose children are not plain text and that has no `textValue` shows nothing there.
+ * A field for selecting one option from a list in a popover.
  */
 export const Select = <T extends object>({
   label,

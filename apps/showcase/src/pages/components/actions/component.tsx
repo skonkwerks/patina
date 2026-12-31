@@ -42,6 +42,7 @@ const ActionsPage = () => (
       title='Button looks'
       description='Each variant in each tone'
       hint='Every button-like component takes the same variant and tone.'
+      docs='button'
     >
       <div className='grid grid-cols-[auto_repeat(3,auto)] items-center gap-x-4 gap-y-3'>
         {variants.map((variant) => (
@@ -96,6 +97,7 @@ const ActionsPage = () => (
       title='Icon buttons and link buttons'
       description='Icon-only buttons, and buttons that go to a page'
       hint='An icon button always has a name, shown as its tooltip.'
+      docs='iconbutton'
     >
       <IconButton aria-label='Edit'>
         <IconPencil aria-hidden className={icon} />
@@ -114,6 +116,7 @@ const ActionsPage = () => (
     <Example
       title='Toggles'
       description='Toggles, and groups of one choice or several'
+      docs='toggle'
     >
       <Toggle defaultSelected>
         <IconPin aria-hidden className={icon} />
@@ -156,6 +159,7 @@ const ActionsPage = () => (
       title='Toolbar'
       description='Text formatting controls in groups'
       hint='The toolbar is one Tab stop: the arrow keys move between its controls.'
+      docs='toolbar'
     >
       <Toolbar aria-label='Text formatting'>
         <ToolbarGroup aria-label='Style'>

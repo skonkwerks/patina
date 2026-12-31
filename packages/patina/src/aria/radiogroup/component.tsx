@@ -28,24 +28,18 @@ export type RadioGroupProps = Omit<
   'className' | 'children'
 > &
   FieldHeaderProps & {
-    /** The visible label; a group under a heading that names it carries `aria-label` instead. */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** The error to show under the choices; also marks the group invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** The choices, each a `Radio` with the `value` the group holds when it is chosen. */
+    /** The `Radio`s, each with a `value`. */
     children: ReactNode;
-    /** Layout only: the group's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A labelled choice of exactly one among a few that exclude one another, each said in full: its
- * name, and what choosing it means, with `Radio`'s `description` where the name doesn't already
- * say it (a page size's "20 rows" needs none). It is what a yes or no becomes when both answers
- * need explaining; a yes or no that explains itself is a `Checkbox` in a form and a `Switch` where
- * it takes effect at once. The choices stand under the shared field header, with the group's error
- * under them. While the group is disabled, its label is drawn disabled, and each choice draws its
- * own.
+ * A field for selecting one of a few options that are all visible.
  */
 export const RadioGroup = ({
   label,

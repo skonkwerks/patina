@@ -27,10 +27,7 @@ export type IconButtonProps = Omit<ButtonProps, 'aria-label' | 'tooltip'> & {
 };
 
 /**
- * A button that shows only an icon, such as close or refresh: ghost and neutral by default (no fill
- * until hovered), a square of the size's height, and a required name. `radius='full'` makes it a
- * circle, such as a dialog's close button. It behaves as a `Button` does (disabled reason, pending,
- * tooltip); while pending, the spinner stands in place of the icon. A button with text is a `Button`.
+ * A `Button` that displays only an icon.
  */
 export const IconButton = ({
   variant = 'ghost',

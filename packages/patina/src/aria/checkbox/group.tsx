@@ -20,20 +20,18 @@ export type CheckboxGroupProps = Omit<
   'className' | 'children'
 > &
   FieldHeaderProps & {
-    /** The visible label; a group under a heading that names it carries `aria-label` instead. */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** The error to show under the choices; also marks the group invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** The checkboxes, each with the `value` the group's selection holds. */
+    /** The `Checkbox`es, each with a `value`. */
     children: ReactNode;
-    /** Layout only: the group's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A labelled set of checkboxes whose selection is the list of the checked values, under the shared
- * field header, with its error under the checkboxes. While the group is disabled, its label is
- * drawn disabled, and each checkbox draws its own.
+ * A field for selecting several of a few options.
  */
 export const CheckboxGroup = ({
   label,

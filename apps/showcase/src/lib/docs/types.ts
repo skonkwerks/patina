@@ -65,7 +65,23 @@ export type ComponentSlug =
   | 'thememode'
   | 'spinner'
   | 'scrollarea'
-  | 'panscroll';
+  | 'panscroll'
+  | 'button'
+  | 'iconbutton'
+  | 'linkbutton'
+  | 'link'
+  | 'toggle'
+  | 'togglegroup'
+  | 'menu'
+  | 'toolbar'
+  | 'checkbox'
+  | 'radiogroup'
+  | 'switch'
+  | 'select'
+  | 'combobox'
+  | 'listbox'
+  | 'taggroup'
+  | 'slider';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

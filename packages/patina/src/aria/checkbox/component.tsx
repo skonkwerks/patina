@@ -22,29 +22,19 @@ export type CheckboxProps = Omit<
   CheckboxFieldProps,
   'className' | 'children'
 > & {
-  /**
-   * The visible label beside the box. It names what is checked and never changes with the state.
-   */
+  /** The visible label. */
   children: string;
-  /**
-   * What checking it means, in a sentence, under the label: the checkbox's description, read with
-   * it.
-   */
+  /** Help text below the label. */
   description?: string;
-  /**
-   * The error to show under the checkbox; also marks it invalid from the first render, in place
-   * of React Aria's own checks (`isRequired`, `validate`), so give it once the error is the case,
-   * such as after a submit with a required acknowledgement left unchecked.
-   */
+  /** The error displayed under the checkbox. Setting it marks the checkbox as invalid. */
   errorMessage?: string;
-  /** Layout only: the checkbox's place in its parent. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * A labeled yes or no that is a value of a form: it takes effect when the form is submitted.
- * Something that takes effect the moment it is pressed is a `Switch`. It is React Aria's anatomy:
- * a field, the button that is its label, and its description as the field's own slot.
+ * A field with a label that is either checked or unchecked. For a setting that takes effect
+ * immediately, use `Switch`.
  */
 export const Checkbox = ({
   children,

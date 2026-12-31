@@ -21,11 +21,7 @@ export type ButtonProps = Omit<AriaButtonProps, 'className'> &
   };
 
 /**
- * The button with a text label, optionally with an icon beside the text: React Aria semantics,
- * token colors, one focus ring. Its look is `variant` × `tone` × `size` × `radius` (see
- * `buttonStyles`). A button that shows only an icon is an `IconButton`. While `isPending`, a
- * decorative spinner leads the label and presses are ignored; the label itself never changes, and
- * React Aria announces the pending state to assistive technology.
+ * Performs an action when pressed.
  */
 export const Button = ({
   variant,

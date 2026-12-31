@@ -23,9 +23,7 @@ export type SubmenuProps<T extends object> = Omit<
 >;
 
 /**
- * The menu a `SubmenuTrigger` opens beside its item. React Aria places it at the item's end, so it
- * takes no placement; it overlaps the menu it opens from a little, its first item level with the
- * item that opened it.
+ * A menu opened by an item of another menu. Place it in a `SubmenuTrigger` after the item.
  */
 export const Submenu = <T extends object>(props: SubmenuProps<T>) => {
   const styles = menuStyles();

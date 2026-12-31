@@ -12,49 +12,41 @@ export type IconToggleProps = Omit<
   'className' | 'children'
 > &
   ToggleStyleProps & {
-    /** Required: the toggle's accessible name, since it shows only an icon. */
+    /** The accessible name. Required because the toggle has no visible text. */
     'aria-label': string;
     /**
-     * Shows the toggle's name as its tooltip, on hover and keyboard focus, as `IconButton`'s does.
-     * The toggle then carries its own trigger, so no `TooltipTrigger` is put around it.
+     * Whether the accessible name is displayed in a tooltip on hover and focus. Defaults to
+     * `false`.
      */
     hasTooltip?: boolean;
     /**
-     * Why the toggle cannot be pressed now, such as a list that is full. While it is given, the
-     * toggle is disabled, stays on or off as it is, stays focusable, and says why in its tooltip,
-     * in place of its name, so a caller gives the reason alone and no `isDisabled` beside it. A
-     * toggle that can have a reason is always given the prop, `undefined` while there is none, and
-     * no `TooltipTrigger` is put around it: it carries its own (see `hasTooltip`).
+     * The explanation of why the toggle is disabled, displayed in a tooltip on hover and focus.
+     * Setting it disables the toggle, which stays focusable. Pass `undefined` when there is no
+     * reason.
      */
     disabledReason?: string | undefined;
-    /** The icon, given the state so it can show it (a heart that fills when on). */
+    /** Renders the icon for the current state, such as a filled icon when it is on. */
     children: (state: { isSelected: boolean }) => ReactNode;
-    /** The button element. */
+    /** A ref to the button element. */
     ref?: Ref<HTMLButtonElement>;
   } & (
     | { isPending?: false; pendingText?: undefined }
     | {
         /**
-         * The write a press started is on its way, such as a favorite being saved: the spinner
-         * stands in place of the icon, a press, Space, or Enter changes nothing and calls none of
-         * the press or key handlers, and the toggle keeps the focus and its name and is reported
-         * disabled. It stays on or off as it is: it moves when the write is answered and the
-         * caller passes the stored state.
+         * Whether a change is being saved. A progress indicator replaces the icon, and the toggle
+         * cannot be changed.
          */
         isPending: boolean;
         /**
-         * What the toggle says while `isPending`, such as "Saving": its description, said with it
-         * and not shown, so nothing beside it moves.
+         * The description for assistive technology while `isPending` is `true`, such as "Saving".
+         * Required with `isPending`.
          */
         pendingText: string;
       }
   );
 
 /**
- * A toggle showing only an icon, with a required name. On its own it is ghost by default: no outline
- * and no fill, the icon itself shows on or off. In a `ToggleGroup` it is a square segment, such as a
- * view switcher's grid and list icons. Its sizes match `IconButton`'s, so the two sit side by side,
- * and so does its pending state: the spinner in place of the icon, as a pending `IconButton` shows.
+ * A `Toggle` that displays only an icon.
  */
 export const IconToggle = ({
   variant,

@@ -44,27 +44,27 @@ export type ListBoxProps<T extends object> = Omit<
 > &
   (
     | {
-        /** What the list holds; every list has an accessible name. */
+        /** The accessible name. Either `aria-label` or `aria-labelledby` is required. */
         'aria-label': string;
         'aria-labelledby'?: undefined;
       }
     | {
         'aria-label'?: undefined;
-        /** The id of a visible heading that names the list. */
+        /** The `id` of the element that names the list. */
         'aria-labelledby': string;
       }
   ) & {
-    /** What the list says while it has no options, such as "No projects yet". */
+    /** The text displayed when the list has no options. */
     emptyLabel?: string;
-    /** Layout only: width, height, and placement. A list taller than its height scrolls. */
+    /**
+     * Additional class names for layout, such as a height. The list scrolls when its options do not
+     * fit.
+     */
     className?: string;
   };
 
 /**
- * A list of options to choose from, standing on the page rather than in a popover: one Tab stop,
- * arrow keys and typeahead between options, and single or multiple selection. Its options are
- * `ListBoxItem`s, grouped by `ListBoxSection`. A list of units with actions of their own is a
- * `GridList`; an option never holds a control.
+ * A list of options that is always visible, with single or multiple selection.
  */
 export const ListBox = <T extends object>({
   emptyLabel,

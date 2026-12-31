@@ -60,15 +60,12 @@ export const tagRemoveStyles = tv({
 });
 
 export type TagProps = Omit<AriaTagProps, 'className' | 'children'> & {
-  /** The tag's words, which name it. */
+  /** The label. Set `textValue` when it is not plain text. */
   children: ReactNode;
 };
 
 /**
- * One tag of a `TagGroup`: a label a person can remove, select, or press. Its remove control shows
- * while the group takes `onRemove`; React Aria names it ("Remove" and the tag's text), and Tab
- * reaches the focused tag's remove control before it leaves the group. Delete and Backspace also
- * remove the focused tag. Pass `textValue` when the children are not plain text.
+ * A label of a `TagGroup`.
  */
 export const Tag = ({ children, ...rest }: TagProps) => (
   <AriaTag

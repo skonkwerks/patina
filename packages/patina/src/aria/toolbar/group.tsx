@@ -11,19 +11,16 @@ export const toolbarGroupStyles = tv({
 });
 
 export type ToolbarGroupProps = {
-  /** Required: what the group's controls have in common, such as "Clipboard". */
+  /** The accessible name of the group, such as "Clipboard". */
   'aria-label': string;
-  /** The group's controls. */
+  /** The controls of the group. */
   children: ReactNode;
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * Related controls of a `Toolbar`, named as a group for assistive technology, such as Copy, Cut and
- * Paste, or the Bold, Italic and Underline toggles. The toolbar's arrow keys pass through it as
- * through the rest of the toolbar. A set of toggles that is one choice is a `ToggleGroup` instead,
- * which is already a group.
+ * A named group of controls in a `Toolbar`. The name is not displayed.
  */
 export const ToolbarGroup = ({ className, ...rest }: ToolbarGroupProps) => (
   <Group {...rest} className={toolbarGroupStyles({ className })} />

@@ -22,14 +22,17 @@ import { Route as ComponentsAvatarRouteImport } from './routes/components/avatar
 import { Route as ComponentsBarchartRouteImport } from './routes/components/barchart';
 import { Route as ComponentsBoardRouteImport } from './routes/components/board';
 import { Route as ComponentsBubblechartRouteImport } from './routes/components/bubblechart';
+import { Route as ComponentsButtonRouteImport } from './routes/components/button';
 import { Route as ComponentsCarouselRouteImport } from './routes/components/carousel';
 import { Route as ComponentsCartesianchartRouteImport } from './routes/components/cartesianchart';
+import { Route as ComponentsCheckboxRouteImport } from './routes/components/checkbox';
 import { Route as ComponentsChipRouteImport } from './routes/components/chip';
 import { Route as ComponentsChoicesRouteImport } from './routes/components/choices';
 import { Route as ComponentsCollectionpreferencesRouteImport } from './routes/components/collectionpreferences';
 import { Route as ComponentsCollectionsRouteImport } from './routes/components/collections';
 import { Route as ComponentsColorsRouteImport } from './routes/components/colors';
 import { Route as ComponentsColumnchartRouteImport } from './routes/components/columnchart';
+import { Route as ComponentsComboboxRouteImport } from './routes/components/combobox';
 import { Route as ComponentsCommandpaletteRouteImport } from './routes/components/commandpalette';
 import { Route as ComponentsCountRouteImport } from './routes/components/count';
 import { Route as ComponentsDashboardRouteImport } from './routes/components/dashboard';
@@ -42,16 +45,21 @@ import { Route as ComponentsGaugeRouteImport } from './routes/components/gauge';
 import { Route as ComponentsGridlistrowRouteImport } from './routes/components/gridlistrow';
 import { Route as ComponentsHeaderRouteImport } from './routes/components/header';
 import { Route as ComponentsHeroRouteImport } from './routes/components/hero';
+import { Route as ComponentsIconbuttonRouteImport } from './routes/components/iconbutton';
 import { Route as ComponentsIconmarkRouteImport } from './routes/components/iconmark';
 import { Route as ComponentsImageoverlayRouteImport } from './routes/components/imageoverlay';
 import { Route as ComponentsInfobuttonRouteImport } from './routes/components/infobutton';
 import { Route as ComponentsInlinemetadataRouteImport } from './routes/components/inlinemetadata';
 import { Route as ComponentsLanechartRouteImport } from './routes/components/lanechart';
 import { Route as ComponentsLinechartRouteImport } from './routes/components/linechart';
+import { Route as ComponentsLinkRouteImport } from './routes/components/link';
+import { Route as ComponentsLinkbuttonRouteImport } from './routes/components/linkbutton';
+import { Route as ComponentsListboxRouteImport } from './routes/components/listbox';
 import { Route as ComponentsLoadstatusRouteImport } from './routes/components/loadstatus';
 import { Route as ComponentsMediaRouteImport } from './routes/components/media';
 import { Route as ComponentsMediastripRouteImport } from './routes/components/mediastrip';
 import { Route as ComponentsMediaviewerRouteImport } from './routes/components/mediaviewer';
+import { Route as ComponentsMenuRouteImport } from './routes/components/menu';
 import { Route as ComponentsMultiselectRouteImport } from './routes/components/multiselect';
 import { Route as ComponentsNavigationRouteImport } from './routes/components/navigation';
 import { Route as ComponentsNavigationtreeRouteImport } from './routes/components/navigationtree';
@@ -63,12 +71,15 @@ import { Route as ComponentsPeopleRouteImport } from './routes/components/people
 import { Route as ComponentsPiechartRouteImport } from './routes/components/piechart';
 import { Route as ComponentsPipelineRouteImport } from './routes/components/pipeline';
 import { Route as ComponentsPropertylistRouteImport } from './routes/components/propertylist';
+import { Route as ComponentsRadiogroupRouteImport } from './routes/components/radiogroup';
 import { Route as ComponentsScatterchartRouteImport } from './routes/components/scatterchart';
 import { Route as ComponentsScrollareaRouteImport } from './routes/components/scrollarea';
 import { Route as ComponentsSegmentedbarRouteImport } from './routes/components/segmentedbar';
+import { Route as ComponentsSelectRouteImport } from './routes/components/select';
 import { Route as ComponentsSelectiontrayRouteImport } from './routes/components/selectiontray';
 import { Route as ComponentsSidebarRouteImport } from './routes/components/sidebar';
 import { Route as ComponentsSidepanelRouteImport } from './routes/components/sidepanel';
+import { Route as ComponentsSliderRouteImport } from './routes/components/slider';
 import { Route as ComponentsSparklineRouteImport } from './routes/components/sparkline';
 import { Route as ComponentsSpinnerRouteImport } from './routes/components/spinner';
 import { Route as ComponentsSplitbuttonRouteImport } from './routes/components/splitbutton';
@@ -77,6 +88,8 @@ import { Route as ComponentsStatRouteImport } from './routes/components/stat';
 import { Route as ComponentsStatedetailsRouteImport } from './routes/components/statedetails';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
 import { Route as ComponentsStepperRouteImport } from './routes/components/stepper';
+import { Route as ComponentsSwitchRouteImport } from './routes/components/switch';
+import { Route as ComponentsTaggroupRouteImport } from './routes/components/taggroup';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
 import { Route as ComponentsTextdropareaRouteImport } from './routes/components/textdroparea';
 import { Route as ComponentsTextfilterRouteImport } from './routes/components/textfilter';
@@ -85,6 +98,9 @@ import { Route as ComponentsThemepickerRouteImport } from './routes/components/t
 import { Route as ComponentsTimelinechartRouteImport } from './routes/components/timelinechart';
 import { Route as ComponentsTimerangeRouteImport } from './routes/components/timerange';
 import { Route as ComponentsTimerangepickerRouteImport } from './routes/components/timerangepicker';
+import { Route as ComponentsToggleRouteImport } from './routes/components/toggle';
+import { Route as ComponentsTogglegroupRouteImport } from './routes/components/togglegroup';
+import { Route as ComponentsToolbarRouteImport } from './routes/components/toolbar';
 import { Route as ComponentsUsecollectionRouteImport } from './routes/components/usecollection';
 import { Route as ComponentsZoomablepictureRouteImport } from './routes/components/zoomablepicture';
 import { Route as TrackerIndexRouteImport } from './routes/tracker/index';
@@ -164,6 +180,11 @@ const ComponentsBubblechartRoute = ComponentsBubblechartRouteImport.update({
   path: '/components/bubblechart',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsButtonRoute = ComponentsButtonRouteImport.update({
+  id: '/components/button',
+  path: '/components/button',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsCarouselRoute = ComponentsCarouselRouteImport.update({
   id: '/components/carousel',
   path: '/components/carousel',
@@ -175,6 +196,11 @@ const ComponentsCartesianchartRoute =
     path: '/components/cartesianchart',
     getParentRoute: () => rootRouteImport,
   } as any);
+const ComponentsCheckboxRoute = ComponentsCheckboxRouteImport.update({
+  id: '/components/checkbox',
+  path: '/components/checkbox',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsChipRoute = ComponentsChipRouteImport.update({
   id: '/components/chip',
   path: '/components/chip',
@@ -204,6 +230,11 @@ const ComponentsColorsRoute = ComponentsColorsRouteImport.update({
 const ComponentsColumnchartRoute = ComponentsColumnchartRouteImport.update({
   id: '/components/columnchart',
   path: '/components/columnchart',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsComboboxRoute = ComponentsComboboxRouteImport.update({
+  id: '/components/combobox',
+  path: '/components/combobox',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsCommandpaletteRoute =
@@ -267,6 +298,11 @@ const ComponentsHeroRoute = ComponentsHeroRouteImport.update({
   path: '/components/hero',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsIconbuttonRoute = ComponentsIconbuttonRouteImport.update({
+  id: '/components/iconbutton',
+  path: '/components/iconbutton',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsIconmarkRoute = ComponentsIconmarkRouteImport.update({
   id: '/components/iconmark',
   path: '/components/iconmark',
@@ -298,6 +334,21 @@ const ComponentsLinechartRoute = ComponentsLinechartRouteImport.update({
   path: '/components/linechart',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsLinkRoute = ComponentsLinkRouteImport.update({
+  id: '/components/link',
+  path: '/components/link',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsLinkbuttonRoute = ComponentsLinkbuttonRouteImport.update({
+  id: '/components/linkbutton',
+  path: '/components/linkbutton',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsListboxRoute = ComponentsListboxRouteImport.update({
+  id: '/components/listbox',
+  path: '/components/listbox',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsLoadstatusRoute = ComponentsLoadstatusRouteImport.update({
   id: '/components/loadstatus',
   path: '/components/loadstatus',
@@ -316,6 +367,11 @@ const ComponentsMediastripRoute = ComponentsMediastripRouteImport.update({
 const ComponentsMediaviewerRoute = ComponentsMediaviewerRouteImport.update({
   id: '/components/mediaviewer',
   path: '/components/mediaviewer',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsMenuRoute = ComponentsMenuRouteImport.update({
+  id: '/components/menu',
+  path: '/components/menu',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsMultiselectRoute = ComponentsMultiselectRouteImport.update({
@@ -374,6 +430,11 @@ const ComponentsPropertylistRoute = ComponentsPropertylistRouteImport.update({
   path: '/components/propertylist',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsRadiogroupRoute = ComponentsRadiogroupRouteImport.update({
+  id: '/components/radiogroup',
+  path: '/components/radiogroup',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsScatterchartRoute = ComponentsScatterchartRouteImport.update({
   id: '/components/scatterchart',
   path: '/components/scatterchart',
@@ -389,6 +450,11 @@ const ComponentsSegmentedbarRoute = ComponentsSegmentedbarRouteImport.update({
   path: '/components/segmentedbar',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsSelectRoute = ComponentsSelectRouteImport.update({
+  id: '/components/select',
+  path: '/components/select',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsSelectiontrayRoute = ComponentsSelectiontrayRouteImport.update({
   id: '/components/selectiontray',
   path: '/components/selectiontray',
@@ -402,6 +468,11 @@ const ComponentsSidebarRoute = ComponentsSidebarRouteImport.update({
 const ComponentsSidepanelRoute = ComponentsSidepanelRouteImport.update({
   id: '/components/sidepanel',
   path: '/components/sidepanel',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsSliderRoute = ComponentsSliderRouteImport.update({
+  id: '/components/slider',
+  path: '/components/slider',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsSparklineRoute = ComponentsSparklineRouteImport.update({
@@ -442,6 +513,16 @@ const ComponentsStatusRoute = ComponentsStatusRouteImport.update({
 const ComponentsStepperRoute = ComponentsStepperRouteImport.update({
   id: '/components/stepper',
   path: '/components/stepper',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsSwitchRoute = ComponentsSwitchRouteImport.update({
+  id: '/components/switch',
+  path: '/components/switch',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsTaggroupRoute = ComponentsTaggroupRouteImport.update({
+  id: '/components/taggroup',
+  path: '/components/taggroup',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsTextRoute = ComponentsTextRouteImport.update({
@@ -485,6 +566,21 @@ const ComponentsTimerangepickerRoute =
     path: '/components/timerangepicker',
     getParentRoute: () => rootRouteImport,
   } as any);
+const ComponentsToggleRoute = ComponentsToggleRouteImport.update({
+  id: '/components/toggle',
+  path: '/components/toggle',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsTogglegroupRoute = ComponentsTogglegroupRouteImport.update({
+  id: '/components/togglegroup',
+  path: '/components/togglegroup',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsToolbarRoute = ComponentsToolbarRouteImport.update({
+  id: '/components/toolbar',
+  path: '/components/toolbar',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsUsecollectionRoute = ComponentsUsecollectionRouteImport.update({
   id: '/components/usecollection',
   path: '/components/usecollection',
@@ -561,14 +657,17 @@ export interface FileRoutesByFullPath {
   '/components/barchart': typeof ComponentsBarchartRoute;
   '/components/board': typeof ComponentsBoardRoute;
   '/components/bubblechart': typeof ComponentsBubblechartRoute;
+  '/components/button': typeof ComponentsButtonRoute;
   '/components/carousel': typeof ComponentsCarouselRoute;
   '/components/cartesianchart': typeof ComponentsCartesianchartRoute;
+  '/components/checkbox': typeof ComponentsCheckboxRoute;
   '/components/chip': typeof ComponentsChipRoute;
   '/components/choices': typeof ComponentsChoicesRoute;
   '/components/collectionpreferences': typeof ComponentsCollectionpreferencesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colors': typeof ComponentsColorsRoute;
   '/components/columnchart': typeof ComponentsColumnchartRoute;
+  '/components/combobox': typeof ComponentsComboboxRoute;
   '/components/commandpalette': typeof ComponentsCommandpaletteRoute;
   '/components/count': typeof ComponentsCountRoute;
   '/components/dashboard': typeof ComponentsDashboardRoute;
@@ -581,16 +680,21 @@ export interface FileRoutesByFullPath {
   '/components/gridlistrow': typeof ComponentsGridlistrowRoute;
   '/components/header': typeof ComponentsHeaderRoute;
   '/components/hero': typeof ComponentsHeroRoute;
+  '/components/iconbutton': typeof ComponentsIconbuttonRoute;
   '/components/iconmark': typeof ComponentsIconmarkRoute;
   '/components/imageoverlay': typeof ComponentsImageoverlayRoute;
   '/components/infobutton': typeof ComponentsInfobuttonRoute;
   '/components/inlinemetadata': typeof ComponentsInlinemetadataRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
+  '/components/link': typeof ComponentsLinkRoute;
+  '/components/linkbutton': typeof ComponentsLinkbuttonRoute;
+  '/components/listbox': typeof ComponentsListboxRoute;
   '/components/loadstatus': typeof ComponentsLoadstatusRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
+  '/components/menu': typeof ComponentsMenuRoute;
   '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/navigationtree': typeof ComponentsNavigationtreeRoute;
@@ -602,12 +706,15 @@ export interface FileRoutesByFullPath {
   '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/pipeline': typeof ComponentsPipelineRoute;
   '/components/propertylist': typeof ComponentsPropertylistRoute;
+  '/components/radiogroup': typeof ComponentsRadiogroupRoute;
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/scrollarea': typeof ComponentsScrollareaRoute;
   '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
+  '/components/select': typeof ComponentsSelectRoute;
   '/components/selectiontray': typeof ComponentsSelectiontrayRoute;
   '/components/sidebar': typeof ComponentsSidebarRoute;
   '/components/sidepanel': typeof ComponentsSidepanelRoute;
+  '/components/slider': typeof ComponentsSliderRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/spinner': typeof ComponentsSpinnerRoute;
   '/components/splitbutton': typeof ComponentsSplitbuttonRoute;
@@ -616,6 +723,8 @@ export interface FileRoutesByFullPath {
   '/components/statedetails': typeof ComponentsStatedetailsRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/stepper': typeof ComponentsStepperRoute;
+  '/components/switch': typeof ComponentsSwitchRoute;
+  '/components/taggroup': typeof ComponentsTaggroupRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/components/textdroparea': typeof ComponentsTextdropareaRoute;
   '/components/textfilter': typeof ComponentsTextfilterRoute;
@@ -624,6 +733,9 @@ export interface FileRoutesByFullPath {
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/components/timerangepicker': typeof ComponentsTimerangepickerRoute;
+  '/components/toggle': typeof ComponentsToggleRoute;
+  '/components/togglegroup': typeof ComponentsTogglegroupRoute;
+  '/components/toolbar': typeof ComponentsToolbarRoute;
   '/components/usecollection': typeof ComponentsUsecollectionRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
@@ -651,14 +763,17 @@ export interface FileRoutesByTo {
   '/components/barchart': typeof ComponentsBarchartRoute;
   '/components/board': typeof ComponentsBoardRoute;
   '/components/bubblechart': typeof ComponentsBubblechartRoute;
+  '/components/button': typeof ComponentsButtonRoute;
   '/components/carousel': typeof ComponentsCarouselRoute;
   '/components/cartesianchart': typeof ComponentsCartesianchartRoute;
+  '/components/checkbox': typeof ComponentsCheckboxRoute;
   '/components/chip': typeof ComponentsChipRoute;
   '/components/choices': typeof ComponentsChoicesRoute;
   '/components/collectionpreferences': typeof ComponentsCollectionpreferencesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colors': typeof ComponentsColorsRoute;
   '/components/columnchart': typeof ComponentsColumnchartRoute;
+  '/components/combobox': typeof ComponentsComboboxRoute;
   '/components/commandpalette': typeof ComponentsCommandpaletteRoute;
   '/components/count': typeof ComponentsCountRoute;
   '/components/dashboard': typeof ComponentsDashboardRoute;
@@ -671,16 +786,21 @@ export interface FileRoutesByTo {
   '/components/gridlistrow': typeof ComponentsGridlistrowRoute;
   '/components/header': typeof ComponentsHeaderRoute;
   '/components/hero': typeof ComponentsHeroRoute;
+  '/components/iconbutton': typeof ComponentsIconbuttonRoute;
   '/components/iconmark': typeof ComponentsIconmarkRoute;
   '/components/imageoverlay': typeof ComponentsImageoverlayRoute;
   '/components/infobutton': typeof ComponentsInfobuttonRoute;
   '/components/inlinemetadata': typeof ComponentsInlinemetadataRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
+  '/components/link': typeof ComponentsLinkRoute;
+  '/components/linkbutton': typeof ComponentsLinkbuttonRoute;
+  '/components/listbox': typeof ComponentsListboxRoute;
   '/components/loadstatus': typeof ComponentsLoadstatusRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
+  '/components/menu': typeof ComponentsMenuRoute;
   '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/navigationtree': typeof ComponentsNavigationtreeRoute;
@@ -692,12 +812,15 @@ export interface FileRoutesByTo {
   '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/pipeline': typeof ComponentsPipelineRoute;
   '/components/propertylist': typeof ComponentsPropertylistRoute;
+  '/components/radiogroup': typeof ComponentsRadiogroupRoute;
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/scrollarea': typeof ComponentsScrollareaRoute;
   '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
+  '/components/select': typeof ComponentsSelectRoute;
   '/components/selectiontray': typeof ComponentsSelectiontrayRoute;
   '/components/sidebar': typeof ComponentsSidebarRoute;
   '/components/sidepanel': typeof ComponentsSidepanelRoute;
+  '/components/slider': typeof ComponentsSliderRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/spinner': typeof ComponentsSpinnerRoute;
   '/components/splitbutton': typeof ComponentsSplitbuttonRoute;
@@ -706,6 +829,8 @@ export interface FileRoutesByTo {
   '/components/statedetails': typeof ComponentsStatedetailsRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/stepper': typeof ComponentsStepperRoute;
+  '/components/switch': typeof ComponentsSwitchRoute;
+  '/components/taggroup': typeof ComponentsTaggroupRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/components/textdroparea': typeof ComponentsTextdropareaRoute;
   '/components/textfilter': typeof ComponentsTextfilterRoute;
@@ -714,6 +839,9 @@ export interface FileRoutesByTo {
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/components/timerangepicker': typeof ComponentsTimerangepickerRoute;
+  '/components/toggle': typeof ComponentsToggleRoute;
+  '/components/togglegroup': typeof ComponentsTogglegroupRoute;
+  '/components/toolbar': typeof ComponentsToolbarRoute;
   '/components/usecollection': typeof ComponentsUsecollectionRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
@@ -742,14 +870,17 @@ export interface FileRoutesById {
   '/components/barchart': typeof ComponentsBarchartRoute;
   '/components/board': typeof ComponentsBoardRoute;
   '/components/bubblechart': typeof ComponentsBubblechartRoute;
+  '/components/button': typeof ComponentsButtonRoute;
   '/components/carousel': typeof ComponentsCarouselRoute;
   '/components/cartesianchart': typeof ComponentsCartesianchartRoute;
+  '/components/checkbox': typeof ComponentsCheckboxRoute;
   '/components/chip': typeof ComponentsChipRoute;
   '/components/choices': typeof ComponentsChoicesRoute;
   '/components/collectionpreferences': typeof ComponentsCollectionpreferencesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colors': typeof ComponentsColorsRoute;
   '/components/columnchart': typeof ComponentsColumnchartRoute;
+  '/components/combobox': typeof ComponentsComboboxRoute;
   '/components/commandpalette': typeof ComponentsCommandpaletteRoute;
   '/components/count': typeof ComponentsCountRoute;
   '/components/dashboard': typeof ComponentsDashboardRoute;
@@ -762,16 +893,21 @@ export interface FileRoutesById {
   '/components/gridlistrow': typeof ComponentsGridlistrowRoute;
   '/components/header': typeof ComponentsHeaderRoute;
   '/components/hero': typeof ComponentsHeroRoute;
+  '/components/iconbutton': typeof ComponentsIconbuttonRoute;
   '/components/iconmark': typeof ComponentsIconmarkRoute;
   '/components/imageoverlay': typeof ComponentsImageoverlayRoute;
   '/components/infobutton': typeof ComponentsInfobuttonRoute;
   '/components/inlinemetadata': typeof ComponentsInlinemetadataRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
+  '/components/link': typeof ComponentsLinkRoute;
+  '/components/linkbutton': typeof ComponentsLinkbuttonRoute;
+  '/components/listbox': typeof ComponentsListboxRoute;
   '/components/loadstatus': typeof ComponentsLoadstatusRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
+  '/components/menu': typeof ComponentsMenuRoute;
   '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/navigationtree': typeof ComponentsNavigationtreeRoute;
@@ -783,12 +919,15 @@ export interface FileRoutesById {
   '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/pipeline': typeof ComponentsPipelineRoute;
   '/components/propertylist': typeof ComponentsPropertylistRoute;
+  '/components/radiogroup': typeof ComponentsRadiogroupRoute;
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/scrollarea': typeof ComponentsScrollareaRoute;
   '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
+  '/components/select': typeof ComponentsSelectRoute;
   '/components/selectiontray': typeof ComponentsSelectiontrayRoute;
   '/components/sidebar': typeof ComponentsSidebarRoute;
   '/components/sidepanel': typeof ComponentsSidepanelRoute;
+  '/components/slider': typeof ComponentsSliderRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/spinner': typeof ComponentsSpinnerRoute;
   '/components/splitbutton': typeof ComponentsSplitbuttonRoute;
@@ -797,6 +936,8 @@ export interface FileRoutesById {
   '/components/statedetails': typeof ComponentsStatedetailsRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/stepper': typeof ComponentsStepperRoute;
+  '/components/switch': typeof ComponentsSwitchRoute;
+  '/components/taggroup': typeof ComponentsTaggroupRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/components/textdroparea': typeof ComponentsTextdropareaRoute;
   '/components/textfilter': typeof ComponentsTextfilterRoute;
@@ -805,6 +946,9 @@ export interface FileRoutesById {
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/components/timerangepicker': typeof ComponentsTimerangepickerRoute;
+  '/components/toggle': typeof ComponentsToggleRoute;
+  '/components/togglegroup': typeof ComponentsTogglegroupRoute;
+  '/components/toolbar': typeof ComponentsToolbarRoute;
   '/components/usecollection': typeof ComponentsUsecollectionRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
@@ -834,14 +978,17 @@ export interface FileRouteTypes {
     | '/components/barchart'
     | '/components/board'
     | '/components/bubblechart'
+    | '/components/button'
     | '/components/carousel'
     | '/components/cartesianchart'
+    | '/components/checkbox'
     | '/components/chip'
     | '/components/choices'
     | '/components/collectionpreferences'
     | '/components/collections'
     | '/components/colors'
     | '/components/columnchart'
+    | '/components/combobox'
     | '/components/commandpalette'
     | '/components/count'
     | '/components/dashboard'
@@ -854,16 +1001,21 @@ export interface FileRouteTypes {
     | '/components/gridlistrow'
     | '/components/header'
     | '/components/hero'
+    | '/components/iconbutton'
     | '/components/iconmark'
     | '/components/imageoverlay'
     | '/components/infobutton'
     | '/components/inlinemetadata'
     | '/components/lanechart'
     | '/components/linechart'
+    | '/components/link'
+    | '/components/linkbutton'
+    | '/components/listbox'
     | '/components/loadstatus'
     | '/components/media'
     | '/components/mediastrip'
     | '/components/mediaviewer'
+    | '/components/menu'
     | '/components/multiselect'
     | '/components/navigation'
     | '/components/navigationtree'
@@ -875,12 +1027,15 @@ export interface FileRouteTypes {
     | '/components/piechart'
     | '/components/pipeline'
     | '/components/propertylist'
+    | '/components/radiogroup'
     | '/components/scatterchart'
     | '/components/scrollarea'
     | '/components/segmentedbar'
+    | '/components/select'
     | '/components/selectiontray'
     | '/components/sidebar'
     | '/components/sidepanel'
+    | '/components/slider'
     | '/components/sparkline'
     | '/components/spinner'
     | '/components/splitbutton'
@@ -889,6 +1044,8 @@ export interface FileRouteTypes {
     | '/components/statedetails'
     | '/components/status'
     | '/components/stepper'
+    | '/components/switch'
+    | '/components/taggroup'
     | '/components/text'
     | '/components/textdroparea'
     | '/components/textfilter'
@@ -897,6 +1054,9 @@ export interface FileRouteTypes {
     | '/components/timelinechart'
     | '/components/timerange'
     | '/components/timerangepicker'
+    | '/components/toggle'
+    | '/components/togglegroup'
+    | '/components/toolbar'
     | '/components/usecollection'
     | '/components/zoomablepicture'
     | '/tracker/settings'
@@ -924,14 +1084,17 @@ export interface FileRouteTypes {
     | '/components/barchart'
     | '/components/board'
     | '/components/bubblechart'
+    | '/components/button'
     | '/components/carousel'
     | '/components/cartesianchart'
+    | '/components/checkbox'
     | '/components/chip'
     | '/components/choices'
     | '/components/collectionpreferences'
     | '/components/collections'
     | '/components/colors'
     | '/components/columnchart'
+    | '/components/combobox'
     | '/components/commandpalette'
     | '/components/count'
     | '/components/dashboard'
@@ -944,16 +1107,21 @@ export interface FileRouteTypes {
     | '/components/gridlistrow'
     | '/components/header'
     | '/components/hero'
+    | '/components/iconbutton'
     | '/components/iconmark'
     | '/components/imageoverlay'
     | '/components/infobutton'
     | '/components/inlinemetadata'
     | '/components/lanechart'
     | '/components/linechart'
+    | '/components/link'
+    | '/components/linkbutton'
+    | '/components/listbox'
     | '/components/loadstatus'
     | '/components/media'
     | '/components/mediastrip'
     | '/components/mediaviewer'
+    | '/components/menu'
     | '/components/multiselect'
     | '/components/navigation'
     | '/components/navigationtree'
@@ -965,12 +1133,15 @@ export interface FileRouteTypes {
     | '/components/piechart'
     | '/components/pipeline'
     | '/components/propertylist'
+    | '/components/radiogroup'
     | '/components/scatterchart'
     | '/components/scrollarea'
     | '/components/segmentedbar'
+    | '/components/select'
     | '/components/selectiontray'
     | '/components/sidebar'
     | '/components/sidepanel'
+    | '/components/slider'
     | '/components/sparkline'
     | '/components/spinner'
     | '/components/splitbutton'
@@ -979,6 +1150,8 @@ export interface FileRouteTypes {
     | '/components/statedetails'
     | '/components/status'
     | '/components/stepper'
+    | '/components/switch'
+    | '/components/taggroup'
     | '/components/text'
     | '/components/textdroparea'
     | '/components/textfilter'
@@ -987,6 +1160,9 @@ export interface FileRouteTypes {
     | '/components/timelinechart'
     | '/components/timerange'
     | '/components/timerangepicker'
+    | '/components/toggle'
+    | '/components/togglegroup'
+    | '/components/toolbar'
     | '/components/usecollection'
     | '/components/zoomablepicture'
     | '/tracker/settings'
@@ -1014,14 +1190,17 @@ export interface FileRouteTypes {
     | '/components/barchart'
     | '/components/board'
     | '/components/bubblechart'
+    | '/components/button'
     | '/components/carousel'
     | '/components/cartesianchart'
+    | '/components/checkbox'
     | '/components/chip'
     | '/components/choices'
     | '/components/collectionpreferences'
     | '/components/collections'
     | '/components/colors'
     | '/components/columnchart'
+    | '/components/combobox'
     | '/components/commandpalette'
     | '/components/count'
     | '/components/dashboard'
@@ -1034,16 +1213,21 @@ export interface FileRouteTypes {
     | '/components/gridlistrow'
     | '/components/header'
     | '/components/hero'
+    | '/components/iconbutton'
     | '/components/iconmark'
     | '/components/imageoverlay'
     | '/components/infobutton'
     | '/components/inlinemetadata'
     | '/components/lanechart'
     | '/components/linechart'
+    | '/components/link'
+    | '/components/linkbutton'
+    | '/components/listbox'
     | '/components/loadstatus'
     | '/components/media'
     | '/components/mediastrip'
     | '/components/mediaviewer'
+    | '/components/menu'
     | '/components/multiselect'
     | '/components/navigation'
     | '/components/navigationtree'
@@ -1055,12 +1239,15 @@ export interface FileRouteTypes {
     | '/components/piechart'
     | '/components/pipeline'
     | '/components/propertylist'
+    | '/components/radiogroup'
     | '/components/scatterchart'
     | '/components/scrollarea'
     | '/components/segmentedbar'
+    | '/components/select'
     | '/components/selectiontray'
     | '/components/sidebar'
     | '/components/sidepanel'
+    | '/components/slider'
     | '/components/sparkline'
     | '/components/spinner'
     | '/components/splitbutton'
@@ -1069,6 +1256,8 @@ export interface FileRouteTypes {
     | '/components/statedetails'
     | '/components/status'
     | '/components/stepper'
+    | '/components/switch'
+    | '/components/taggroup'
     | '/components/text'
     | '/components/textdroparea'
     | '/components/textfilter'
@@ -1077,6 +1266,9 @@ export interface FileRouteTypes {
     | '/components/timelinechart'
     | '/components/timerange'
     | '/components/timerangepicker'
+    | '/components/toggle'
+    | '/components/togglegroup'
+    | '/components/toolbar'
     | '/components/usecollection'
     | '/components/zoomablepicture'
     | '/tracker/settings'
@@ -1105,14 +1297,17 @@ export interface RootRouteChildren {
   ComponentsBarchartRoute: typeof ComponentsBarchartRoute;
   ComponentsBoardRoute: typeof ComponentsBoardRoute;
   ComponentsBubblechartRoute: typeof ComponentsBubblechartRoute;
+  ComponentsButtonRoute: typeof ComponentsButtonRoute;
   ComponentsCarouselRoute: typeof ComponentsCarouselRoute;
   ComponentsCartesianchartRoute: typeof ComponentsCartesianchartRoute;
+  ComponentsCheckboxRoute: typeof ComponentsCheckboxRoute;
   ComponentsChipRoute: typeof ComponentsChipRoute;
   ComponentsChoicesRoute: typeof ComponentsChoicesRoute;
   ComponentsCollectionpreferencesRoute: typeof ComponentsCollectionpreferencesRoute;
   ComponentsCollectionsRoute: typeof ComponentsCollectionsRoute;
   ComponentsColorsRoute: typeof ComponentsColorsRoute;
   ComponentsColumnchartRoute: typeof ComponentsColumnchartRoute;
+  ComponentsComboboxRoute: typeof ComponentsComboboxRoute;
   ComponentsCommandpaletteRoute: typeof ComponentsCommandpaletteRoute;
   ComponentsCountRoute: typeof ComponentsCountRoute;
   ComponentsDashboardRoute: typeof ComponentsDashboardRoute;
@@ -1125,16 +1320,21 @@ export interface RootRouteChildren {
   ComponentsGridlistrowRoute: typeof ComponentsGridlistrowRoute;
   ComponentsHeaderRoute: typeof ComponentsHeaderRoute;
   ComponentsHeroRoute: typeof ComponentsHeroRoute;
+  ComponentsIconbuttonRoute: typeof ComponentsIconbuttonRoute;
   ComponentsIconmarkRoute: typeof ComponentsIconmarkRoute;
   ComponentsImageoverlayRoute: typeof ComponentsImageoverlayRoute;
   ComponentsInfobuttonRoute: typeof ComponentsInfobuttonRoute;
   ComponentsInlinemetadataRoute: typeof ComponentsInlinemetadataRoute;
   ComponentsLanechartRoute: typeof ComponentsLanechartRoute;
   ComponentsLinechartRoute: typeof ComponentsLinechartRoute;
+  ComponentsLinkRoute: typeof ComponentsLinkRoute;
+  ComponentsLinkbuttonRoute: typeof ComponentsLinkbuttonRoute;
+  ComponentsListboxRoute: typeof ComponentsListboxRoute;
   ComponentsLoadstatusRoute: typeof ComponentsLoadstatusRoute;
   ComponentsMediaRoute: typeof ComponentsMediaRoute;
   ComponentsMediastripRoute: typeof ComponentsMediastripRoute;
   ComponentsMediaviewerRoute: typeof ComponentsMediaviewerRoute;
+  ComponentsMenuRoute: typeof ComponentsMenuRoute;
   ComponentsMultiselectRoute: typeof ComponentsMultiselectRoute;
   ComponentsNavigationRoute: typeof ComponentsNavigationRoute;
   ComponentsNavigationtreeRoute: typeof ComponentsNavigationtreeRoute;
@@ -1146,12 +1346,15 @@ export interface RootRouteChildren {
   ComponentsPiechartRoute: typeof ComponentsPiechartRoute;
   ComponentsPipelineRoute: typeof ComponentsPipelineRoute;
   ComponentsPropertylistRoute: typeof ComponentsPropertylistRoute;
+  ComponentsRadiogroupRoute: typeof ComponentsRadiogroupRoute;
   ComponentsScatterchartRoute: typeof ComponentsScatterchartRoute;
   ComponentsScrollareaRoute: typeof ComponentsScrollareaRoute;
   ComponentsSegmentedbarRoute: typeof ComponentsSegmentedbarRoute;
+  ComponentsSelectRoute: typeof ComponentsSelectRoute;
   ComponentsSelectiontrayRoute: typeof ComponentsSelectiontrayRoute;
   ComponentsSidebarRoute: typeof ComponentsSidebarRoute;
   ComponentsSidepanelRoute: typeof ComponentsSidepanelRoute;
+  ComponentsSliderRoute: typeof ComponentsSliderRoute;
   ComponentsSparklineRoute: typeof ComponentsSparklineRoute;
   ComponentsSpinnerRoute: typeof ComponentsSpinnerRoute;
   ComponentsSplitbuttonRoute: typeof ComponentsSplitbuttonRoute;
@@ -1160,6 +1363,8 @@ export interface RootRouteChildren {
   ComponentsStatedetailsRoute: typeof ComponentsStatedetailsRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
   ComponentsStepperRoute: typeof ComponentsStepperRoute;
+  ComponentsSwitchRoute: typeof ComponentsSwitchRoute;
+  ComponentsTaggroupRoute: typeof ComponentsTaggroupRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
   ComponentsTextdropareaRoute: typeof ComponentsTextdropareaRoute;
   ComponentsTextfilterRoute: typeof ComponentsTextfilterRoute;
@@ -1168,6 +1373,9 @@ export interface RootRouteChildren {
   ComponentsTimelinechartRoute: typeof ComponentsTimelinechartRoute;
   ComponentsTimerangeRoute: typeof ComponentsTimerangeRoute;
   ComponentsTimerangepickerRoute: typeof ComponentsTimerangepickerRoute;
+  ComponentsToggleRoute: typeof ComponentsToggleRoute;
+  ComponentsTogglegroupRoute: typeof ComponentsTogglegroupRoute;
+  ComponentsToolbarRoute: typeof ComponentsToolbarRoute;
   ComponentsUsecollectionRoute: typeof ComponentsUsecollectionRoute;
   ComponentsZoomablepictureRoute: typeof ComponentsZoomablepictureRoute;
   TrackerSettingsRoute: typeof TrackerSettingsRoute;
@@ -1276,6 +1484,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsBubblechartRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/button': {
+      id: '/components/button';
+      path: '/components/button';
+      fullPath: '/components/button';
+      preLoaderRoute: typeof ComponentsButtonRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/carousel': {
       id: '/components/carousel';
       path: '/components/carousel';
@@ -1288,6 +1503,13 @@ declare module '@tanstack/react-router' {
       path: '/components/cartesianchart';
       fullPath: '/components/cartesianchart';
       preLoaderRoute: typeof ComponentsCartesianchartRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/checkbox': {
+      id: '/components/checkbox';
+      path: '/components/checkbox';
+      fullPath: '/components/checkbox';
+      preLoaderRoute: typeof ComponentsCheckboxRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/chip': {
@@ -1330,6 +1552,13 @@ declare module '@tanstack/react-router' {
       path: '/components/columnchart';
       fullPath: '/components/columnchart';
       preLoaderRoute: typeof ComponentsColumnchartRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/combobox': {
+      id: '/components/combobox';
+      path: '/components/combobox';
+      fullPath: '/components/combobox';
+      preLoaderRoute: typeof ComponentsComboboxRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/commandpalette': {
@@ -1416,6 +1645,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsHeroRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/iconbutton': {
+      id: '/components/iconbutton';
+      path: '/components/iconbutton';
+      fullPath: '/components/iconbutton';
+      preLoaderRoute: typeof ComponentsIconbuttonRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/iconmark': {
       id: '/components/iconmark';
       path: '/components/iconmark';
@@ -1458,6 +1694,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsLinechartRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/link': {
+      id: '/components/link';
+      path: '/components/link';
+      fullPath: '/components/link';
+      preLoaderRoute: typeof ComponentsLinkRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/linkbutton': {
+      id: '/components/linkbutton';
+      path: '/components/linkbutton';
+      fullPath: '/components/linkbutton';
+      preLoaderRoute: typeof ComponentsLinkbuttonRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/listbox': {
+      id: '/components/listbox';
+      path: '/components/listbox';
+      fullPath: '/components/listbox';
+      preLoaderRoute: typeof ComponentsListboxRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/loadstatus': {
       id: '/components/loadstatus';
       path: '/components/loadstatus';
@@ -1484,6 +1741,13 @@ declare module '@tanstack/react-router' {
       path: '/components/mediaviewer';
       fullPath: '/components/mediaviewer';
       preLoaderRoute: typeof ComponentsMediaviewerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/menu': {
+      id: '/components/menu';
+      path: '/components/menu';
+      fullPath: '/components/menu';
+      preLoaderRoute: typeof ComponentsMenuRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/multiselect': {
@@ -1563,6 +1827,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsPropertylistRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/radiogroup': {
+      id: '/components/radiogroup';
+      path: '/components/radiogroup';
+      fullPath: '/components/radiogroup';
+      preLoaderRoute: typeof ComponentsRadiogroupRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/scatterchart': {
       id: '/components/scatterchart';
       path: '/components/scatterchart';
@@ -1584,6 +1855,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsSegmentedbarRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/select': {
+      id: '/components/select';
+      path: '/components/select';
+      fullPath: '/components/select';
+      preLoaderRoute: typeof ComponentsSelectRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/selectiontray': {
       id: '/components/selectiontray';
       path: '/components/selectiontray';
@@ -1603,6 +1881,13 @@ declare module '@tanstack/react-router' {
       path: '/components/sidepanel';
       fullPath: '/components/sidepanel';
       preLoaderRoute: typeof ComponentsSidepanelRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/slider': {
+      id: '/components/slider';
+      path: '/components/slider';
+      fullPath: '/components/slider';
+      preLoaderRoute: typeof ComponentsSliderRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/sparkline': {
@@ -1661,6 +1946,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsStepperRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/switch': {
+      id: '/components/switch';
+      path: '/components/switch';
+      fullPath: '/components/switch';
+      preLoaderRoute: typeof ComponentsSwitchRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/taggroup': {
+      id: '/components/taggroup';
+      path: '/components/taggroup';
+      fullPath: '/components/taggroup';
+      preLoaderRoute: typeof ComponentsTaggroupRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/text': {
       id: '/components/text';
       path: '/components/text';
@@ -1715,6 +2014,27 @@ declare module '@tanstack/react-router' {
       path: '/components/timerangepicker';
       fullPath: '/components/timerangepicker';
       preLoaderRoute: typeof ComponentsTimerangepickerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/toggle': {
+      id: '/components/toggle';
+      path: '/components/toggle';
+      fullPath: '/components/toggle';
+      preLoaderRoute: typeof ComponentsToggleRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/togglegroup': {
+      id: '/components/togglegroup';
+      path: '/components/togglegroup';
+      fullPath: '/components/togglegroup';
+      preLoaderRoute: typeof ComponentsTogglegroupRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/toolbar': {
+      id: '/components/toolbar';
+      path: '/components/toolbar';
+      fullPath: '/components/toolbar';
+      preLoaderRoute: typeof ComponentsToolbarRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/usecollection': {
@@ -1817,14 +2137,17 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsBarchartRoute: ComponentsBarchartRoute,
   ComponentsBoardRoute: ComponentsBoardRoute,
   ComponentsBubblechartRoute: ComponentsBubblechartRoute,
+  ComponentsButtonRoute: ComponentsButtonRoute,
   ComponentsCarouselRoute: ComponentsCarouselRoute,
   ComponentsCartesianchartRoute: ComponentsCartesianchartRoute,
+  ComponentsCheckboxRoute: ComponentsCheckboxRoute,
   ComponentsChipRoute: ComponentsChipRoute,
   ComponentsChoicesRoute: ComponentsChoicesRoute,
   ComponentsCollectionpreferencesRoute: ComponentsCollectionpreferencesRoute,
   ComponentsCollectionsRoute: ComponentsCollectionsRoute,
   ComponentsColorsRoute: ComponentsColorsRoute,
   ComponentsColumnchartRoute: ComponentsColumnchartRoute,
+  ComponentsComboboxRoute: ComponentsComboboxRoute,
   ComponentsCommandpaletteRoute: ComponentsCommandpaletteRoute,
   ComponentsCountRoute: ComponentsCountRoute,
   ComponentsDashboardRoute: ComponentsDashboardRoute,
@@ -1837,16 +2160,21 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsGridlistrowRoute: ComponentsGridlistrowRoute,
   ComponentsHeaderRoute: ComponentsHeaderRoute,
   ComponentsHeroRoute: ComponentsHeroRoute,
+  ComponentsIconbuttonRoute: ComponentsIconbuttonRoute,
   ComponentsIconmarkRoute: ComponentsIconmarkRoute,
   ComponentsImageoverlayRoute: ComponentsImageoverlayRoute,
   ComponentsInfobuttonRoute: ComponentsInfobuttonRoute,
   ComponentsInlinemetadataRoute: ComponentsInlinemetadataRoute,
   ComponentsLanechartRoute: ComponentsLanechartRoute,
   ComponentsLinechartRoute: ComponentsLinechartRoute,
+  ComponentsLinkRoute: ComponentsLinkRoute,
+  ComponentsLinkbuttonRoute: ComponentsLinkbuttonRoute,
+  ComponentsListboxRoute: ComponentsListboxRoute,
   ComponentsLoadstatusRoute: ComponentsLoadstatusRoute,
   ComponentsMediaRoute: ComponentsMediaRoute,
   ComponentsMediastripRoute: ComponentsMediastripRoute,
   ComponentsMediaviewerRoute: ComponentsMediaviewerRoute,
+  ComponentsMenuRoute: ComponentsMenuRoute,
   ComponentsMultiselectRoute: ComponentsMultiselectRoute,
   ComponentsNavigationRoute: ComponentsNavigationRoute,
   ComponentsNavigationtreeRoute: ComponentsNavigationtreeRoute,
@@ -1858,12 +2186,15 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsPiechartRoute: ComponentsPiechartRoute,
   ComponentsPipelineRoute: ComponentsPipelineRoute,
   ComponentsPropertylistRoute: ComponentsPropertylistRoute,
+  ComponentsRadiogroupRoute: ComponentsRadiogroupRoute,
   ComponentsScatterchartRoute: ComponentsScatterchartRoute,
   ComponentsScrollareaRoute: ComponentsScrollareaRoute,
   ComponentsSegmentedbarRoute: ComponentsSegmentedbarRoute,
+  ComponentsSelectRoute: ComponentsSelectRoute,
   ComponentsSelectiontrayRoute: ComponentsSelectiontrayRoute,
   ComponentsSidebarRoute: ComponentsSidebarRoute,
   ComponentsSidepanelRoute: ComponentsSidepanelRoute,
+  ComponentsSliderRoute: ComponentsSliderRoute,
   ComponentsSparklineRoute: ComponentsSparklineRoute,
   ComponentsSpinnerRoute: ComponentsSpinnerRoute,
   ComponentsSplitbuttonRoute: ComponentsSplitbuttonRoute,
@@ -1872,6 +2203,8 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsStatedetailsRoute: ComponentsStatedetailsRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
   ComponentsStepperRoute: ComponentsStepperRoute,
+  ComponentsSwitchRoute: ComponentsSwitchRoute,
+  ComponentsTaggroupRoute: ComponentsTaggroupRoute,
   ComponentsTextRoute: ComponentsTextRoute,
   ComponentsTextdropareaRoute: ComponentsTextdropareaRoute,
   ComponentsTextfilterRoute: ComponentsTextfilterRoute,
@@ -1880,6 +2213,9 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsTimelinechartRoute: ComponentsTimelinechartRoute,
   ComponentsTimerangeRoute: ComponentsTimerangeRoute,
   ComponentsTimerangepickerRoute: ComponentsTimerangepickerRoute,
+  ComponentsToggleRoute: ComponentsToggleRoute,
+  ComponentsTogglegroupRoute: ComponentsTogglegroupRoute,
+  ComponentsToolbarRoute: ComponentsToolbarRoute,
   ComponentsUsecollectionRoute: ComponentsUsecollectionRoute,
   ComponentsZoomablepictureRoute: ComponentsZoomablepictureRoute,
   TrackerSettingsRoute: TrackerSettingsRoute,

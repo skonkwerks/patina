@@ -47,21 +47,19 @@ export type SliderProps = Omit<
   'children' | 'className' | 'orientation'
 > &
   FieldHeaderProps & {
-    /** The visible label, which names the slider; one without it carries `aria-label` instead. */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
     /**
-     * Shows the current value at the end of the label row (React Aria's `SliderOutput`), formatted
-     * for the user's locale with `formatOptions` (for example a percent or a unit).
+     * Whether the value is displayed after the label, formatted with `formatOptions`. Defaults to
+     * `false`.
      */
     hasValueOutput?: boolean;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A single-value horizontal slider with the shared keyboard focus ring, under the shared field
- * header. React Aria's slider has no description slot, so the slider lists its description in the
- * thumb's `aria-describedby` itself.
+ * A field for selecting a number in a range by dragging.
  */
 export const Slider = ({
   label,

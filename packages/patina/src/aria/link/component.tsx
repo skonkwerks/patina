@@ -18,11 +18,14 @@ export const linkStyles = tv({
 });
 
 export type LinkProps = Omit<AriaLinkProps, 'className'> & {
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
-/** A text link. React Aria delegates navigation to the router through its router provider. */
+/**
+ * A text link. Provide the navigation function of the router with the `RouterProvider` of React
+ * Aria.
+ */
 export const Link = ({ className, ...props }: LinkProps) => (
   <AriaLink
     {...props}

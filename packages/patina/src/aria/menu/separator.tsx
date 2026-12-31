@@ -10,7 +10,9 @@ export const menuSeparatorStyles = tv({
   defaultVariants: { layer: 'overlay' },
 });
 
-/** A line between two groups of a `Menu`'s items, such as before one that deletes. */
+/**
+ * A line between groups of items in a `Menu`.
+ */
 export const MenuSeparator = () => (
   <Separator className={menuSeparatorStyles()} />
 );

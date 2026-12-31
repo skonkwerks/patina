@@ -16,12 +16,14 @@ const ChoicesPage = () => (
       title='Checkboxes'
       description='A select-all over a group of checkboxes'
       hint='Check one channel to see the select-all turn to a dash.'
+      docs='checkbox'
     >
       <Notifications />
     </Example>
     <Example
       title='Radio groups'
       description='One choice of several, stacked and in a row'
+      docs='radiogroup'
     >
       <div className={FIELD}>
         <RadioGroup
@@ -48,13 +50,18 @@ const ChoicesPage = () => (
         </RadioGroup>
       </div>
     </Example>
-    <Example title='Switches' description='A setting that applies at once'>
+    <Example
+      title='Switches'
+      docs='switch'
+      description='A setting that applies at once'
+    >
       <Autosave />
     </Example>
     <Example
       title='Selects and combo boxes'
       description='A region, picked from a list or typed'
       hint='Type in Backup region to narrow its list.'
+      docs='select'
     >
       <Regions />
     </Example>
@@ -69,6 +76,7 @@ const ChoicesPage = () => (
       title='List boxes and tags'
       description='Flavors in a list, and labels that can be removed'
       hint='Remove a label with its button, or with Delete or Backspace.'
+      docs='listbox'
     >
       <Lists />
     </Example>
@@ -83,6 +91,7 @@ const ChoicesPage = () => (
       title='Sliders'
       description='A volume and an opacity'
       hint='Drag a thumb, or step it with the arrow keys.'
+      docs='slider'
     >
       <div className={FIELD}>
         <Slider label='Volume' defaultValue={40} hasValueOutput />

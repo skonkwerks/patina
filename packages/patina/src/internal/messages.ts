@@ -237,7 +237,10 @@ export type Messages = {
   };
   /** A `MenuItem`, such as a `CommandPalette`'s command. */
   menu: {
-    /** The name of the spinner on an item whose command is running: "Running". */
+    /**
+     * The accessible name of the progress indicator of a running command in a `CommandPalette`:
+     * "Running".
+     */
     runningLabel: string;
   };
   /** `Pagination`. */

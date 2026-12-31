@@ -78,38 +78,25 @@ export type ComboBoxProps<
 > &
   FieldHeaderProps &
   ValidationDependenciesProps & {
-    /**
-     * The visible label; a combo box in a toolbar may carry `aria-label` instead. A read-only field
-     * without one shows a value: its faint edge alone does not mark where an empty box stands.
-     */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** A short hint, never a label: an example value. */
+    /** Placeholder text, such as an example value. It does not replace the label. */
     placeholder?: string;
-    /**
-     * What the list says when the typed text matches no option, such as "No regions match", so a
-     * search that finds nothing is told apart from a field that stopped working.
-     */
+    /** The text displayed when no option matches, such as "No regions match". */
     noMatchesLabel: string;
-    /** In multiple selection, what the line of chosen options says while none is chosen, such as "No regions chosen". */
+    /** The text displayed when no option is selected, with `selectionMode="multiple"`. */
     valuePlaceholder?: string;
-    /** The options: `ListBoxItem`s and `ListBoxSection`s, or a function that renders one for each of `items` or `defaultItems`. */
+    /** `ListBoxItem`s and `ListBoxSection`s, or a function that renders the option of an item. */
     children: ReactNode | ((item: T) => ReactNode);
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   } & FieldPendingProps;
 
 /**
- * A labeled text input that filters a list of options as the person types, under the shared field
- * header: the input with a chevron that opens the whole list, its error under it, and the list in a
- * popover as wide as the field. React Aria filters `defaultItems` and static options by the typed
- * text; a caller that passes `items` filters them itself. With `selectionMode='multiple'` the list
- * stays open while options are chosen, and the chosen ones are listed under the input. The options
- * are the shared `ListBoxItem`, so they look as a `Select`'s do. While the options are read
- * (`isPending`, such as a search on a server), the spinner and `pendingText` stand at the end of
- * the label row and describe the input, so nothing is reserved for them and the input does not
- * move under the person typing; an empty list says `pendingText` rather than that nothing matches.
+ * A text field that filters a list of options in a popover. With `defaultItems`, options are
+ * filtered by their text. With `items`, the application filters them.
  */
 export const ComboBox = <
   T extends object,

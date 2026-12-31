@@ -7,11 +7,13 @@ import { type ButtonStyleProps, buttonStyles } from '../button/index.js';
 
 export type LinkButtonProps = Omit<AriaLinkProps, 'className'> &
   ButtonStyleProps & {
-    /** Layout only: the link's place in its parent, such as a margin. */
+    /** Additional class names for layout, such as margins. */
     className?: string;
   };
 
-/** A link that looks like a `Button`, for a navigation presented as an action. Same look props. */
+/**
+ * A link with the appearance of a `Button`, for navigation that is presented as an action.
+ */
 export const LinkButton = ({
   variant,
   tone,
