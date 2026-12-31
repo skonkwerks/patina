@@ -41,13 +41,15 @@ export const gridListItemStyles = tv({
 });
 
 export type GridListItemProps = Omit<AriaGridListItemProps, 'className'> & {
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
-  /** React 19 ref prop: the item's element, such as for a caller that scrolls to it. */
+  /** A ref to the element of the item. */
   ref?: Ref<HTMLDivElement>;
 };
 
-/** One unit in a `GridList`. Pass `textValue` when the children are not plain text, for typeahead and the item's name. */
+/**
+ * An item of a `GridList` with custom content. Set `textValue` when the content is not plain text.
+ */
 export const GridListItem = ({
   ref,
   children,

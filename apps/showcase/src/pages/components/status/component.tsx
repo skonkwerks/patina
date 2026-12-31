@@ -48,6 +48,7 @@ const StatusPage = () => (
       title='Toasts'
       description='Success and information toasts'
       hint='Each toast shows at the corner of the window for a few seconds.'
+      docs='toastregion'
     >
       <Button
         onPress={() =>

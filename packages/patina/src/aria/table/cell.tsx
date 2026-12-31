@@ -25,19 +25,14 @@ export const tableCellStyles = tv({
 });
 
 export type CellProps = Omit<AriaCellProps, 'className'> & {
-  /** `end` for a number, so its digits line up with the column's. */
+  /** The alignment of the content. Use `end` for numbers. Defaults to `start`. */
   align?: Align;
-  /**
-   * For a cell that holds more than a line of text, such as chips: its content wraps inside the
-   * column. Left out, the table's `allowsWrapping` decides, and a table that doesn't wrap keeps the
-   * cell to one line, cut where the column ends.
-   */
+  /** Whether the content wraps. Overrides `allowsWrapping` of the table. */
   allowsWrapping?: boolean;
 };
 
 /**
- * One cell of a `Row`, under its `Column`. Its content keeps to one line, cut where the column ends,
- * unless it or its table wraps; the table's preferences set its height.
+ * A cell of a `Row`. Its text is truncated unless wrapping is enabled.
  */
 export const Cell = ({ align, allowsWrapping, ...rest }: CellProps) => {
   const look = use(TableLookContext);

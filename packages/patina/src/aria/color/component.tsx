@@ -43,21 +43,21 @@ export const colorPickerTriggerStyles = tv({
 export type ColorPickerProps = Omit<AriaColorPickerProps, 'children'> &
   (
     | {
-        /** The field's visible label, such as "Fill": it names the trigger and the popover. */
+        /** The visible label. Either `label` or `aria-label` is required. */
         label: string;
         'aria-label'?: undefined;
       }
     | {
         label?: undefined;
-        /** The field's name without a visible label, for a picker in a toolbar. */
+        /** The accessible name of a field without a visible label. */
         'aria-label': string;
       }
   ) &
   (
     | {
         /**
-         * What the popover holds: the family's controls (`ColorArea`, `ColorSlider`, `ColorWheel`,
-         * `ColorField`, `ColorSwatchPicker`), which all edit the picker's color.
+         * The controls in the popover, such as `ColorArea` and `ColorSlider`. Omit them to display
+         * an area, a hue slider and a hexadecimal field.
          */
         children: ReactNode;
         hexFieldLabel?: undefined;
@@ -65,19 +65,16 @@ export type ColorPickerProps = Omit<AriaColorPickerProps, 'children'> &
     | {
         children?: undefined;
         /**
-         * The label of the hex field in the default content, such as "Hex". Without `children`,
-         * the popover holds a saturation and brightness area, a hue slider, and this hex field. It
-         * edits an opaque color: React Aria's hex field has no alpha, so a hex typed in it makes
-         * the color opaque. A picker for translucent colors passes `children` with a
-         * `ColorSlider channel='alpha'`, which shows the alpha and sets it again.
+         * The label of the hexadecimal field in the default popover, such as "Hex". Required
+         * without `children`.
          */
         hexFieldLabel: string;
       }
   ) &
   FieldHeaderProps & {
-    /** Whether the trigger is locked, such as while a write that uses the color is pending. */
+    /** Whether the field is disabled. Defaults to `false`. */
     isDisabled?: boolean;
-    /** Placement only. */
+    /** Additional class names for layout, such as margins. */
     className?: string;
   };
 
@@ -86,17 +83,7 @@ const colorText = (color: Color) =>
   color.toString(color.getChannelValue('alpha') < 1 ? 'hexa' : 'hex');
 
 /**
- * A color field under the shared field header: a trigger that shows the color as a swatch and as
- * hex, opening a popover whose controls all edit that one color (React Aria's `ColorPicker` keeps
- * them in step). The trigger's accessible name is the field's name, then the color in words and its
- * hex ("Fill vibrant cyan blue #1E66F5"), so the color is never told by the swatch alone; a
- * translucent color's hex carries its alpha ("#1E66F580"); its description is the field's
- * `description`, which the picker wires itself, as React Aria's `ColorPicker` is not a field.
- * Escape or a press outside closes the popover and gives the focus back to the trigger.
- *
- * A hex field makes the color opaque: React Aria's hex field has no alpha, so a hex typed in it, in
- * the default content or in `children`, drops the alpha. A picker for translucent colors holds a
- * `ColorSlider channel='alpha'` in its `children`, which shows the alpha and sets it again.
+ * A field that opens a popover for selecting a color.
  */
 export const ColorPicker = ({
   label,

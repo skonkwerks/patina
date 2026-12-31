@@ -48,17 +48,12 @@ export const toastContentStyles = tv({
 });
 
 export type ToastRegionProps = {
-  /** Placement overrides, such as a `right-*` that stands clear of a side panel. */
+  /** Additional class names for the position. */
   className?: string;
 };
 
 /**
- * The app's notification area, bottom right: the toasts in the queue, newest on top, each
- * closable. Inside `AppShell`, the area stands clear of the side panel through `className`:
- * `right-[calc(var(--side-panel-offset,0px)+1rem)]`, the room the panel takes, which the panel
- * sets on the document's root element, where it reaches the area React Aria renders into the
- * document's body; outside the shell the fallback keeps it at the right edge. So a toast never
- * covers the panel's buttons. It stands above the shell's `tray` by itself (`--tray-offset`).
+ * The area at the end of the window that displays toasts. Render it once in the application.
  */
 export const ToastRegion = ({ className }: ToastRegionProps) => {
   return (

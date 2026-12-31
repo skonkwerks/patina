@@ -62,58 +62,44 @@ export const tableStyles = tv({
 });
 
 export type TableProps = Omit<AriaTableProps, 'className'> & {
-  /** What the table holds; every table has an accessible name. */
+  /** The accessible name. */
   'aria-label': string;
-  /**
-   * What the table shows when its read succeeded and it has no rows: the `EmptyState` control's
-   * props, or any content, drawn centered where the empty state stands.
-   */
+  /** The properties of the `EmptyState` displayed when the table has no rows, or custom content. */
   emptyState: TableEmptyState;
   /**
-   * The control that opens the table's preferences, such as Patina's `CollectionPreferences`: at
-   * the end of the row above the table, after the pagination, as Cloudscape's.
+   * A control that opens the preferences of the table, such as `CollectionPreferences`, displayed
+   * above the table.
    */
   preferences?: ReactNode;
-  /**
-   * Whether a cell wraps its text inside its column, as Cloudscape's "wrap lines"; a `Cell`'s own
-   * `allowsWrapping` wins. Left out, every cell is one line, cut where its column ends.
-   */
+  /** Whether the text of cells wraps. Otherwise, it is truncated. Defaults to `false`. */
   allowsWrapping?: boolean;
-  /** Every other row on a faint fill, so a row is easier to follow across, as Cloudscape's. */
+  /** Whether every other row has a background. Defaults to `false`. */
   isStriped?: boolean;
-  /**
-   * The rows stand closer together, with less room above and below each row's text and each
-   * heading, so more rows are in view, as Cloudscape's compact mode.
-   */
+  /** Whether the rows have less vertical padding. Defaults to `false`. */
   isCompact?: boolean;
   /**
-   * A failed read or refresh, shown above the table: a node, because a wrapper cannot import a
-   * composite, so the app passes the notice, such as Patina's `LoadFailure`. With no rows the body
-   * stays empty instead of claiming there is nothing; with rows already read they stay on screen.
+   * An error displayed above the table, such as a `LoadFailure`. While it is set, the empty state
+   * is not displayed, and existing rows remain visible.
    */
   error?: ReactNode;
 } & (
     | {
         /**
-         * The search box over the rows, such as Patina's `TextFilter`: at the start of the row above
-         * the table, growing to fill it, as Cloudscape's. It searches every row the app holds.
+         * A search field above the table, such as `TextFilter`. It cannot be combined with
+         * `loadMore`.
          */
         filter?: ReactNode;
         /**
-         * The pages' control, such as Patina's `Pagination`: at the end of the row above the table,
-         * as Cloudscape's. It pages every row the app holds.
+         * The page navigation above the table, such as `Pagination`. It cannot be combined with
+         * `loadMore`.
          */
         pagination?: ReactNode;
         loadMore?: undefined;
       }
     | {
         /**
-         * For a paged table while a next page may be read: the bar under the rows with its button,
-         * as Cloudscape's tables read more. Left out once every page is read.
-         *
-         * A table that reads its rows a page at a time holds only some of them, so it takes neither
-         * `filter` nor `pagination`: a search of the rows read so far would say nothing matches
-         * while matches wait on pages not read yet.
+         * Displays a button under the rows that loads the next page. Omit it when all rows are
+         * loaded.
          */
         loadMore?: TableLoadMore;
         filter?: undefined;
@@ -123,11 +109,14 @@ export type TableProps = Omit<AriaTableProps, 'className'> & {
   (
     | { isPending?: false; pendingText?: undefined }
     | {
-        /** While the first read is on its way, the body shows `pendingText` instead of the empty state. */
+        /**
+         * Whether the rows are loading for the first time. `pendingText` is displayed instead of
+         * the empty state.
+         */
         isPending: boolean;
         /**
-         * What the table says while `isPending`, such as "Loading jobs", with the spinner in place
-         * of the empty state.
+         * The text displayed while `isPending` is `true`, such as "Loading invoices". Required with
+         * `isPending`.
          */
         pendingText: string;
       }
@@ -139,56 +128,21 @@ export type TableProps = Omit<AriaTableProps, 'className'> & {
         onResize?: undefined;
         onResizeEnd?: undefined;
       }
-    | ({
-        /**
-         * The columns can be resized: each heading ends with a resizer to drag, or to press Enter
-         * on and move with the arrow keys. Opt in for the tables that need it, as Cloudscape does.
-         */
+    | {
+        /** Whether users can change the width of the columns. Defaults to `false`. */
         allowsColumnResizing: true;
-      } & Pick<
-        ResizableTableContainerProps,
-        // React Aria's: each gives every column's width. `onResize` with each column's `width` holds
-        // the widths in the app (controlled); `onResizeEnd` is where the app stores them, which is
-        // the app's to do. Without either, React Aria keeps the widths while the table is mounted.
-        'onResizeStart' | 'onResize' | 'onResizeEnd'
-      >)
+        /** Called with the widths of the columns when the user starts resizing. */
+        onResizeStart?: ResizableTableContainerProps['onResizeStart'];
+        /** Called with the widths of the columns while the user is resizing. */
+        onResize?: ResizableTableContainerProps['onResize'];
+        /** Called with the widths of the columns when the user finishes resizing, such as to store them. */
+        onResizeEnd?: ResizableTableContainerProps['onResizeEnd'];
+      }
   );
 
 /**
- * The project's table: records of one kind compared down their columns, one row each, following
- * Cloudscape's table. React Aria gives it one Tab stop with arrow keys between its rows and cells,
- * and a row that is given an action is pressed as a whole (`onRowAction`). The table is always
- * rendered; reading and empty are states of its body, and a failed read shows above it, so its
- * frame never changes.
- *
- * Each column is as wide as its content within the sizes it sets (`Column`'s `width`, `minWidth`
- * and `maxWidth`), and a cell's text stays on one line unless the table or the cell allows
- * wrapping (`allowsWrapping`, the cell's own winning). When the
- * columns are wider than the frame, the table scrolls sideways inside it, and its scrollbar sticks
- * to the bottom of the window while the table runs past it, as Cloudscape's does, so the person
- * scrolls sideways without scrolling down to the last row. With
- * `allowsColumnResizing`, each heading has a resizer instead, and a column without a width shares
- * what the others leave, so the last one fills the frame.
- *
- * A paged table reads its next page from the button in the bar under its rows (`loadMore`), never
- * on its own as its end scrolls into view.
- *
- * A table that holds every row can take a search box (`filter`) and a pages' control (`pagination`)
- * in the row above it, as Cloudscape's: the filter at the start, the pagination at the end. Both
- * work on the rows in the browser; a paged table takes neither. Any table can take the control
- * that opens its preferences (`preferences`), at the row's end, after the pagination. The looks
- * the preferences set are the table's: every other row on a faint fill (`isStriped`), the rows
- * closer together (`isCompact`), and its cells wrapping their text (`allowsWrapping`).
- *
- * A table sorts by one column at a time, as Cloudscape's does: a column with `allowsSorting` is
- * pressed to sort by it, `sortDescriptor` (React Aria's) says which column and in which direction,
- * and `onSortChange` gives the new one. The app sorts the rows; the table only draws the sort.
- *
- * With a `selectionMode`, a selected row has the shared row's tint and start bar. Under the default
- * `selectionBehavior='toggle'`, the rows lead with a selection column: checkboxes, and a select-all
- * in the header, when several rows can be selected (`multiple`); a round mark, as a radio's, when
- * one can (`single`). Under `selectionBehavior='replace'` a press replaces the selection, and there
- * is no column.
+ * A table of items for comparing their properties. It scrolls horizontally when the columns do not
+ * fit.
  */
 export const Table = ({
   emptyState,

@@ -93,7 +93,31 @@ export type ComponentSlug =
   | 'calendar'
   | 'rangecalendar'
   | 'form'
-  | 'tokenfield';
+  | 'tokenfield'
+  | 'table'
+  | 'gridlist'
+  | 'gridlisttile'
+  | 'tree'
+  | 'breadcrumbs'
+  | 'tabs'
+  | 'disclosure'
+  | 'separator'
+  | 'inlineseparator'
+  | 'dialog'
+  | 'popover'
+  | 'tooltip'
+  | 'toastregion'
+  | 'progressbar'
+  | 'meter'
+  | 'droptarget'
+  | 'filetrigger'
+  | 'colorpicker'
+  | 'colorarea'
+  | 'colorwheel'
+  | 'colorslider'
+  | 'colorfield'
+  | 'colorswatch'
+  | 'colorswatchpicker';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

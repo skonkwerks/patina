@@ -30,6 +30,7 @@ const CollectionsPage = () => (
       title='Selection'
       description='Team members chosen with checkboxes'
       hint="Press a row or its checkbox to choose it, or the header's checkbox to choose every row."
+      docs='table'
     >
       <MembersTable />
     </Example>
@@ -45,6 +46,7 @@ const CollectionsPage = () => (
       title='Tiles'
       description='Servers in a grid of tiles'
       hint='Press a tile to choose it, and again to let it go.'
+      docs='gridlisttile'
     >
       <ServerTiles />
     </Example>
@@ -52,6 +54,7 @@ const CollectionsPage = () => (
       title='Reordering'
       description='Launch steps in the order they run'
       hint='Drag a row, or from the keyboard press Right on a row to reach its handle, then Enter to pick it up, the arrow keys to move it, and Enter to drop it.'
+      docs='gridlist'
     >
       <ReorderList />
     </Example>
@@ -66,6 +69,7 @@ const CollectionsPage = () => (
       title='Tree'
       description='Project files nested in folders'
       hint='Use the arrow keys to open and close the folders and to move between the rows.'
+      docs='tree'
     >
       <Tree
         aria-label='Project files'

@@ -31,14 +31,13 @@ export type ColorSwatchPickerItemProps = Omit<
   AriaColorSwatchPickerItemProps,
   'className' | 'style' | 'children'
 > & {
-  /**
-   * The color's own name, such as a palette's "Ocean", read in place of React Aria's description of
-   * the color in words ("dark vibrant blue").
-   */
+  /** The accessible name of the color, such as "Ocean". Defaults to a description in words. */
   colorName?: string;
 };
 
-/** One color in a `ColorSwatchPicker`, at the picker's size. */
+/**
+ * A color of a `ColorSwatchPicker`.
+ */
 export const ColorSwatchPickerItem = ({
   colorName,
   ...props

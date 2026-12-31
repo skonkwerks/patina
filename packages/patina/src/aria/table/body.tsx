@@ -34,7 +34,9 @@ const drawEmptyState = (emptyState: TableEmptyState) =>
     <div className={emptyStateStyles().root()}>{emptyState}</div>
   );
 
-/** The table's rows. With none, it shows what the table was given: that they are being read, or its empty state. */
+/**
+ * The rows of a `Table`.
+ */
 export const TableBody = <T extends object>(props: TableBodyProps<T>) => {
   const status = use(BodyStatusContext);
   return (

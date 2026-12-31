@@ -14,15 +14,12 @@ export const tooltipStyles = tv({
 });
 
 export type TooltipProps = Omit<AriaTooltipProps, 'className'> & {
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * Shared accessible tooltip surface; content is available on hover and keyboard focus. Put it in a
- * `TooltipTrigger` around a plain focusable element; a `Button` or `IconButton` carries its own
- * tooltip (`tooltip`, `hasTooltip`, `disabledReason`), as does a `Toggle` or `IconToggle` given one
- * of those props, so no trigger is put around one.
+ * A description of an element, displayed on hover and focus.
  */
 export const Tooltip = ({ className, ...props }: TooltipProps) => (
   <AriaTooltip

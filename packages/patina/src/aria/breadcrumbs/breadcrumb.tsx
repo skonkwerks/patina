@@ -12,11 +12,13 @@ export const breadcrumbStyles = tv({
 });
 
 export type BreadcrumbProps = Omit<AriaBreadcrumbProps, 'className'> & {
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
-/** One crumb: its link, then the separator, which the last crumb hides. */
+/**
+ * An element of the path. The last one is the current page.
+ */
 export const Breadcrumb = ({
   className,
   children,

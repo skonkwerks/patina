@@ -28,11 +28,13 @@ export const disclosureStyles = tv({
 });
 
 export type DisclosureProps = Omit<AriaDisclosureProps, 'className'> & {
-  /** The disclosure's header (`DisclosureHeader`) and its panel (`DisclosurePanel`). */
+  /** A `DisclosureHeader` and a `DisclosurePanel`. */
   children: ReactNode;
 };
 
-/** A section of a page that opens and closes: a header that is its trigger, then a panel. */
+/**
+ * A section that can be expanded and collapsed.
+ */
 export const Disclosure = (props: DisclosureProps) => (
   <AriaDisclosure {...props} />
 );

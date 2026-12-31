@@ -38,37 +38,30 @@ export const tabContentStyles = tv({
   },
 });
 
-/** Something at a tab's end, and what it says. */
+/**
+ * An indicator at the end of a `Tab`.
+ */
 export type TabEnd = Readonly<{
-  /**
-   * Something small, such as a warning icon or a count. It is a sign, not a control: a tab holds
-   * nothing else to press.
-   */
+  /** The visible content, such as an icon or a number. It must not be interactive. */
   content: ReactNode;
-  /**
-   * What it says, in words, which assistive technology reads after the tab's name, such as "2 faces
-   * without a name".
-   */
+  /** The meaning of the indicator, announced after the name of the tab. */
   label: string;
 }>;
 
 export type TabProps = Omit<AriaTabProps, 'className'> & {
   /**
-   * The full name of a tab that shows only an icon: its tooltip, on hover and keyboard focus, and
-   * its accessible name, unless `aria-label` gives another. A tab that shows its name in text
-   * needs none.
+   * The name of a tab that displays only an icon. It is the accessible name and is displayed in a
+   * tooltip.
    */
   tooltip?: string;
-  /** A sign at the tab's end, after its icon or text; none when absent. */
+  /** An indicator at the end of the tab, such as a number. */
   end?: TabEnd;
-  /** Layout only: the tab's place in its list. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * One tab, which shows the `TabPanel` with its `id`; the selected one is underlined in the primary
- * color. One that shows only an icon gives its name as its `tooltip`; a sign that something in its
- * panel needs attention goes at its end (`end`).
+ * A tab that displays the `TabPanel` with the same `id`.
  */
 export const Tab = ({
   className,

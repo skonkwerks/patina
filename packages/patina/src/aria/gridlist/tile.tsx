@@ -16,19 +16,16 @@ export type GridListTileProps = Omit<
   AriaGridListItemProps,
   'children' | 'textValue' | 'className'
 > & {
-  /** The tile's name: its typeahead text and accessible name. */
+  /** The accessible name of the tile, which is also used for type-ahead. */
   textValue: string;
-  /** What the tile shows: any layout, laid out top to bottom. */
+  /** The content of the tile. */
   children: ReactNode;
-  /** Layout for the tile itself, such as its width; the wrapper owns every state style. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * One unit of a `GridList` laid out as a grid (`layout='grid'`): a bordered tile whose content the
- * caller lays out. An image tile with a caption is a `MediaStripItem`; this is for any other
- * unit, such as a GPU or an evaluation image. `style` passes through, so a tile can be placed in a CSS
- * grid by its own position.
+ * A tile with custom content in a `GridList` with `layout="grid"`.
  */
 export const GridListTile = ({
   children,

@@ -119,12 +119,7 @@ export type GridListProps<T extends object> = Omit<
   );
 
 /**
- * The project's list of units: React Aria grid semantics (one Tab stop, arrow keys between items,
- * selection when enabled) with token styling. Items are `GridListItem`s, usually one file each. The
- * list is always rendered; loading and empty are states of its body, and a failed load or refresh
- * shows above it, so its frame never changes. Empty is shown only after a load that succeeded with
- * no items. A list given `fileDrop` takes files dropped on it, with the frame that says so.
- * `className` styles the grid itself; size and place the whole control from its parent.
+ * A list of items with selection and keyboard navigation. Items can contain buttons and links.
  */
 export const GridList = <T extends object>({
   children,

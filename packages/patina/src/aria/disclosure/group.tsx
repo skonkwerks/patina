@@ -14,16 +14,15 @@ export type DisclosureGroupProps = Omit<
   AriaDisclosureGroupProps,
   'className' | 'children'
 > & {
-  /** The `Disclosure`s, each with the `id` that `expandedKeys` holds. */
+  /** The `Disclosure`s, each with an `id`. */
   children: ReactNode;
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * Related `Disclosure`s that open together, sometimes called an accordion: by default opening one
- * closes the one that was open, and `allowsMultipleExpanded` lets several stay open. `isDisabled`
- * disables every section in it.
+ * A group of `Disclosure`s. One can be expanded at a time, or several with
+ * `allowsMultipleExpanded`.
  */
 export const DisclosureGroup = ({
   className,

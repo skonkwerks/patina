@@ -5,11 +5,13 @@ import {
 } from 'react-aria-components';
 
 export type FileTriggerProps = AriaFileTriggerProps & {
-  /** React 19 ref prop: React Aria's hidden file input, such as for a picker that disables it. */
+  /** A ref to the hidden file input. */
   ref?: Ref<HTMLInputElement>;
 };
 
-/** File picking without prescribing the trigger's appearance. */
+/**
+ * Opens the file dialog of the browser when the button inside it is pressed.
+ */
 export const FileTrigger = (props: FileTriggerProps) => (
   <AriaFileTrigger {...props} />
 );

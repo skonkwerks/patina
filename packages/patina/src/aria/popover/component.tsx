@@ -44,14 +44,12 @@ export const overlayOptionStyles = tv({
 });
 
 export type PopoverProps = Omit<AriaPopoverProps, 'className'> & {
-  /** Size and layout only. */
+  /** Additional class names for layout and size. */
   className?: string;
 };
 
 /**
- * Shared overlay surface; React Aria owns positioning, dismissal, and focus behavior. What it was
- * opened from does not reach into it (`OverlayContextBoundary`): a `Separator` or a `ToggleGroup` in
- * a popover opened from a `Toolbar` takes its own orientation.
+ * A non-modal overlay positioned next to the element that opens it.
  */
 export const Popover = ({ className, children, ...props }: PopoverProps) => (
   <AriaPopover {...props} className={popoverStyles({ className })}>

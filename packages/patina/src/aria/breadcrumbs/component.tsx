@@ -12,11 +12,13 @@ export type BreadcrumbsProps<T extends object> = Omit<
   AriaBreadcrumbsProps<T>,
   'className'
 > & {
-  /** Layout only: width, margins, and placement. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
-/** Shared hierarchy presentation. React Aria supplies list, current-page, and link semantics. */
+/**
+ * The path from the start page to the current page.
+ */
 export const Breadcrumbs = <T extends object>({
   className,
   ...props

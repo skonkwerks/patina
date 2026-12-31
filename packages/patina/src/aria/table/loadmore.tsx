@@ -8,13 +8,15 @@ export const tableLoadMoreStyles = tv({
   base: 'border-surface-border flex justify-center border-t p-2',
 });
 
-/** A paged table's bar, which reads the next page when its button is pressed. */
+/**
+ * The button that loads the next page of a `Table`.
+ */
 export type TableLoadMore = Readonly<{
-  /** The button's text, the app's words, such as "Load more invoices". */
+  /** The label of the button, such as "Load more invoices". */
   text: string;
-  /** While the next page is read: the button shows its spinner and ignores presses. */
+  /** Whether the next page is loading. */
   isPending: boolean;
-  /** Reads the next page. */
+  /** Called when the button is pressed. */
   onLoadMore: () => void;
 }>;
 

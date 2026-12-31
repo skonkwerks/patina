@@ -23,21 +23,12 @@ export type ColorAreaProps = Omit<
   AriaColorAreaProps,
   'className' | 'children'
 > & {
-  /**
-   * Size and placement only. React Aria sets the area's `position` inline, so a caller that places
-   * it absolutely, as in the middle of a `ColorWheel`, places a wrapper around it.
-   */
+  /** Additional class names for layout and size. */
   className?: string;
 };
 
 /**
- * Adjusts two channels of a color at once (`xChannel` across, `yChannel` up, in `colorSpace`)
- * against a gradient of the two. React Aria names it "Color picker" unless `aria-label` says more,
- * and says its value in words: the channels with their values and a description of the color
- * ("Saturation: 60%, Brightness: 80%, Hue: 210°, cyan blue"), and after a step from the keyboard,
- * the channel stepped ("Brightness: 81%, cyan blue"). The arrow keys step a channel; Shift with an
- * arrow key, Page Up and Page Down (the vertical channel), and Home and End (the horizontal one)
- * take larger steps.
+ * A two-dimensional area for adjusting two channels of a color.
  */
 export const ColorArea = ({ className, ...props }: ColorAreaProps) => (
   <AriaColorArea

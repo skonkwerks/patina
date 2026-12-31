@@ -12,15 +12,13 @@ export type GridListLoadMoreProps = Omit<
   GridListLoadMoreItemProps,
   'children'
 > & {
-  /** The accessible name of the progress shown while the next page is read, such as the vocabulary's word for loading. */
+  /** The accessible name of the progress indicator displayed while `isLoading` is `true`. */
   pendingText: string;
 };
 
 /**
- * The end of a paged `GridList`: React Aria calls `onLoadMore` as this end scrolls into view and,
- * while `isLoading`, shows an indeterminate progress bar named `pendingText`. Place it after the
- * items, inside the list. Pass `onLoadMore` only when a next page may be read, so nothing more is
- * requested; every other React Aria prop passes through.
+ * The end of a `GridList` that loads items in pages. `onLoadMore` is called when the user scrolls
+ * to it.
  */
 export const GridListLoadMore = ({
   pendingText,

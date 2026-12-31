@@ -75,6 +75,7 @@ const MediaPage = () => (
       title='Choosing a folder'
       description='A file trigger that chooses a folder'
       hint='Choose a folder to see the files it holds.'
+      docs='filetrigger'
     >
       <ChooseFolder />
     </Example>

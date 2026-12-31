@@ -21,11 +21,13 @@ export type ProgressBarProps = Omit<
   AriaProgressBarProps,
   'aria-label' | 'children'
 > & {
-  /** Required: the bar draws no visible label, so this is its whole accessible name. */
+  /** The accessible name, such as "Upload progress". */
   'aria-label': string;
 };
 
-/** A thin progress bar in the primary color; indeterminate while `isIndeterminate`. */
+/**
+ * A thin bar that represents the progress of an operation.
+ */
 export const ProgressBar = (props: ProgressBarProps) => (
   <AriaProgressBar {...props}>
     {({ percentage, isIndeterminate }) => {

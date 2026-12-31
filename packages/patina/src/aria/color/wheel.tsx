@@ -42,14 +42,12 @@ export type ColorWheelProps = Omit<
   AriaColorWheelProps,
   'className' | 'children' | 'outerRadius' | 'innerRadius'
 > & {
-  /** Placement only; the wheel's size is its own. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * Adjusts the hue of a color on a circular track. React Aria names it "Hue" unless `aria-label`
- * says more, and says its value in words: the angle and the name of the hue ("210°, cyan blue").
- * The arrow keys step the hue; Shift with an arrow key, Page Up and Page Down take larger steps.
+ * A circular slider for adjusting the hue of a color.
  */
 export const ColorWheel = ({ className, ...props }: ColorWheelProps) => {
   const styles = colorWheelStyles();

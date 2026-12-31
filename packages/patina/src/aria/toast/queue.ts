@@ -9,21 +9,33 @@ import type { StatusTone } from '../../internal/statustone.js';
  */
 export type ToastTone = Extract<StatusTone, 'info' | 'success'>;
 
+/**
+ * The content of a toast.
+ */
 export type ToastContent = {
+  /** The message, such as "Invoice sent". */
   title: string;
+  /** Additional text under the title. */
   description?: string;
-  /** `info` (the default) or `success`. */
+  /**
+   * The status: `info` or `success`. Display errors with an `Alert` instead. Defaults to `info`.
+   */
   tone?: ToastTone;
 };
 
 /** How many toasts show at once; the rest wait in the queue. */
 const MAX_VISIBLE_TOASTS = 3;
 
-/** How long a toast stays when the app gives no time of its own. */
+/**
+ * The default duration of a toast in milliseconds.
+ */
 export const DEFAULT_TOAST_TIMEOUT_MS = 5_000;
 
+/**
+ * The options of `showToast`.
+ */
 export type ShowToastOptions = {
-  /** How long the toast stays before it dismisses itself, in milliseconds. */
+  /** The duration in milliseconds until the toast is closed. Defaults to 5000. */
   timeout?: number;
 };
 
@@ -33,8 +45,7 @@ export const toastQueue = new ToastQueue<ToastContent>({
 });
 
 /**
- * Shows a success or an informational notification, which dismisses itself after `timeout`
- * (`DEFAULT_TOAST_TIMEOUT_MS` unless the app says otherwise).
+ * Displays a toast. It can be called outside of React.
  */
 export const showToast = (
   content: ToastContent,

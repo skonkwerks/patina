@@ -16,13 +16,12 @@ export const tabPanelStyles = tv({
 });
 
 export type TabPanelProps = Omit<AriaTabPanelProps, 'className'> & {
-  /** Layout only: the panel's size and spacing. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * A tab's content. One kept mounted while another tab is selected (`shouldForceMount`), so its state
- * survives, is hidden then: React Aria makes it inert but leaves its display to the styling.
+ * The view of the `Tab` with the same `id`.
  */
 export const TabPanel = ({ className, ...props }: TabPanelProps) => (
   <AriaTabPanel

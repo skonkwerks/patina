@@ -85,7 +85,9 @@ export const dialogSheetStyles = tv({
 /** Connects a modal to its opener so React Aria owns focus restoration and trigger semantics. */
 export { DialogTrigger } from 'react-aria-components';
 
-/** How a write started from a dialog closes it. */
+/**
+ * The options of `close`.
+ */
 export type DialogCloseOptions = {
   /**
    * Whether the action removed the element that opened the dialog, such as when its item is
@@ -94,58 +96,33 @@ export type DialogCloseOptions = {
   isOpenerRemoved?: boolean;
 };
 
-/** What a dialog's content is given: React Aria's `close`, which also takes how the write ended. */
+/**
+ * The argument of the `children` function of a `Dialog`.
+ */
 export type DialogRenderProps = {
-  /**
-   * Closes the dialog: React Aria's `close`, given `{ isOpenerRemoved: true }` when the write
-   * removed the control that opened it.
-   */
+  /** Closes the dialog. */
   close: (options?: DialogCloseOptions) => void;
 };
 
 export type DialogProps = Omit<AriaDialogProps, 'className' | 'children'> & {
-  /** The dialog's title, rendered as its accessible name. */
+  /** The title, which is also the accessible name. */
   title: string;
-  /** One short line under the title, as a page header has: when it started, what it belongs to. */
+  /** A short text under the title. */
   description?: string;
-  /** Accessible name of the icon-only close control, such as the vocabulary's word for Close. */
+  /** The accessible name of the close button. */
   closeLabel: string;
-  /** What sits in the header between the title and the close control, such as a viewer's place in its set. */
+  /** Content between the title and the close button. */
   headerContent?: ReactNode;
-  /** Controls beside the close control, before it, such as a viewer's Full screen. */
+  /** Buttons before the close button. */
   headerActions?: ReactNode;
-  /**
-   * Layout only: the dialog's content inside its modal; the modal's width is `DialogModal`'s
-   * `className`.
-   */
+  /** Additional class names for layout, such as margins. */
   className?: string;
-  /**
-   * The content, or a function given `close` for content that closes the dialog itself, with
-   * `{ isOpenerRemoved: true }` when its write removed the control that opened it.
-   */
+  /** The content, or a function that receives `close`. */
   children?: ReactNode | ((renderProps: DialogRenderProps) => ReactNode);
 };
 
 /**
- * A dialog's content: title plus children, on an overlay surface. Use inside `DialogModal`. The
- * focus returns to the dialog's opener when it closes; a write that removes its opener closes the
- * dialog with `close({ isOpenerRemoved: true })`, and the dialog gives the focus to the page's
- * heading once it has gone (`focusPageHeading`), so the focus never falls to the document.
- *
- * While the modal is open, React Aria keeps the page inert, so the heading can take the focus only
- * once the modal has gone. This relies on how React and React Aria order the modal's leaving, not
- * on a documented API (react-aria 3.54.0, react-dom 19.2.8):
- *
- * - React Aria makes the page inert in `useModalOverlay`'s passive effect (`ariaHideOutside` with
- *   `shouldUseInert`), which runs in `ModalOverlay`, an ancestor of the dialog. React runs the
- *   passive cleanups of a removed tree parent before child, so the page is no longer inert when
- *   the dialog's cleanup runs, whether the dialog was closed or left with the row that held it.
- * - `FocusScope` gives the focus back to the opener in the next frame, and only if it finds the
- *   focus on the body then, so it leaves the heading alone.
- *
- * Check both on every React Aria or React upgrade: the `RemovesItsOpener` stories of `Dialog` and
- * `AlertDialog`, and `AlertDialog`'s `ClosesBeforeTheRowLeaves`, confirm a removal and expect the
- * heading to hold the focus.
+ * The content of a dialog. Place it in a `DialogModal` or a `Popover`.
  */
 export const Dialog = ({
   title,

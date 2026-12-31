@@ -48,12 +48,7 @@ export const tableRowStyles = tv({
 export type RowProps<T extends object> = Omit<AriaRowProps<T>, 'className'>;
 
 /**
- * One row of a `Table`. In a table whose selection toggles (`selectionMode` with the default
- * `selectionBehavior`), it leads with its selection mark in the header's selection column: a
- * checkbox when several rows can be selected, a round mark when one can. A press on its mark adds
- * the row to the selection or takes it out; a press on the row does the same, except in a table
- * with a row action and nothing selected, where it runs the action. The focus moves into the mark
- * from its cell, also when the table moves by Tab.
+ * A row of a `Table`. With `selectionMode`, it contains a selection control.
  */
 export const Row = <T extends object>({
   columns,

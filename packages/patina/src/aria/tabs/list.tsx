@@ -16,16 +16,15 @@ export type TabListProps<T extends object> = Omit<
   AriaTabListProps<T>,
   'className'
 > & {
-  /**
-   * `md` (the default), or `sm`: less space in and between the tabs, for a row of icons in a narrow
-   * column.
-   */
+  /** The spacing of the tabs. Use `sm` for icons in a narrow area. Defaults to `md`. */
   size?: 'sm' | 'md';
-  /** Layout only: the list's place over its panels. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
-/** The row of `Tab`s over the panels, with a line under it. Its `aria-label` says what they choose. */
+/**
+ * The `Tab`s that select the displayed view.
+ */
 export const TabList = <T extends object>({
   size = 'md',
   className,

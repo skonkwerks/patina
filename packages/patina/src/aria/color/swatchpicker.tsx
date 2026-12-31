@@ -19,17 +19,14 @@ export type ColorSwatchPickerProps = Omit<
   AriaColorSwatchPickerProps,
   'className' | 'style'
 > & {
-  /** The size of every swatch in it, on the control scale (`sm` 28px, `md` 32px, `lg` 36px). */
+  /** The size of the swatches: `sm` is 28, `md` 32 and `lg` 36 pixels. Defaults to `md`. */
   size?: ColorSwatchProps['size'];
-  /** Placement only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * Choose one color from a set of `ColorSwatchPickerItem`s: a list of one Tab stop, in which the
- * arrow keys move between swatches and Enter or Space chooses one. React Aria names the list
- * ("Color swatches") unless `aria-label` says what the color is for, and names each swatch for its
- * color in words.
+ * A list of colors for selecting one.
  */
 export const ColorSwatchPicker = ({
   size,

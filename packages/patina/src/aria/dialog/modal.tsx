@@ -21,44 +21,28 @@ export type DialogModalProps = Omit<
   ModalOverlayProps,
   'isKeyboardDismissDisabled' | 'isDismissable' | 'className'
 > & {
-  /** The dialog's width class, when the default (`max-w-md`) does not fit what it shows. */
+  /** Additional class names for the width. The default is `max-w-md`. */
   className?: string;
   /**
-   * Where the modal stands; the call site chooses. `center` (the default): as large as its content
-   * needs, up to 90% of the window's height, scrolling past that. `right`: the modal drawer, the
-   * window's full height at the right edge, with the same set width (which `className` may change
-   * for what it shows) and its title and close control fixed over a body that scrolls. It is for a
-   * short, self-contained task whose content is tall, or a set of fields about one thing, where
-   * nothing behind it needs to stay usable; a long form belongs on a page, never in a modal. Both
-   * placements keep every rule of a dialog.
+   * The position: `center`, or `right` for a panel with the height of the window. Defaults to
+   * `center`.
    */
   placement?: 'center' | 'right';
   /**
-   * While true, nothing dismisses the dialog: not Escape, not the scrim, not the close control, not `DialogCancel`.
-   * Set it while a write started from the dialog is pending, so its outcome always lands in the dialog.
+   * Whether the dialog cannot be closed, such as while an action started in it is running. Defaults
+   * to `false`.
    */
   isDismissDisabled?: boolean;
   /**
-   * Whether Escape and a press on the scrim close the dialog (the default). Set it to `false` for a
-   * dialog that holds work the person would lose by closing it: then only its close control,
-   * `DialogCancel`, or its own submit closes it, never an accidental Escape or click outside.
+   * Whether `Escape` and a press outside the dialog close it. Set `false` when closing would
+   * discard input. Defaults to `true`.
    */
   isDismissable?: boolean;
 };
 
 /**
- * The modal frame around a `Dialog`: a scrim and a surface, centered or at the right edge
- * (`placement`), closed by Escape, a press on the scrim, the close control, or `DialogCancel`; one
- * that is not `isDismissable` only by the last two, and none while `isDismissDisabled`. On a phone,
- * in an app laid out for one (`AppShell`'s `hasPhoneLayout`), whatever its `placement`, it is React
- * Aria's `Sheet` instead: it slides up from the bottom over the dimmed page, as tall as its content
- * up to near the window's top, with a grab handle, and also closes when swiped down; nothing closes
- * one that may not be dismissed. Its width class does not apply there: the sheet is the window's
- * width. It keeps the shape it opened in until it closes, so turning the phone, or resizing the
- * window across a tablet's width, never mounts it anew and loses what the person typed in it. Everything
- * under it is inert, an open side panel included, and the focus returns to its opener when it
- * closes. A modal never opens another modal over itself: a confirmation a dialog needs is a step
- * inside it.
+ * The modal container of a `Dialog`. On narrow screens, it is displayed at the bottom of the
+ * window.
  */
 export const DialogModal = ({
   className,

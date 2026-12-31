@@ -24,17 +24,13 @@ export type ColorSwatchProps = Omit<
   'className' | 'style'
 > &
   VariantProps<typeof colorSwatchStyles> & {
-    /** Size and placement only, such as a swatch smaller than the control scale inside a control. */
+    /** Additional class names for layout and size. */
     className?: string;
   };
 
 /**
- * A preview of a color, over a checkerboard where it is translucent. React Aria names it for
- * assistive technology with a description of the color in words ("dark vibrant blue"), so the color
- * is never told by its look alone; `colorName` replaces that description with the color's own name
- * (a palette's "Ocean"), and `aria-label` adds what the color is for ("Ocean, Background").
- *
- * Inside a `ColorPicker` or a `ColorSwatchPickerItem` it shows their color without a `color` prop.
+ * A preview of a color. The accessible name describes the color in words. Set `colorName` to
+ * replace it.
  */
 export const ColorSwatch = ({
   size,

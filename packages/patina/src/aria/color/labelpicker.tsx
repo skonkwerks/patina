@@ -11,22 +11,15 @@ import { colorOverGrid } from './fill.js';
 import { type ColorSwatchProps, colorSwatchStyles } from './swatch.js';
 import { colorSwatchPickerItemStyles } from './swatchpickeritem.js';
 
-/** A label an item can carry: a color with its name, such as a photo tool's red or green. */
+/**
+ * A label of a `ColorLabelPicker`.
+ */
 export type ColorLabel = Readonly<{
-  /** Stable within the set, and the picker's value while it is chosen. */
+  /** The unique identifier. */
   id: string;
-  /**
-   * The label's name, such as "Red": its accessible name, and what typing its first letters
-   * reaches.
-   */
+  /** The accessible name, such as "Red". */
   name: string;
-  /**
-   * The label's color, as CSS: the app's own category hue as a variable its CSS sets, such as
-   * `var(--label-red)` (a label is a category, so never a status tone such as the error color), or
-   * a fixed color, such as `#e5484d`. Not a Tailwind theme name (`--color-*`): Tailwind writes one
-   * out only for a class that uses it. It is drawn as it is given, never parsed, so
-   * whatever the browser reads draws.
-   */
+  /** A CSS color, such as `#e5484d` or `var(--label-red)`. */
   color: string;
 }>;
 
@@ -52,19 +45,19 @@ export const colorLabelPickerStyles = tv({
 });
 
 export type ColorLabelPickerProps = {
-  /** What the label is for, such as the vocabulary's word for a color label. */
+  /** The accessible name. */
   'aria-label': string;
-  /** The labels, in order, after the item for none. */
+  /** The available labels. */
   labels: readonly ColorLabel[];
-  /** The chosen label's id, or `null` for none. */
+  /** The `id` of the selected label, or `null`. */
   value: string | null;
-  /** Called with the chosen label's id, or `null` when none is chosen. */
+  /** Called with the `id` of the selected label, or `null`. */
   onChange: (value: string | null) => void;
-  /** The app's word for no label, such as "None": the first item's accessible name. */
+  /** The accessible name of the option without a label, such as "None". */
   noneLabel: string;
-  /** The size of every item, on the control scale (`sm` 28px, `md` 32px, `lg` 36px). */
+  /** The size of the options: `sm` is 28, `md` 32 and `lg` 36 pixels. Defaults to `md`. */
   size?: ColorSwatchProps['size'];
-  /** Placement only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
@@ -73,14 +66,7 @@ const itemClassName = (state: ListBoxItemRenderProps) =>
   colorSwatchPickerItemStyles(state).root({ className: focusRing(state) });
 
 /**
- * Choose one color label, or none, from an app's set, such as a photo's red, green or blue: a list
- * of one Tab stop, in which the arrow keys move between the items, Enter or Space chooses one, and
- * typing a label's first letters moves to it. The first item stands for no label; choosing it
- * clears the label, so the keyboard alone can clear it. Choosing the chosen label again keeps it,
- * as a `ColorSwatchPicker` keeps its color, so a double click never clears a label. Each item
- * is named for its label (`ColorLabel.name`), the first for none (`noneLabel`). The items look as
- * `ColorSwatchPicker`'s do, the chosen one framed; a `ColorSwatchPicker` is for choosing a color
- * itself, which always holds one.
+ * A list of color labels for selecting one or none.
  */
 export const ColorLabelPicker = ({
   'aria-label': ariaLabel,

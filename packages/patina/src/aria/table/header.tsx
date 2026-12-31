@@ -27,12 +27,7 @@ export type TableHeaderProps<T extends object> = Omit<
 >;
 
 /**
- * The table's header row. In a table whose selection toggles (`selectionMode` with the default
- * `selectionBehavior`), it leads with the selection column: a select-all checkbox when several rows
- * can be selected, and only the column's name, for assistive technology, when one can. The focus
- * moves into the column's checkbox from the keyboard, also when the table moves by Tab. React Aria
- * disables the select-all while the table has no rows (empty, or on its first read), and it then
- * looks disabled.
+ * The header row of a `Table`. With `selectionMode`, it contains the selection column.
  */
 export const TableHeader = <T extends object>({
   columns,

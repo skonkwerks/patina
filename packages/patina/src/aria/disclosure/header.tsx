@@ -7,13 +7,15 @@ import { disclosureStyles } from './component.js';
 const styles = disclosureStyles();
 
 export type DisclosureHeaderProps = {
-  /** The heading text. */
+  /** The text of the heading. */
   children: string;
-  /** The heading level in the page outline: 2 for a section of the page, 3 for one nested in a section. */
+  /** The level of the heading element. Defaults to 2. */
   level?: 2 | 3 | 4 | 5 | 6;
 };
 
-/** The section's heading, which is the button that opens and closes the panel. */
+/**
+ * The heading of a `Disclosure`, which expands and collapses it.
+ */
 export const DisclosureHeader = ({
   children,
   level = 2,

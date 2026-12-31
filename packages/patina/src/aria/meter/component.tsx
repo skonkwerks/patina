@@ -38,36 +38,30 @@ export type MeterProps = Omit<
   'children' | 'className' | 'aria-label'
 > & {
   /**
-   * The fill's color. The caller decides what a value means (a quota that is nearly used up is an
-   * application rule), so the tone is never derived from the value here. Color is never the only
-   * signal: a tone that means something (`warning`, `error`) is also said in words, in `valueLabel`
-   * ("84%, nearly full") or in text beside the meter.
+   * The status that determines the color. State the meaning of `warning` and `error` in text too,
+   * such as in `valueLabel`.
    */
   tone: StatusTone;
-  /** The value, from `minValue` (0) to `maxValue` (100). */
+  /** The value between `minValue` and `maxValue`, which default to 0 and 100. */
   value: number;
-  /** Layout only, such as a width. */
+  /** Additional class names for layout, such as a width. */
   className?: string;
 } & (
     | {
-        /** The visible label above the bar, such as "Storage"; it is also the meter's name. */
+        /** The visible label. Either `label` or `aria-label` is required. */
         label: string;
-        /** Added to the visible `label` in the meter's accessible name, when the label alone is too short. */
+        /** Additional text for the accessible name when the label is not sufficient. */
         'aria-label'?: string;
       }
     | {
         label?: undefined;
-        /** Required without a visible `label`: the meter's whole accessible name. */
+        /** The accessible name of a meter without a visible label. */
         'aria-label': string;
       }
   );
 
 /**
- * A quantity within a known range, such as the storage a quota allows: React Aria's `Meter`, drawn
- * as a labelled bar with its value at the end of the label row. The value shown is React Aria's
- * value text: a percentage by default, `formatOptions` for a unit, or `valueLabel` in words ("15.3
- * of 95.6 GiB"), which assistive technology hears too. The compact ring for a dashboard is `Gauge`;
- * progress toward completion is a `ProgressBar`.
+ * A labeled bar that represents a quantity in a known range.
  */
 export const Meter = ({ tone, label, className, ...rest }: MeterProps) => {
   const styles = meterStyles({ tone });

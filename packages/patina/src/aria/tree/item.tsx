@@ -62,40 +62,23 @@ export type TreeItemProps = Omit<
   AriaTreeItemProps,
   'className' | 'style' | 'children' | 'textValue'
 > & {
-  /** The row's text: what it shows, its accessible name, and what typing a few letters matches. */
+  /** The title, which is also the accessible name and used for type-ahead. */
   title: string;
-  /**
-   * After the title, on the same line: the unit's chips (its category and its states) and
-   * markers.
-   */
+  /** `Chip`s or icons displayed after the title. */
   badges?: ReactNode;
-  /**
-   * After the chips, on the same line: the unit's values, muted and separated by pipes, such as a
-   * folder's count of files.
-   */
+  /** Values displayed after the badges, such as the number of files. */
   metadata?: readonly InlineMetadataItem[];
   /**
-   * For a row whose unit has a view of its own (its page): the row then ends with a chevron, which
-   * opens that view with one press (`OpenAction`). On the row itself, the tree's `onAction` opens
-   * the same view (Enter, or a double click in a tree whose selection replaces). Tab never stops at
-   * the chevron, since React Aria takes Tab past the tree. Right moves the focus into a row with no
-   * children, or into an open row, to its checkbox first when it has one and then to the chevron;
-   * Left on a row with no parent that is not open goes to the chevron as well, the row's last
-   * control. A disabled row's chevron is disabled with it.
+   * Displays a button with a chevron at the end of the item that opens its page. Set `onAction` of
+   * the tree to the same action.
    */
   openAction?: OpenAction;
-  /** The rows nested under this one: `TreeItem`s, or a `Collection` of them. */
+  /** The nested `TreeItem`s. */
   children?: ReactNode;
 };
 
 /**
- * One row of a `Tree`, with the rows nested under it as its children: a chevron that opens and
- * closes the row, then its title, chips and values on one line, then the chevron that opens the
- * row's view. A row with children shows the first chevron, which opens and closes it under the
- * pointer; React Aria names it and keeps it out of the Tab order, since Right and Left open and
- * close the row from the keyboard. In a tree whose selection toggles (the default
- * `selectionBehavior`), the row leads with its selection checkbox, which React Aria names and ties
- * to the row; Right on a row with no children moves the focus into it, and Left back to the row.
+ * An item of a `Tree`, which can contain further items.
  */
 export const TreeItem = ({
   title,

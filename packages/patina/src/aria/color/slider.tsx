@@ -44,29 +44,16 @@ export const colorSliderStyles = tv({
 
 export type ColorSliderProps = Omit<AriaColorSliderProps, 'className'> &
   FieldHeaderProps & {
-    /**
-     * The visible label. Without one, React Aria's localized name of the channel is shown ("Hue",
-     * "Alpha"), with no `optionalText`. A slider named by `aria-label` or `aria-labelledby` shows
-     * no label.
-     */
+    /** The visible label. Defaults to the localized name of the channel. */
     label?: string;
-    /**
-     * Shows the channel's value at the end of the label row (React Aria's `SliderOutput`),
-     * formatted for the channel and the user's locale ("210°", "50%").
-     */
+    /** Whether the value is displayed after the label. Defaults to `false`. */
     hasValueOutput?: boolean;
-    /** Size and placement only. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * Adjusts one channel of a color (`channel`, in `colorSpace`) on a track that shows the channel's
- * range, under the shared field header. React Aria gives the thumb's input its channel's name and a
- * value said in words: the channel's value and a description of the color ("210°, cyan blue"). The
- * arrow keys step the channel; Page Up and Page Down, or Shift with an arrow key, take larger
- * steps; Home and End go to the ends. React Aria's color slider has no description slot, so the
- * slider lists its `description` in the thumb's `aria-describedby` itself.
- * Horizontal by default; `orientation='vertical'` stands it upright beside a color area.
+ * A slider for adjusting one `channel` of a color.
  */
 export const ColorSlider = ({
   label,

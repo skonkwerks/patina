@@ -30,6 +30,7 @@ const NavigationPage = () => (
       title='Breadcrumbs'
       description="A trail from Home to a project's page"
       hint='Each ancestor is a link, and the page itself comes last.'
+      docs='breadcrumbs'
     >
       <Breadcrumbs aria-label='Example trail'>
         <Breadcrumb>
@@ -48,6 +49,7 @@ const NavigationPage = () => (
       title='Tabs'
       description='Three views of a project'
       hint='Use the arrow keys to move between the tabs, and rest on an icon for its name.'
+      docs='tabs'
     >
       <Tabs className='w-full'>
         <TabList aria-label='Project'>
@@ -76,6 +78,7 @@ const NavigationPage = () => (
       title='Disclosures'
       description='Sections that open and close, alone or in a group'
       hint='In the group, opening a section closes the one that was open.'
+      docs='disclosure'
     >
       <div className='flex w-full max-w-md flex-col gap-6'>
         <Disclosure>
@@ -134,6 +137,7 @@ const NavigationPage = () => (
     <Example
       title='Separators'
       description='Lines between parts, and marks between items on one line'
+      docs='separator'
     >
       <div className='flex w-full max-w-md flex-col gap-3 text-sm'>
         <p>The project&apos;s files, shared with the team.</p>

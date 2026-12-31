@@ -26,26 +26,18 @@ export const colorFieldInputStyles = tv({ extend: textFieldInputStyles });
 export type ColorFieldProps = Omit<AriaColorFieldProps, 'className'> &
   FieldHeaderProps &
   ValidationDependenciesProps & {
-    /**
-     * The visible label. Without one, a field that edits one `channel` is named by React Aria's
-     * localized name of the channel; a hex field needs a label or an `aria-label`. A read-only
-     * field without one shows a value: its faint edge alone does not mark where an empty box
-     * stands.
-     */
+    /** The visible label. A field for a hexadecimal color requires `label` or `aria-label`. */
     label?: string;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** A short hint, never a label: an example value. */
+    /** Placeholder text, such as an example value. It does not replace the label. */
     placeholder?: string;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A color typed as text: a hex value by default, or the number of one `channel` in `colorSpace`.
- * It looks like `TextField`. React Aria parses the text when the field commits (on Enter or when it
- * is left) and puts back the last valid color when the text cannot be read; the arrow keys step the
- * value, and Page Up and Page Down take larger steps.
+ * A text field for a hexadecimal color, or for the number of one `channel`.
  */
 export const ColorField = ({
   label,

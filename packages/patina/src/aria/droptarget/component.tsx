@@ -1,4 +1,7 @@
-import { DropZone, type DropZoneProps } from 'react-aria-components';
+import {
+  DropZone,
+  type DropZoneProps as AriaDropZoneProps,
+} from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 
 import { focusRing } from '../../internal/focus.js';
@@ -26,12 +29,15 @@ export const dropTargetStyles = tv({
   ],
 });
 
-export type DropTargetProps = Omit<DropZoneProps, 'className'> & {
-  /** Layout only: the drop surface's place and size around what it holds. */
+export type DropTargetProps = Omit<AriaDropZoneProps, 'className'> & {
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
-/** Compact drop surface whose child supplies its accessible browse action. */
+/**
+ * An area that accepts dropped files around existing content. It has no appearance of its own
+ * except while files are dragged over it.
+ */
 export const DropTarget = ({ className, ...props }: DropTargetProps) => (
   <DropZone
     {...props}

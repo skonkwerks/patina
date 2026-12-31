@@ -25,21 +25,14 @@ export const separatorStyles = tv({
 });
 
 export type SeparatorProps = Omit<AriaSeparatorProps, 'className'> & {
-  /**
-   * The layer the line stands on, whose border color it takes: `surface` (the default; a card, a
-   * panel, a toolbar on one), `canvas` (the page's background) or `overlay` (a popover or a dialog).
-   */
+  /** The surface the line is rendered on, which determines its color. Defaults to `surface`. */
   layer?: VariantProps<typeof separatorStyles>['layer'];
-  /** Layout only, such as the margin around the line. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * A line between two groups of content, such as two groups of a toolbar's controls or two parts of
- * a panel. It is announced as a separator and is never focusable. `orientation='vertical'` stands
- * it between items of a row; inside a `Toolbar` it takes the orientation across the toolbar's own
- * by itself. It takes the layer it stands on from its caller (`layer`), as a component that can stand
- * on any layer does.
+ * A line between two groups of content, which is announced as a separator.
  */
 export const Separator = ({ layer, className, ...rest }: SeparatorProps) => (
   <AriaSeparator {...rest} className={separatorStyles({ layer, className })} />

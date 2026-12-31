@@ -25,6 +25,7 @@ const OverlaysPage = () => (
       title='Dialogs'
       description='A centered dialog and the modal drawer'
       hint='Rename opens a short task in the middle of the window; Edit properties opens a set of fields at its right edge.'
+      docs='dialog'
     >
       <RenameDialog />
       <PropertiesDrawer />
@@ -50,6 +51,7 @@ const OverlaysPage = () => (
       title='Popovers and tooltips'
       description='A popover, and tooltips on a link and on buttons'
       hint='Press Storage to open the popover; hover or focus the others to see their tooltips.'
+      docs='popover'
     >
       <DialogTrigger>
         <Button>Storage</Button>

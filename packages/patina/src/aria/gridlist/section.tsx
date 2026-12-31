@@ -38,21 +38,22 @@ export type GridListSectionProps<T extends object> = Omit<
   AriaGridListSectionProps<T>,
   'className' | 'children'
 > & {
-  /** The section's heading, shown above its items; it also names the section. */
+  /** The heading, which is also the accessible name. */
   title: string;
-  /** A muted count after the title, formatted by the caller from the vocabulary, such as `(3)`; part of the section's name, as a page's count is part of its heading. */
+  /** The number of items as text, displayed after the title, such as "(3)". */
   count?: string;
-  /** Chips after the title: the section's state, such as a default. Never a control: a section header is not reachable by keyboard. */
+  /** `Chip`s displayed after the title. They must not be interactive. */
   tags?: ReactNode;
-  /** `grid` in a `GridList` with `layout='grid'`, so the section's items share the list's columns. */
+  /**
+   * The arrangement of the items. Use `grid` in a list with `layout="grid"`. Defaults to `stack`.
+   */
   layout?: 'stack' | 'grid';
-  /** The section's items: `GridListItem`s, or the rows and tiles built on them. */
+  /** The items of the section. */
   children: ReactNode;
 };
 
 /**
- * A titled group of items inside a `GridList`. React Aria marks sections in a grid list as alpha:
- * the API may still change, so every use goes through this wrapper.
+ * A group of items of a `GridList` with a heading.
  */
 export const GridListSection = <T extends object>({
   title,

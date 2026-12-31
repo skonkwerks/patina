@@ -18,13 +18,12 @@ export const breadcrumbLinkStyles = tv({
 });
 
 export type BreadcrumbLinkProps = Omit<AriaLinkProps, 'className'> & {
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * A crumb's link, its text as given (sentence case from the vocabulary, product nouns kept). React
- * Aria owns current-page semantics and delegates navigation to its router provider.
+ * The link of a `Breadcrumb`.
  */
 export const BreadcrumbLink = ({
   className,

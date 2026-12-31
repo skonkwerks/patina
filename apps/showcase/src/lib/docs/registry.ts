@@ -7,6 +7,7 @@ import { areaRangeChartDoc } from './arearangechart.js';
 import { avatarDoc } from './avatar.js';
 import { barChartDoc } from './barchart.js';
 import { boardDoc } from './board.js';
+import { breadcrumbsDoc } from './breadcrumbs.js';
 import { bubbleChartDoc } from './bubblechart.js';
 import { buttonDoc } from './button.js';
 import { calendarDoc } from './calendar.js';
@@ -15,6 +16,13 @@ import { cartesianChartDoc } from './cartesianchart.js';
 import { checkboxDoc } from './checkbox.js';
 import { chipDoc } from './chip.js';
 import { collectionPreferencesDoc } from './collectionpreferences.js';
+import { colorAreaDoc } from './colorarea.js';
+import { colorFieldDoc } from './colorfield.js';
+import { colorPickerDoc } from './colorpicker.js';
+import { colorSliderDoc } from './colorslider.js';
+import { colorSwatchDoc } from './colorswatch.js';
+import { colorSwatchPickerDoc } from './colorswatchpicker.js';
+import { colorWheelDoc } from './colorwheel.js';
 import { columnChartDoc } from './columnchart.js';
 import { comboBoxDoc } from './combobox.js';
 import { commandPaletteDoc } from './commandpalette.js';
@@ -22,12 +30,18 @@ import { countDoc } from './count.js';
 import { dateFieldDoc } from './datefield.js';
 import { datePickerDoc } from './datepicker.js';
 import { dateRangePickerDoc } from './daterangepicker.js';
+import { dialogDoc } from './dialog.js';
+import { disclosureDoc } from './disclosure.js';
+import { dropTargetDoc } from './droptarget.js';
 import { dropZoneDoc } from './dropzone.js';
 import { emptyStateDoc } from './emptystate.js';
 import { filePickerDoc } from './filepicker.js';
+import { fileTriggerDoc } from './filetrigger.js';
 import { formDoc } from './form.js';
 import { gaugeDoc } from './gauge.js';
+import { gridListDoc } from './gridlist.js';
 import { gridListRowDoc } from './gridlistrow.js';
+import { gridListTileDoc } from './gridlisttile.js';
 import { headerDoc } from './header.js';
 import { heroDoc } from './hero.js';
 import { iconButtonDoc } from './iconbutton.js';
@@ -35,6 +49,7 @@ import { iconMarkDoc } from './iconmark.js';
 import { imageOverlayDoc } from './imageoverlay.js';
 import { infoButtonDoc } from './infobutton.js';
 import { inlineMetadataDoc } from './inlinemetadata.js';
+import { inlineSeparatorDoc } from './inlineseparator.js';
 import { laneChartDoc } from './lanechart.js';
 import { lineChartDoc } from './linechart.js';
 import { linkDoc } from './link.js';
@@ -44,6 +59,7 @@ import { loadStatusDoc } from './loadstatus.js';
 import { mediaStripDoc } from './mediastrip.js';
 import { mediaViewerDoc } from './mediaviewer.js';
 import { menuDoc } from './menu.js';
+import { meterDoc } from './meter.js';
 import { multiSelectDoc } from './multiselect.js';
 import { navigationTreeDoc } from './navigationtree.js';
 import { numberFieldDoc } from './numberfield.js';
@@ -52,6 +68,8 @@ import { paginationDoc } from './pagination.js';
 import { panScrollDoc } from './panscroll.js';
 import { pieChartDoc } from './piechart.js';
 import { pipelineDoc } from './pipeline.js';
+import { popoverDoc } from './popover.js';
+import { progressBarDoc } from './progressbar.js';
 import { propertyListDoc } from './propertylist.js';
 import { radioGroupDoc } from './radiogroup.js';
 import { rangeCalendarDoc } from './rangecalendar.js';
@@ -61,6 +79,7 @@ import { searchFieldDoc } from './searchfield.js';
 import { segmentedBarDoc } from './segmentedbar.js';
 import { selectDoc } from './select.js';
 import { selectionTrayDoc } from './selectiontray.js';
+import { separatorDoc } from './separator.js';
 import { sidebarDoc } from './sidebar.js';
 import { useSidePanelDoc } from './sidepanel.js';
 import { sliderDoc } from './slider.js';
@@ -72,6 +91,8 @@ import { statDoc } from './stat.js';
 import { stateDetailsDoc } from './statedetails.js';
 import { stepperDoc } from './stepper.js';
 import { switchDoc } from './switch.js';
+import { tableDoc } from './table.js';
+import { tabsDoc } from './tabs.js';
 import { tagGroupDoc } from './taggroup.js';
 import { textAreaDoc } from './textarea.js';
 import { textDropAreaDoc } from './textdroparea.js';
@@ -82,10 +103,13 @@ import { themePickerDoc } from './themepicker.js';
 import { timeFieldDoc } from './timefield.js';
 import { timelineChartDoc } from './timelinechart.js';
 import { timeRangePickerDoc } from './timerangepicker.js';
+import { toastRegionDoc } from './toastregion.js';
 import { toggleDoc } from './toggle.js';
 import { toggleGroupDoc } from './togglegroup.js';
 import { tokenFieldDoc } from './tokenfield.js';
 import { toolbarDoc } from './toolbar.js';
+import { tooltipDoc } from './tooltip.js';
+import { treeDoc } from './tree.js';
 import type { ComponentDoc } from './types.js';
 import { useCollectionDoc } from './usecollection.js';
 import { zoomablePictureDoc } from './zoomablepicture.js';
@@ -182,6 +206,30 @@ export const componentDocs: readonly ComponentDoc[] = [
   rangeCalendarDoc,
   formDoc,
   tokenFieldDoc,
+  tableDoc,
+  gridListDoc,
+  gridListTileDoc,
+  treeDoc,
+  breadcrumbsDoc,
+  tabsDoc,
+  disclosureDoc,
+  separatorDoc,
+  inlineSeparatorDoc,
+  dialogDoc,
+  popoverDoc,
+  tooltipDoc,
+  toastRegionDoc,
+  progressBarDoc,
+  meterDoc,
+  dropTargetDoc,
+  fileTriggerDoc,
+  colorPickerDoc,
+  colorAreaDoc,
+  colorWheelDoc,
+  colorSliderDoc,
+  colorFieldDoc,
+  colorSwatchDoc,
+  colorSwatchPickerDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

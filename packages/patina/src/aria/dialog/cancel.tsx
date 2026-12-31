@@ -6,8 +6,7 @@ import { DismissDisabledContext } from './context.js';
 export type DialogCancelProps = Omit<ButtonProps, 'slot'>;
 
 /**
- * The dialog's Cancel button: it closes the dialog, and it is disabled whenever the dialog may not be
- * dismissed, under the same rule as Escape and the close control.
+ * A `Button` that closes the dialog. It is disabled while `isDismissDisabled` is `true`.
  */
 export const DialogCancel = (props: DialogCancelProps) => {
   const isDismissDisabled = use(DismissDisabledContext);

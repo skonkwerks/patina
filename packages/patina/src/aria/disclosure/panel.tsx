@@ -12,11 +12,13 @@ export type DisclosurePanelProps = Omit<
   AriaDisclosurePanelProps,
   'className'
 > & {
-  /** What the disclosure shows while it is open. */
+  /** The content displayed while the section is expanded. */
   children: ReactNode;
 };
 
-/** The disclosure's content, which animates its height unless motion is reduced. */
+/**
+ * The content of a `Disclosure`.
+ */
 export const DisclosurePanel = ({
   children,
   ...rest

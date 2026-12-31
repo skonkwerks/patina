@@ -90,29 +90,15 @@ export type ColumnProps = Omit<
   AriaColumnProps,
   'className' | 'children' | 'style'
 > & {
-  /** The column's heading text, which names its cells. */
+  /** The heading of the column. */
   children: string;
-  /** `end` for a column of numbers, so their digits line up. */
+  /** The alignment of the heading. Use `end` for numbers. Defaults to `start`. */
   align?: Align;
 };
 
 /**
- * One column's heading. Its sizes are React Aria's, pixels as a number or a percentage. In a table
- * that is not resizable, each column is as wide as its content on one line: `width` sets a width
- * that a longer line still widens unless its cells allow wrapping, and `minWidth` one it keeps when
- * its content is narrower; a browser lays a table's columns out from their content, so nothing
- * there makes a column narrower than its line, and `maxWidth` applies only in a resizable table.
- * In a table with `allowsColumnResizing`, React Aria lays the columns out and the heading ends with
- * a resizer: a column can't be dragged narrower than its `minWidth` (Cloudscape's 120px unless it
- * says) or wider than its `maxWidth`; `defaultWidth` is where it starts while React Aria holds the
- * widths, `width` holds it in the app (with the table's `onResize`), and a column with neither
- * shares what the others leave, as an `fr` width does, so the last such column fills the frame.
- *
- * `allowsSorting` makes the heading a control that sorts by its column: pressed, or Enter or Space
- * while it has the focus. The first press sorts ascending and the next ones turn the direction
- * over, as Cloudscape's; the table's `sortDescriptor` and `onSortChange` hold the sort, and the app
- * sorts the rows. A sortable heading takes the focus itself, so in a resizable table Enter sorts
- * and the Right arrow moves into its resizer.
+ * A column header of a `Table`. Set `isRowHeader` for the column that names the rows, and
+ * `allowsSorting` for a sortable column.
  */
 export const Column = ({
   children,
