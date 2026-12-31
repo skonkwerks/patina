@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { IconInfoCircle } from '@tabler/icons-react';
+import { IconInfoCircle, IconStar } from '@tabler/icons-react';
 import { type ReactNode, useState, useSyncExternalStore } from 'react';
 import { expect, waitFor, within } from 'storybook/test';
 
@@ -13,6 +13,7 @@ import { Button } from '../button/index.js';
 import { IconButton } from '../iconbutton/index.js';
 import { MenuItem } from '../menu/index.js';
 import { TextField } from '../textfield/index.js';
+import { IconToggle } from '../togglegroup/index.js';
 import {
   Dialog,
   DialogCancel,
@@ -221,6 +222,66 @@ export const WithHeaderContent: Story = {
     ),
   },
   render: (args) => <OpenDialog {...args} />,
+};
+
+/** The right edge of an element's text as drawn, which can be past the element's own. */
+const textRight = (element: HTMLElement) => {
+  const range = element.ownerDocument.createRange();
+  range.selectNodeContents(element);
+  return Math.max(...[...range.getClientRects()].map((line) => line.right));
+};
+
+/**
+ * A title, and a description, of one long word in a dialog as narrow as a phone: each breaks inside
+ * the word and keeps clear of the header's controls, which keep their size and their place at the
+ * top. A small `ActionMenu` is as large as the controls beside it.
+ */
+export const LongWordInTheTitle: Story = {
+  args: {
+    title: '20240101T120000F000000-ABCDE-00.MOV',
+    description: '20240101T120000F000000_20240101T120000F000000.MOV',
+    headerActions: (
+      <>
+        <IconToggle size='sm' aria-label='Favorite'>
+          {() => <IconStar aria-hidden className='size-4' />}
+        </IconToggle>
+        <ActionMenu
+          size='sm'
+          aria-label='Actions for the video'
+          onAction={() => undefined}
+        >
+          <MenuItem id='rename'>Rename</MenuItem>
+        </ActionMenu>
+      </>
+    ),
+  },
+  render: (args) => (
+    <DialogTrigger defaultOpen>
+      <Button>Open dialog</Button>
+      <DialogModal className='max-w-[300px]'>
+        <Dialog {...args}>
+          <Body />
+        </Dialog>
+      </DialogModal>
+    </DialogTrigger>
+  ),
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const dialog = within(await page.findByRole('dialog'));
+    const controls = ['Favorite', 'Actions for the video', 'Close'].map(
+      (name) => dialog.getByRole('button', { name }).getBoundingClientRect(),
+    );
+    const left = Math.min(...controls.map((control) => control.left));
+    const title = dialog.getByRole('heading');
+    await expect(textRight(title)).toBeLessThanOrEqual(left);
+    await expect(textRight(dialog.getByText(/_20240101T/))).toBeLessThanOrEqual(
+      left,
+    );
+    for (const { width, height, top } of controls) {
+      await expect([width, height]).toEqual([28, 28]);
+      await expect(top).toBeLessThanOrEqual(title.getBoundingClientRect().top);
+    }
+  },
 };
 
 /** Not dismissable: Escape and a press on the scrim do nothing; only the close control or Cancel closes it. */

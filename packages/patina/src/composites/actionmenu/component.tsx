@@ -9,6 +9,11 @@ import { actionMenuStyles } from './styles.js';
 export type ActionMenuProps = {
   /** The name of the menu's control, which shows three dots and no text: "Actions for" and the row's name. */
   'aria-label': string;
+  /**
+   * The control's size, `IconButton`'s: `md` (the default) in a list's rows, `sm` beside other small
+   * controls, such as a dialog's close button (`headerActions`).
+   */
+  size?: 'sm' | 'md';
   /** A write started from the menu is running: the spinner stands in place of the dots, and the menu does not open. */
   isPending?: boolean;
   /** The control cannot be pressed, and the menu does not open. */
@@ -31,6 +36,7 @@ export type ActionMenuProps = {
  */
 export const ActionMenu = ({
   'aria-label': ariaLabel,
+  size = 'md',
   isPending = false,
   isDisabled = false,
   onAction,
@@ -42,6 +48,7 @@ export const ActionMenu = ({
       <IconButton
         ref={control}
         aria-label={ariaLabel}
+        size={size}
         isPending={isPending}
         isDisabled={isDisabled}
       >

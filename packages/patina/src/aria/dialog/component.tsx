@@ -27,8 +27,10 @@ export const dialogStyles = tv({
     body: 'flex min-h-0 flex-1 flex-col gap-4',
     heading: 'min-w-0',
     titleRow: 'flex items-center gap-2',
-    title: 'text-overlay-foreground text-lg font-semibold',
-    description: 'text-overlay-foreground-muted text-sm',
+    // A word longer than the room beside the header's controls, such as a file's name, breaks.
+    title:
+      'text-overlay-foreground min-w-0 text-lg font-semibold wrap-anywhere',
+    description: 'text-overlay-foreground-muted text-sm wrap-anywhere',
     headerActions: '-mt-1 -mr-1 flex shrink-0 items-center gap-1',
     closeIcon: 'h-4 w-4',
   },
