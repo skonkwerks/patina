@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
+import { BUILT_IN_THEMES } from '../composites/themepicker/index.js';
+import {
+  contrastRatio,
+  paintedColor,
+  TEXT_CONTRAST,
+} from '../internal/contrast.testing.js';
 import { Chip, type StatusTone } from './index.js';
 
 const tones = [
@@ -112,5 +118,58 @@ export const InATinySpace: Story = {
     await expect(label.clientWidth).toBeGreaterThanOrEqual(
       2 * parseFloat(getComputedStyle(label).fontSize),
     );
+  },
+};
+
+/**
+ * On a selected row under the pointer, the strongest fill a row has, in every built-in theme and both
+ * modes: a chip's background is opaque, so the row does not show through it, and its words reach
+ * 4.5:1.
+ */
+export const OnASelectedRow: Story = {
+  // It draws both modes itself, so it runs in the light run alone (`BOTH_MODES_TAG`).
+  tags: ['both-modes'],
+  render: () => (
+    <div className='grid grid-cols-2'>
+      {BUILT_IN_THEMES.flatMap(({ id }) =>
+        (['light', 'dark'] as const).map((mode) => (
+          <div key={`${id} ${mode}`} data-patina-theme={id}>
+            <div className={`bg-surface p-2 ${mode === 'dark' ? 'dark' : ''}`}>
+              <div className='bg-primary/12 text-surface-foreground flex flex-wrap gap-2 p-3 text-sm'>
+                {tones.map((tone) => (
+                  <Chip key={tone} tone={tone}>
+                    {`${id} ${mode} ${tone}`}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+          </div>
+        )),
+      )}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const { id } of BUILT_IN_THEMES) {
+      for (const mode of ['light', 'dark']) {
+        for (const tone of tones) {
+          const name = `${id} ${mode} ${tone}`;
+          const label = canvas.getByText(name);
+          const chip = label.parentElement;
+          if (!chip) {
+            throw new Error(`${name}: the words have no chip.`);
+          }
+          const { backgroundColor } = getComputedStyle(chip);
+          const drawn = paintedColor(backgroundColor);
+          // The same over black and over white: nothing behind it shows through.
+          await expect(paintedColor('black', backgroundColor), name).toBe(
+            paintedColor('white', backgroundColor),
+          );
+          await expect(
+            contrastRatio(getComputedStyle(label).color, drawn),
+            name,
+          ).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+        }
+      }
+    }
   },
 };

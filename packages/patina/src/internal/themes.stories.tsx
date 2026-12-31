@@ -118,6 +118,18 @@ const TEXT_PAIRS: readonly (readonly [Token, Token])[] = [
   ),
 ];
 
+/**
+ * A color as text on its own soft tint, that share of it over the surface: a `Chip`'s words, and an
+ * outlined or ghost destructive button's under the pointer. 4.5:1.
+ */
+const TINT_PAIRS: readonly (readonly [Token, Token, number])[] = [
+  ['info', 'info-tint', 15],
+  ['success', 'success-tint', 15],
+  ['warning', 'warning-tint', 15],
+  ['error', 'error-tint', 15],
+  ['destructive', 'destructive-tint', 10],
+];
+
 /** The layers a control's edge and the focus ring stand on: 3:1 against each. */
 const LAYERS: readonly Token[] = [
   'canvas',
@@ -331,7 +343,7 @@ const meetChartRules = async (
 
 /**
  * Every built-in theme meets the token contract in both modes: each text reaches 4.5:1 on its fill
- * and its hover, and as an action's or a status's color on a layer; a control's edge and the focus
+ * and its hover, and as an action's or a status's color on a layer and on its own soft tint; a control's edge and the focus
  * ring reach 3:1 on every layer. On a selected row (primary at 10% on the surface, and at 12% under
  * the pointer) the surface's text and its muted text reach 4.5:1, and the ring 3:1. Each gives its own chart palette, and the palette keeps to the contract's lightness
  * band and chroma floor, with each pair of neighbors apart for readers with protanopia or
@@ -357,6 +369,16 @@ export const MeetTheContract: Story = {
         await expect(
           contrastRatio(color(text), color(fill)),
           `${name}: ${text} on ${fill}`,
+        ).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+      }
+      for (const [text, tint, share] of TINT_PAIRS) {
+        const soft = paintedColor(
+          color('surface'),
+          `color-mix(in srgb, ${color(tint)} ${String(share)}%, transparent)`,
+        );
+        await expect(
+          contrastRatio(color(text), soft),
+          `${name}: ${text} on ${tint} at ${String(share)}%`,
         ).toBeGreaterThanOrEqual(TEXT_CONTRAST);
       }
       for (const layer of LAYERS) {

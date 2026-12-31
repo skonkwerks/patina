@@ -41,20 +41,20 @@
   --patina-light-neutral: #eff2f5; /* control hover */
   --patina-light-neutral-foreground: #1f2328; /* fgColor-default */
   --patina-light-neutral-hover: #e6eaef; /* controlTrack */
-  --patina-light-destructive: #cf222e; /* danger */
+  --patina-light-destructive: #c81728; /* danger, adjusted for contrast */
   --patina-light-destructive-foreground: #ffffff; /* bgColor-default */
   --patina-light-destructive-hover: #a40e26; /* adjusted for contrast */
   --patina-light-destructive-tint: #cf222e; /* danger */
-  --patina-light-info: #0969da; /* accent */
+  --patina-light-info: #0063d4; /* accent, adjusted for contrast */
   --patina-light-info-foreground: #ffffff; /* bgColor-default */
   --patina-light-info-tint: #0969da; /* accent */
-  --patina-light-success: #1a7f37; /* success */
+  --patina-light-success: #107931; /* success, adjusted for contrast */
   --patina-light-success-foreground: #ffffff; /* bgColor-default */
   --patina-light-success-tint: #1f883d; /* success emphasis */
-  --patina-light-warning: #9a6700; /* attention */
+  --patina-light-warning: #905e00; /* attention, adjusted for contrast */
   --patina-light-warning-foreground: #ffffff; /* bgColor-default */
   --patina-light-warning-tint: #9a6700; /* attention */
-  --patina-light-error: #cf222e; /* danger */
+  --patina-light-error: #c81728; /* danger, adjusted for contrast */
   --patina-light-error-foreground: #ffffff; /* bgColor-default */
   --patina-light-error-tint: #cf222e; /* danger */
   --patina-light-focus-ring: #0969da; /* accent */

@@ -44,20 +44,20 @@
   --patina-light-neutral: #f1f5f9; /* secondary */
   --patina-light-neutral-foreground: #1e293b; /* secondary-foreground */
   --patina-light-neutral-hover: #e2e8f0; /* border */
-  --patina-light-destructive: #d92c32; /* destructive, adjusted */
+  --patina-light-destructive: #cd1c28; /* destructive, adjusted */
   --patina-light-destructive-foreground: #ffffff; /* primary-foreground */
   --patina-light-destructive-hover: #b91c1c; /* added */
   --patina-light-destructive-tint: #ef4444; /* destructive */
-  --patina-light-info: #2563eb; /* primary */
+  --patina-light-info: #225fe7; /* primary, adjusted */
   --patina-light-info-foreground: #ffffff; /* primary-foreground */
   --patina-light-info-tint: #3b82f6; /* ring */
   --patina-light-success: #047857; /* chart-2, adjusted */
   --patina-light-success-foreground: #ffffff; /* primary-foreground */
   --patina-light-success-tint: #10b981; /* chart-2 */
-  --patina-light-warning: #b45309; /* chart-3, adjusted */
+  --patina-light-warning: #b25105; /* chart-3, adjusted */
   --patina-light-warning-foreground: #ffffff; /* primary-foreground */
   --patina-light-warning-tint: #f59e0b; /* chart-3 */
-  --patina-light-error: #d92c32; /* destructive, adjusted */
+  --patina-light-error: #cd1c28; /* destructive, adjusted */
   --patina-light-error-foreground: #ffffff; /* primary-foreground */
   --patina-light-error-tint: #ef4444; /* destructive */
   --patina-light-focus-ring: #3b82f6; /* ring */
@@ -101,11 +101,11 @@
   --patina-dark-neutral: #1f1f1f; /* secondary */
   --patina-dark-neutral-foreground: #f5f5f5; /* secondary-foreground */
   --patina-dark-neutral-hover: #2e2e2e; /* added */
-  --patina-dark-destructive: #ef4444; /* destructive */
+  --patina-dark-destructive: #f44a49; /* destructive, adjusted */
   --patina-dark-destructive-foreground: #0a0a0a; /* background, as white is too faint here */
   --patina-dark-destructive-hover: #f87171; /* added */
   --patina-dark-destructive-tint: #ef4444; /* destructive */
-  --patina-dark-info: #3b82f6; /* primary */
+  --patina-dark-info: #4087fb; /* primary, adjusted */
   --patina-dark-info-foreground: #0a0a0a; /* background, as white is too faint here */
   --patina-dark-info-tint: #3b82f6; /* ring */
   --patina-dark-success: #34d399; /* added */
@@ -114,7 +114,7 @@
   --patina-dark-warning: #fbbf24; /* chart-3 */
   --patina-dark-warning-foreground: #0a0a0a; /* background, as white is too faint here */
   --patina-dark-warning-tint: #fbbf24; /* chart-3 */
-  --patina-dark-error: #ef4444; /* destructive */
+  --patina-dark-error: #f44a49; /* destructive, adjusted */
   --patina-dark-error-foreground: #0a0a0a; /* background, as white is too faint here */
   --patina-dark-error-tint: #ef4444; /* destructive */
   --patina-dark-focus-ring: #3b82f6; /* ring */

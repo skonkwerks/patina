@@ -42,20 +42,20 @@
   --patina-light-neutral: #dfdad9; /* highlight med */
   --patina-light-neutral-foreground: #575279; /* text */
   --patina-light-neutral-hover: #d5d0d2; /* adjusted for contrast */
-  --patina-light-destructive: #935d7a; /* adjusted for contrast */
+  --patina-light-destructive: #8c5673; /* adjusted for contrast */
   --patina-light-destructive-foreground: #fffaf3; /* surface */
   --patina-light-destructive-hover: #865a7a; /* adjusted for contrast */
   --patina-light-destructive-tint: #b4637a; /* love */
   --patina-light-info: #286983; /* pine */
   --patina-light-info-foreground: #fffaf3; /* surface */
   --patina-light-info-tint: #286983; /* pine */
-  --patina-light-success: #57728b; /* adjusted for contrast */
+  --patina-light-success: #516c84; /* adjusted for contrast */
   --patina-light-success-foreground: #fffaf3; /* surface */
   --patina-light-success-tint: #56949f; /* foam */
-  --patina-light-warning: #866a63; /* adjusted for contrast */
+  --patina-light-warning: #81655e; /* adjusted for contrast */
   --patina-light-warning-foreground: #fffaf3; /* surface */
   --patina-light-warning-tint: #ea9d34; /* gold */
-  --patina-light-error: #935d7a; /* adjusted for contrast */
+  --patina-light-error: #8c5673; /* adjusted for contrast */
   --patina-light-error-foreground: #fffaf3; /* surface */
   --patina-light-error-tint: #b4637a; /* love */
   --patina-light-focus-ring: #907aa9; /* iris */

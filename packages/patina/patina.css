@@ -47,6 +47,8 @@
  *
  *   Statuses: `{status}` is the strong color (a fill, or text on a layer), `{status}-foreground`
  *   is text on that fill, `{status}-tint` is a vivid hue used at low opacity for soft backgrounds.
+ *   `{status}` must reach 4.5:1 on 15% of its tint over the surface (a chip), and `destructive` on
+ *   10% of its own (a destructive button under the pointer).
  *   info     info-foreground     info-tint
  *   success  success-foreground  success-tint
  *   warning  warning-foreground  warning-tint

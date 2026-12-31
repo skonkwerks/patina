@@ -42,20 +42,20 @@
   --patina-light-neutral: #d8dee9; /* nord4 */
   --patina-light-neutral-foreground: #2e3440; /* nord0 */
   --patina-light-neutral-hover: #bcc3d0; /* adjusted for contrast */
-  --patina-light-destructive: #94535d; /* adjusted for contrast */
+  --patina-light-destructive: #8e4e58; /* adjusted for contrast */
   --patina-light-destructive-foreground: #ffffff; /* white */
   --patina-light-destructive-hover: #7e4d57; /* adjusted for contrast */
   --patina-light-destructive-tint: #bf616a; /* nord11 */
-  --patina-light-info: #506a8c; /* adjusted for contrast */
+  --patina-light-info: #4a6385; /* adjusted for contrast */
   --patina-light-info-foreground: #ffffff; /* white */
   --patina-light-info-tint: #5e81ac; /* nord10 */
   --patina-light-success: #5a685d; /* adjusted for contrast */
   --patina-light-success-foreground: #ffffff; /* white */
   --patina-light-success-tint: #a3be8c; /* nord14 */
-  --patina-light-warning: #7f5e58; /* adjusted for contrast */
+  --patina-light-warning: #7d5c56; /* adjusted for contrast */
   --patina-light-warning-foreground: #ffffff; /* white */
   --patina-light-warning-tint: #d08770; /* nord12 */
-  --patina-light-error: #94535d; /* adjusted for contrast */
+  --patina-light-error: #8e4e58; /* adjusted for contrast */
   --patina-light-error-foreground: #ffffff; /* white */
   --patina-light-error-tint: #bf616a; /* nord11 */
   --patina-light-focus-ring: #5e81ac; /* nord10 */
@@ -99,20 +99,20 @@
   --patina-dark-neutral: #434c5e; /* nord2 */
   --patina-dark-neutral-foreground: #eceff4; /* nord6 */
   --patina-dark-neutral-hover: #4c566a; /* nord3 */
-  --patina-dark-destructive: #d3a1a8; /* adjusted for contrast */
+  --patina-dark-destructive: #dfadb4; /* adjusted for contrast */
   --patina-dark-destructive-foreground: #2e3440; /* nord0 */
   --patina-dark-destructive-hover: #dab6bd; /* adjusted for contrast */
   --patina-dark-destructive-tint: #bf616a; /* nord11 */
-  --patina-dark-info: #a1b8d0; /* adjusted for contrast */
+  --patina-dark-info: #adc5dd; /* adjusted for contrast */
   --patina-dark-info-foreground: #2e3440; /* nord0 */
   --patina-dark-info-tint: #81a1c1; /* nord9 */
-  --patina-dark-success: #a3be8c; /* nord14 */
+  --patina-dark-success: #b5d19e; /* nord14, adjusted for contrast */
   --patina-dark-success-foreground: #2e3440; /* nord0 */
   --patina-dark-success-tint: #a3be8c; /* nord14 */
   --patina-dark-warning: #ebcb8b; /* nord13 */
   --patina-dark-warning-foreground: #2e3440; /* nord0 */
   --patina-dark-warning-tint: #ebcb8b; /* nord13 */
-  --patina-dark-error: #d3a1a8; /* adjusted for contrast */
+  --patina-dark-error: #dfadb4; /* adjusted for contrast */
   --patina-dark-error-foreground: #2e3440; /* nord0 */
   --patina-dark-error-tint: #bf616a; /* nord11 */
   --patina-dark-focus-ring: #88c0d0; /* nord8 */

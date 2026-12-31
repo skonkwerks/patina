@@ -48,10 +48,10 @@
   --patina-light-info: #0369a1; /* sky-700 */
   --patina-light-info-foreground: #ffffff; /* white */
   --patina-light-info-tint: #0ea5e9; /* sky-500 */
-  --patina-light-success: #15803d; /* green-700 */
+  --patina-light-success: #0f7d3a; /* green-700, adjusted for contrast */
   --patina-light-success-foreground: #ffffff; /* white */
   --patina-light-success-tint: #22c55e; /* green-500 */
-  --patina-light-warning: #b45309; /* amber-700 */
+  --patina-light-warning: #b25105; /* amber-700, adjusted for contrast */
   --patina-light-warning-foreground: #ffffff; /* white */
   --patina-light-warning-tint: #f59e0b; /* amber-500 */
   --patina-light-error: #b91c1c; /* red-700 */
