@@ -809,4 +809,5 @@ export const notInGallery: readonly string[] = [
   'SidePanelProvider',
   'StarRating',
   'ZoomablePicture',
+  'ZoomablePictureGroup',
 ];

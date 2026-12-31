@@ -9,7 +9,7 @@ import {
 } from '@tabler/icons-react';
 import { useState } from 'react';
 import type { Key } from 'react-aria-components';
-import { expect } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../button/index.js';
 import { I18nProvider } from '../i18n/index.js';
@@ -419,6 +419,104 @@ export const Pending: Story = {
     await expect(grid).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(grid);
     await expect(grid).toHaveAttribute('aria-checked', 'false');
+    await expect(canvas.getByRole('radio', { name: 'List' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+  },
+};
+
+const ToggleReasons = () => {
+  const [picked, setPicked] = useState<readonly string[]>(['North pier']);
+  const isFull = picked.length >= 2;
+  return (
+    <div className='flex items-center gap-2'>
+      {['North pier', 'South pier', 'Lighthouse'].map((name) => (
+        <IconToggle
+          key={name}
+          aria-label={`Pick ${name}`}
+          hasTooltip
+          isSelected={picked.includes(name)}
+          disabledReason={
+            isFull && !picked.includes(name)
+              ? 'Two are picked, the most there can be.'
+              : undefined
+          }
+          onChange={(isPicked) =>
+            setPicked((all) =>
+              isPicked ? [...all, name] : all.filter((other) => other !== name),
+            )
+          }
+        >
+          {({ isSelected }) =>
+            isSelected ? (
+              <IconHeartFilled aria-hidden className='size-4' />
+            ) : (
+              <IconHeart aria-hidden className='size-4' />
+            )
+          }
+        </IconToggle>
+      ))}
+      <Toggle disabledReason='Nothing has been archived.'>Archived</Toggle>
+      <ToggleGroup aria-label='View' defaultSelectedKeys={['list']}>
+        <Toggle id='list'>List</Toggle>
+        <Toggle id='map' disabledReason='No order has an address.'>
+          Map
+        </Toggle>
+      </ToggleGroup>
+    </div>
+  );
+};
+
+/**
+ * Disabled with a reason: the toggle stays focusable and as it is, on its own or in a group, says
+ * why in place of its name, and is the same element when the reason goes. With none, its tooltip is
+ * its name.
+ */
+export const DisabledWithReason: Story = {
+  render: () => <ToggleReasons />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    const toggle = (name: string) => canvas.getByRole('button', { name });
+    const tooltip = async () => (await page.findByRole('tooltip')).textContent;
+    const south = toggle('Pick South pier');
+    const lighthouse = toggle('Pick Lighthouse');
+
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(south).toHaveFocus();
+    await expect(await tooltip()).toBe('Pick South pier');
+    await userEvent.keyboard(' ');
+    await expect(south).toHaveAttribute('aria-pressed', 'true');
+
+    await userEvent.tab();
+    await expect(lighthouse).toHaveFocus();
+    await expect(lighthouse).toHaveAttribute('aria-disabled', 'true');
+    await waitFor(async () =>
+      expect(await tooltip()).toBe('Two are picked, the most there can be.'),
+    );
+    await userEvent.keyboard(' ');
+    await userEvent.click(lighthouse);
+    await expect(lighthouse).toHaveAttribute('aria-pressed', 'false');
+
+    await userEvent.click(south);
+    await expect(toggle('Pick Lighthouse')).toBe(lighthouse);
+    await expect(lighthouse).not.toHaveAttribute('aria-disabled');
+    await userEvent.click(lighthouse);
+    await expect(lighthouse).toHaveAttribute('aria-pressed', 'true');
+
+    const archived = toggle('Archived');
+    lighthouse.focus();
+    await userEvent.tab();
+    await expect(archived).toHaveFocus();
+    await waitFor(async () =>
+      expect(await tooltip()).toBe('Nothing has been archived.'),
+    );
+    await userEvent.click(archived);
+    await expect(archived).toHaveAttribute('aria-pressed', 'false');
+    const map = canvas.getByRole('radio', { name: 'Map' });
+    await userEvent.click(map);
+    await expect(map).toHaveAttribute('aria-checked', 'false');
     await expect(canvas.getByRole('radio', { name: 'List' })).toHaveAttribute(
       'aria-checked',
       'true',

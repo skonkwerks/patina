@@ -21,7 +21,8 @@ export type TooltipProps = Omit<AriaTooltipProps, 'className'> & {
 /**
  * Shared accessible tooltip surface; content is available on hover and keyboard focus. Put it in a
  * `TooltipTrigger` around a plain focusable element; a `Button` or `IconButton` carries its own
- * tooltip (`tooltip`, `hasTooltip`, `disabledReason`), so no trigger is put around one.
+ * tooltip (`tooltip`, `hasTooltip`, `disabledReason`), as does a `Toggle` or `IconToggle` given one
+ * of those props, so no trigger is put around one.
  */
 export const Tooltip = ({ className, ...props }: TooltipProps) => (
   <AriaTooltip

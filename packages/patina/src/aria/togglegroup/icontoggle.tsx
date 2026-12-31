@@ -1,12 +1,9 @@
-import { type ReactNode, type Ref, use, useId, useState } from 'react';
-import {
-  ToggleButton as AriaToggleButton,
-  type ToggleButtonProps as AriaToggleButtonProps,
-  ToggleGroupStateContext,
-} from 'react-aria-components';
+import { type ReactNode, type Ref, use, useId } from 'react';
+import type { ToggleButtonProps as AriaToggleButtonProps } from 'react-aria-components';
 
 import { Spinner } from '../../spinner/index.js';
 import { spinnerSizeFor } from '../button/base.js';
+import ToggleBase from './base.js';
 import { GroupContext } from './context.js';
 import { iconToggleStyles, type ToggleStyleProps } from './styles.js';
 
@@ -17,6 +14,19 @@ export type IconToggleProps = Omit<
   ToggleStyleProps & {
     /** Required: the toggle's accessible name, since it shows only an icon. */
     'aria-label': string;
+    /**
+     * Shows the toggle's name as its tooltip, on hover and keyboard focus, as `IconButton`'s does.
+     * The toggle then carries its own trigger, so no `TooltipTrigger` is put around it.
+     */
+    hasTooltip?: boolean;
+    /**
+     * Why the toggle cannot be pressed now, such as a list that is full. While it is given, the
+     * toggle is disabled, stays on or off as it is, stays focusable, and says why in its tooltip,
+     * in place of its name, so a caller gives the reason alone and no `isDisabled` beside it. A
+     * toggle that can have a reason is always given the prop, `undefined` while there is none, and
+     * no `TooltipTrigger` is put around it: it carries its own (see `hasTooltip`).
+     */
+    disabledReason?: string | undefined;
     /** The icon, given the state so it can show it (a heart that fills when on). */
     children: (state: { isSelected: boolean }) => ReactNode;
     /** The button element. */
@@ -49,94 +59,50 @@ export type IconToggleProps = Omit<
 export const IconToggle = ({
   variant,
   size,
+  hasTooltip = false,
   isPending = false,
   pendingText,
-  isSelected,
-  defaultSelected = false,
-  onChange,
-  onPress,
-  onPressStart,
-  onPressEnd,
-  onPressUp,
-  onPressChange,
-  onKeyDown,
-  onKeyUp,
   children,
   ...props
 }: IconToggleProps) => {
   const group = use(GroupContext);
-  const groupState = use(ToggleGroupStateContext);
   const pendingId = useId();
-  // React Aria's toggle has no pending state, and its own state changes on every press, so the
-  // toggle's state is held here, and a change while pending is not passed on. In a `ToggleGroup`
-  // the group's state decides instead, so while pending the toggle is given that state with every
-  // way to change it taken out. This relies on React Aria's implementation (react-aria 3.54.0,
-  // `useToggleButtonGroupItem` changes the group only through the state's `setSelected` and
-  // `toggleKey`); check it on every upgrade: the `Pending` story's pending segment fails if it
-  // changes.
-  const [ownSelected, setOwnSelected] = useState(defaultSelected);
-  const stateWhilePending =
-    isPending && groupState
-      ? {
-          ...groupState,
-          setSelected: () => undefined,
-          setSelectedKeys: () => undefined,
-          toggleKey: () => undefined,
-        }
-      : groupState;
   const toggleSize = size ?? group.size;
   return (
-    <ToggleGroupStateContext value={stateWhilePending}>
-      <AriaToggleButton
-        {...props}
-        isSelected={isSelected ?? ownSelected}
-        onChange={(next) => {
-          if (isPending) {
-            return;
-          }
-          setOwnSelected(next);
-          onChange?.(next);
-        }}
-        // While pending, no press or key handler runs, as React Aria's pending Button drops them.
-        onPress={isPending ? undefined : onPress}
-        onPressStart={isPending ? undefined : onPressStart}
-        onPressEnd={isPending ? undefined : onPressEnd}
-        onPressUp={isPending ? undefined : onPressUp}
-        onPressChange={isPending ? undefined : onPressChange}
-        onKeyDown={isPending ? undefined : onKeyDown}
-        onKeyUp={isPending ? undefined : onKeyUp}
-        aria-disabled={isPending || props['aria-disabled']}
-        aria-describedby={
-          isPending
-            ? [props['aria-describedby'], pendingId].filter(Boolean).join(' ')
-            : props['aria-describedby']
-        }
-        data-pending={isPending || undefined}
-        className={(renderProps) =>
-          iconToggleStyles({
-            ...renderProps,
-            variant: variant ?? (group.isInGroup ? 'outline' : 'ghost'),
-            size: toggleSize,
-            isInGroup: group.isInGroup,
-            isPending,
-          })
-        }
-      >
-        {(renderProps) =>
-          // The spinner stands in place of the icon inside the fixed square, so nothing beside it
-          // moves; the pending words are said, not shown.
-          isPending ? (
-            <>
-              <Spinner size={spinnerSizeFor(toggleSize)} />
-              <span id={pendingId} className='sr-only'>
-                {pendingText}
-              </span>
-            </>
-          ) : (
-            children(renderProps)
-          )
-        }
-      </AriaToggleButton>
-    </ToggleGroupStateContext>
+    <ToggleBase
+      {...props}
+      tooltip={hasTooltip ? props['aria-label'] : undefined}
+      hasTrigger={hasTooltip || 'disabledReason' in props}
+      isPending={isPending}
+      aria-describedby={
+        isPending
+          ? [props['aria-describedby'], pendingId].filter(Boolean).join(' ')
+          : props['aria-describedby']
+      }
+      styles={(state) =>
+        iconToggleStyles({
+          ...state,
+          variant: variant ?? (group.isInGroup ? 'outline' : 'ghost'),
+          size: toggleSize,
+          isInGroup: group.isInGroup,
+          isPending,
+        })
+      }
+    >
+      {(state) =>
+        // The spinner stands in place of the icon inside the fixed square, so nothing beside it
+        // moves; the pending words are said, not shown.
+        isPending ? (
+          <>
+            <Spinner size={spinnerSizeFor(toggleSize)} />
+            <span id={pendingId} className='sr-only'>
+              {pendingText}
+            </span>
+          </>
+        ) : (
+          children(state)
+        )
+      }
+    </ToggleBase>
   );
 };

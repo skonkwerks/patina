@@ -34,3 +34,8 @@ export const zoomablePictureStyles = tv({
     },
   },
 });
+
+/** A group of pictures: what its one set of controls stands in the corner of. */
+export const zoomablePictureGroupStyles = tv({
+  base: 'relative min-h-0 min-w-0',
+});

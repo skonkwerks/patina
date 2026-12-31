@@ -21,7 +21,11 @@ import {
 } from '../carousel/drag.testing.js';
 import { Carousel, useCarouselState } from '../carousel/index.js';
 import { carouselText } from '../carousel/pictures.testing.js';
-import { ZoomablePicture, type ZoomablePictureView } from './index.js';
+import {
+  ZoomablePicture,
+  ZoomablePictureGroup,
+  type ZoomablePictureView,
+} from './index.js';
 
 /** A picture `width` by `height` pixels: a gradient with a grid, so a zoom shows where it is. */
 const svg = (width: number, height: number, label: string) =>
@@ -1226,6 +1230,90 @@ export const SideBySide: Story = {
     // Before's Fit fits both.
     await userEvent.click(before.button('Fit'));
     await expect(before.percent()).toBe('20%');
+  },
+};
+
+const GROUPED = [
+  { name: 'North pier', width: 1600 },
+  { name: 'South pier', width: 800 },
+  { name: 'Lighthouse', width: 1600 },
+];
+
+const Grouped = () => {
+  const [view, setView] = useState<ZoomablePictureView | null>(null);
+  const [isShown, setIsShown] = useState(false);
+  const [count, setCount] = useState(GROUPED.length);
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <ZoomablePictureGroup className='grid h-80 w-[640px] grid-cols-3 gap-2'>
+        {GROUPED.slice(0, count).map(({ name, width }) => (
+          <ZoomablePicture
+            key={name}
+            src={FITTED}
+            alt={name}
+            width={width}
+            height={(width * 3) / 4}
+            view={view}
+            onViewChange={setView}
+            actions={<FaceActions isShown={isShown} onShow={setIsShown} />}
+          />
+        ))}
+      </ZoomablePictureGroup>
+      <Button onPress={() => setCount((shown) => shown - 1)}>
+        Take the last away
+      </Button>
+    </div>
+  );
+};
+
+/**
+ * Pictures side by side in a group, sharing a view: one set of controls for them all, in the
+ * group's corner, with the app's own drawn once. They zoom every picture, and stay as pictures
+ * leave, down to one.
+ */
+export const InAGroup: Story = {
+  render: () => <Grouped />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const zoomIns = () => canvas.queryAllByRole('button', { name: 'Zoom in' });
+    const isZoomed = (name: string) =>
+      roomNamed(canvasElement, name).getAttribute('tabindex') === '0';
+    await waitFor(() => expect(zoomIns()).toHaveLength(1));
+    const [zoomIn] = zoomIns();
+    const toggle = canvas.getByRole('button', { name: 'Show faces' });
+    const group = roomNamed(canvasElement, 'North pier').parentElement
+      ?.parentElement;
+    const bar = toggle.parentElement;
+    if (!zoomIn || !group || !bar) {
+      throw new Error('The group has no controls.');
+    }
+    // In the group's corner, as far from its edges as from a picture's.
+    const corner = group.getBoundingClientRect();
+    const place = bar.getBoundingClientRect();
+    await expect([
+      corner.right - place.right,
+      corner.bottom - place.bottom,
+    ]).toEqual([8, 8]);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Actual size' }));
+    await expect(GROUPED.map(({ name }) => isZoomed(name))).toEqual([
+      true,
+      true,
+      true,
+    ]);
+    await userEvent.click(canvas.getByRole('button', { name: 'Fit' }));
+    await expect(GROUPED.map(({ name }) => isZoomed(name))).toEqual([
+      false,
+      false,
+      false,
+    ]);
+
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    const less = canvas.getByRole('button', { name: 'Take the last away' });
+    await userEvent.click(less);
+    await userEvent.click(less);
+    await expect(canvas.queryAllByRole('img')).toHaveLength(1);
+    await expect(zoomIns()).toEqual([zoomIn]);
   },
 };
 

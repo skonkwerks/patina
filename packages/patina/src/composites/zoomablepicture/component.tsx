@@ -113,7 +113,8 @@ export type ZoomablePictureProps = {
  * shows, so they stand still while the slides turn, and keep the focus on a turn to the slide
  * beside; a slide with no
  * `ZoomablePicture` has none. Pictures in one slide that share a view (the same `view` and the same
- * `onViewChange`) have one set there; ones that do not each keep their own.
+ * `onViewChange`) have one set there; ones that do not each keep their own. Outside one, a
+ * `ZoomablePictureGroup` around pictures that share a view gives them one set.
  */
 export const ZoomablePicture = (props: ZoomablePictureProps) => (
   <Picture {...props} />
