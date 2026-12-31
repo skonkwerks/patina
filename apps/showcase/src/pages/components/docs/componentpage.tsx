@@ -1,16 +1,20 @@
 import type { ComponentType } from 'react';
 
-import { Page } from '@skonkwerks/patina';
+import { Link, Page } from '@skonkwerks/patina';
 
 import { Trail } from '../../../layout/trail.js';
+import { usageLead } from '../../../lib/docs/markdown.js';
+import { componentDocs, variantsOf } from '../../../lib/docs/registry.js';
 import type { ComponentDoc, ComponentSource } from '../../../lib/docs/types.js';
-import { galleryGroups, sectionId } from '../../../lib/gallery.js';
+import { galleryGroups } from '../../../lib/gallery.js';
+import type { ComponentApi } from '../../../lib/properties.js';
+import { ApiSection } from './apisection.js';
 import { CodeBlock } from './codeblock.js';
-import { Contents } from './contents.js';
+import { Contents, type ContentsEntry } from './contents.js';
 import { InlineText } from './inlinetext.js';
 import { LiveExample } from './liveexample.js';
 import { PageLinks } from './pagelinks.js';
-import { MessageRows, PropertyRows } from './propertyrows.js';
+import { MessageRows } from './propertyrows.js';
 import { Reference } from './reference.js';
 import { Section, Subsection } from './section.js';
 import { TwoColumns } from './twocolumns.js';
@@ -19,6 +23,30 @@ import { TwoColumns } from './twocolumns.js';
 export type ExampleComponents = Readonly<Record<string, ComponentType>>;
 
 const PROSE = 'text-canvas-foreground max-w-prose text-sm leading-6';
+
+/** The page's parts, for its contents. */
+const contentsOf = (
+  doc: ComponentDoc,
+  api: ComponentApi,
+  hasVariants: boolean,
+): readonly ContentsEntry[] =>
+  [
+    { title: doc.examples[0]?.title ?? '', isShown: doc.examples.length > 0 },
+    { title: 'Chart types', isShown: hasVariants },
+    { title: 'Usage', isShown: true },
+    { title: 'Examples', parts: doc.examples.slice(1), isShown: true },
+    { title: 'Interaction', isShown: doc.interactions.length > 0 },
+    { title: 'Accessibility', isShown: doc.accessibility.length > 0 },
+    {
+      title: 'API',
+      parts: [{ title: doc.name }, { title: 'Types' }].slice(
+        0,
+        api.types.length > 0 ? 2 : 1,
+      ),
+      isShown: true,
+    },
+    { title: 'Localization', isShown: doc.words !== undefined },
+  ].filter(({ isShown }) => isShown);
 
 /**
  * A component's page: what it is and when to use it, its examples, how it behaves, then every
@@ -34,8 +62,9 @@ export const ComponentPage = ({
   source: ComponentSource;
   examples: ExampleComponents;
 }) => {
-  const { api, types } = source;
-  const linked = new Set(api.types.map((type) => type.name));
+  const { api } = source;
+  const variants = variantsOf(doc);
+  const base = componentDocs.find((each) => each.slug === doc.base);
   const live = doc.examples.flatMap((example, at) => {
     const Example = examples[example.file];
     const code = source.examples[example.file];
@@ -53,10 +82,6 @@ export const ComponentPage = ({
           </LiveExample>,
         ];
   });
-  const named = (names: readonly string[]) =>
-    names.flatMap((name) =>
-      api.properties.filter((each) => each.name === name),
-    );
   const group = galleryGroups.find((each) => each.href === doc.group);
   return (
     <Page
@@ -65,6 +90,14 @@ export const ComponentPage = ({
           crumbs={[
             { label: 'Components', href: '/components' },
             { label: group?.title ?? '', href: doc.group },
+            ...(base === undefined
+              ? []
+              : [
+                  {
+                    label: base.title,
+                    href: `/components/${base.slug}` as const,
+                  },
+                ]),
             { label: doc.title },
           ]}
         />
@@ -75,15 +108,31 @@ export const ComponentPage = ({
         <div className='flex min-w-0 flex-col gap-12'>
           <div className='flex flex-col gap-4'>
             <p className='text-canvas-foreground max-w-prose text-base leading-7'>
-              {doc.summary}
+              <InlineText text={doc.summary} />
             </p>
             <CodeBlock code={source.importCode} label='Import' />
             <PageLinks doc={doc} />
           </div>
           {live[0]}
+          {variants.length > 0 && (
+            <Section title='Chart types'>
+              <ul className='bg-surface text-surface-foreground border-surface-border divide-surface-border divide-y rounded-lg border text-sm'>
+                {variants.map(({ slug, title, summary }) => (
+                  <li key={slug} className='flex flex-col gap-1 px-4 py-3'>
+                    <Link href={`/components/${slug}`} className='self-start'>
+                      {title}
+                    </Link>
+                    <p className='text-surface-foreground-muted leading-6'>
+                      <InlineText text={summary} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
           <Section title='Usage'>
             <p className={PROSE}>
-              <InlineText text={`Use \`${doc.name}\` when:`} />
+              <InlineText text={usageLead(doc)} />
             </p>
             <ul className={`${PROSE} flex list-disc flex-col gap-1 ps-5`}>
               {doc.uses.map((use) => (
@@ -100,77 +149,30 @@ export const ComponentPage = ({
           <Section title='Examples'>
             <div className='flex flex-col gap-10'>{live.slice(1)}</div>
           </Section>
-          <Section title='Interaction'>
-            {doc.interactions.map(({ title, rows }) => (
-              <Subsection key={title} title={title}>
-                <TwoColumns
-                  headings={['Input', 'Behavior']}
-                  rows={rows.map(({ input, result }) => [input, result])}
-                />
-              </Subsection>
-            ))}
-          </Section>
-          <Section title='Accessibility'>
-            <ul className={`${PROSE} flex list-disc flex-col gap-1 ps-5`}>
-              {doc.accessibility.map((each) => (
-                <li key={each}>
-                  <InlineText text={each} />
-                </li>
+          {doc.interactions.length > 0 && (
+            <Section title='Interaction'>
+              {doc.interactions.map(({ title, rows }) => (
+                <Subsection key={title} title={title}>
+                  <TwoColumns
+                    headings={['Input', 'Behavior']}
+                    rows={rows.map(({ input, result }) => [input, result])}
+                  />
+                </Subsection>
               ))}
-            </ul>
-          </Section>
-          <Section title='API'>
-            <Subsection title={doc.name}>
-              <Reference
-                headings={['Name', 'Type', 'Default']}
-                groups={doc.properties.groups.map(
-                  ({ title, names, isOpen }) => ({
-                    id: `properties-${sectionId(title)}`,
-                    title,
-                    isOpen,
-                    content: (
-                      <PropertyRows
-                        label={title}
-                        linked={linked}
-                        types={types}
-                        properties={named(names)}
-                      />
-                    ),
-                  }),
-                )}
-              >
-                <PropertyRows
-                  label={doc.name}
-                  linked={linked}
-                  types={types}
-                  properties={named(doc.properties.main)}
-                />
-              </Reference>
-            </Subsection>
-            {api.types.length > 0 && (
-              <Subsection title='Types'>
-                <Reference
-                  groups={api.types.map(({ name, summary, properties }) => ({
-                    id: sectionId(name),
-                    title: name,
-                    content: (
-                      <>
-                        <p className='border-surface-border border-b px-4 py-3 text-sm leading-6'>
-                          <InlineText text={summary} />
-                        </p>
-                        <PropertyRows
-                          label={name}
-                          linked={linked}
-                          types={types}
-                          properties={properties}
-                        />
-                      </>
-                    ),
-                  }))}
-                />
-              </Subsection>
-            )}
-          </Section>
+            </Section>
+          )}
+          {doc.accessibility.length > 0 && (
+            <Section title='Accessibility'>
+              <ul className={`${PROSE} flex list-disc flex-col gap-1 ps-5`}>
+                {doc.accessibility.map((each) => (
+                  <li key={each}>
+                    <InlineText text={each} />
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+          <ApiSection doc={doc} source={source} base={base} />
           {doc.words !== undefined && (
             <Section title='Localization'>
               <p className={PROSE}>
@@ -197,23 +199,7 @@ export const ComponentPage = ({
           )}
         </div>
         <aside className='sticky top-6 hidden max-h-[calc(100dvh-3rem)] self-start overflow-y-auto xl:block'>
-          <Contents
-            entries={[
-              ...doc.examples.slice(0, 1).map(({ title }) => ({ title })),
-              { title: 'Usage' },
-              { title: 'Examples', parts: doc.examples.slice(1) },
-              { title: 'Interaction' },
-              { title: 'Accessibility' },
-              {
-                title: 'API',
-                parts: [{ title: doc.name }, { title: 'Types' }].slice(
-                  0,
-                  api.types.length > 0 ? 2 : 1,
-                ),
-              },
-              ...(doc.words === undefined ? [] : [{ title: 'Localization' }]),
-            ]}
-          />
+          <Contents entries={contentsOf(doc, api, variants.length > 0)} />
         </aside>
       </div>
     </Page>

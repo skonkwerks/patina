@@ -1,9 +1,27 @@
+import { areaChartDoc } from './areachart.js';
+import { areaRangeChartDoc } from './arearangechart.js';
+import { barChartDoc } from './barchart.js';
+import { bubbleChartDoc } from './bubblechart.js';
+import { cartesianChartDoc } from './cartesianchart.js';
+import { columnChartDoc } from './columnchart.js';
+import { lineChartDoc } from './linechart.js';
 import { pieChartDoc } from './piechart.js';
+import { scatterChartDoc } from './scatterchart.js';
 import type { ComponentDoc } from './types.js';
 
-/** Every component with a page of its own. */
-export const componentDocs: readonly ComponentDoc[] = [pieChartDoc];
+/** The components that have a page of their own, each after the page it is part of. */
+export const componentDocs: readonly ComponentDoc[] = [
+  cartesianChartDoc,
+  lineChartDoc,
+  areaChartDoc,
+  areaRangeChartDoc,
+  columnChartDoc,
+  barChartDoc,
+  scatterChartDoc,
+  bubbleChartDoc,
+  pieChartDoc,
+];
 
-/** A component's own page, if it has one. */
-export const docOf = (name: string) =>
-  componentDocs.find((doc) => doc.name === name);
+/** The pages about one way each to use a component, such as a chart of one type. */
+export const variantsOf = (doc: ComponentDoc) =>
+  componentDocs.filter((each) => each.base === doc.slug);

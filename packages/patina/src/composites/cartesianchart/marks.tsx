@@ -24,7 +24,7 @@ export type MarksProps = Readonly<{
   /** The series to draw, in their order: thresholds are drawn on their own. */
   drawn: readonly SeriesModel[];
   opacityOf: (series: SeriesModel) => number;
-  /** The clip that ends a line at the ends of the stretch the chart is zoomed into, a `url()`. */
+  /** The clip that ends a line at the ends of the stretch shown, a `url()`. */
   clip: string | undefined;
   /** A prefix for the clip paths' ids, unique on the page. */
   idPrefix: string;

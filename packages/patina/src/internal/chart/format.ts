@@ -70,14 +70,14 @@ const startsUnit = (value: number, timeZone: TimeZone) => {
  * the day under a month ("Dec 28"), the month under a year ("Dec"), and the year beyond ("2026").
  * A tick that starts a larger unit says so: midnight among the hours writes its day, and the first
  * month of a year among the months writes its year, so the reader always knows which day and year
- * the axis is in.
+ * the axis is in. A tick alone has no step, and writes its day or its time.
  */
 export const timeTickFormat = (
   locale: string,
   timeZone: TimeZone,
   ticks: readonly number[],
 ) => {
-  let step = Number.POSITIVE_INFINITY;
+  let step = ticks.length < 2 ? HOUR : Number.POSITIVE_INFINITY;
   for (let index = 1; index < ticks.length; index += 1) {
     const previous = ticks[index - 1];
     const current = ticks[index];

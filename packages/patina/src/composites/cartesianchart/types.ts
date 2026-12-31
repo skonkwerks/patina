@@ -5,172 +5,207 @@ import type { TimeZone } from '../../internal/chart/scale.js';
 import type { Layer } from '../../internal/layer.js';
 
 /**
- * A point of a series, as Cloudscape's `CartesianChart` takes it: a value alone, which stands at
- * its index along the x axis (a category axis' category), `{ x, y }`, or `null` for a gap. A gap
- * breaks the line: it is never drawn as zero.
+ * A data point: a `y` value positioned at its array index, an `{ x, y }` object, or `null` for a
+ * gap. Gaps break the line and are never rendered as zero.
  */
 export type CartesianChartPoint =
-  null | number | Readonly<{ x?: number; y: number | null }>;
+  | null
+  | number
+  | Readonly<{
+      /**
+       * The x value: a number, milliseconds since the Unix epoch on a `datetime` axis, or an index
+       * into `categories`. Defaults to the index of the point.
+       */
+      x?: number;
+      /** The y value, or `null` for a gap. */
+      y: number | null;
+    }>;
 
-/** A point of a range: the values its band runs between, `null` for a gap. */
+/** A data point with a lower and an upper value. */
 export type CartesianChartRangePoint = Readonly<{
+  /**
+   * The x value: a number, milliseconds since the Unix epoch on a `datetime` axis, or an index into
+   * `categories`. Defaults to the index of the point.
+   */
   x?: number;
+  /** The lower value, or `null` for a gap. */
   low: number | null;
+  /** The upper value, or `null` for a gap. */
   high: number | null;
 }>;
 
 /**
- * A stretch of a series drawn in its own way, in Highcharts' sense: up to `value` along the zone's
- * axis (to the axis' end with no `value`), in its own `color` or `dashStyle`, such as the bucket
- * still in progress drawn dashed, or the values under a target in the error color.
+ * A styled segment of a series, following the Highcharts zones model. Each zone applies up to its
+ * `value`.
  */
 export type CartesianChartZone = Readonly<{
+  /** The upper bound of the zone on `zoneAxis`. Defaults to the end of the axis. */
   value?: number;
-  /**
-   * Any CSS color. A token is named by its `--patina-clr-*` variable, such as
-   * `var(--patina-clr-error)`, which follows the theme and the mode where it is drawn, as a
-   * utility class does.
-   */
+  /** A CSS color, such as `var(--patina-clr-error)`. Defaults to the series color. */
   color?: string;
+  /** The dash pattern within the zone. Defaults to the series `dashStyle`. */
   dashStyle?: DashStyle;
 }>;
 
 type BaseSeries = Readonly<{
-  /** Stable among the chart's series; the series' name stands for it when it has none. */
+  /** A unique identifier, referenced by `visibleSeries` and `linkedTo`. Defaults to `name`. */
   id?: string;
-  /** The series' name, which the legend, the tooltip and the table show. */
+  /** The display name, used in the legend, tooltip and table. */
   name: string;
-  /**
-   * Any CSS color. Patina's chart palette gives each series its color, in the order of `series`,
-   * when it has none.
-   */
+  /** A CSS color. Defaults to the next color in the theme's chart palette, in series order. */
   color?: string;
 }>;
 
 type Linkable = Readonly<{
   /**
-   * The `id` (or name) of the series this one follows: it takes that series' color, has no legend
-   * item of its own, and is shown and hidden with it, such as a forecast after its line.
-   * `':previous'` follows the series before it.
+   * The `id` of a parent series, or `:previous`. A linked series inherits the color and visibility
+   * of its parent and has no legend item, such as the forecast of a line.
    */
   linkedTo?: string;
 }>;
 
 type Zoned = Readonly<{
-  /** The axis the zones run along: `x` (the default) or `y`. */
+  /** The axis that zone values refer to. Defaults to `x`. */
   zoneAxis?: 'x' | 'y';
+  /** Segments of the series with their own color or dash pattern, in ascending order of `value`. */
   zones?: readonly CartesianChartZone[];
 }>;
 
-/** A line through its points; `spline` draws it as a smooth curve that keeps their order. */
+/** A line series. `spline` interpolates a smooth, monotone curve between points. */
 export type CartesianChartLineSeries = BaseSeries &
   Linkable &
   Zoned &
   Readonly<{
+    /** The interpolation: straight segments or a smooth curve. */
     type: 'line' | 'spline';
+    /** The data points, in ascending order of x. */
     data: readonly CartesianChartPoint[];
+    /** The dash pattern of the line. Defaults to `Solid`. */
     dashStyle?: DashStyle;
   }>;
 
-/** An area between a line and the y axis' zero (or its foot); `areaspline` curves its line. */
+/**
+ * An area series, filled from the line to the y-axis baseline. `areaspline` interpolates a smooth
+ * curve.
+ */
 export type CartesianChartAreaSeries = BaseSeries &
   Linkable &
   Zoned &
   Readonly<{
+    /** The interpolation: straight segments or a smooth curve. */
     type: 'area' | 'areaspline';
+    /** The data points, in ascending order of x. */
     data: readonly CartesianChartPoint[];
+    /** The dash pattern of the line. Defaults to `Solid`. */
     dashStyle?: DashStyle;
     /**
-     * How solid the fill is, from 0 (clear) to 1: a light wash unless given, stronger when stacked.
+     * The opacity of the fill, from 0 to 1. By default, stacked areas are more opaque than
+     * unstacked ones.
      */
     fillOpacity?: number;
   }>;
 
-/** A column from the y axis' zero at each point, beside the other column series'. */
+/** A column series. Multiple column series are grouped side by side unless `stacking` is set. */
 export type CartesianChartColumnSeries = BaseSeries &
   Linkable &
   Zoned &
-  Readonly<{ type: 'column'; data: readonly CartesianChartPoint[] }>;
+  Readonly<{
+    /** The series type. */
+    type: 'column';
+    /** The data points, in ascending order of x. */
+    data: readonly CartesianChartPoint[];
+  }>;
 
-/**
- * A band between two values at each point, such as the 50th to the 95th percentile, drawn lightly
- * behind the lines. Highcharts' `arearange`; Cloudscape's charts draw a range only as error bars,
- * not as a band.
- */
+/** A filled band between a lower and an upper value, such as a percentile range. */
 export type CartesianChartAreaRangeSeries = BaseSeries &
   Readonly<{
+    /** The series type. */
     type: 'arearange';
+    /** The data points, in ascending order of x. */
     data: readonly CartesianChartRangePoint[];
     /**
-     * The `id` (or name) of the series the band goes with, or `':previous'` for the one before it: it
-     * has no legend item of its own. A band between two lines names both, such as `['p50', 'p95']`:
-     * its edges trace them, so it is shown only while both are, and not at all while the chart lacks
-     * one. It takes the color of the first. A band of its own, such as a normal range, names none and
-     * has its own legend item.
+     * The `id` of the series the band belongs to, `:previous`, or an array of the two series that
+     * bound it. A linked band has no legend item and is visible only while every linked series is
+     * visible. Without it, the band has its own legend item.
      */
     linkedTo?: string | readonly string[];
   }>;
 
-/** The shape of a scatter's marks. */
+/** The marker shape of a scatter series. */
 export type CartesianChartMarkerSymbol =
   'circle' | 'diamond' | 'square' | 'triangle' | 'triangle-down';
 
 /**
- * Separate points with no line through them, such as each request's size against its time. Points
- * may share an x; the tooltip then has a row for each.
+ * A series of unconnected points. Multiple points can share an x value; the tooltip lists each of
+ * them.
  */
 export type CartesianChartScatterSeries = BaseSeries &
   Linkable &
   Readonly<{
+    /** The series type. */
     type: 'scatter';
+    /** The data points, in any order. */
     data: readonly CartesianChartPoint[];
-    /** The marks' shape, a circle unless given: a second sign, beside color, of which series. */
+    /**
+     * The marker configuration. `symbol` defaults to `circle`; use different symbols so that series
+     * are not distinguished by color alone.
+     */
     marker?: Readonly<{ symbol?: CartesianChartMarkerSymbol }>;
   }>;
 
-/** Points with a third value, `size`, which each circle's area shows. */
+/** A scatter series with a third dimension, `size`, mapped to the area of each circle. */
 export type CartesianChartBubbleSeries = BaseSeries &
   Linkable &
   Readonly<{
+    /** The series type. */
     type: 'bubble';
+    /** The data points. `size` is mapped to the area of the circle, not its radius. */
     data: readonly Readonly<{ x?: number; y: number | null; size: number }>[];
-    /** The `id` of the size axis its sizes are measured on, when the chart has several. */
+    /** The `id` of the size axis to use when `sizeAxis` is an array. */
     sizeAxis?: string;
   }>;
 
 /**
- * The range a value may fall in, such as a confidence interval, as a capped line over the series
- * it is linked to. It has no legend item and no row of its own: it is shown and hidden with its
- * series, and the tooltip says it under that series' value.
+ * Capped error bars for another series, such as a confidence interval. They have no legend item,
+ * follow the visibility of the linked series, and are listed under its value in the tooltip.
  */
 export type CartesianChartErrorBarSeries = Readonly<{
+  /** The series type. */
   type: 'errorbar';
+  /** A unique identifier. */
   id?: string;
-  /** What the range is, said before it in the tooltip, such as "95% interval". */
+  /** The label of the interval in the tooltip, such as "95% interval". */
   name?: string;
-  /** Any CSS color; the layer's quieter text color unless given. */
+  /** A CSS color. Defaults to the muted text color. */
   color?: string;
+  /**
+   * The intervals, matched to the points of the linked series by x value. If a scatter series has
+   * several points at one x value, intervals are matched in order.
+   */
   data: readonly CartesianChartRangePoint[];
   /**
-   * The `id` (or name) of its series, or `':previous'` for the one before it. One that names no
-   * series is not drawn. Where a scatter has several points at one x, its ranges there go to them
-   * in order.
+   * The `id` of the series the intervals apply to, or `:previous`. Error bars without a matching
+   * series are not rendered.
    */
   linkedTo: string;
 }>;
 
 /**
- * A labeled line across the plot at one value: `y-threshold` across, such as a target, and
- * `x-threshold` up, such as a deploy. It is drawn dashed in the layer's quieter text color unless
- * it has its own `color` and `dashStyle`; its label stays in the text's color.
+ * A labeled reference line at a fixed value. `y-threshold` is horizontal, such as a target;
+ * `x-threshold` is vertical, such as a deployment. The orientation is swapped when `isInverted` is
+ * set.
  */
 export type CartesianChartThresholdSeries = BaseSeries &
   Readonly<{
+    /** The axis the value refers to. */
     type: 'x-threshold' | 'y-threshold';
+    /** The axis value at which the line is drawn. */
     value: number;
+    /** The dash pattern of the line. Defaults to `Dash`. */
     dashStyle?: DashStyle;
   }>;
 
+/** A series of any supported type, discriminated by `type`. */
 export type CartesianChartSeries =
   | CartesianChartLineSeries
   | CartesianChartAreaSeries
@@ -181,292 +216,322 @@ export type CartesianChartSeries =
   | CartesianChartErrorBarSeries
   | CartesianChartThresholdSeries;
 
-/** What bubbles' sizes measure, which the tooltip says under each value. */
+/** The scale of bubble sizes, described in the tooltip. */
 export type CartesianChartSizeAxis = Readonly<{
-  /** What a bubble series' `sizeAxis` names it by, when the chart has several. */
+  /** A unique identifier, referenced by the `sizeAxis` of a bubble series. */
   id?: string;
-  /** What a size is, such as "Orders". */
+  /** The label of the size value, such as "Orders". */
   title: string;
-  /** How a size is written; the locale's number format unless given. */
+  /** Formats size values. Defaults to `Intl.NumberFormat` in the current locale. */
   valueFormatter?: (value: number) => string;
 }>;
 
 type BaseAxis = Readonly<{
-  /** The axis' name, such as "Response time"; the y axis' stands above it. */
+  /** The axis title. */
   title?: string;
-  /** The app's own end values, which win over the data's. */
+  /**
+   * The lower bound of the axis. On an x-axis, data beyond it is not displayed, and the bound is
+   * extended where it would cut a column in half, except on a `logarithmic` axis. Defaults to a
+   * bound derived from the data.
+   */
   min?: number;
+  /**
+   * The upper bound of the axis. On an x-axis, data beyond it is not displayed, and the bound is
+   * extended where it would cut a column in half, except on a `logarithmic` axis. Defaults to a
+   * bound derived from the data.
+   */
   max?: number;
   /**
-   * The step between the axis' ticks, such as an hour (3 600 000) on a time axis; the axis picks
-   * round steps for its length unless given. A logarithmic axis keeps its own.
+   * The interval between ticks, in axis units, such as `3_600_000` for one hour on a `datetime`
+   * axis. Increased to a multiple where the labels of a horizontal axis would overlap. Ignored on a
+   * `logarithmic` axis. Calculated from the axis length unless provided.
    */
   tickInterval?: number;
-  /**
-   * How a value is written on the axis' ticks and in the tooltip, such as a duration ("12 min").
-   * The locale's number format, or the time's, unless given.
-   */
+  /** Formats tick labels and tooltip values. Defaults to locale-aware number or date formatting. */
   valueFormatter?: (value: number) => string;
 }>;
 
+/** The x-axis configuration. */
 export type CartesianChartXAxis = BaseAxis &
   Readonly<{
     /**
-     * `linear` (the default), `datetime` (milliseconds since 1970), `logarithmic`, or `category`,
-     * whose points stand at their indexes into `categories`.
+     * The scale type. A `datetime` axis takes milliseconds since the Unix epoch; a `category` axis
+     * takes indexes into `categories`. Defaults to `linear`.
      */
     type?: 'linear' | 'datetime' | 'logarithmic' | 'category';
-    /** A category axis' categories, in order. */
+    /** The category labels, in display order. Applies to a `category` axis. */
     categories?: readonly string[];
     /**
-     * Where a time axis sets its ticks and writes its times: in UTC (the default, as in Highcharts)
-     * or in the reader's own zone. Name the zone in the axis' `title`, such as "Time (UTC)".
+     * The time zone used for ticks and formatting on a `datetime` axis; `local` is the user's time
+     * zone. State it in the axis `title`. Defaults to `UTC`.
      */
     timeZone?: TimeZone;
   }>;
 
+/** The y-axis configuration. */
 export type CartesianChartYAxis = BaseAxis &
   Readonly<{
     /**
-     * `linear` (the default) or `logarithmic`, where each power of ten takes the same height, so a
-     * target of one minute and values of hours both stand clear of the floor.
+     * The scale type. On a `logarithmic` axis, zero and negative values cannot be rendered.
+     * Defaults to `linear`.
      */
     type?: 'linear' | 'logarithmic';
     /**
-     * Whether a stack stands with the first series on top, in the legend's order (`true` by
-     * default, as in Highcharts), or with it at the foot.
+     * Whether the first series is at the top of a stack, matching the legend order. Defaults to
+     * `true`.
      */
     reversedStacks?: boolean;
   }>;
 
-/** A series' value at the tooltip's x, as the tooltip's renderers receive it. */
+/** The value of one series at the active x value, passed to the tooltip render functions. */
 export type CartesianChartTooltipItem = Readonly<{
+  /** The active x value. */
   x: number;
-  /** The value, or `null` at a gap. A range has none. */
+  /** The y value, or `null` for a gap and for range series. */
   y: number | null;
-  /** A range's values, or `null` at a gap. */
+  /** The lower value of a range series, or `null` for a gap. */
   low?: number | null;
+  /** The upper value of a range series, or `null` for a gap. */
   high?: number | null;
-  /** A bubble's size. */
+  /** The size of a bubble. */
   size?: number;
-  /** The ranges of the error bars linked to the series, at this x. */
+  /** The error bars linked to the series at this x value. */
   errorRanges?: readonly Readonly<{
     low: number;
     high: number;
     series: CartesianChartErrorBarSeries;
   }>[];
+  /** The series the value belongs to. */
   series: Exclude<CartesianChartSeries, CartesianChartErrorBarSeries>;
 }>;
 
-/** What the tooltip shows for one series: its name, its value, and a line under them. */
+/** The content of one series row in the tooltip. */
 export type CartesianChartTooltipPoint = Readonly<{
+  /** The row label. Defaults to the series `name`. */
   key?: ReactNode;
+  /** The row value. Defaults to the formatted y value. */
   value?: ReactNode;
+  /** Secondary content rendered below the row. */
   description?: ReactNode;
-  /** The value's parts, under it, such as a total's shares. */
+  /** Nested key-value rows, such as the breakdown of a total. */
   subItems?: readonly Readonly<{
     id: string;
     key: ReactNode;
     value: ReactNode;
   }>[];
   /**
-   * Whether the parts stand behind a control, closed at first; it can be pressed once the tooltip
-   * is pinned.
+   * Whether `subItems` are collapsed behind a disclosure control, which is operable while the
+   * tooltip is pinned.
    */
   isExpandable?: boolean;
 }>;
 
+/** Tooltip size, placement and content overrides. */
 export type CartesianChartTooltip = Readonly<{
-  /** How wide the tooltip is: `sm`, `md` (the default) or `lg`. */
+  /** The tooltip width. Defaults to `md`. */
   width?: 'sm' | 'md' | 'lg';
   /**
-   * Where the tooltip stands: `middle` (the default), over the plot beside the crosshair, or
-   * `outside`, past the plot's foot (past its end when inverted), where it covers no data. It stays
-   * in the `middle` in a chart that scrolls (`chartMinWidth`), and past the end of an inverted
-   * chart when the page has no room there.
+   * The tooltip position. `middle` is beside the crosshair; `outside` is beyond the plot area, so
+   * that data is not covered. `outside` is ignored when `chartMinWidth` is set. Defaults to
+   * `middle`.
    */
   placement?: 'middle' | 'outside';
-  /** One series' row, such as its value with the bucket's count under it. */
+  /** Returns the content of one series row. */
   point?: (
     props: Readonly<{ item: CartesianChartTooltipItem }>,
   ) => CartesianChartTooltipPoint;
-  /**
-   * The tooltip's heading, such as the bucket's start and end; the x value written in full unless
-   * given.
-   */
+  /** Returns the header content. Defaults to the formatted x value. */
   header?: (
     props: Readonly<{ x: number; items: readonly CartesianChartTooltipItem[] }>,
   ) => ReactNode;
-  /** The whole list of series, in place of a row for each. */
+  /** Returns the content between the header and footer. Takes precedence over `point`. */
   body?: (
     props: Readonly<{ x: number; items: readonly CartesianChartTooltipItem[] }>,
   ) => ReactNode;
-  /** A line under the list, such as that the bucket is still in progress. */
+  /**
+   * Returns content rendered below the body. Interactive content is reachable only while the
+   * tooltip is pinned.
+   */
   footer?: (
     props: Readonly<{ x: number; items: readonly CartesianChartTooltipItem[] }>,
   ) => ReactNode;
 }>;
 
-/** The chart's name, which a screen reader announces: its own words, or its card's heading. */
+/** The accessible name of the chart. Exactly one of the two properties is required. */
 export type CartesianChartNameProps =
   | {
-      /** The name itself, such as "Response time"; it should match the card's heading. */
+      /** The accessible name of the chart. Required unless `aria-labelledby` is set. */
       'aria-label': string;
       'aria-labelledby'?: undefined;
     }
   | {
       'aria-label'?: undefined;
-      /** The id of the chart's visible heading, such as its card's. */
+      /**
+       * The `id` of the element that labels the chart, such as a card heading. Required unless
+       * `aria-label` is set.
+       */
       'aria-labelledby': string;
     };
 
-/** The chart's filters, after Cloudscape's `filter`. */
+/** The filter row rendered above the plot. */
 export type CartesianChartFilter = Readonly<{
   /**
-   * Whether a list that can be searched chooses the series shown, first in the row: the legend's
-   * choice, for a chart with many series.
+   * Whether a searchable multi-select for series visibility is displayed. It shares its state with
+   * the legend; use it for charts with many series.
    */
   seriesFilter?: boolean;
-  /** The app's controls, such as a `TimeRangePicker`. */
+  /** Additional filter controls, such as a `TimeRangePicker`. */
   additionalFilters?: ReactNode;
-  /**
-   * Where the row's controls stand: at its `end` (the default), the right where the page reads left
-   * to right, or from its `start`.
-   */
+  /** The horizontal alignment of the controls. Defaults to `end`. */
   align?: 'start' | 'end';
 }>;
 
-/** What an app can ask of the chart through its `ref`. */
+/** The imperative handle exposed through `ref`. */
 export type CartesianChartRef = Readonly<{
   /**
-   * Shows these series, by `id` (or name), and hides the rest. A controlled chart asks for them
-   * through `onVisibleSeriesChange`.
+   * Shows only the series with the given `id`s. In controlled mode, it calls
+   * `onVisibleSeriesChange` and leaves the state to the caller.
    */
   setVisibleSeries: (visibleSeries: readonly string[]) => void;
-  /** Shows every series, such as from a button beside words that nothing matches. */
+  /** Shows every series. */
   showAllSeries: () => void;
-  /** Starts choosing the range to zoom into, with the focus on the plot, in an `isZoomable` chart. */
+  /** Moves focus to the plot and starts range selection. Requires `isZoomable`. */
   enterZoomMode: () => void;
-  /** Stops choosing one; a range the chart is already zoomed into stays. */
+  /** Cancels range selection. The current zoom range is not changed. */
   exitZoomMode: () => void;
-  /** Shows the full range. A controlled chart asks for it (`null`) through `onZoomRangeChange`. */
+  /**
+   * Resets the zoom to the full range. In controlled mode, it calls `onZoomRangeChange` with
+   * `null`.
+   */
   resetZoom: () => void;
 }>;
 
-/** The stretch of the x axis a chart is zoomed into: on a time axis, milliseconds since 1970. */
+/** A zoomed interval of the x-axis. */
 export type CartesianChartZoomRange = Readonly<{
+  /**
+   * The start and end of the interval in x-axis units; milliseconds since the Unix epoch on a
+   * `datetime` axis.
+   */
   x?: Readonly<{ startValue: number; endValue: number }>;
 }>;
 
 export type CartesianChartProps = Readonly<{
+  /**
+   * A ref to the imperative handle, for controlling series visibility and zoom from outside the
+   * chart.
+   */
   ref?: Ref<CartesianChartRef>;
-  /** The series, in the order the legend lists them and the palette colors them. */
+  /**
+   * The data series, in legend and palette order. Series of different types can be combined in one
+   * chart.
+   */
   series: readonly CartesianChartSeries[];
+  /** The x-axis configuration. */
   xAxis?: CartesianChartXAxis;
+  /** The y-axis configuration. */
   yAxis?: CartesianChartYAxis;
-  /** What the bubbles' sizes measure: one axis, or several that bubble series name by `id`. */
+  /** The size axis of bubble series, or an array of axes referenced by `id`. */
   sizeAxis?: CartesianChartSizeAxis | readonly CartesianChartSizeAxis[];
   /**
-   * `normal` stacks the areas on each other and the columns on each other, so each x shows a whole
-   * and its parts. The tooltip and the table still show each series' own value. Side by side
-   * unless given.
+   * Stacks column series on each other and area series on each other. Tooltip and table values are
+   * not accumulated. Series are not stacked unless it is set.
    */
   stacking?: 'normal';
   /**
-   * Whether the x axis runs down the chart's side and the y axis along its foot, so columns lie as
-   * horizontal bars: for categories with long names, or a ranking. The first x is at the top. Give
-   * a chart of many categories the `chartHeight` they need.
+   * Whether the axes are swapped, rendering columns as horizontal bars. The first x value is at the
+   * top.
    */
   isInverted?: boolean;
+  /** Overrides the tooltip width, placement and content. */
   tooltip?: CartesianChartTooltip;
-  /** Whether the tooltip and crosshair follow the pointer and the focus; `true` by default. */
+  /** Whether a tooltip is displayed on hover and keyboard focus. Defaults to `true`. */
   hasTooltip?: boolean;
   /**
-   * Whether the legend names the series under the plot, each a toggle that shows or hides its
-   * series; `true` by default, and never drawn for one series.
+   * Whether the legend is displayed. Each legend item toggles the visibility of its series. The
+   * legend is omitted for a single series. Defaults to `true`.
    */
   hasLegend?: boolean;
-  /** The legend's visible name, above its items. */
+  /** The visible title of the legend. */
   legendTitle?: string;
-  /** Controls at the end of the legend's row, such as a button that exports the data. */
+  /** Actions rendered at the end of the legend row, such as an export button. */
   legendActions?: ReactNode;
   /**
-   * Whether a choice of Chart and Table at the end of the legend's row offers the chart's data as
-   * a table, in the drawing's place: a row for each x, a column for each series shown, in the
-   * tooltip's words. `true` by default: the table is the chart's twin for a reader who cannot see
-   * the drawing, and the way to copy its numbers.
+   * Whether a control for switching between the chart and an equivalent data table is displayed.
+   * Defaults to `true`.
    */
   hasTableView?: boolean;
-  /**
-   * Controls that narrow what the chart shows, in a row at its top (`additionalFilters`), such as a
-   * `TimeRangePicker`. They stand in every state, an empty or a failed one included, so a range
-   * with nothing to draw can be changed. The page reads their values and gives the chart its data
-   * and its axis' `min` and `max` (`timeRangeBounds`).
-   */
+  /** The filter row above the plot. It remains visible in the loading, empty and error states. */
   filter?: CartesianChartFilter;
   /**
-   * The series shown, by `id` (or name): every series by default. With it, the chart is
-   * controlled, and `onVisibleSeriesChange` says what the legend asks for.
+   * The `id`s of the visible series. Setting it makes visibility controlled; update it in
+   * `onVisibleSeriesChange`. Defaults to all series.
    */
   visibleSeries?: readonly string[];
+  /**
+   * Called with the `id`s of the visible series when visibility changes through the legend, the
+   * series filter or the `ref`.
+   */
   onVisibleSeriesChange?: (visibleSeries: string[]) => void;
   /**
-   * Whether the reader can zoom into a range of the x axis: by a drag across the plot, or with the
-   * Zoom button, then a press (or Enter, where the arrow keys moved the crosshair) at each end. The
-   * y axis fits what is in view, and the table shows the same range.
+   * Whether a range of the x-axis can be selected to zoom in, by dragging or from the keyboard. The
+   * y-axis is rescaled to the visible data, and the table shows the same range.
    */
   isZoomable?: boolean;
   /**
-   * Whether the Zoom and Reset zoom buttons stand in the legend's row; `true` by default. Without
-   * them, give the reader controls of your own that call the `ref`'s methods.
+   * Whether the zoom and reset buttons are displayed in the legend row. When `false`, provide
+   * equivalent controls through the `ref` methods. Defaults to `true`.
    */
   hasZoomControls?: boolean;
   /**
-   * The range the chart is zoomed into, `null` for the full range. With it, the zoom is
-   * controlled, and `onZoomRangeChange` says what the reader asks for.
+   * The current zoom range, or `null` for the full range. Setting it makes the zoom controlled;
+   * update it in `onZoomRangeChange`.
    */
   zoomRange?: CartesianChartZoomRange | null;
+  /** Called with the new range when the user zooms, or with `null` when the zoom is reset. */
   onZoomRangeChange?: (zoomRange: CartesianChartZoomRange | null) => void;
-  /** The plot's height in pixels, without the axes and the legend: 240 by default. */
+  /**
+   * The height of the plot in pixels, excluding the axes, filter row and legend. Ignored when
+   * `isFullHeight` is set. Defaults to 240.
+   */
   chartHeight?: number;
   /**
-   * Whether the chart takes its container's full height, as in a dashboard card, its plot taking
-   * what the axes and the legend leave, but never less than `chartMinHeight`.
+   * Whether the chart fills the height of its container. The container must have a definite height.
    */
   isFullHeight?: boolean;
-  /** The least height of the plot when it takes its container's, in pixels: 80 by default. */
+  /** The minimum height of the plot in pixels when `isFullHeight` is set. Defaults to 80. */
   chartMinHeight?: number;
   /**
-   * The least width of the plot, in pixels: in a narrower container the plot scrolls sideways, its
-   * side axis staying in view, instead of crowding its marks.
+   * The minimum width of the plot in pixels. In a narrower container, the plot scrolls horizontally
+   * and the vertical axis stays in view.
    */
   chartMinWidth?: number;
   /**
-   * Where the title of the axis up the chart's side stands: `top` (the default), above it and read
-   * level, or `side`, turned along it.
+   * The placement of the vertical axis title: `top` is horizontal text above the axis, `side` is
+   * rotated text along it. Defaults to `top`.
    */
   verticalAxisTitlePlacement?: 'top' | 'side';
-  /** Whether a line marks the y axis' zero more strongly than the grid. */
+  /** Whether the zero line of the y-axis is emphasized over the grid lines. */
   hasBaselineEmphasis?: boolean;
   /**
-   * A failed read or refresh, such as Patina's `LoadFailure`: in the plot's place while there is
-   * nothing to draw; above the drawing, which stays as last read, when there is. A falsy value,
-   * such as `false`, is no failure.
+   * Error content, such as a `LoadFailure`. It replaces the plot when there is no data, and is
+   * rendered above the plot when previously loaded data is available. Falsy values are ignored.
    */
   error?: ReactNode;
   /**
-   * In the plot's place when the read succeeded and there is nothing to draw, saying what is
-   * empty, such as "No requests in the last 24 hours": text, or Patina's `EmptyState`.
+   * Content displayed in place of the plot when there is no data, such as text or an `EmptyState`.
    */
   emptyState: ReactNode;
   /**
-   * A short summary of what the chart shows, such as "p95 response time fell from 2 s to 400 ms
-   * over 7 days", which a screen reader reads with its name.
+   * A summary of the data for assistive technology, such as "p95 response time fell from 2 s to 400
+   * ms over 7 days".
    */
   'aria-description'?: string;
-  /** The layer the chart stands on: `surface` (the default, a card), `canvas` or `overlay`. */
+  /**
+   * The surface the chart is rendered on, which determines its text, grid and separator colors.
+   * Defaults to `surface`.
+   */
   layer?: Layer;
-  /** Layout only, such as a margin. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 }> &
   Readonly<CartesianChartNameProps> &
@@ -474,14 +539,13 @@ export type CartesianChartProps = Readonly<{
     | { isPending?: false; pendingText?: undefined }
     | {
         /**
-         * Whether the chart's data is being read. The chart keeps its size: with nothing drawn yet
-         * it shows its frame with `pendingText`; with a drawing, it keeps it, dimmed, until the
-         * new data comes.
+         * Whether data is loading. Without data, a spinner and `pendingText` replace the plot. With
+         * data, the current chart remains visible and is dimmed.
          */
         isPending: boolean;
         /**
-         * The words beside the spinner while the first data is read, such as "Loading response
-         * times".
+         * The status text displayed beside the spinner during the initial load. Required when
+         * `isPending` is set.
          */
         pendingText: string;
       }

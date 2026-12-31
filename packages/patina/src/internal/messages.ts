@@ -73,86 +73,87 @@ export type Messages = {
   };
   /** `CartesianChart`. */
   chart: {
-    /** What assistive technology calls the chart's plot, after its name: "chart". */
+    /** The `aria-roledescription` of the plot: "chart". */
     roleDescription: string;
-    /** The legend's name, when it has no visible title: "Legend". */
+    /** The accessible name of the legend when `legendTitle` is not set: "Legend". */
     legendLabel: string;
-    /** A series' value at a gap, in the tooltip and the table: "No data". */
+    /** The value displayed for a gap in the tooltip and table: "No data". */
     noValueText: string;
-    /** A band's value, its low and high, each already written: "180 ms – 420 ms". */
+    /** The value of a range series, from its formatted bounds: "180 ms – 420 ms". */
     rangeText: (low: string, high: string) => string;
-    /** A y threshold's label at its end, its name and its value written: "Target 800 ms". */
+    /** The label of a `y-threshold`, from its name and formatted value: "Target 800 ms". */
     thresholdText: (name: string, value: string) => string;
     /**
-     * A line under a value in the tooltip, what it is and its value written: a bubble's size,
-     * "Orders 1,204", or an error bar's range, "95% interval 180 ms – 420 ms".
+     * A detail row in the tooltip, such as a bubble size or an error bar interval, from its name
+     * and formatted value: "Orders 1,204".
      */
     detailText: (name: string, value: string) => string;
-    /** The control that shows a tooltip row's parts: "Details". */
+    /** The label of the control that expands `subItems` in the tooltip: "Details". */
     partsLabel: string;
-    /** The filter that chooses the series shown: "Series". */
+    /** The accessible name of the series filter: "Series". */
     seriesFilterLabel: string;
-    /** How many series that filter shows: "2 of 5 series". */
+    /** The value displayed in the series filter: "2 of 5 series". */
     seriesFilterText: (shown: number, total: number) => string;
-    /** The search field in that filter: "Search series". */
+    /** The accessible name of the search field in the series filter: "Search series". */
     seriesSearchLabel: string;
-    /** What its list says when the search matches none: "No series match". */
+    /** Displayed when the series search has no results: "No series match". */
     seriesNoMatchesText: string;
-    /** The button in it that hides every series: "Clear". */
+    /** The label of the button that hides all series: "Clear". */
     seriesClearLabel: string;
-    /** Why that button cannot be pressed while none is shown: "No series is shown". */
+    /** The reason the clear button is disabled: "No series is shown". */
     seriesClearReason: string;
-    /** The toggle for choosing a range to zoom into: "Zoom". */
+    /** The label of the zoom mode toggle: "Zoom". */
     zoomLabel: string;
-    /** Why that toggle cannot be pressed while the table shows: "Show the chart to zoom". */
+    /** The reason the zoom toggle is disabled in the table view: "Show the chart to zoom". */
     zoomTableReason: string;
-    /** Why it cannot while the plot has no range to narrow: "There is no narrower range". */
-    zoomNarrowReason: string;
-    /** The button that shows the full range again: "Reset zoom". */
-    resetZoomLabel: string;
-    /** In a chart's menu, the action that stops choosing a range: "Cancel zoom". */
-    cancelZoomLabel: string;
-    /** Why that button cannot be pressed while the chart is not zoomed: "The full range is shown". */
-    resetZoomReason: string;
     /**
-     * Said to a screen reader as the reader starts choosing a range: "Choose where the range
-     * starts. Press Enter to set it."
+     * The reason the zoom toggle is disabled when the range cannot be narrowed: "There is no
+     * narrower range".
      */
+    zoomNarrowReason: string;
+    /** The label of the reset zoom button: "Reset zoom". */
+    resetZoomLabel: string;
+    /** The label of the menu action that exits zoom mode: "Cancel zoom". */
+    cancelZoomLabel: string;
+    /** The reason the reset zoom button is disabled: "The full range is shown". */
+    resetZoomReason: string;
+    /** Announced when zoom mode starts: "Choose where the range starts. Press Enter to set it." */
     zoomEnteredText: string;
-    /** Said once its first end is set, written: "The range starts at 6:00 AM. Choose its other end." */
+    /**
+     * Announced when the first bound is set: "The range starts at 6:00 AM. Choose its other end."
+     */
     zoomStartedText: (start: string) => string;
     /**
-     * Said when the other end is set where the first is: "The range needs two different ends.
-     * Choose its other end."
+     * Announced when both bounds are equal: "The range needs two different ends. Choose its other
+     * end."
      */
     zoomRepeatedText: string;
-    /** Said once the chart is zoomed, both ends written: "Zoomed to 6:00 AM – 9:00 AM". */
+    /** Announced when the zoom range is applied: "Zoomed to 6:00 AM – 9:00 AM". */
     zoomedText: (start: string, end: string) => string;
-    /** Said when the reader stops choosing a range: "Zoom canceled". */
+    /** Announced when zoom mode is canceled: "Zoom canceled". */
     zoomCanceledText: string;
-    /** Said when the full range is shown again: "The full range is shown". */
+    /** Announced when the zoom is reset: "The full range is shown". */
     zoomResetText: string;
     /**
-     * In the plot while the range it is zoomed into holds no value: "No data in this range. Reset
-     * the zoom to see all of it."
+     * Displayed when the zoom range contains no data: "No data in this range. Reset the zoom to see
+     * all of it."
      */
     emptyRangeText: string;
-    /** The close button's name on a pinned tooltip: "Close". */
+    /** The accessible name of the close button in a pinned tooltip: "Close". */
     closeLabel: string;
     /**
-     * In the drawing's place while every series is hidden: "Every series is hidden. Show one to see
-     * the chart."
+     * Displayed when all series are hidden: "Every series is hidden. Show one to see the chart."
      */
     allHiddenText: string;
-    /** The name of the choice between the drawing and the table: "View". */
+    /** The accessible name of the chart and table view control: "View". */
     viewLabel: string;
-    /** The choice that shows the drawing: "Chart". */
+    /** The chart option of the view control: "Chart". */
     chartLabel: string;
-    /** The choice that shows the chart's data as a table: "Table". */
+    /** The table option of the view control: "Table". */
     tableLabel: string;
-    /** The table's first column's heading, for a time axis with no title: "Time". */
+    /** The header of the first table column for an untitled `datetime` axis: "Time". */
     timeColumnLabel: string;
-    /** The table's first column's heading, for any other axis with no title: "Category". */
+    /** The header of the first table column for any other untitled axis: "Category". */
     categoryColumnLabel: string;
   };
   /** `useCollection`, for the table, its `TextFilter` and its `Pagination`. */

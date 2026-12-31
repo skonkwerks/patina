@@ -13,9 +13,9 @@ import {
 import { readApi } from './src/lib/apireference.js';
 import { catalog, notInGallery } from './src/lib/catalog.js';
 import { componentMarkdown } from './src/lib/docs/markdown.js';
-import { componentDocs } from './src/lib/docs/registry.js';
+import { pageApi } from './src/lib/docs/pageapi.js';
+import { componentDocs, variantsOf } from './src/lib/docs/registry.js';
 import { galleryGroups } from './src/lib/gallery.js';
-import { componentApi } from './src/lib/properties.js';
 
 /** The site's pages. */
 export const PAGES = new URL('src/pages/', import.meta.url);
@@ -61,11 +61,16 @@ export const agentGuideFiles = (): ReadonlyMap<string, string> => {
     ),
     ...componentDocs.map((doc): [string, string] => [
       `components/${doc.slug}.md`,
-      componentMarkdown(doc, componentApi(api, doc.name), SITE, (file) =>
-        readFileSync(
-          new URL(`components/${doc.slug}/examples/${file}.tsx`, PAGES),
-          'utf8',
-        ),
+      componentMarkdown(
+        doc,
+        pageApi(api, doc),
+        SITE,
+        (file) =>
+          readFileSync(
+            new URL(`components/${doc.slug}/examples/${file}.tsx`, PAGES),
+            'utf8',
+          ),
+        variantsOf(doc),
       ),
     ]),
     ...galleryGroups.map((group): [string, string] => {

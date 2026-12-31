@@ -4,7 +4,11 @@ import {
   type Scale,
   zoneOffset,
 } from '../../internal/chart/scale.js';
-import { FOOT_TICK_SPACING, ticksEvery } from '../cartesianchart/geometry.js';
+import {
+  FOOT_TICK_SPACING,
+  LEAST_FOOT_SPACING,
+  ticksEvery,
+} from '../cartesianchart/geometry.js';
 import { isInZoom, type ZoomSpan } from '../cartesianchart/zoomspan.js';
 import {
   type LaneModel,
@@ -118,8 +122,7 @@ export const laneGeometry = ({
     range: isRightToLeft ? [width, 0] : [0, width],
     timeZone,
   });
-  const spacing =
-    type === 'datetime' ? FOOT_TICK_SPACING.time : FOOT_TICK_SPACING.other;
+  const labels = type === 'datetime' ? 'time' : 'other';
 
   const least = yAxis?.min ?? 0;
   const laneHeight = (height - HEADER) / Math.max(1, shown.lanes.length);
@@ -168,7 +171,8 @@ export const laneGeometry = ({
     xTicks: ticksEvery(
       x,
       xAxis?.tickInterval,
-      Math.max(2, Math.floor(width / spacing)),
+      Math.max(2, Math.floor(width / FOOT_TICK_SPACING[labels])),
+      LEAST_FOOT_SPACING[labels],
       type === 'datetime' ? zoneOffset(timeZone) : undefined,
     ),
     stops: all.filter((stop) => isInZoom({ from, to }, stop)),

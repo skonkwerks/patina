@@ -200,9 +200,13 @@ export const PlotArea = ({
         <div className={styles.state()}>{messages.allHiddenText}</div>
       )}
       {isDrawn &&
-        geometry.zoom !== undefined &&
+        geometry.view !== undefined &&
         geometry.positions.length === 0 && (
-          <div className={styles.state()}>{messages.emptyRangeText}</div>
+          <div className={styles.state()}>
+            {geometry.zoom === undefined
+              ? messages.noValueText
+              : messages.emptyRangeText}
+          </div>
         )}
       {ariaDescription !== undefined && (
         <span id={descriptionId} hidden>

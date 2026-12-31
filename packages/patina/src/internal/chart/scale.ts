@@ -114,11 +114,18 @@ export const makeScale = ({
       valueAt: (distance) => scale.invert(distance).getTime(),
       // d3's time steps are coarse (an hour, then three), so it may give half again as many ticks
       // as asked; past a quarter more, every other one (or every k-th) is kept, so labels never
-      // crowd.
+      // crowd. The same coarse steps may leave one tick or none in a short axis, which says nothing
+      // of its length: then a finer step is asked for, until two stand on it.
       ticks: (count) => {
-        const all = scale
-          .ticks(Math.max(1, count))
-          .map((date) => date.getTime());
+        const asked = Math.max(1, count);
+        let all = scale.ticks(asked).map((date) => date.getTime());
+        for (
+          let more = asked + 1;
+          all.length < 2 && more <= asked + 8;
+          more += 1
+        ) {
+          all = scale.ticks(more).map((date) => date.getTime());
+        }
         return all.length > count * 1.25 ? thin(all, count) : all;
       },
       holds: Number.isFinite,
@@ -202,7 +209,9 @@ type PositionDomainInput = Readonly<{
   /** Every x value of the series drawn. */
   positions: readonly number[];
   /** For a category axis: how many categories it has. */
-  categoryCount?: number;
+  categoryCount?: number | undefined;
+  /** Every x value a column stands at. */
+  columns?: readonly number[] | undefined;
   /**
    * The width of one column's slot in x values when columns are drawn, so the first and last
    * columns stand whole inside the plot; 0 when no column is drawn.
@@ -212,29 +221,23 @@ type PositionDomainInput = Readonly<{
   max?: number | undefined;
 }>;
 
-/**
- * The values at the x axis' ends: the first and last x of the series, widened by half a column's
- * slot when columns are drawn. A category axis runs half a band past its first and last categories,
- * so each category's band is centered on its tick. An end the app sets stays where it set it.
- */
-export const positionDomain = ({
+/** The x axis' ends where the app sets none. */
+const ownDomain = ({
   type,
   positions,
   categoryCount,
   slot,
-  min,
-  max,
 }: PositionDomainInput): readonly [number, number] => {
   if (type === 'category') {
     const count = Math.max(
       categoryCount ?? 0,
       positions.length > 0 ? Math.max(...positions) + 1 : 0,
     );
-    return [min ?? -0.5, max ?? Math.max(0, count) - 0.5];
+    return [-0.5, Math.max(0, count) - 0.5];
   }
   const finite = positions.filter(Number.isFinite);
   if (finite.length === 0) {
-    return [min ?? 0, max ?? 1];
+    return [0, 1];
   }
   const low = Math.min(...finite);
   const high = Math.max(...finite);
@@ -242,12 +245,35 @@ export const positionDomain = ({
   if (low === high && half === 0) {
     // One point alone stands in the middle of the axis.
     const room = type === 'datetime' ? HOUR : Math.abs(low) / 2 || 1;
-    return [min ?? low - room, max ?? high + room];
+    return [low - room, high + room];
   }
-  if (type === 'logarithmic') {
-    return [min ?? low, max ?? high];
-  }
-  return [min ?? low - half, max ?? high + half];
+  // Half a slot below a small value is zero or less, which a logarithmic axis cannot hold.
+  return type === 'logarithmic' ? [low, high] : [low - half, high + half];
+};
+
+/**
+ * The values at the x axis' ends: the first and last x of the series, widened by half a column's
+ * slot when columns are drawn. A category axis runs half a band past its first and last categories,
+ * so each category's band is centered on its tick. An end the app sets stays where it set it, unless
+ * a column within the app's ends would cross it: then it widens as far as that column needs, clear of
+ * the labels. A logarithmic axis is never widened.
+ */
+export const positionDomain = (
+  input: PositionDomainInput,
+): readonly [number, number] => {
+  const { type, columns = [], slot, min, max } = input;
+  const [low, high] = ownDomain(input);
+  const within =
+    type === 'logarithmic'
+      ? []
+      : columns.filter((at) => at >= (min ?? at) && at <= (max ?? at));
+  // With no column within, these are the infinities that leave a set end as it is.
+  const first = Math.min(...within) - slot / 2;
+  const last = Math.max(...within) + slot / 2;
+  return [
+    min === undefined ? low : Math.min(min, first),
+    max === undefined ? high : Math.max(max, last),
+  ];
 };
 
 /**

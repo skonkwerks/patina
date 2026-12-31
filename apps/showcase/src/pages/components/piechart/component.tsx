@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import source from 'virtual:componentdocs/PieChart';
+import source from 'virtual:componentdocs/piechart';
 
 import { pieChartDoc } from '../../../lib/docs/piechart.js';
 import { ComponentPage } from '../docs/componentpage.js';

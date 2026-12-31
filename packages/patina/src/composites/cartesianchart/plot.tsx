@@ -35,7 +35,7 @@ const isThreshold = (series: SeriesModel) =>
 /**
  * The plot, drawn in SVG from back to front: the grid, the fills (bands, areas, columns), the
  * thresholds, the lines and the dots of points a line cannot show, the scatters' and bubbles'
- * points, then the error bars. While the chart is zoomed, a line or a wash that runs past the
+ * points, then the error bars. While the chart shows a stretch of its data, a line or a wash that runs past the
  * stretch chosen ends there. The crosshair is drawn over it on its own, so a move of the crosshair
  * redraws none of this. The drawing is hidden from assistive technology: the chart's name, its live
  * readout and its table say it in words.
@@ -56,11 +56,11 @@ const PlotDrawing = ({
   const opacityOf = (series: SeriesModel) =>
     isHighlighted(series, highlighted) ? 1 : DIMMED;
   const drawn = shown.filter((series) => !isThreshold(series));
-  const clipId = `${idPrefix}-zoom`;
+  const clipId = `${idPrefix}-view`;
   const fillsId = `${idPrefix}-fills`;
-  const { zoom } = geometry;
-  const clip = zoom === undefined ? undefined : `url(#${clipId})`;
-  const zoomEnds = zoom === undefined ? [] : [x.at(zoom.from), x.at(zoom.to)];
+  const { view } = geometry;
+  const clip = view === undefined ? undefined : `url(#${clipId})`;
+  const viewEnds = view === undefined ? [] : [x.at(view.from), x.at(view.to)];
   const marks = { geometry, drawn, opacityOf, clip, idPrefix };
 
   // A linear y axis whose foot stands above zero says so, with a break in its foot at the start,
@@ -110,13 +110,13 @@ const PlotDrawing = ({
             className={styles.reference()}
           />
         )}
-        {zoom !== undefined && (
+        {view !== undefined && (
           <clipPath id={clipId}>
-            {/* The stretch chosen, as tall as the plot, with room for a line along its edge. */}
+            {/* The stretch shown, as tall as the plot, with room for a line along its edge. */}
             <rect
-              x={Math.min(...zoomEnds)}
+              x={Math.min(...viewEnds)}
               y={-2}
-              width={Math.max(...zoomEnds) - Math.min(...zoomEnds)}
+              width={Math.max(...viewEnds) - Math.min(...viewEnds)}
               height={geometry.across + 4}
             />
           </clipPath>

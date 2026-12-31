@@ -27,6 +27,12 @@ describe('timeTickFormat', () => {
     expect(format(midnight)).toBe('Dec 28');
     expect(format(midnight + 6 * 3_600_000)).toBe('6:00 AM');
   });
+
+  it('writes the day or the time of a tick alone, not its year', () => {
+    const write = (at: number) => timeTickFormat('en-US', 'UTC', [at])(at);
+    expect(write(Date.UTC(2026, 10, 1))).toBe('Nov 1');
+    expect(write(Date.UTC(2026, 10, 1, 6))).toBe('6:00 AM');
+  });
 });
 
 describe('timeValueFormat', () => {

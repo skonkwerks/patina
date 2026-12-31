@@ -1,7 +1,7 @@
 import MiniSearch from 'minisearch';
 
 import { catalog, type CatalogEntry } from './catalog.js';
-import { docOf } from './docs/registry.js';
+import { componentDocs } from './docs/registry.js';
 import { galleryGroups, sectionId } from './gallery.js';
 
 /** A name's words, lowercase: `DateRangePicker` is "date", "range" and "picker". */
@@ -73,8 +73,22 @@ const index = new MiniSearch<IndexedEntry>({
     fuzzy: 0.2,
   },
 });
+
+/**
+ * The pages about one way to use a component, such as a chart of one type, as entries of their own,
+ * found by their titles.
+ */
+const variants = componentDocs
+  .filter((doc) => doc.base !== undefined)
+  .map((doc): CatalogEntry => ({
+    name: doc.title,
+    aliases: [],
+    page: doc.group,
+    section: doc.name,
+  }));
+const entries = [...catalog, ...variants];
 index.addAll(
-  catalog.map((entry) => ({
+  entries.map((entry) => ({
     id: entry.name,
     name: nameText(entry.name),
     parts: (entry.parts ?? []).map(nameText).join(' '),
@@ -82,8 +96,8 @@ index.addAll(
   })),
 );
 
-const byName = new Map(catalog.map((entry) => [entry.name, entry]));
-const alphabetical = [...catalog].sort((a, b) => a.name.localeCompare(b.name));
+const byName = new Map(entries.map((entry) => [entry.name, entry]));
+const alphabetical = [...entries].sort((a, b) => a.name.localeCompare(b.name));
 
 /**
  * The components a search finds, the best match first, and first of all the one the search names
@@ -133,7 +147,11 @@ export const whereShown = (entry: CatalogEntry): readonly string[] => {
  * page and the section's id.
  */
 export const sectionLink = (entry: CatalogEntry) => {
-  const doc = docOf(entry.name);
+  const doc = componentDocs.find((each) =>
+    each.base === undefined
+      ? each.name === entry.name
+      : each.title === entry.name,
+  );
   return doc === undefined
     ? {
         to: entry.page,

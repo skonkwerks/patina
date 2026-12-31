@@ -10,6 +10,14 @@ export const shownCode = (source: string) =>
 export const importLine = (doc: ComponentDoc) =>
   `import { ${doc.name} } from '@skonkwerks/patina';`;
 
+/** What leads into when to use it: the component by its name, or one way to use it by its title. */
+export const usageLead = (doc: ComponentDoc) => {
+  const title = doc.title.toLowerCase();
+  return doc.base === undefined
+    ? `Use \`${doc.name}\` when:`
+    : `Use ${/^[aeiou]/.test(title) ? 'an' : 'a'} ${title} when:`;
+};
+
 const fence = (text: string) => `\`\`\`tsx\n${text}\n\`\`\``;
 const list = (items: readonly string[]) =>
   items.map((item) => `- ${item}`).join('\n');
@@ -23,6 +31,8 @@ export const componentMarkdown = (
   api: ComponentApi,
   site: string,
   codeOf: (file: string) => string,
+  /** The pages about one way each to use it. */
+  variants: readonly ComponentDoc[] = [],
 ) => {
   const aria = builtOn(doc.name);
   const listed = (names: readonly string[]) =>
@@ -35,8 +45,19 @@ export const componentMarkdown = (
     `\`${doc.name}\`. ${doc.summary} Live at ${site}/components/${doc.slug}`,
     aria,
     fence(importLine(doc)),
+    variants.length === 0
+      ? undefined
+      : [
+          '## Chart types',
+          list(
+            variants.map(
+              ({ slug, title, summary }) =>
+                `[${title}](${site}/components/${slug}.md): ${summary}`,
+            ),
+          ),
+        ],
     '## Usage',
-    `Use \`${doc.name}\` when:`,
+    usageLead(doc),
     list(doc.uses),
     'Alternatives:',
     list(doc.alternatives.map(({ need, use }) => `${need}: ${use}`)),
@@ -46,14 +67,18 @@ export const componentMarkdown = (
       text,
       fence(shownCode(codeOf(file))),
     ]),
-    '## Interaction',
+    doc.interactions.length === 0 ? undefined : '## Interaction',
     doc.interactions.flatMap(({ title, rows }) => [
       `### ${title}`,
       list(rows.map(({ input, result }) => `${input}: ${result}`)),
     ]),
-    '## Accessibility',
-    list(doc.accessibility),
+    doc.accessibility.length === 0
+      ? undefined
+      : ['## Accessibility', list(doc.accessibility)],
     '## API',
+    doc.base === undefined
+      ? undefined
+      : `All other properties, interaction, accessibility and localization: ${site}/components/${doc.base}.md`,
     `### ${doc.name}`,
     listed(doc.properties.main),
     doc.properties.groups.flatMap(({ title, names }) => [
@@ -61,10 +86,13 @@ export const componentMarkdown = (
       listed(names),
     ]),
     api.types.length === 0 ? undefined : '### Types',
-    api.types.flatMap(({ name, summary, properties }) => [
+    api.types.flatMap(({ name, summary, definition, properties }) => [
       `#### ${name}`,
       summary,
-      properties.map(propertyLine).join('\n'),
+      ...(definition === undefined ? [] : [`\`${definition}\``]),
+      ...(properties.length === 0
+        ? []
+        : [properties.map(propertyLine).join('\n')]),
     ]),
     doc.words === undefined
       ? undefined

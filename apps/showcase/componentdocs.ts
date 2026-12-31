@@ -8,13 +8,13 @@ import { PACKAGE, packageSources, PAGES } from './agentguide.js';
 import { readApi } from './src/lib/apireference.js';
 import type { Code, CodeKind } from './src/lib/docs/code.js';
 import { importLine, shownCode } from './src/lib/docs/markdown.js';
-import { docOf } from './src/lib/docs/registry.js';
+import { pageApi, typeLinks } from './src/lib/docs/pageapi.js';
+import { componentDocs } from './src/lib/docs/registry.js';
 import type { ComponentDoc, ComponentSource } from './src/lib/docs/types.js';
-import { componentApi } from './src/lib/properties.js';
 
 /**
  * A module whose name starts with this gives a component's page what it shows from source
- * (`virtual:componentdocs/PieChart`): its API, read from the package, and all its code, colored.
+ * (`virtual:componentdocs/piechart`): its API, read from the package, and all its code, colored.
  */
 const MODULE = 'virtual:componentdocs/';
 
@@ -67,11 +67,13 @@ export const componentSource = async (
 ): Promise<ComponentSource> => {
   highlight ??= createHighlight();
   const colored = await highlight;
-  const api = componentApi(readApi(sources), doc.name);
+  const read = readApi(sources);
+  const api = pageApi(read, doc);
   const types = [
     ...api.properties,
     ...api.types.flatMap((type) => type.properties),
   ].map(({ type }) => type);
+  const definitions = api.types.flatMap(({ definition }) => definition ?? []);
   return {
     api,
     importCode: colored(importLine(doc)),
@@ -83,8 +85,12 @@ export const componentSource = async (
     ),
     wordsCode: doc.words === undefined ? undefined : colored(doc.words.example),
     types: Object.fromEntries(
-      [...new Set(types)].map((type) => [type, colored(type, 'let a:')]),
+      [...new Set([...types, ...definitions])].map((type) => [
+        type,
+        colored(type, 'let a:'),
+      ]),
     ),
+    links: typeLinks(read, doc),
   };
 };
 
@@ -96,10 +102,10 @@ export const componentDocsSource = (): Plugin => ({
     if (!id.startsWith(`\0${MODULE}`)) {
       return undefined;
     }
-    const name = id.slice(MODULE.length + 1);
-    const doc = docOf(name);
+    const slug = id.slice(MODULE.length + 1);
+    const doc = componentDocs.find((each) => each.slug === slug);
     if (doc === undefined) {
-      throw new Error(`No component page is registered for ${name}`);
+      throw new Error(`No component page is registered for ${slug}`);
     }
     const sources = packageSources();
     // A change to a comment, a type or an example is a change to the page.

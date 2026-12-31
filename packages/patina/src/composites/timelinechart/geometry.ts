@@ -4,7 +4,11 @@ import {
   type Scale,
   zoneOffset,
 } from '../../internal/chart/scale.js';
-import { FOOT_TICK_SPACING, ticksEvery } from '../cartesianchart/geometry.js';
+import {
+  FOOT_TICK_SPACING,
+  LEAST_FOOT_SPACING,
+  ticksEvery,
+} from '../cartesianchart/geometry.js';
 import { isInZoom, type ZoomSpan } from '../cartesianchart/zoomspan.js';
 import {
   isRowIn,
@@ -180,6 +184,7 @@ export const timelineGeometry = ({
       x,
       xAxis?.tickInterval,
       Math.max(2, Math.floor(width / FOOT_TICK_SPACING.time)),
+      LEAST_FOOT_SPACING.time,
       zoneOffset(timeZone),
     ),
     hasTrack,

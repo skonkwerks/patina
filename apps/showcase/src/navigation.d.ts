@@ -21,6 +21,7 @@ declare module 'react-aria-components' {
       | Filled<Exclude<ToOptions['to'], undefined>>
       | `#${string}`
       | `/components/${ComponentSlug}.md`
+      | `/components/${ComponentSlug}#${string}`
       | `https://${string}`;
     routerOptions: Omit<NavigateOptions, keyof ToOptions>;
   }

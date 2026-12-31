@@ -42,15 +42,12 @@ const LIST = 'divide-surface-border divide-y';
 export const PropertyRows = ({
   label,
   properties,
-  types,
-  linked,
+  source,
 }: {
   label: string;
   properties: readonly Property[];
-  /** The properties' types as colored code, by their text. */
-  types: ComponentSource['types'];
-  /** The types described on the page. */
-  linked: ReadonlySet<string>;
+  /** The page's source, which has the types in color and where each is described. */
+  source: Pick<ComponentSource, 'types' | 'links'>;
 }) => (
   <ul aria-label={label} className={LIST}>
     {properties.map(({ name, type, isRequired, defaultText, description }) => (
@@ -61,7 +58,7 @@ export const PropertyRows = ({
         description={description}
       >
         <code className={CODE}>
-          <ColoredCode code={types[type] ?? []} linked={linked} />
+          <ColoredCode code={source.types[type] ?? []} links={source.links} />
         </code>
         {defaultText !== undefined && (
           <span>

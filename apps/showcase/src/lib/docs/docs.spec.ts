@@ -9,13 +9,14 @@ import { sectionId } from '../gallery.js';
 import { componentApi } from '../properties.js';
 import { codeText } from './code.js';
 import { inlineParts } from './inline.js';
+import { pageApi } from './pageapi.js';
 import { componentDocs } from './registry.js';
 
 const PAGES = new URL('../../pages/components/', import.meta.url);
 const source = readPackageApi();
 
-describe.each(componentDocs)('the page of $name', (doc) => {
-  const api = componentApi(source, doc.name);
+describe.each(componentDocs)('the page $slug', (doc) => {
+  const api = pageApi(source, doc);
   const grouped = [
     ...doc.properties.main,
     ...doc.properties.groups.flatMap((group) => group.names),
@@ -24,6 +25,12 @@ describe.each(componentDocs)('the page of $name', (doc) => {
   it('lists every property of the component, each once', () => {
     expect([...grouped].sort()).toEqual(
       api.properties.map((property) => property.name).sort(),
+    );
+  });
+
+  it('describes every type it names', () => {
+    expect(api.types.map(({ name }) => name)).toEqual(
+      expect.arrayContaining([...(doc.types ?? [])]),
     );
   });
 
@@ -72,7 +79,7 @@ describe.each(componentDocs)('the page of $name', (doc) => {
   });
 
   it('colors its code and types, and changes none of their text', async () => {
-    const { importCode, examples, types } = await componentSource(doc);
+    const { importCode, examples, types, links } = await componentSource(doc);
     expect(codeText(importCode)).toBe(
       `import { ${doc.name} } from '@skonkwerks/patina';`,
     );
@@ -87,12 +94,16 @@ describe.each(componentDocs)('the page of $name', (doc) => {
       expect(codeText(types[type] ?? [])).toBe(type);
     }
     // A type stands apart as a piece of its own, which is what makes it a link.
-    const pieces = Object.values(types)
-      .flat(2)
-      .map(([, text]) => text);
-    expect(pieces).toEqual(
-      expect.arrayContaining(api.types.map(({ name }) => name)),
-    );
+    for (const [text, code] of Object.entries(types)) {
+      const pieces = code.flat().map(([, piece]) => piece);
+      expect(pieces).toEqual(
+        expect.arrayContaining(
+          Object.keys(links).filter((name) =>
+            new RegExp(`\\b${name}\\b`).test(text),
+          ),
+        ),
+      );
+    }
   });
 
   it('is found by search and has the same content for coding agents', () => {

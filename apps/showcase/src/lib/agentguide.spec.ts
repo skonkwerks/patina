@@ -69,7 +69,7 @@ describe('the guide for agents', () => {
   it('follows a component’s props to the types and the looks they use', () => {
     const chart = textOf('reference/CartesianChart.md');
     expect(chart).toContain('export type CartesianChartAreaRangeSeries');
-    expect(chart).toContain('its edges trace them');
+    expect(chart).toContain('A filled band between a lower and an upper value');
     expect(textOf('reference/Button.md')).toContain(
       "//   tone: 'neutral' | 'primary' | 'destructive'",
     );

@@ -6,15 +6,27 @@ import {
   sectionLink,
   whereShown,
 } from './componentsearch.js';
+import { componentDocs } from './docs/registry.js';
 
 /** The names a search finds, best first. */
 const found = (query: string) =>
   searchComponents(query).map((entry) => entry.name);
 
 describe('searchComponents', () => {
-  it('lists every component by name while nothing is typed', () => {
+  it('leads a chart type to its own page, and its component to the whole', () => {
+    const [line] = searchComponents('line chart');
+    const [whole] = searchComponents('CartesianChart');
+    expect(
+      [line, whole].map((entry) => entry && sectionLink(entry).to),
+    ).toEqual(['/components/linechart', '/components/cartesianchart']);
+  });
+
+  it('lists every component and chart type by name while nothing is typed', () => {
     const names = found('  ');
-    expect(names).toHaveLength(catalog.length);
+    expect(names).toHaveLength(
+      catalog.length +
+        componentDocs.filter(({ base }) => base !== undefined).length,
+    );
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
   });
 

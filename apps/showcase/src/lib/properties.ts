@@ -2,7 +2,6 @@ import {
   declarationOf,
   type PackageApi,
   STEP,
-  summaryOf,
   textUntil,
   typeOf,
   wordsOf,
@@ -23,6 +22,8 @@ export type Property = Readonly<{
 export type PropertyType = Readonly<{
   name: string;
   summary: string;
+  /** What it is one of, where it is a choice of forms, such as the kinds of a series. */
+  definition: string | undefined;
   properties: readonly Property[];
 }>;
 
@@ -158,6 +159,54 @@ export const propertiesOf = (api: PackageApi, name: string): Property[] => {
   );
 };
 
+/** The forms a type is a choice of, or none for a type of one form. */
+const formsOf = (text: string): readonly string[] => {
+  const forms = [''];
+  let depth = 0;
+  for (const [token] of text.matchAll(new RegExp(STEP.source, 'gs'))) {
+    if (depth === 0 && token === '|') {
+      forms.push('');
+    } else {
+      depth += '([{<'.includes(token) ? 1 : ')]}>'.includes(token) ? -1 : 0;
+      forms.push(`${forms.pop() ?? ''}${token}`);
+    }
+  }
+  const written = forms.map((form) => form.trim()).filter(Boolean);
+  return written.length > 1 ? written : [];
+};
+
+/** A form on one line, the object in it by its properties' names, which are listed on their own. */
+const formText = (form: string) => {
+  const { bodies } = bracesOf(form);
+  return bodies
+    .reduce(
+      (text, body) =>
+        text.replace(
+          body,
+          ` ${membersIn(body)
+            .map(({ name }) => name)
+            .join(', ')} `,
+        ),
+      form,
+    )
+    .replace(/^Readonly<(.*)>$/s, '$1')
+    .replaceAll(/\s+/g, ' ');
+};
+
+/** A type as its page describes it: what it is a choice of, and the properties of its own. */
+const describedType = (api: PackageApi, name: string): PropertyType => {
+  const { comment = '', text = '' } = typeOf(api, name) ?? {};
+  const forms = formsOf(text.replace(/^.*?=\s*/s, ''));
+  const own = forms.flatMap((form) => bracesOf(form).bodies.flatMap(membersIn));
+  return {
+    name,
+    summary: wordsOf(comment),
+    definition:
+      forms.length === 0 ? undefined : forms.map(formText).join(' | '),
+    properties: forms.length === 0 ? propertiesOf(api, name) : own,
+  };
+};
+
 /** The types a component's properties name, then those these name, each with its properties. */
 const typesUsed = (
   api: PackageApi,
@@ -165,28 +214,28 @@ const typesUsed = (
   properties: readonly Property[],
 ) => {
   const found = new Map<string, PropertyType>();
-  const follow = (from: readonly Property[]) => {
-    for (const { type } of from) {
+  const follow = (from: readonly string[]) => {
+    for (const type of from) {
       for (const [name] of type.matchAll(/\b[A-Z]\w+\b/g)) {
-        const declaration = typeOf(api, name);
         if (
           name.startsWith(component) &&
-          declaration !== undefined &&
+          typeOf(api, name) !== undefined &&
           !found.has(name)
         ) {
-          const own = propertiesOf(api, name);
-          found.set(name, {
-            name,
-            summary: summaryOf(declaration.comment),
-            properties: own,
-          });
-          follow(own);
+          const own = describedType(api, name);
+          found.set(name, own);
+          follow([
+            own.definition ?? '',
+            ...own.properties.map((property) => property.type),
+          ]);
         }
       }
     }
   };
-  follow(properties);
-  return [...found.values()].filter((type) => type.properties.length > 0);
+  follow(properties.map((property) => property.type));
+  return [...found.values()].filter(
+    (type) => type.properties.length > 0 || type.definition !== undefined,
+  );
 };
 
 const wordsIn = (api: PackageApi, group: string): Word[] => {
@@ -207,7 +256,12 @@ const wordsIn = (api: PackageApi, group: string): Word[] => {
 };
 
 /** What a component's page lists: its properties, the types they use, and its own words. */
-export const componentApi = (api: PackageApi, name: string): ComponentApi => {
+export const componentApi = (
+  api: PackageApi,
+  name: string,
+  /** The group of `Messages` its words are in. */
+  group = `${name.charAt(0).toLowerCase()}${name.slice(1)}`,
+): ComponentApi => {
   if (declarationOf(api, name) === undefined) {
     throw new Error(`The package has no component named ${name}`);
   }
@@ -215,6 +269,6 @@ export const componentApi = (api: PackageApi, name: string): ComponentApi => {
   return {
     properties,
     types: typesUsed(api, name, properties),
-    words: wordsIn(api, `${name.charAt(0).toLowerCase()}${name.slice(1)}`),
+    words: wordsIn(api, group),
   };
 };

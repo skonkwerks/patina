@@ -97,6 +97,20 @@ describe('makeScale', () => {
     }
   });
 
+  it('marks a short time axis twice, where a coarser step would mark it once', () => {
+    const start = Date.UTC(2026, 10, 1);
+    const scale = makeScale({
+      type: 'datetime',
+      domain: [start, start + 29 * 24 * HOUR],
+      range: [0, 260],
+      timeZone: 'UTC',
+    });
+    // d3 steps by the month for 2 asked, and November has one first.
+    expect(scale.ticks(2).map((tick) => new Date(tick).getUTCDate())).toEqual([
+      1, 22,
+    ]);
+  });
+
   it('thins a time axis whose ticks d3 gives too many of', () => {
     const start = Date.UTC(2026, 11, 1, 8);
     const scale = makeScale({
@@ -214,6 +228,29 @@ describe('positionDomain', () => {
     expect(
       positionDomain({ type: 'linear', positions: [2, 9, 5], slot: 0 }),
     ).toEqual([2, 9]);
+  });
+
+  it('widens an end the app sets only where a column would cross it', () => {
+    const domainOf = (
+      type: 'linear' | 'category' | 'logarithmic',
+      columns: readonly number[],
+      min: number,
+      max: number,
+    ) =>
+      positionDomain({
+        type,
+        positions: [0, 1, 2, 3, 4],
+        columns,
+        slot: 1,
+        min,
+        max,
+      });
+    expect(domainOf('linear', [0, 1, 2, 3], 1, 3.75)).toEqual([0.5, 3.75]);
+    // A line reaches the ends here, and no column does.
+    expect(domainOf('linear', [2, 3], 0, 4)).toEqual([0, 4]);
+    expect(domainOf('linear', [0, 1], 10, 20)).toEqual([10, 20]);
+    expect(domainOf('category', [0, 1, 2, 3, 4], 1, 3)).toEqual([0.5, 3.5]);
+    expect(domainOf('logarithmic', [1, 2, 3], 1, 3)).toEqual([1, 3]);
   });
 
   it('widens by half a column slot, so the outer columns stand whole', () => {

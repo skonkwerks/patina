@@ -19,15 +19,20 @@ import { isInZoom, zoomOn, type ZoomSpan } from './zoomspan.js';
  * than a number, and up its side, where a category needs only its line of text.
  */
 export const FOOT_TICK_SPACING = { time: 104, other: 72 };
+const DAY = 24 * 60 * 60 * 1000;
+/** The least distance, in pixels, between ticks along the foot whose step the app sets. */
+export const LEAST_FOOT_SPACING = { time: 64, other: 40 };
 const SIDE_TICK_SPACING = { category: 20, other: 56 };
 
 export type ChartGeometry = Readonly<{
   /** A bubble's radius: its area in proportion to its size, the largest on its axis the widest. */
   radiusOf: (series: SeriesModel, size: number | undefined) => number;
-  /** Whether an x is in the stretch the chart is zoomed into: every x, while it is not. */
+  /** Whether an x is in the stretch shown (`view`): every x, without one. */
   isInView: (x: number) => boolean;
-  /** That stretch, while the chart is zoomed. */
+  /** The stretch the chart is zoomed into. */
   zoom: ZoomSpan | undefined;
+  /** The stretch shown: the zoomed one, or else between the ends the app sets. */
+  view: ZoomSpan | undefined;
   /**
    * Whether the axes are swapped on the page. The geometry is the same either way: `x` measures
    * along the x axis (`along` pixels) and `y` across it (`across` pixels), and an inverted chart
@@ -71,17 +76,35 @@ type GeometryInput = Readonly<{
 
 /**
  * An axis' ticks: round values for its length, or every multiple of the step the app sets
- * (`tickInterval`), a time axis' on the clock of its zone. A logarithmic axis keeps its own.
+ * (`tickInterval`), a time axis' on the clock of its zone. Where those would stand nearer than
+ * `least` pixels, the step is the smallest multiple of the app's that keeps them apart, so labels
+ * never run together on a narrow chart; hours stay ones that divide a day, so each midnight keeps its
+ * tick. A logarithmic axis keeps its own.
  */
 export const ticksEvery = (
   scale: Scale,
   interval: number | undefined,
   count: number,
+  least: number,
   offsetAt?: (time: number) => number,
-) =>
-  interval === undefined || interval <= 0 || scale.type === 'logarithmic'
-    ? scale.ticks(count)
-    : stepTicks({ domain: scale.domain, interval, offsetAt });
+) => {
+  if (interval === undefined || interval <= 0 || scale.type === 'logarithmic') {
+    return scale.ticks(count);
+  }
+  const [start] = scale.domain;
+  const apart = Math.abs(scale.at(start + interval) - scale.at(start));
+  let step = interval * (apart > 0 ? Math.max(1, Math.ceil(least / apart)) : 1);
+  if (offsetAt !== undefined && step > interval && DAY % interval === 0) {
+    while (step % DAY !== 0 && DAY % step !== 0) {
+      step += interval;
+    }
+  }
+  return stepTicks({
+    domain: scale.domain,
+    interval: step,
+    offsetAt,
+  });
+};
 
 /** Every x value a series stands at. */
 const xsOf = (series: SeriesModel) => [
@@ -92,8 +115,8 @@ const xsOf = (series: SeriesModel) => [
 /**
  * The chart's scales and ticks, from the series shown and the plot's size: the x axis from the
  * series' first x to their last (half a column's slot wider when columns are drawn, so they stand
- * whole), or the stretch the chart is zoomed into, and the y axis from their least value there to
- * their greatest, thresholds included so a target is always in view, at round ticks. A hidden
+ * whole), between the ends the app sets, or the stretch the chart is zoomed into, and the y axis
+ * from their least value in view to their greatest, thresholds included so a target is always in view, at round ticks. A hidden
  * series takes no part, so the axes fit what is shown.
  */
 export const chartGeometry = ({
@@ -114,10 +137,18 @@ export const chartGeometry = ({
   );
   const columns = drawn.filter((series) => series.kind === 'column');
   const zoom = zoomOn(xType, zoomAsked);
+  const asked =
+    xAxis?.min === undefined && xAxis?.max === undefined
+      ? undefined
+      : {
+          from: xAxis.min ?? Number.NEGATIVE_INFINITY,
+          to: xAxis.max ?? Number.POSITIVE_INFINITY,
+        };
+  const inView = zoom ?? asked;
   const xs = drawn.flatMap(xsOf);
-  const positions = crosshairPositions(xs.filter((at) => isInZoom(zoom, at)));
-  const slot =
-    columns.length > 0 ? columnSlot(columns.flatMap(xsOf), xType) : 0;
+  const columnXs = columns.flatMap(xsOf);
+  const positions = crosshairPositions(xs.filter((at) => isInZoom(inView, at)));
+  const slot = columns.length > 0 ? columnSlot(columnXs, xType) : 0;
   const bubbles = drawn.filter((series) => series.kind === 'bubble');
   // A category's band is room enough: its axis is measured in bands, not by its values.
   const withBubbles = (values: readonly number[]) =>
@@ -133,6 +164,7 @@ export const chartGeometry = ({
         .map((series) => series.value),
     ],
     categoryCount: xAxis?.categories?.length,
+    columns: columnXs,
     slot,
     min: xAxis?.min,
     max: xAxis?.max,
@@ -162,7 +194,7 @@ export const chartGeometry = ({
     ),
   );
   const yValues = [
-    ...shownValues(drawn, zoom),
+    ...shownValues(drawn, inView),
     ...shown
       .filter((series) => series.kind === 'y-threshold')
       .map((series) => series.value),
@@ -170,7 +202,7 @@ export const chartGeometry = ({
   const bubbleValues = bubbles
     .flatMap((series) =>
       series.points
-        .filter((point) => isInZoom(zoom, point.x))
+        .filter((point) => isInZoom(inView, point.x))
         .map((point) => point.y),
     )
     .filter((value): value is number => value !== null);
@@ -201,8 +233,12 @@ export const chartGeometry = ({
   const zeroInView = y.holds(0) && yDomain[0] <= 0 && yDomain[1] >= 0;
   return {
     radiusOf: bubbleRadius(bubbles),
-    isInView: (value) => isInZoom(zoom, value),
+    isInView: (value) => isInZoom(inView, value),
     zoom,
+    view: inView && {
+      from: Math.max(inView.from, xDomain[0]),
+      to: Math.min(inView.to, xDomain[1]),
+    },
     isInverted,
     along,
     across,
@@ -212,9 +248,17 @@ export const chartGeometry = ({
       x,
       xAxis?.tickInterval,
       xTickCount,
+      isInverted
+        ? 0
+        : LEAST_FOOT_SPACING[xType === 'datetime' ? 'time' : 'other'],
       xType === 'datetime' ? zoneOffset(xAxis?.timeZone ?? 'UTC') : undefined,
     ),
-    yTicks: ticksEvery(y, yAxis?.tickInterval, yTickCount),
+    yTicks: ticksEvery(
+      y,
+      yAxis?.tickInterval,
+      yTickCount,
+      isInverted ? LEAST_FOOT_SPACING.other : 0,
+    ),
     positions,
     slotWidth:
       slot > 0 ? Math.abs(x.at(xDomain[0] + slot) - x.at(xDomain[0])) : 0,

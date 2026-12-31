@@ -35,24 +35,19 @@ import { ZoomControls } from './zoomcontrols.js';
 import { ZoomWords } from './zoomwords.js';
 
 /**
- * A chart of series along an x axis (time, numbers or categories) against a y axis: lines, areas,
- * columns, bands, scatters and bubbles, with error bars and thresholds, after the interface of
- * Cloudscape's `CartesianChart`, so an app can move between the two with little change. Patina
- * draws it in SVG from its own tokens, the series in the chart palette's colors, with d3 for its
- * math alone.
+ * Displays one or more data series on an x-axis and a y-axis: lines, areas, columns, bars, ranges,
+ * scatter points and bubbles, with error bars and thresholds. The API follows Cloudscape's
+ * `CartesianChart`. Rendered as SVG with the theme's chart palette; d3 is used for scale and shape
+ * calculations only.
  *
- * A crosshair follows the pointer to the nearest x, with a tooltip of every series' value there;
- * from the keyboard, Tab reaches the plot and the arrow keys move the crosshair from one x to the
- * next (Home and End to the first and last, Page Up and Page Down a tenth at a time), the tooltip
- * following and a live readout saying it. The legend names each series beside its key, as a
- * toggle that shows or hides it, so no series is told by its color alone. A choice of Chart and
- * Table shows the same values as a table, in the drawing's place.
- *
- * The chart keeps its size in every state: while its first data is read it shows its frame with
- * `pendingText`; while it reads new data it keeps its drawing, dimmed; with nothing to draw it
- * shows `emptyState`, or `error` when the read failed. A failed refresh keeps the drawing as last
- * read, with `error` above it. When a part that holds the focus goes with a state, the chart takes
- * the focus, so it never falls to the page.
+ * - The tooltip lists the value of every series at the nearest x value. The plot is focusable: the
+ *   arrow keys move between x values, and each one is announced.
+ * - Legend items toggle series visibility, and a segmented control switches between the chart and an
+ *   equivalent table.
+ * - The plot keeps its dimensions in every state. `pendingText` is displayed during the initial
+ *   load, and the current data is dimmed during a refresh. `emptyState` or `error` replaces the plot
+ *   when there is no data; `error` is rendered above it otherwise.
+ * - When the focused element is removed by a state change, focus moves to the chart.
  */
 export const CartesianChart = ({
   series,

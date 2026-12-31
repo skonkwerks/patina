@@ -3,7 +3,16 @@ import type { ComponentApi } from '../properties.js';
 import type { Code } from './code.js';
 
 /** The components with a page of their own, by its name in the address. */
-export type ComponentSlug = 'piechart';
+export type ComponentSlug =
+  | 'cartesianchart'
+  | 'linechart'
+  | 'areachart'
+  | 'arearangechart'
+  | 'columnchart'
+  | 'barchart'
+  | 'scatterchart'
+  | 'bubblechart'
+  | 'piechart';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding
@@ -15,6 +24,11 @@ export type ComponentDoc = Readonly<{
   name: string;
   /** The page's name in its address: `/components/<slug>`. */
   slug: ComponentSlug;
+  /**
+   * The page of the whole component, on a page about one way to use it, such as a chart of one type.
+   * This page then has only what is particular to it: some of the properties and types.
+   */
+  base?: ComponentSlug;
   /** What people call it, such as "Pie chart". */
   title: string;
   /** What it is, in a sentence or two. */
@@ -47,6 +61,8 @@ export type ComponentDoc = Readonly<{
       isOpen?: boolean;
     }>[];
   }>;
+  /** The types a page with a `base` describes; any other page describes all its properties use. */
+  types?: readonly string[];
   /** The group of `Messages` with its own words, and code that replaces one. */
   words?: Readonly<{ group: string; example: string }>;
 }>;
@@ -69,4 +85,9 @@ export type ComponentSource = Readonly<{
   wordsCode: Code | undefined;
   /** The types of its properties, by their text. */
   types: Readonly<Record<string, Code>>;
+  /** Where each type is described: on the page, or on its `base`'s. */
+  links: Readonly<Record<string, TypeHref>>;
 }>;
+
+/** The address of a type's description. */
+export type TypeHref = `#${string}` | `/components/${ComponentSlug}#${string}`;

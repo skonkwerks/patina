@@ -64,33 +64,35 @@ export const Reference = ({
         </div>
       )}
       {children}
-      <DisclosureGroup
-        allowsMultipleExpanded
-        expandedKeys={expanded}
-        onExpandedChange={setExpanded}
-        className='divide-surface-border divide-y'
-      >
-        {groups.map(({ id, title, content }) => (
-          <Disclosure key={id} id={id} className='group/reference'>
-            {/* The link's target: a `Disclosure` keeps its `id` to itself. */}
-            <Heading id={id} level={4} className='flex scroll-mt-6'>
-              <Button
-                slot='trigger'
-                className='hover:bg-neutral/40 group-expanded/reference:bg-neutral/40 outline-focus-ring flex w-full items-center gap-2 px-4 py-2.5 text-start text-sm font-semibold outline-0 -outline-offset-2 focus-visible:outline-2 forced-colors:outline-[Highlight]'
-              >
-                <IconChevronRight
-                  aria-hidden
-                  className='text-surface-foreground-muted group-expanded/reference:rotate-90 size-4 shrink-0 transition-transform motion-reduce:transition-none'
-                />
-                {title}
-              </Button>
-            </Heading>
-            <DisclosurePanel className='group-expanded/reference:border-surface-border group-expanded/reference:border-t'>
-              {content}
-            </DisclosurePanel>
-          </Disclosure>
-        ))}
-      </DisclosureGroup>
+      {groups.length > 0 && (
+        <DisclosureGroup
+          allowsMultipleExpanded
+          expandedKeys={expanded}
+          onExpandedChange={setExpanded}
+          className='divide-surface-border divide-y'
+        >
+          {groups.map(({ id, title, content }) => (
+            <Disclosure key={id} id={id} className='group/reference'>
+              {/* The link's target: a `Disclosure` keeps its `id` to itself. */}
+              <Heading id={id} level={4} className='flex scroll-mt-6'>
+                <Button
+                  slot='trigger'
+                  className='hover:bg-neutral/40 group-expanded/reference:bg-neutral/40 outline-focus-ring flex w-full items-center gap-2 px-4 py-2.5 text-start text-sm font-semibold outline-0 -outline-offset-2 focus-visible:outline-2 forced-colors:outline-[Highlight]'
+                >
+                  <IconChevronRight
+                    aria-hidden
+                    className='text-surface-foreground-muted group-expanded/reference:rotate-90 size-4 shrink-0 transition-transform motion-reduce:transition-none'
+                  />
+                  {title}
+                </Button>
+              </Heading>
+              <DisclosurePanel className='group-expanded/reference:border-surface-border group-expanded/reference:border-t'>
+                {content}
+              </DisclosurePanel>
+            </Disclosure>
+          ))}
+        </DisclosureGroup>
+      )}
     </div>
   );
 };

@@ -40,6 +40,7 @@ const DashboardPage = () => (
     </Example>
     <Example
       title='Line chart'
+      docs='linechart'
       description='Two lines against a target over the range chosen in the chart’s filter row, the hour still in progress dashed'
       hint='Choose a shorter range: the chart keeps only its hours. The sample’s clock stands at 8 PM UTC on December 1, 2026. Its times are on your own clock, or in UTC if you choose it under Absolute range. In the chart, the arrow keys move the crosshair and Enter pins the tooltip. Drag across it to zoom, or use its Zoom button.'
     >
@@ -47,6 +48,7 @@ const DashboardPage = () => (
     </Example>
     <Example
       title='Area range chart'
+      docs='arearangechart'
       description='The typical delivery and the slow one, the gap between them shaded'
       hint='Hide p95 from the legend: the shading goes too, and the axis fits p50 alone. Link a band to every line its edges trace, as this one is to p50 and p95; linked to one, it would still draw the line you hid. A range with no lines of its own, such as a normal range, needs no link and gets its own legend item.'
     >
@@ -54,6 +56,7 @@ const DashboardPage = () => (
     </Example>
     <Example
       title='Stacked column chart'
+      docs='columnchart'
       description='Each day’s orders by channel, stacked to the day’s whole'
       hint='Choose the channels shown from the list or from the legend: they are one choice.'
     >
@@ -61,12 +64,14 @@ const DashboardPage = () => (
     </Example>
     <Example
       title='Horizontal bar chart'
+      docs='barchart'
       description='Horizontal bars with room for long names, each with its likely range'
     >
       <Ranking />
     </Example>
     <Example
       title='Bubble chart'
+      docs='bubblechart'
       description='Bubbles placed by price and rating, their areas the sales'
     >
       <ThreeMeasures />
