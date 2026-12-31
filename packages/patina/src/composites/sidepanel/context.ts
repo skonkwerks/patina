@@ -47,17 +47,21 @@ const required = <T>(value: T | null, name: string): T => {
 export const usePanelState = (): PanelState =>
   required(use(SidePanelStateContext), 'The side panel');
 
-/** What an app may read of the side panel. */
+/**
+ * The state of the side panel, returned by `useSidePanelState`.
+ */
 export type SidePanelState = Readonly<{
-  /** Whether the panel shows something. */
+  /** Whether the panel is open. */
   isOpen: boolean;
-  /** The title of what it shows, its heading; null before anything was shown. */
+  /** The title of the content, or `null` before the panel is first opened. */
   title: string | null;
-  /** Whether a write started from its content is pending, which keeps it as it is. */
+  /** Whether `useSidePanelHold` keeps the panel open. */
   isHeld: boolean;
 }>;
 
-/** What the side panel shows now: whether it is open, its title, and whether a pending write holds it. */
+/**
+ * Returns the state of the side panel.
+ */
 export const useSidePanelState = (): SidePanelState => {
   const { isOpen, title, isHeld } = usePanelState();
   return { isOpen, title, isHeld };

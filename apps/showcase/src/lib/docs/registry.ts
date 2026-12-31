@@ -1,3 +1,4 @@
+import { appShellDoc } from './appshell.js';
 import { areaChartDoc } from './areachart.js';
 import { areaRangeChartDoc } from './arearangechart.js';
 import { barChartDoc } from './barchart.js';
@@ -21,6 +22,8 @@ import { pipelineDoc } from './pipeline.js';
 import { scatterChartDoc } from './scatterchart.js';
 import { segmentedBarDoc } from './segmentedbar.js';
 import { selectionTrayDoc } from './selectiontray.js';
+import { sidebarDoc } from './sidebar.js';
+import { useSidePanelDoc } from './sidepanel.js';
 import { sparklineDoc } from './sparkline.js';
 import { statDoc } from './stat.js';
 import { stepperDoc } from './stepper.js';
@@ -64,6 +67,9 @@ export const componentDocs: readonly ComponentDoc[] = [
   navigationTreeDoc,
   stepperDoc,
   commandPaletteDoc,
+  appShellDoc,
+  sidebarDoc,
+  useSidePanelDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

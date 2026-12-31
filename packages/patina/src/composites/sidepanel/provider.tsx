@@ -46,15 +46,13 @@ const giveFocus = (opener: EventTarget | null) => {
 };
 
 export type SidePanelProviderProps = {
-  /** The shell and its pages, with the `SidePanel` among them. */
+  /** The shell with its pages and a `SidePanel`. */
   children: ReactNode;
 };
 
 /**
- * The side panel's state, above the shell and its pages: what the panel shows, the control the
- * focus returns to when it closes, and the element an opener's content is rendered into. `AppShell`
- * renders it; a custom shell renders it once, above its `SidePanel` and its pages, with the
- * `SidePanel` a child of the element that holds the page.
+ * Provides the state of the side panel. `AppShell` renders it. Render it once in a custom shell,
+ * around the pages and the `SidePanel`.
  */
 export const SidePanelProvider = ({ children }: SidePanelProviderProps) => {
   const [state, dispatch] = useReducer(sidePanelReducer, initialPanelState);

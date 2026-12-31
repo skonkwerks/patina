@@ -1,8 +1,10 @@
 import { createContext, use } from 'react';
 
-/** What the sidebar tells its contents. */
+/**
+ * The state of the sidebar, returned by `useSidebar`.
+ */
 export type SidebarState = Readonly<{
-  /** The sidebar is the collapsed rail: names are visually hidden, and each item's is its tooltip. */
+  /** Whether the sidebar is reduced to icons. */
   isCollapsed: boolean;
 }>;
 
@@ -11,7 +13,7 @@ export const SidebarContext = createContext<SidebarState>({
 });
 
 /**
- * Whether the sidebar around the caller is collapsed, for contents that adapt to the rail: an
- * app's footer controls hide their words or step aside there. Outside a `Sidebar` it is open.
+ * Returns the state of the surrounding `Sidebar`, for custom content that adapts when the sidebar
+ * is collapsed. Outside a `Sidebar`, `isCollapsed` is `false`.
  */
 export const useSidebar = (): SidebarState => use(SidebarContext);

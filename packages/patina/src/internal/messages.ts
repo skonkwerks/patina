@@ -9,13 +9,13 @@ import { createContext, use } from 'react';
 export type Messages = {
   /** `AppShell`'s menu on a phone. */
   appShell: {
-    /** The word on the tab that opens the menu, and the menu's title: "Menu". */
+    /** The label of the menu tab and the title of the menu: "Menu". */
     menuLabel: string;
-    /** The name of the menu's close control: "Close". */
+    /** The accessible name of the close button of the menu: "Close". */
     menuCloseLabel: string;
     /**
-     * Said after the Menu button's word while the page shown is one only the menu leads to, as its
-     * mark: "current page".
+     * Announced after the label of the menu tab when the current page is only available in the
+     * menu: "current page".
      */
     menuCurrentText: string;
   };

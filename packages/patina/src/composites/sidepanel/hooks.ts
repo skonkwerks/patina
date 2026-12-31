@@ -9,33 +9,58 @@ import {
   useSidePanelId,
 } from './context.js';
 
-/** How content is shown in the side panel: its title, and the control the focus returns to when it closes. */
+/**
+ * The title of the content and the element that opens the panel.
+ */
 export type SidePanelOpening = Readonly<{
+  /** The title of the panel, which is also its accessible name. */
   title: string;
+  /**
+   * The element that receives focus when the panel closes, typically `event.target` of the press.
+   */
   trigger: Element | null;
 }>;
 
-/** How the panel's content closes it. */
+/**
+ * The options of `close`.
+ */
 export type SidePanelClosing = Readonly<{
-  /** The write that closes the panel removed the control that opened it. */
+  /**
+   * Whether the element that opened the panel is being removed, such as after its item is deleted.
+   * Focus moves to the page heading instead. Defaults to `false`.
+   */
   isOpenerRemoved?: boolean;
 }>;
 
+/** The value returned by `useSidePanel`. */
+export type UseSidePanelResult<Surface> = Readonly<{
+  /** The value passed to `open` or `toggle`, or `null` while the panel does not display this content. */
+  surface: Surface | null;
+  /** Whether the panel displays this content. Use it for `aria-expanded` of the button. */
+  isShowing: boolean;
+  /** The `id` of the panel, for `aria-controls` of the button. */
+  panelId: string;
+  /** The identifier of this hook instance, for `useCloseSidePanelWhenGone`. */
+  openerId: string;
+  /** Opens the panel with this content, replacing other content. */
+  open: (surface: Surface, showing: SidePanelOpening) => void;
+  /** Opens the panel with this content, or closes it when it displays this content. */
+  toggle: (surface: Surface, showing: SidePanelOpening) => void;
+  /** Closes the panel if it displays this content, including while `useSidePanelHold` is active. */
+  close: (closing?: SidePanelClosing) => void;
+  /** Renders the content into the panel while it displays this content. Call it in the returned JSX. */
+  render: (content: ReactNode) => ReactNode;
+}>;
+
 /**
- * An opener's hold on the shell's one side panel, for a page's help, an item's details, or the
- * form that adds or edits one item. The panel shows one thing at a time; opening it here replaces
- * what it showed.
- *
- * `Surface` is what this opener shows: the item a form is about, which of its forms, or just
- * `true` for help. `surface` is what the panel shows for this opener now, and null whenever it
- * shows nothing of this opener: before it was opened, once it was closed, and while it shows
- * another opener's content. `open` shows a surface; `toggle` does the same, or closes the panel when
- * this opener's content is shown (a help control's press); `close` closes it from the content, as a
- * form does once its write has succeeded. `render` places the content into the panel while it shows
- * this opener's surface; the content stays in the caller's tree, so it reads the same state and
- * providers and updates while open. Unmounting the caller closes the panel if it showed its content.
+ * Displays content in the side panel of `AppShell`. The panel displays one content at a time. The
+ * content remains part of the calling component, with its state and context. The panel closes when
+ * the calling component is unmounted. `Surface` is the type of the value that identifies the
+ * content, such as the item being edited, or `true` for a single content.
  */
-export const useSidePanel = <Surface extends NonNullable<unknown>>() => {
+export const useSidePanel = <
+  Surface extends NonNullable<unknown>,
+>(): UseSidePanelResult<Surface> => {
   const id = useId();
   const { activeId, token, isOpen } = usePanelState();
   const actions = useSidePanelActions();
@@ -79,16 +104,11 @@ export const useSidePanel = <Surface extends NonNullable<unknown>>() => {
 
   return {
     surface: isShowing && token !== null ? (surfaces.get(token) ?? null) : null,
-    /** Whether the panel shows this opener's content: an opener's control says so with `aria-expanded`. */
     isShowing,
-    /** The panel's id, which an opener's control names in `aria-controls`. */
     panelId,
-    /** This opener's id in the panel, by which `useCloseSidePanelWhenGone` closes only its content. */
     openerId: id,
-    /** Shows a surface. A held panel keeps what it shows. */
     open: (surface: Surface, showing: SidePanelOpening) =>
       ask(actions.open, surface, showing),
-    /** Shows a surface, or closes the panel when this opener's content is shown. */
     toggle: (surface: Surface, showing: SidePanelOpening) =>
       ask(actions.toggle, surface, showing),
     /**
@@ -107,9 +127,9 @@ export const useSidePanel = <Surface extends NonNullable<unknown>>() => {
 };
 
 /**
- * Keeps the panel as it is while a write started from its content is pending: nothing but that
- * content closes it or shows something else in it, so the outcome lands in the form that started
- * the write.
+ * Keeps the panel open while `isPending` is `true`, such as while a form is submitted. The user
+ * cannot close the panel, and other content cannot replace it. The content can close it with
+ * `close`.
  */
 export const useSidePanelHold = (isPending: boolean) => {
   const { hold } = useSidePanelActions();
@@ -120,10 +140,9 @@ export const useSidePanelHold = (isPending: boolean) => {
 };
 
 /**
- * Closes the panel when the subject this opener shows in it is gone from its list, removed here or
- * elsewhere; while the panel shows another opener's content, it does nothing. `isGone` is true once
- * the list was read and does not hold the subject; for a list read a page at a time, once every
- * page was read and none holds it. A form with a pending write stays until its write ends.
+ * Closes the panel when the displayed item no longer exists, such as after it is deleted
+ * elsewhere. Set `isGone` when the data is loaded and does not contain the item. While
+ * `useSidePanelHold` is active, the panel closes afterwards.
  */
 export const useCloseSidePanelWhenGone = (
   panel: Readonly<{ openerId: string; isShowing: boolean }>,

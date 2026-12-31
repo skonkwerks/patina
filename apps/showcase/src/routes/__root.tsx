@@ -1,9 +1,9 @@
 import { createRootRoute } from '@tanstack/react-router';
 
-import Shell from '../layout/shell.js';
+import { Root } from '../layout/root.js';
 import NotFoundRoutePage from '../pages/notfound/component.js';
 
 export const Route = createRootRoute({
-  component: Shell,
+  component: Root,
   notFoundComponent: NotFoundRoutePage,
 });

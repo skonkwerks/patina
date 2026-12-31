@@ -83,10 +83,10 @@ describe('where a component is shown', () => {
     });
   });
 
-  it('is the sample app for its shell, with no section', () => {
-    const sidebar = catalog.find((entry) => entry.name === 'Sidebar');
-    expect(sidebar && whereShown(sidebar)).toEqual(['Sample app']);
-    expect(sidebar && sectionLink(sidebar)).toEqual({
+  it('is the sample app for its page frame, with no section', () => {
+    const page = catalog.find((entry) => entry.name === 'Page');
+    expect(page && whereShown(page)).toEqual(['Sample app']);
+    expect(page && sectionLink(page)).toEqual({
       to: '/tracker',
       hash: undefined,
     });

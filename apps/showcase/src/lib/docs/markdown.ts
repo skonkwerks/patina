@@ -5,7 +5,7 @@ import type { ComponentDoc, PageApi, PropertyLayout } from './types.js';
 
 /** An example's code as its page shows it: without the line that names it for React's tools. */
 export const shownCode = (source: string) =>
-  source.replace(/^\w+\.displayName = .*\n/m, '').trim();
+  source.replaceAll(/^\w+\.displayName = .*\n/gm, '').trim();
 
 /** The line that imports a component, and the parts used with it. */
 export const importLine = (doc: ComponentDoc) =>

@@ -8,18 +8,16 @@ import { SidebarPlacementContext } from '../../internal/sidebarplacement.js';
 import { useSidebar } from './context.js';
 
 export type SidebarGroupProps = {
-  /** The group's key, unique among every key in the sidebar's tree, its items' included. */
+  /** A unique identifier among all groups and items of the sidebar. */
   id: string;
-  /** The group's name, over its items; on the rail it is visually hidden and still names the group. */
+  /** The name of the group. It is visually hidden while the sidebar is collapsed. */
   title: string;
-  /** The group's `SidebarItem`s. */
+  /** The `SidebarItem`s of the group. */
   children: ReactNode;
 };
 
 /**
- * A named group of the sidebar's items. A group after the first is set off by a line, which stays
- * on the rail, where the name is hidden, so the groups still read as groups there. In a phone's
- * tab bar the groups fall away, and their tabs stand in one row.
+ * A named group of items in a `Sidebar`. Groups are separated by a line.
  */
 export const SidebarGroup = ({ id, title, children }: SidebarGroupProps) => {
   const { isCollapsed } = useSidebar();

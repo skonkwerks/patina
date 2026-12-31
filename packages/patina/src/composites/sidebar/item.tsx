@@ -21,50 +21,54 @@ import {
   sidebarTabStyles,
 } from './styles.js';
 
-/** An alert on an item: something of the destination needs the person (`warning`) or has failed (`error`). */
+/**
+ * A status indicator on a `SidebarItem`.
+ */
 export type SidebarItemAlert = Readonly<{
+  /** The color of the indicator. */
   tone: Extract<StatusTone, 'warning' | 'error'>;
-  /** What the alert says, for assistive technology and the rail's tooltip, such as "Needs attention". */
+  /**
+   * The description of the status for assistive technology and the tooltip, such as "Needs
+   * attention".
+   */
   label: string;
 }>;
 
 export type SidebarItemProps = {
-  /**
-   * Where the item leads; also what identifies it in the tree. Typed as React Aria's link address,
-   * so an app that types its routes for React Aria's router has the item's address checked too.
-   */
+  /** The path of the page. It also identifies the item. */
   href: NonNullable<LinkProps['href']>;
-  /** The icon before the name, such as a Tabler icon with `aria-hidden`; the item sizes it. */
+  /** An icon. Set `aria-hidden` on it. */
   icon: ReactNode;
-  /** The destination's name. */
+  /** The name of the page. */
   label: string;
-  /** How many of its things there are, formatted by the caller, such as "(3)". */
+  /** The number of items on the page as text, such as "(3)". */
   count?: string;
-  /** An alert mark after the name, in its tone, with its words for assistive technology. */
+  /** A status indicator after the label. */
   alert?: SidebarItemAlert;
   /**
-   * The current page is below this destination (an item's own page): the item is marked as the
-   * current one, and announced as the current location rather than the current page.
+   * Whether the current page is below this item in the hierarchy. The item is styled as current and
+   * exposed as `aria-current="location"`. Defaults to `false`.
    */
   isCurrentSection?: boolean;
   /**
-   * In an `AppShell` on a phone, also a tab in the bar at the bottom of the screen, for one of the
-   * app's main places; up to four, which the shell's Menu tab follows. Every item stays in the
-   * menu.
+   * Whether the item is displayed in the tab bar of the phone layout. Use it for up to four items.
+   * Defaults to `false`.
    */
   isTab?: boolean;
-  /**
-   * The tab's short name, when `label` is too long for a tab, such as "Components" for "All
-   * components"; `label` unless given. It is the tab's name for assistive technology too, so what
-   * the tab shows is what a voice command says.
-   */
+  /** A shorter label for the tab bar. Defaults to the value of `label`. */
   tabLabel?: string;
 } & (
   | { isPending?: false; pendingText?: undefined }
   | {
-      /** Something of the destination is at work: a spinner after the name. */
+      /**
+       * Whether a process related to the page is active. Displays a progress indicator after the
+       * label.
+       */
       isPending: boolean;
-      /** What is at work, for assistive technology and the rail's tooltip, such as "Working". */
+      /**
+       * The description of the process for assistive technology and the tooltip. Required with
+       * `isPending`.
+       */
       pendingText: string;
     }
 );
@@ -72,14 +76,8 @@ export type SidebarItemProps = {
 const ALERT_ICONS = { warning: IconAlertTriangle, error: IconAlertCircle };
 
 /**
- * One destination in a `SidebarGroup`, laid out the same in every app: its icon, its name, then,
- * each only when given and always in this order, its count, its spinner and its alert mark. The
- * current page is marked by the tree (`aria-current='page'`), a current section by
- * `isCurrentSection` (`aria-current='location'`). On the rail the name and what follows it are
- * visually hidden but stay the link's name, which shows as its tooltip on hover and keyboard
- * focus; an alert is then a dot on the icon's corner. In a phone's tab bar an item marked `isTab`
- * is a tab: its icon over its short name (`tabLabel`), the current one when the page is its
- * destination or below it; the others are not shown there.
+ * A link to a page in a `SidebarGroup`. While the sidebar is collapsed, the label is displayed in
+ * a tooltip.
  */
 export const SidebarItem = ({
   href,

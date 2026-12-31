@@ -15,19 +15,14 @@ import { sidePanelStyles } from './styles.js';
 const SIDE_PANEL_OFFSET = '--side-panel-offset';
 
 export type SidePanelProps = {
-  /** The name of the panel's close control, such as "Close". */
+  /** The accessible name of the close button. */
   closeLabel: string;
 };
 
 /**
- * The shell's one side panel: an `aside` at the right edge that has no width until an opener shows
- * its content in it, then pushes the page aside rather than covering it. It is not modal, so the
- * page stays usable. Opening it moves the focus to its close control; the close control or Escape
- * anywhere in it closes it and returns the focus to the control that opened it, except while a
- * write started from its content is pending. An opener's content is rendered into its body from the
- * page (`useSidePanel`), so it keeps that page's state and providers. `AppShell` renders it.
- * While it is mounted it sets `--side-panel-offset` on the document's root element to the room it
- * takes, so what stands at the right edge can stand clear of it.
+ * The panel of `AppShell` that displays the content of `useSidePanel`. Render it only in a custom
+ * shell, inside a `SidePanelProvider`; `AppShell` includes it. Its width while open is available
+ * as the CSS variable `--side-panel-offset`.
  */
 export const SidePanel = ({ closeLabel }: SidePanelProps) => {
   const { isOpen, title, isHeld } = useSidePanelState();

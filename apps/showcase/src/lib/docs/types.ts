@@ -34,7 +34,10 @@ export type ComponentSlug =
   | 'header'
   | 'navigationtree'
   | 'stepper'
-  | 'commandpalette';
+  | 'commandpalette'
+  | 'appshell'
+  | 'sidebar'
+  | 'sidepanel';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding
@@ -124,6 +127,11 @@ export type ComponentExample = Readonly<{
   text: string;
   /** Its module's name in the page's `examples/` folder. */
   file: string;
+  /**
+   * For an example that takes the whole window, such as an app's shell: the size in pixels of the
+   * window of its own it runs in, at `/examples/<slug>/<file>`. As wide as the page without a width.
+   */
+  frame?: Readonly<{ height: number; width?: number }>;
 }>;
 
 /** What a component's page shows from source. */

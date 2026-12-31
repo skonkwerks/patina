@@ -123,8 +123,10 @@ describe.each(componentDocs)('the page $slug', (doc) => {
       expect(new Set(code.flat().map(([kind]) => kind)).size).toBeGreaterThan(
         3,
       );
-      expect(codeText(code)).toContain(
-        isHook(doc) ? `${doc.name}(` : `<${doc.name}`,
+      expect(codeText(code)).toMatch(
+        isHook(doc)
+          ? new RegExp(`\\b${doc.name}(<\\w+>)?\\(`)
+          : new RegExp(`<${doc.name}`),
       );
       expect(codeText(code)).not.toContain('displayName');
     }

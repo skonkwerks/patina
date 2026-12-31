@@ -4,13 +4,18 @@ import { useSidebar } from './context.js';
 import { sidebarHeaderStyles } from './styles.js';
 
 export type SidebarHeaderProps = {
-  /** The product's brand while the sidebar is open, such as its logo with the product's name. */
+  /** The logo and name displayed while the sidebar is expanded. */
   brand: ReactNode;
-  /** The compact mark on the rail, such as the logo's icon alone; it carries the same name. */
+  /**
+   * The compact logo displayed while the sidebar is collapsed. It requires the same accessible name
+   * as `brand`.
+   */
   mark: ReactNode;
 };
 
-/** The sidebar's header: the brand while the sidebar is open, the compact mark on the rail. */
+/**
+ * The header of a `Sidebar`.
+ */
 export const SidebarHeader = ({ brand, mark }: SidebarHeaderProps) => {
   const { isCollapsed } = useSidebar();
   return (

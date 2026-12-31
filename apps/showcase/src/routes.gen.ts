@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as ComponentsIndexRouteImport } from './routes/components/index';
 import { Route as ComponentsActionsRouteImport } from './routes/components/actions';
+import { Route as ComponentsAppshellRouteImport } from './routes/components/appshell';
 import { Route as ComponentsAreachartRouteImport } from './routes/components/areachart';
 import { Route as ComponentsArearangechartRouteImport } from './routes/components/arearangechart';
 import { Route as ComponentsBarchartRouteImport } from './routes/components/barchart';
@@ -45,6 +46,8 @@ import { Route as ComponentsPipelineRouteImport } from './routes/components/pipe
 import { Route as ComponentsScatterchartRouteImport } from './routes/components/scatterchart';
 import { Route as ComponentsSegmentedbarRouteImport } from './routes/components/segmentedbar';
 import { Route as ComponentsSelectiontrayRouteImport } from './routes/components/selectiontray';
+import { Route as ComponentsSidebarRouteImport } from './routes/components/sidebar';
+import { Route as ComponentsSidepanelRouteImport } from './routes/components/sidepanel';
 import { Route as ComponentsSparklineRouteImport } from './routes/components/sparkline';
 import { Route as ComponentsStatRouteImport } from './routes/components/stat';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
@@ -58,6 +61,10 @@ import { Route as ComponentsUsecollectionRouteImport } from './routes/components
 import { Route as ComponentsZoomablepictureRouteImport } from './routes/components/zoomablepicture';
 import { Route as TrackerIndexRouteImport } from './routes/tracker/index';
 import { Route as TrackerSettingsRouteImport } from './routes/tracker/settings';
+import { Route as ExamplesAppshellBasicRouteImport } from './routes/examples/appshell/basic';
+import { Route as ExamplesAppshellPhoneRouteImport } from './routes/examples/appshell/phone';
+import { Route as ExamplesSidebarBasicRouteImport } from './routes/examples/sidebar/basic';
+import { Route as ExamplesSidebarFooterRouteImport } from './routes/examples/sidebar/footer';
 import { Route as TrackerProjectsIndexRouteImport } from './routes/tracker/projects/index';
 import { Route as TrackerProjectsProjectIdRouteImport } from './routes/tracker/projects/$projectId';
 
@@ -74,6 +81,11 @@ const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
 const ComponentsActionsRoute = ComponentsActionsRouteImport.update({
   id: '/components/actions',
   path: '/components/actions',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsAppshellRoute = ComponentsAppshellRouteImport.update({
+  id: '/components/appshell',
+  path: '/components/appshell',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsAreachartRoute = ComponentsAreachartRouteImport.update({
@@ -246,6 +258,16 @@ const ComponentsSelectiontrayRoute = ComponentsSelectiontrayRouteImport.update({
   path: '/components/selectiontray',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsSidebarRoute = ComponentsSidebarRouteImport.update({
+  id: '/components/sidebar',
+  path: '/components/sidebar',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsSidepanelRoute = ComponentsSidepanelRouteImport.update({
+  id: '/components/sidepanel',
+  path: '/components/sidepanel',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsSparklineRoute = ComponentsSparklineRouteImport.update({
   id: '/components/sparkline',
   path: '/components/sparkline',
@@ -313,6 +335,26 @@ const TrackerSettingsRoute = TrackerSettingsRouteImport.update({
   path: '/tracker/settings',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ExamplesAppshellBasicRoute = ExamplesAppshellBasicRouteImport.update({
+  id: '/examples/appshell/basic',
+  path: '/examples/appshell/basic',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ExamplesAppshellPhoneRoute = ExamplesAppshellPhoneRouteImport.update({
+  id: '/examples/appshell/phone',
+  path: '/examples/appshell/phone',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ExamplesSidebarBasicRoute = ExamplesSidebarBasicRouteImport.update({
+  id: '/examples/sidebar/basic',
+  path: '/examples/sidebar/basic',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ExamplesSidebarFooterRoute = ExamplesSidebarFooterRouteImport.update({
+  id: '/examples/sidebar/footer',
+  path: '/examples/sidebar/footer',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const TrackerProjectsIndexRoute = TrackerProjectsIndexRouteImport.update({
   id: '/tracker/projects/',
   path: '/tracker/projects/',
@@ -328,6 +370,7 @@ const TrackerProjectsProjectIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/components/actions': typeof ComponentsActionsRoute;
+  '/components/appshell': typeof ComponentsAppshellRoute;
   '/components/areachart': typeof ComponentsAreachartRoute;
   '/components/arearangechart': typeof ComponentsArearangechartRoute;
   '/components/barchart': typeof ComponentsBarchartRoute;
@@ -361,6 +404,8 @@ export interface FileRoutesByFullPath {
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
   '/components/selectiontray': typeof ComponentsSelectiontrayRoute;
+  '/components/sidebar': typeof ComponentsSidebarRoute;
+  '/components/sidepanel': typeof ComponentsSidepanelRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/stat': typeof ComponentsStatRoute;
   '/components/status': typeof ComponentsStatusRoute;
@@ -375,12 +420,17 @@ export interface FileRoutesByFullPath {
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
   '/tracker/': typeof TrackerIndexRoute;
+  '/examples/appshell/basic': typeof ExamplesAppshellBasicRoute;
+  '/examples/appshell/phone': typeof ExamplesAppshellPhoneRoute;
+  '/examples/sidebar/basic': typeof ExamplesSidebarBasicRoute;
+  '/examples/sidebar/footer': typeof ExamplesSidebarFooterRoute;
   '/tracker/projects/$projectId': typeof TrackerProjectsProjectIdRoute;
   '/tracker/projects/': typeof TrackerProjectsIndexRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/components/actions': typeof ComponentsActionsRoute;
+  '/components/appshell': typeof ComponentsAppshellRoute;
   '/components/areachart': typeof ComponentsAreachartRoute;
   '/components/arearangechart': typeof ComponentsArearangechartRoute;
   '/components/barchart': typeof ComponentsBarchartRoute;
@@ -414,6 +464,8 @@ export interface FileRoutesByTo {
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
   '/components/selectiontray': typeof ComponentsSelectiontrayRoute;
+  '/components/sidebar': typeof ComponentsSidebarRoute;
+  '/components/sidepanel': typeof ComponentsSidepanelRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/stat': typeof ComponentsStatRoute;
   '/components/status': typeof ComponentsStatusRoute;
@@ -428,6 +480,10 @@ export interface FileRoutesByTo {
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components': typeof ComponentsIndexRoute;
   '/tracker': typeof TrackerIndexRoute;
+  '/examples/appshell/basic': typeof ExamplesAppshellBasicRoute;
+  '/examples/appshell/phone': typeof ExamplesAppshellPhoneRoute;
+  '/examples/sidebar/basic': typeof ExamplesSidebarBasicRoute;
+  '/examples/sidebar/footer': typeof ExamplesSidebarFooterRoute;
   '/tracker/projects/$projectId': typeof TrackerProjectsProjectIdRoute;
   '/tracker/projects': typeof TrackerProjectsIndexRoute;
 }
@@ -435,6 +491,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/components/actions': typeof ComponentsActionsRoute;
+  '/components/appshell': typeof ComponentsAppshellRoute;
   '/components/areachart': typeof ComponentsAreachartRoute;
   '/components/arearangechart': typeof ComponentsArearangechartRoute;
   '/components/barchart': typeof ComponentsBarchartRoute;
@@ -468,6 +525,8 @@ export interface FileRoutesById {
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
   '/components/selectiontray': typeof ComponentsSelectiontrayRoute;
+  '/components/sidebar': typeof ComponentsSidebarRoute;
+  '/components/sidepanel': typeof ComponentsSidepanelRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/stat': typeof ComponentsStatRoute;
   '/components/status': typeof ComponentsStatusRoute;
@@ -482,6 +541,10 @@ export interface FileRoutesById {
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
   '/tracker/': typeof TrackerIndexRoute;
+  '/examples/appshell/basic': typeof ExamplesAppshellBasicRoute;
+  '/examples/appshell/phone': typeof ExamplesAppshellPhoneRoute;
+  '/examples/sidebar/basic': typeof ExamplesSidebarBasicRoute;
+  '/examples/sidebar/footer': typeof ExamplesSidebarFooterRoute;
   '/tracker/projects/$projectId': typeof TrackerProjectsProjectIdRoute;
   '/tracker/projects/': typeof TrackerProjectsIndexRoute;
 }
@@ -490,6 +553,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/components/actions'
+    | '/components/appshell'
     | '/components/areachart'
     | '/components/arearangechart'
     | '/components/barchart'
@@ -523,6 +587,8 @@ export interface FileRouteTypes {
     | '/components/scatterchart'
     | '/components/segmentedbar'
     | '/components/selectiontray'
+    | '/components/sidebar'
+    | '/components/sidepanel'
     | '/components/sparkline'
     | '/components/stat'
     | '/components/status'
@@ -537,12 +603,17 @@ export interface FileRouteTypes {
     | '/tracker/settings'
     | '/components/'
     | '/tracker/'
+    | '/examples/appshell/basic'
+    | '/examples/appshell/phone'
+    | '/examples/sidebar/basic'
+    | '/examples/sidebar/footer'
     | '/tracker/projects/$projectId'
     | '/tracker/projects/';
   fileRoutesByTo: FileRoutesByTo;
   to:
     | '/'
     | '/components/actions'
+    | '/components/appshell'
     | '/components/areachart'
     | '/components/arearangechart'
     | '/components/barchart'
@@ -576,6 +647,8 @@ export interface FileRouteTypes {
     | '/components/scatterchart'
     | '/components/segmentedbar'
     | '/components/selectiontray'
+    | '/components/sidebar'
+    | '/components/sidepanel'
     | '/components/sparkline'
     | '/components/stat'
     | '/components/status'
@@ -590,12 +663,17 @@ export interface FileRouteTypes {
     | '/tracker/settings'
     | '/components'
     | '/tracker'
+    | '/examples/appshell/basic'
+    | '/examples/appshell/phone'
+    | '/examples/sidebar/basic'
+    | '/examples/sidebar/footer'
     | '/tracker/projects/$projectId'
     | '/tracker/projects';
   id:
     | '__root__'
     | '/'
     | '/components/actions'
+    | '/components/appshell'
     | '/components/areachart'
     | '/components/arearangechart'
     | '/components/barchart'
@@ -629,6 +707,8 @@ export interface FileRouteTypes {
     | '/components/scatterchart'
     | '/components/segmentedbar'
     | '/components/selectiontray'
+    | '/components/sidebar'
+    | '/components/sidepanel'
     | '/components/sparkline'
     | '/components/stat'
     | '/components/status'
@@ -643,6 +723,10 @@ export interface FileRouteTypes {
     | '/tracker/settings'
     | '/components/'
     | '/tracker/'
+    | '/examples/appshell/basic'
+    | '/examples/appshell/phone'
+    | '/examples/sidebar/basic'
+    | '/examples/sidebar/footer'
     | '/tracker/projects/$projectId'
     | '/tracker/projects/';
   fileRoutesById: FileRoutesById;
@@ -650,6 +734,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   ComponentsActionsRoute: typeof ComponentsActionsRoute;
+  ComponentsAppshellRoute: typeof ComponentsAppshellRoute;
   ComponentsAreachartRoute: typeof ComponentsAreachartRoute;
   ComponentsArearangechartRoute: typeof ComponentsArearangechartRoute;
   ComponentsBarchartRoute: typeof ComponentsBarchartRoute;
@@ -683,6 +768,8 @@ export interface RootRouteChildren {
   ComponentsScatterchartRoute: typeof ComponentsScatterchartRoute;
   ComponentsSegmentedbarRoute: typeof ComponentsSegmentedbarRoute;
   ComponentsSelectiontrayRoute: typeof ComponentsSelectiontrayRoute;
+  ComponentsSidebarRoute: typeof ComponentsSidebarRoute;
+  ComponentsSidepanelRoute: typeof ComponentsSidepanelRoute;
   ComponentsSparklineRoute: typeof ComponentsSparklineRoute;
   ComponentsStatRoute: typeof ComponentsStatRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
@@ -697,6 +784,10 @@ export interface RootRouteChildren {
   TrackerSettingsRoute: typeof TrackerSettingsRoute;
   ComponentsIndexRoute: typeof ComponentsIndexRoute;
   TrackerIndexRoute: typeof TrackerIndexRoute;
+  ExamplesAppshellBasicRoute: typeof ExamplesAppshellBasicRoute;
+  ExamplesAppshellPhoneRoute: typeof ExamplesAppshellPhoneRoute;
+  ExamplesSidebarBasicRoute: typeof ExamplesSidebarBasicRoute;
+  ExamplesSidebarFooterRoute: typeof ExamplesSidebarFooterRoute;
   TrackerProjectsProjectIdRoute: typeof TrackerProjectsProjectIdRoute;
   TrackerProjectsIndexRoute: typeof TrackerProjectsIndexRoute;
 }
@@ -722,6 +813,13 @@ declare module '@tanstack/react-router' {
       path: '/components/actions';
       fullPath: '/components/actions';
       preLoaderRoute: typeof ComponentsActionsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/appshell': {
+      id: '/components/appshell';
+      path: '/components/appshell';
+      fullPath: '/components/appshell';
+      preLoaderRoute: typeof ComponentsAppshellRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/areachart': {
@@ -955,6 +1053,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsSelectiontrayRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/sidebar': {
+      id: '/components/sidebar';
+      path: '/components/sidebar';
+      fullPath: '/components/sidebar';
+      preLoaderRoute: typeof ComponentsSidebarRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/sidepanel': {
+      id: '/components/sidepanel';
+      path: '/components/sidepanel';
+      fullPath: '/components/sidepanel';
+      preLoaderRoute: typeof ComponentsSidepanelRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/sparkline': {
       id: '/components/sparkline';
       path: '/components/sparkline';
@@ -1046,6 +1158,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrackerSettingsRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/examples/appshell/basic': {
+      id: '/examples/appshell/basic';
+      path: '/examples/appshell/basic';
+      fullPath: '/examples/appshell/basic';
+      preLoaderRoute: typeof ExamplesAppshellBasicRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/examples/appshell/phone': {
+      id: '/examples/appshell/phone';
+      path: '/examples/appshell/phone';
+      fullPath: '/examples/appshell/phone';
+      preLoaderRoute: typeof ExamplesAppshellPhoneRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/examples/sidebar/basic': {
+      id: '/examples/sidebar/basic';
+      path: '/examples/sidebar/basic';
+      fullPath: '/examples/sidebar/basic';
+      preLoaderRoute: typeof ExamplesSidebarBasicRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/examples/sidebar/footer': {
+      id: '/examples/sidebar/footer';
+      path: '/examples/sidebar/footer';
+      fullPath: '/examples/sidebar/footer';
+      preLoaderRoute: typeof ExamplesSidebarFooterRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/tracker/projects/': {
       id: '/tracker/projects/';
       path: '/tracker/projects';
@@ -1066,6 +1206,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComponentsActionsRoute: ComponentsActionsRoute,
+  ComponentsAppshellRoute: ComponentsAppshellRoute,
   ComponentsAreachartRoute: ComponentsAreachartRoute,
   ComponentsArearangechartRoute: ComponentsArearangechartRoute,
   ComponentsBarchartRoute: ComponentsBarchartRoute,
@@ -1099,6 +1240,8 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsScatterchartRoute: ComponentsScatterchartRoute,
   ComponentsSegmentedbarRoute: ComponentsSegmentedbarRoute,
   ComponentsSelectiontrayRoute: ComponentsSelectiontrayRoute,
+  ComponentsSidebarRoute: ComponentsSidebarRoute,
+  ComponentsSidepanelRoute: ComponentsSidepanelRoute,
   ComponentsSparklineRoute: ComponentsSparklineRoute,
   ComponentsStatRoute: ComponentsStatRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
@@ -1113,6 +1256,10 @@ const rootRouteChildren: RootRouteChildren = {
   TrackerSettingsRoute: TrackerSettingsRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,
   TrackerIndexRoute: TrackerIndexRoute,
+  ExamplesAppshellBasicRoute: ExamplesAppshellBasicRoute,
+  ExamplesAppshellPhoneRoute: ExamplesAppshellPhoneRoute,
+  ExamplesSidebarBasicRoute: ExamplesSidebarBasicRoute,
+  ExamplesSidebarFooterRoute: ExamplesSidebarFooterRoute,
   TrackerProjectsProjectIdRoute: TrackerProjectsProjectIdRoute,
   TrackerProjectsIndexRoute: TrackerProjectsIndexRoute,
 };

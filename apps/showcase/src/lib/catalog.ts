@@ -517,6 +517,12 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Section header',
   },
   {
+    name: 'useSidePanel',
+    aliases: ['side panel', 'drawer', 'help panel', 'split panel', 'inspector'],
+    page: '/components/navigation',
+    section: 'Section header',
+  },
+  {
     name: 'NavigationTree',
     parts: [
       'NavigationTreeHeader',

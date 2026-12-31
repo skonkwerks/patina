@@ -15,6 +15,7 @@ import { galleryGroups } from '../../../lib/gallery.js';
 import { ApiSection } from './apisection.js';
 import { CodeBlock } from './codeblock.js';
 import { Contents, type ContentsEntry } from './contents.js';
+import { ExampleFrame } from './exampleframe.js';
 import { InlineText } from './inlinetext.js';
 import { LiveExample } from './liveexample.js';
 import { PageLinks } from './pagelinks.js';
@@ -87,7 +88,17 @@ export const ComponentPage = ({
             code={code}
             isCodeShown={at === 0}
           >
-            <Example />
+            {example.frame === undefined ? (
+              <Example />
+            ) : (
+              <ExampleFrame
+                slug={doc.slug}
+                file={example.file}
+                title={example.title}
+                height={example.frame.height}
+                width={example.frame.width}
+              />
+            )}
           </LiveExample>,
         ];
   });
