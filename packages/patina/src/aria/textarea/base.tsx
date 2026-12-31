@@ -27,22 +27,19 @@ export const textAreaInputStyles = tv({
 export type TextAreaFieldProps = Omit<AriaTextFieldProps, 'className'> &
   FieldHeaderProps &
   ValidationDependenciesProps & {
-    /** The visible label above the field, which names it. */
+    /** The visible label, which is also the accessible name. */
     label: string;
-    /**
-     * React ref to the text area itself, for a caller that moves the focus into it or reads its
-     * selection.
-     */
+    /** A ref to the `textarea` element. */
     inputRef?: Ref<HTMLTextAreaElement>;
-    /** Actions at the end of the label row, such as a link that fills in a template. */
+    /** Actions at the end of the label row, such as a button that inserts a template. */
     labelActions?: ReactNode;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** A short hint, never a label: an example value. */
+    /** Placeholder text, such as an example value. It does not replace the label. */
     placeholder?: string;
-    /** How many lines of text the field shows before it scrolls; 6 when absent. */
+    /** The number of visible lines. Defaults to 6. */
     rows?: number;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 

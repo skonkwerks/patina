@@ -3,30 +3,27 @@ import type { ReactNode } from 'react';
 import { FileTrigger } from '../../aria/filetrigger/index.js';
 
 export type FilePickerProps = {
-  /** MIME types or extensions the picker offers; what is accepted is the receiver's check. */
+  /**
+   * The MIME types or file extensions offered in the file dialog. Users can override it, so
+   * validate the files in `onFiles`.
+   */
   acceptedFileTypes?: readonly string[];
-  /** Whether the person may choose several files (the default) or one. */
+  /** Whether several files can be selected. Defaults to `true`. */
   allowsMultiple?: boolean;
-  /** Called with the chosen files; choosing none calls nothing. */
+  /** Called with the selected files. It is not called when the user cancels. */
   onFiles: (files: File[]) => void;
   /**
-   * The picker does not open, while its child stays in place. For a child disabled by a reason
-   * (`disabledReason`), which stays focusable and pressable for its tooltip: the picker's own press
-   * handler would still open it, so the picker refuses it here instead of the caller unwrapping the
-   * child, which would remount the child and drop its focus.
+   * Whether the file dialog is prevented from opening. Set it when the child has a
+   * `disabledReason`, because such a button can still be pressed. Defaults to `false`.
    */
   isDisabled?: boolean;
-  /**
-   * The one pressable child that opens the picker, such as a `Button` or a split button's main
-   * action.
-   */
+  /** One pressable element that opens the file dialog, such as a `Button`. */
   children: ReactNode;
 };
 
 /**
- * Opens the file picker when its one pressable child is pressed, and hands the chosen files over;
- * choosing none does nothing. The child is any shared button, such as a split button's main action.
- * While `isDisabled`, a press opens nothing, and the child stays where it is.
+ * Opens the file dialog of the operating system when its child is pressed. Use `FilePickerButton`
+ * for a standard button.
  */
 export const FilePicker = ({
   acceptedFileTypes,

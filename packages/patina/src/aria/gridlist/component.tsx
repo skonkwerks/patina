@@ -66,45 +66,52 @@ export type GridListProps<T extends object> = Omit<
   AriaGridListProps<T>,
   'className'
 > & {
-  /** Layout only: the grid's own classes. */
+  /** Additional class names for the layout of the list, such as grid columns. */
   className?: string;
-  /** What the list holds; every list has an accessible name. */
+  /** The accessible name of the list. */
   'aria-label': string;
   /**
-   * Publish a selection change even when the selected keys are the same, so repeated clicks move a
-   * range anchor. React Aria forwards this React Stately option but leaves it out of its public
-   * props, so it is typed here, and the package needs no import of React Stately.
+   * Whether `onSelectionChange` is also called when the user selects the items that are already
+   * selected. Defaults to `false`.
    */
   allowDuplicateSelectionEvents?: boolean;
-  /** What the list shows when it loaded and has no items: the `EmptyState` control's props. */
+  /** The properties of the `EmptyState` displayed when the list has no items. */
   emptyState: EmptyStateProps;
   /**
-   * A failed load or refresh, shown above the list: a node, because a wrapper cannot import a
-   * composite, so the app passes the notice, such as Patina's `LoadFailure`. With no items the body
-   * stays empty instead of claiming there is nothing; with cached items they stay on screen.
+   * An error displayed above the list, such as a `LoadFailure`. While it is set, the empty state
+   * is not displayed, and existing items remain visible.
    */
   error?: ReactNode;
-  /** React 19 ref prop: the grid element, such as for a caller that scrolls it. */
+  /** A ref to the element of the list. */
   ref?: Ref<HTMLDivElement>;
 } & (
     | { isPending?: false; pendingText?: undefined }
     | {
-        /** While the first load is in flight, the list shows `pendingText` instead of the empty state. */
+        /**
+         * Whether the items are loading for the first time. `pendingText` is displayed instead of
+         * the empty state.
+         */
         isPending: boolean;
         /**
-         * What the list says while `isPending`, such as "Loading files", with the spinner in place
-         * of the empty state.
+         * The text displayed and announced while `isPending` is `true`, such as "Loading files".
+         * Required with `isPending`.
          */
         pendingText: string;
       }
   ) &
   (
-    | { fileDrop?: undefined }
+    | {
+        fileDrop?: undefined;
+        /**
+         * Enables dragging and reordering, from React Aria's `useDragAndDrop`. It cannot be combined
+         * with `fileDrop`.
+         */
+        dragAndDropHooks?: AriaGridListProps<T>['dragAndDropHooks'];
+      }
     | {
         /**
-         * Files dropped on the list as a whole, from `useFileDrop`, in place of `dragAndDropHooks`.
-         * The list keeps the drop's hooks while it is disabled, and draws the dashed frame of a list
-         * that takes files only while it is enabled.
+         * Accepts files dropped on the list, from `useFileDrop`. It cannot be combined with
+         * `dragAndDropHooks`.
          */
         fileDrop: FileDrop;
         dragAndDropHooks?: undefined;

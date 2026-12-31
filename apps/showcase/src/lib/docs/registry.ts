@@ -9,10 +9,13 @@ import { cartesianChartDoc } from './cartesianchart.js';
 import { collectionPreferencesDoc } from './collectionpreferences.js';
 import { columnChartDoc } from './columnchart.js';
 import { commandPaletteDoc } from './commandpalette.js';
+import { dropZoneDoc } from './dropzone.js';
+import { filePickerDoc } from './filepicker.js';
 import { gaugeDoc } from './gauge.js';
 import { headerDoc } from './header.js';
 import { laneChartDoc } from './lanechart.js';
 import { lineChartDoc } from './linechart.js';
+import { mediaStripDoc } from './mediastrip.js';
 import { mediaViewerDoc } from './mediaviewer.js';
 import { multiSelectDoc } from './multiselect.js';
 import { navigationTreeDoc } from './navigationtree.js';
@@ -25,8 +28,10 @@ import { selectionTrayDoc } from './selectiontray.js';
 import { sidebarDoc } from './sidebar.js';
 import { useSidePanelDoc } from './sidepanel.js';
 import { sparklineDoc } from './sparkline.js';
+import { starRatingDoc } from './starrating.js';
 import { statDoc } from './stat.js';
 import { stepperDoc } from './stepper.js';
+import { textDropAreaDoc } from './textdroparea.js';
 import { textFilterDoc } from './textfilter.js';
 import { timelineChartDoc } from './timelinechart.js';
 import { timeRangePickerDoc } from './timerangepicker.js';
@@ -70,6 +75,11 @@ export const componentDocs: readonly ComponentDoc[] = [
   appShellDoc,
   sidebarDoc,
   useSidePanelDoc,
+  filePickerDoc,
+  dropZoneDoc,
+  textDropAreaDoc,
+  mediaStripDoc,
+  starRatingDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

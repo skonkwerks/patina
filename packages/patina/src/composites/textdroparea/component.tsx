@@ -9,20 +9,18 @@ import {
 import { fieldStyles } from '../../internal/field.js';
 
 export type TextDropAreaProps = TextAreaFieldProps & {
-  /** The one text type a drop is read as, such as `text/plain`. */
+  /** The MIME type of the accepted text, such as `text/plain`. */
   dropType: string;
-  /** Called with the dropped text. The caller decides how it is inserted and whether it is valid. */
+  /** Called with the dropped text. Insert it by updating `value`. */
   onTextDrop: (text: string) => void;
-  /** Shown when the dropped text cannot be read. */
+  /** The error displayed when the dropped text cannot be read. */
   dropErrorMessage: string;
-  /** Shown when a drop holds more than one item or none of `dropType`; nothing is inserted. */
+  /** The error displayed when a drop contains several items or no text of `dropType`. */
   dropRefusedMessage: string;
 };
 
 /**
- * A text area that also takes text dropped on it. Its input always stands in the same drop target,
- * which is disabled while the field cannot be edited, so the input is one element for its whole
- * life. A text area with no drop is a `TextArea`, which carries no drop target at all.
+ * A `TextArea` that also accepts dropped text.
  */
 export const TextDropArea = ({
   dropType,

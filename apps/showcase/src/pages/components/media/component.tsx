@@ -25,6 +25,7 @@ const MediaPage = () => (
       title='Media strip'
       description='Tiles that wrap, with marks of their kind'
       hint='Double-click a tile, or press Enter on it, to see it in a dialog.'
+      docs='mediastrip'
     >
       <StripWithViewer />
     </Example>
@@ -63,6 +64,7 @@ const MediaPage = () => (
       title='Dropping files'
       description='A drop zone, a cover card, and a list that takes files'
       hint='Drop files from your computer on any of them, or choose them with a button.'
+      docs='dropzone'
     >
       <FilesDropZone />
       <CoverDrop />

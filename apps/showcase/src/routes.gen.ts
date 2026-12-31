@@ -28,12 +28,15 @@ import { Route as ComponentsColumnchartRouteImport } from './routes/components/c
 import { Route as ComponentsCommandpaletteRouteImport } from './routes/components/commandpalette';
 import { Route as ComponentsDashboardRouteImport } from './routes/components/dashboard';
 import { Route as ComponentsDatesRouteImport } from './routes/components/dates';
+import { Route as ComponentsDropzoneRouteImport } from './routes/components/dropzone';
+import { Route as ComponentsFilepickerRouteImport } from './routes/components/filepicker';
 import { Route as ComponentsFormsRouteImport } from './routes/components/forms';
 import { Route as ComponentsGaugeRouteImport } from './routes/components/gauge';
 import { Route as ComponentsHeaderRouteImport } from './routes/components/header';
 import { Route as ComponentsLanechartRouteImport } from './routes/components/lanechart';
 import { Route as ComponentsLinechartRouteImport } from './routes/components/linechart';
 import { Route as ComponentsMediaRouteImport } from './routes/components/media';
+import { Route as ComponentsMediastripRouteImport } from './routes/components/mediastrip';
 import { Route as ComponentsMediaviewerRouteImport } from './routes/components/mediaviewer';
 import { Route as ComponentsMultiselectRouteImport } from './routes/components/multiselect';
 import { Route as ComponentsNavigationRouteImport } from './routes/components/navigation';
@@ -49,10 +52,12 @@ import { Route as ComponentsSelectiontrayRouteImport } from './routes/components
 import { Route as ComponentsSidebarRouteImport } from './routes/components/sidebar';
 import { Route as ComponentsSidepanelRouteImport } from './routes/components/sidepanel';
 import { Route as ComponentsSparklineRouteImport } from './routes/components/sparkline';
+import { Route as ComponentsStarratingRouteImport } from './routes/components/starrating';
 import { Route as ComponentsStatRouteImport } from './routes/components/stat';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
 import { Route as ComponentsStepperRouteImport } from './routes/components/stepper';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
+import { Route as ComponentsTextdropareaRouteImport } from './routes/components/textdroparea';
 import { Route as ComponentsTextfilterRouteImport } from './routes/components/textfilter';
 import { Route as ComponentsTimelinechartRouteImport } from './routes/components/timelinechart';
 import { Route as ComponentsTimerangeRouteImport } from './routes/components/timerange';
@@ -167,6 +172,16 @@ const ComponentsDatesRoute = ComponentsDatesRouteImport.update({
   path: '/components/dates',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsDropzoneRoute = ComponentsDropzoneRouteImport.update({
+  id: '/components/dropzone',
+  path: '/components/dropzone',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsFilepickerRoute = ComponentsFilepickerRouteImport.update({
+  id: '/components/filepicker',
+  path: '/components/filepicker',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsFormsRoute = ComponentsFormsRouteImport.update({
   id: '/components/forms',
   path: '/components/forms',
@@ -195,6 +210,11 @@ const ComponentsLinechartRoute = ComponentsLinechartRouteImport.update({
 const ComponentsMediaRoute = ComponentsMediaRouteImport.update({
   id: '/components/media',
   path: '/components/media',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsMediastripRoute = ComponentsMediastripRouteImport.update({
+  id: '/components/mediastrip',
+  path: '/components/mediastrip',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsMediaviewerRoute = ComponentsMediaviewerRouteImport.update({
@@ -273,6 +293,11 @@ const ComponentsSparklineRoute = ComponentsSparklineRouteImport.update({
   path: '/components/sparkline',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsStarratingRoute = ComponentsStarratingRouteImport.update({
+  id: '/components/starrating',
+  path: '/components/starrating',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsStatRoute = ComponentsStatRouteImport.update({
   id: '/components/stat',
   path: '/components/stat',
@@ -291,6 +316,11 @@ const ComponentsStepperRoute = ComponentsStepperRouteImport.update({
 const ComponentsTextRoute = ComponentsTextRouteImport.update({
   id: '/components/text',
   path: '/components/text',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsTextdropareaRoute = ComponentsTextdropareaRouteImport.update({
+  id: '/components/textdroparea',
+  path: '/components/textdroparea',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsTextfilterRoute = ComponentsTextfilterRouteImport.update({
@@ -386,12 +416,15 @@ export interface FileRoutesByFullPath {
   '/components/commandpalette': typeof ComponentsCommandpaletteRoute;
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
+  '/components/dropzone': typeof ComponentsDropzoneRoute;
+  '/components/filepicker': typeof ComponentsFilepickerRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/header': typeof ComponentsHeaderRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
+  '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
   '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
@@ -407,10 +440,12 @@ export interface FileRoutesByFullPath {
   '/components/sidebar': typeof ComponentsSidebarRoute;
   '/components/sidepanel': typeof ComponentsSidepanelRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
+  '/components/starrating': typeof ComponentsStarratingRoute;
   '/components/stat': typeof ComponentsStatRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/stepper': typeof ComponentsStepperRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/textdroparea': typeof ComponentsTextdropareaRoute;
   '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
@@ -446,12 +481,15 @@ export interface FileRoutesByTo {
   '/components/commandpalette': typeof ComponentsCommandpaletteRoute;
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
+  '/components/dropzone': typeof ComponentsDropzoneRoute;
+  '/components/filepicker': typeof ComponentsFilepickerRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/header': typeof ComponentsHeaderRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
+  '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
   '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
@@ -467,10 +505,12 @@ export interface FileRoutesByTo {
   '/components/sidebar': typeof ComponentsSidebarRoute;
   '/components/sidepanel': typeof ComponentsSidepanelRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
+  '/components/starrating': typeof ComponentsStarratingRoute;
   '/components/stat': typeof ComponentsStatRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/stepper': typeof ComponentsStepperRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/textdroparea': typeof ComponentsTextdropareaRoute;
   '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
@@ -507,12 +547,15 @@ export interface FileRoutesById {
   '/components/commandpalette': typeof ComponentsCommandpaletteRoute;
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
+  '/components/dropzone': typeof ComponentsDropzoneRoute;
+  '/components/filepicker': typeof ComponentsFilepickerRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/header': typeof ComponentsHeaderRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
+  '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
   '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
@@ -528,10 +571,12 @@ export interface FileRoutesById {
   '/components/sidebar': typeof ComponentsSidebarRoute;
   '/components/sidepanel': typeof ComponentsSidepanelRoute;
   '/components/sparkline': typeof ComponentsSparklineRoute;
+  '/components/starrating': typeof ComponentsStarratingRoute;
   '/components/stat': typeof ComponentsStatRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/stepper': typeof ComponentsStepperRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/textdroparea': typeof ComponentsTextdropareaRoute;
   '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
@@ -569,12 +614,15 @@ export interface FileRouteTypes {
     | '/components/commandpalette'
     | '/components/dashboard'
     | '/components/dates'
+    | '/components/dropzone'
+    | '/components/filepicker'
     | '/components/forms'
     | '/components/gauge'
     | '/components/header'
     | '/components/lanechart'
     | '/components/linechart'
     | '/components/media'
+    | '/components/mediastrip'
     | '/components/mediaviewer'
     | '/components/multiselect'
     | '/components/navigation'
@@ -590,10 +638,12 @@ export interface FileRouteTypes {
     | '/components/sidebar'
     | '/components/sidepanel'
     | '/components/sparkline'
+    | '/components/starrating'
     | '/components/stat'
     | '/components/status'
     | '/components/stepper'
     | '/components/text'
+    | '/components/textdroparea'
     | '/components/textfilter'
     | '/components/timelinechart'
     | '/components/timerange'
@@ -629,12 +679,15 @@ export interface FileRouteTypes {
     | '/components/commandpalette'
     | '/components/dashboard'
     | '/components/dates'
+    | '/components/dropzone'
+    | '/components/filepicker'
     | '/components/forms'
     | '/components/gauge'
     | '/components/header'
     | '/components/lanechart'
     | '/components/linechart'
     | '/components/media'
+    | '/components/mediastrip'
     | '/components/mediaviewer'
     | '/components/multiselect'
     | '/components/navigation'
@@ -650,10 +703,12 @@ export interface FileRouteTypes {
     | '/components/sidebar'
     | '/components/sidepanel'
     | '/components/sparkline'
+    | '/components/starrating'
     | '/components/stat'
     | '/components/status'
     | '/components/stepper'
     | '/components/text'
+    | '/components/textdroparea'
     | '/components/textfilter'
     | '/components/timelinechart'
     | '/components/timerange'
@@ -689,12 +744,15 @@ export interface FileRouteTypes {
     | '/components/commandpalette'
     | '/components/dashboard'
     | '/components/dates'
+    | '/components/dropzone'
+    | '/components/filepicker'
     | '/components/forms'
     | '/components/gauge'
     | '/components/header'
     | '/components/lanechart'
     | '/components/linechart'
     | '/components/media'
+    | '/components/mediastrip'
     | '/components/mediaviewer'
     | '/components/multiselect'
     | '/components/navigation'
@@ -710,10 +768,12 @@ export interface FileRouteTypes {
     | '/components/sidebar'
     | '/components/sidepanel'
     | '/components/sparkline'
+    | '/components/starrating'
     | '/components/stat'
     | '/components/status'
     | '/components/stepper'
     | '/components/text'
+    | '/components/textdroparea'
     | '/components/textfilter'
     | '/components/timelinechart'
     | '/components/timerange'
@@ -750,12 +810,15 @@ export interface RootRouteChildren {
   ComponentsCommandpaletteRoute: typeof ComponentsCommandpaletteRoute;
   ComponentsDashboardRoute: typeof ComponentsDashboardRoute;
   ComponentsDatesRoute: typeof ComponentsDatesRoute;
+  ComponentsDropzoneRoute: typeof ComponentsDropzoneRoute;
+  ComponentsFilepickerRoute: typeof ComponentsFilepickerRoute;
   ComponentsFormsRoute: typeof ComponentsFormsRoute;
   ComponentsGaugeRoute: typeof ComponentsGaugeRoute;
   ComponentsHeaderRoute: typeof ComponentsHeaderRoute;
   ComponentsLanechartRoute: typeof ComponentsLanechartRoute;
   ComponentsLinechartRoute: typeof ComponentsLinechartRoute;
   ComponentsMediaRoute: typeof ComponentsMediaRoute;
+  ComponentsMediastripRoute: typeof ComponentsMediastripRoute;
   ComponentsMediaviewerRoute: typeof ComponentsMediaviewerRoute;
   ComponentsMultiselectRoute: typeof ComponentsMultiselectRoute;
   ComponentsNavigationRoute: typeof ComponentsNavigationRoute;
@@ -771,10 +834,12 @@ export interface RootRouteChildren {
   ComponentsSidebarRoute: typeof ComponentsSidebarRoute;
   ComponentsSidepanelRoute: typeof ComponentsSidepanelRoute;
   ComponentsSparklineRoute: typeof ComponentsSparklineRoute;
+  ComponentsStarratingRoute: typeof ComponentsStarratingRoute;
   ComponentsStatRoute: typeof ComponentsStatRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
   ComponentsStepperRoute: typeof ComponentsStepperRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
+  ComponentsTextdropareaRoute: typeof ComponentsTextdropareaRoute;
   ComponentsTextfilterRoute: typeof ComponentsTextfilterRoute;
   ComponentsTimelinechartRoute: typeof ComponentsTimelinechartRoute;
   ComponentsTimerangeRoute: typeof ComponentsTimerangeRoute;
@@ -927,6 +992,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsDatesRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/dropzone': {
+      id: '/components/dropzone';
+      path: '/components/dropzone';
+      fullPath: '/components/dropzone';
+      preLoaderRoute: typeof ComponentsDropzoneRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/filepicker': {
+      id: '/components/filepicker';
+      path: '/components/filepicker';
+      fullPath: '/components/filepicker';
+      preLoaderRoute: typeof ComponentsFilepickerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/forms': {
       id: '/components/forms';
       path: '/components/forms';
@@ -967,6 +1046,13 @@ declare module '@tanstack/react-router' {
       path: '/components/media';
       fullPath: '/components/media';
       preLoaderRoute: typeof ComponentsMediaRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/mediastrip': {
+      id: '/components/mediastrip';
+      path: '/components/mediastrip';
+      fullPath: '/components/mediastrip';
+      preLoaderRoute: typeof ComponentsMediastripRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/mediaviewer': {
@@ -1074,6 +1160,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsSparklineRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/starrating': {
+      id: '/components/starrating';
+      path: '/components/starrating';
+      fullPath: '/components/starrating';
+      preLoaderRoute: typeof ComponentsStarratingRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/stat': {
       id: '/components/stat';
       path: '/components/stat';
@@ -1100,6 +1193,13 @@ declare module '@tanstack/react-router' {
       path: '/components/text';
       fullPath: '/components/text';
       preLoaderRoute: typeof ComponentsTextRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/textdroparea': {
+      id: '/components/textdroparea';
+      path: '/components/textdroparea';
+      fullPath: '/components/textdroparea';
+      preLoaderRoute: typeof ComponentsTextdropareaRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/textfilter': {
@@ -1222,12 +1322,15 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsCommandpaletteRoute: ComponentsCommandpaletteRoute,
   ComponentsDashboardRoute: ComponentsDashboardRoute,
   ComponentsDatesRoute: ComponentsDatesRoute,
+  ComponentsDropzoneRoute: ComponentsDropzoneRoute,
+  ComponentsFilepickerRoute: ComponentsFilepickerRoute,
   ComponentsFormsRoute: ComponentsFormsRoute,
   ComponentsGaugeRoute: ComponentsGaugeRoute,
   ComponentsHeaderRoute: ComponentsHeaderRoute,
   ComponentsLanechartRoute: ComponentsLanechartRoute,
   ComponentsLinechartRoute: ComponentsLinechartRoute,
   ComponentsMediaRoute: ComponentsMediaRoute,
+  ComponentsMediastripRoute: ComponentsMediastripRoute,
   ComponentsMediaviewerRoute: ComponentsMediaviewerRoute,
   ComponentsMultiselectRoute: ComponentsMultiselectRoute,
   ComponentsNavigationRoute: ComponentsNavigationRoute,
@@ -1243,10 +1346,12 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsSidebarRoute: ComponentsSidebarRoute,
   ComponentsSidepanelRoute: ComponentsSidepanelRoute,
   ComponentsSparklineRoute: ComponentsSparklineRoute,
+  ComponentsStarratingRoute: ComponentsStarratingRoute,
   ComponentsStatRoute: ComponentsStatRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
   ComponentsStepperRoute: ComponentsStepperRoute,
   ComponentsTextRoute: ComponentsTextRoute,
+  ComponentsTextdropareaRoute: ComponentsTextdropareaRoute,
   ComponentsTextfilterRoute: ComponentsTextfilterRoute,
   ComponentsTimelinechartRoute: ComponentsTimelinechartRoute,
   ComponentsTimerangeRoute: ComponentsTimerangeRoute,

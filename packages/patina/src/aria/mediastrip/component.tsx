@@ -39,20 +39,18 @@ export type MediaStripProps<T extends object> = OmitFromEach<
   'layout' | 'style' | 'shouldSelectOnPressUp'
 > & {
   /**
-   * React Aria's orientation: `vertical` (the default) lays the tiles out in rows that wrap and
-   * scroll down; `horizontal` keeps them in one row that scrolls sideways, which `PanScroll` lets
-   * the mouse drag. The arrow and page keys follow it.
+   * The layout: `vertical` wraps the tiles into rows and scrolls vertically, and `horizontal`
+   * displays one row that scrolls horizontally. Defaults to `vertical`.
    */
   orientation?: Orientation;
   /**
-   * The tiles' width in CSS pixels, when the person chose one. Left out, wrapping tiles share the
-   * row at 8rem or more each, and a row's tiles are 8rem wide.
+   * The width of the tiles in pixels. Defaults to at least 128 pixels, extended to fill the row in
+   * the `vertical` orientation.
    */
   tileWidth?: number;
   /**
-   * Every tile's frame draws the checkerboard (`checkerboard`, from patina.css) behind its picture,
-   * for pictures shown whole (`object-contain`) whose shape differs from the square frame, or with
-   * clear parts. Left out, the frame is the plain canvas.
+   * Whether a checkerboard is displayed behind the pictures, for transparent pictures or pictures
+   * that do not fill the square tile. Defaults to `false`.
    */
   hasCheckerboard?: boolean;
 };
@@ -70,16 +68,9 @@ const tileWidthStyle = (orientation: Orientation, tileWidth?: number) => {
 };
 
 /**
- * A collection of image tiles (`MediaStripItem`): the shared `GridList`, with its one Tab stop,
- * arrow keys in two dimensions, and its pending, failure, and empty states, laid out as wrapping
- * square tiles or as one row that scrolls sideways. The caller supplies selection, actions, and
- * any drop policy, as it would to a `GridList`. A tile selects when the pointer comes up on it
- * (`shouldSelectOnPressUp`), so a drag that `PanScroll` turns into a pan never changes the
- * selection; pass `ref` to drive the row with `PanScroll`. A strip whose tiles are reordered by
- * dragging (`useDragAndDrop`) gives each tile a `dragHandle`; under `PanScroll`, the mouse picks a
- * tile up by its handle and pans the row from anywhere else. In a row, a tile dropped on another
- * lands before or after it by its near or far half along the row, on the tile or in the strip's
- * edge above or below it.
+ * A collection of square picture tiles with keyboard navigation and selection, as a wrapping grid
+ * or a single row. For dragging the row with the mouse, pass its `ref` to `PanScroll`. For
+ * reordering, pass `dragAndDropHooks` and set `dragHandle` on the items.
  */
 export const MediaStrip = <T extends object>({
   orientation = 'vertical',

@@ -140,6 +140,12 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Selects and combo boxes',
   },
   {
+    name: 'StarRating',
+    aliases: ['stars', 'rating', 'review score', 'rate'],
+    page: '/components/choices',
+    section: 'Star ratings',
+  },
+  {
     name: 'MultiSelect',
     aliases: ['multiple select', 'multi select', 'checkbox dropdown'],
     page: '/components/choices',
@@ -873,5 +879,4 @@ export const notInGallery: readonly string[] = [
   'I18nProvider',
   'SidePanel',
   'SidePanelProvider',
-  'StarRating',
 ];

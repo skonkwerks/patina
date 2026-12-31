@@ -4,25 +4,33 @@ import { Button, type ButtonProps } from '../../aria/button/index.js';
 import { FilePicker } from './component.js';
 
 export type FilePickerButtonProps = {
-  /** The button's words, such as "Choose files". */
+  /** The label of the button. */
   label: string;
-  /** MIME types or extensions the picker offers; what is accepted is the receiver's check. */
+  /**
+   * The MIME types or file extensions offered in the file dialog. Users can override it, so
+   * validate the files in `onFiles`.
+   */
   acceptedFileTypes?: readonly string[];
-  /** Whether the person may choose several files (the default) or one. */
+  /** Whether several files can be selected. Defaults to `true`. */
   allowsMultiple?: boolean;
-  /** The button cannot be pressed, and the picker does not open. */
+  /** Whether the button is disabled. Defaults to `false`. */
   isDisabled?: boolean;
-  /** Whether what the chosen files started is still running: the button shows it and cannot be pressed. */
+  /**
+   * Whether the files are being processed. The button displays a progress indicator and cannot be
+   * pressed. Defaults to `false`.
+   */
   isPending?: boolean;
-  /** The button's size, on the shared control scale. */
+  /** The size of the button. */
   size?: ButtonProps['size'];
-  /** Called with the chosen files; choosing none calls nothing. */
+  /** Called with the selected files. It is not called when the user cancels. */
   onFiles: (files: File[]) => void;
-  /** React 19 ref prop: the button, for a caller that moves the focus to it. */
+  /** A ref to the button element. */
   ref?: Ref<HTMLButtonElement>;
 };
 
-/** A button that opens the file picker and hands the chosen files over; choosing none does nothing. */
+/**
+ * A `Button` that opens the file dialog.
+ */
 export const FilePickerButton = ({
   label,
   acceptedFileTypes,

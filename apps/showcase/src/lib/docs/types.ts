@@ -37,7 +37,12 @@ export type ComponentSlug =
   | 'commandpalette'
   | 'appshell'
   | 'sidebar'
-  | 'sidepanel';
+  | 'sidepanel'
+  | 'filepicker'
+  | 'dropzone'
+  | 'textdroparea'
+  | 'mediastrip'
+  | 'starrating';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

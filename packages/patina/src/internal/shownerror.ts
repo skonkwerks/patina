@@ -3,13 +3,9 @@ import { type RefObject, useEffect, useRef } from 'react';
 /** What every field whose shown error follows its value takes for a `validate` that reads more. */
 export type ValidationDependenciesProps = {
   /**
-   * The values `validate` reads besides the field's own value, such as the first entry of a
-   * passphrase typed twice. While the field shows an error, a change of any of them judges the
-   * field again, as a change of its own value does, so an error the person fixed in another field
-   * clears at once and never stands under a value that now passes. Each is compared by identity
-   * (`Object.is`), as React compares an effect's dependencies, so a value made anew on every
-   * render counts as a change every time. A field showing no error is left alone. Like a change of
-   * the field's own value, the new judgment also clears a server error the field shows.
+   * Other values that `validate` reads, such as the first entry of a confirmed password. While an
+   * error is displayed, the field is validated again when one of them changes. Values are compared by
+   * identity.
    */
   validationDependencies?: readonly unknown[];
 };

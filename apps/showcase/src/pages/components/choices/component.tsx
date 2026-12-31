@@ -2,6 +2,7 @@ import { Radio, RadioGroup, Slider } from '@skonkwerks/patina';
 
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import ProductRating from '../starrating/examples/basic.js';
 import Autosave from './autosave.js';
 import Lists from './lists.js';
 import Notifications from './notifications.js';
@@ -70,6 +71,13 @@ const ChoicesPage = () => (
       hint='Remove a label with its button, or with Delete or Backspace.'
     >
       <Lists />
+    </Example>
+    <Example
+      title='Star ratings'
+      description='A rating from one to five stars'
+      docs='starrating'
+    >
+      <ProductRating />
     </Example>
     <Example
       title='Sliders'

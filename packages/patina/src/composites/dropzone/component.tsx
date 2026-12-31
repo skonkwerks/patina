@@ -10,42 +10,40 @@ import { FilePickerButton } from '../filepicker/index.js';
 import { dropZoneStyles } from './styles.js';
 
 export type DropZoneProps = {
-  /** The short statement in the zone: "Drop files here". */
+  /** The instruction, such as "Drop files here". */
   title: string;
-  /** The line under it, before the button: "or choose them". */
+  /** A second line under the title, such as "or select them". */
   description?: string;
-  /** The label of the file picker button. */
+  /** The label of the button that opens the file dialog. */
   chooseLabel: string;
-  /** MIME types or extensions the picker offers; a drop is not limited by it. */
+  /**
+   * The MIME types or file extensions offered in the file dialog. Dropped files are not filtered,
+   * so validate the files in `onFiles`.
+   */
   acceptedFileTypes?: readonly string[];
   /**
-   * Whether the zone takes several files (the default) or one: a drop of several where it takes one
-   * is reported as `too-many`.
+   * Whether several files are accepted. When `false`, dropping several files calls `onDropError`
+   * with `too-many`. Defaults to `true`.
    */
   allowsMultiple?: boolean;
-  /** The zone takes no drop and its button cannot be pressed. */
+  /** Whether dropping and selecting files is disabled. Defaults to `false`. */
   isDisabled?: boolean;
-  /** Called with the files dropped on the zone or chosen through its button. */
+  /** Called with the dropped or selected files. */
   onFiles: (files: File[]) => void;
   /**
-   * A drop that gave no files: `no-files` when it held none (text, a link), `too-many` when it held
-   * several files and the zone takes one, `read-failed` when the files could not be read. The caller
-   * shows the failure beside the zone.
+   * Called when a drop is rejected: `no-files` when it contains no files, `too-many` when it
+   * contains several and one is accepted, and `read-failed` when the files cannot be read. Display
+   * a message near the component.
    */
   onDropError: (reason: DropFailureReason) => void;
-  /**
-   * React 19 ref prop: the zone's file picker button, its one visible control. For a caller that
-   * gives the focus back to the zone, such as when the person dismisses a drop's failure.
-   */
+  /** A ref to the button element. */
   ref?: Ref<HTMLButtonElement>;
-  /** Layout only: the zone's place and size in its parent. */
+  /** Additional class names for layout, such as a width. */
   className?: string;
 };
 
 /**
- * A target for dropped files with a file picker inside it, so the same handler receives files from
- * either. Drops are files only: a drop without files, one with several files where the zone takes
- * one, or one whose files cannot be read, is reported through `onDropError`, never ignored.
+ * An area that accepts dropped files, with a button that opens the file dialog.
  */
 export const DropZone = ({
   title,

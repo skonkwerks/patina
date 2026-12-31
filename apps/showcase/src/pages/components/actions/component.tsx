@@ -189,6 +189,7 @@ const ActionsPage = () => (
     <Example
       title='Links and files'
       description='A link in text, and a file picker'
+      docs='filepicker'
     >
       <p className='text-sm'>
         Read the <Link href='/components/forms'>forms examples</Link> next.

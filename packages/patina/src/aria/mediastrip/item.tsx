@@ -51,54 +51,36 @@ export type MediaStripItemProps = Omit<
   AriaGridListItemProps,
   'children' | 'textValue' | 'className'
 > & {
-  /**
-   * Before the title, at the start of the caption line and the caption's own height, such as the
-   * tile's position in an ordered strip ("3").
-   */
+  /** Content before the title, such as the position of the item. */
   startContent?: ReactNode;
-  /** The tile's title: its caption, its typeahead text, and its accessible name. */
+  /** The title, which is also the accessible name of the item. It is truncated to one line. */
   title: string;
   /**
-   * In a strip whose tiles are reordered by dragging (React Aria's `useDragAndDrop` on the strip),
-   * the handle: an `IconButton` with `slot='drag'`, named for the tile, such as "Move Dawn". It
-   * stands after the title and before the end marks, and gives the drag a keyboard path. In a strip
-   * under `PanScroll`, the mouse picks the tile up only from the handle, and a mouse drag anywhere
-   * else on the tile pans the row; without it, the mouse picks the tile up from anywhere on it. Its
-   * pictures set `draggable={false}`, so the browser does not drag the raw image.
+   * An `IconButton` with `slot="drag"` that reorders the item, for a strip with `dragAndDropHooks`.
+   * It is required for reordering with a keyboard. Set `draggable={false}` on the pictures.
    */
   dragHandle?: ReactNode;
   /**
-   * What fills the tile's square frame, sized by the frame: the picture, or what stands for it,
-   * with any marks over its corners (such as `ImageOverlay`) placed by the caller. Where it leaves
-   * the frame showing, the frame is the canvas, or the checkerboard in a strip that asks for it
-   * (`MediaStrip`'s `hasCheckerboard`).
+   * The content of the square tile, typically an `img`. Use `ImageOverlay` for content on top of
+   * it.
    */
   media: ReactNode;
-  /**
-   * Marks at the end of the caption, such as an `IconMark` of the image's role. They are the
-   * caption's own height, so every tile's caption keeps one height.
-   */
+  /** Content after the title, such as an `IconMark`. */
   endContent?: ReactNode;
   /**
-   * Under the caption, such as `InlineMetadata` of what the tile is. It is the tile's description
-   * to assistive technology, which tells apart tiles that share a title. Every tile of a strip has
-   * one or none has. A compact tile does not show it, but keeps it as its description.
+   * A second line under the title, such as `InlineMetadata`. It is the accessible description of
+   * the item. Set it on all items or on none.
    */
   description?: ReactNode;
   /**
-   * A tile at a strip's small sizes: its picture alone, with the caption over its bottom edge while
-   * the tile is hovered, holds the focus, or is on a touch screen.
+   * Whether the title is only displayed on hover, on focus and on touch screens, over the picture.
+   * Use it for small tiles. Defaults to `false`.
    */
   isCompact?: boolean;
 };
 
 /**
- * One image tile in a `MediaStrip`: a square frame edge to edge, then the caption line (any start
- * content, the title cut to one line, the drag handle of a reorderable strip, and any marks at its
- * end), and an optional description under it, which React
- * Aria gives the tile as its description so a screen reader says it after the title. A tile lights
- * up under the pointer only where it has an action (its own `onAction`, or the strip's), as React
- * Aria decides.
+ * A picture tile with a title in a `MediaStrip`.
  */
 export const MediaStripItem = ({
   startContent,

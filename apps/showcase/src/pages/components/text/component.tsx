@@ -46,6 +46,7 @@ const TextPage = () => (
       title='Text areas'
       description='Plain text areas, and one that takes dropped text'
       hint='Drag some text from another window onto Notes.'
+      docs='textdroparea'
     >
       <div className={field}>
         <TextArea
