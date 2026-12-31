@@ -146,21 +146,21 @@ const NavigationPage = () => (
         </div>
         <p>
           harbor.jpg
-          <InlineSeparator />
+          <InlineSeparator className='mx-2' />
           October 1, 2026
         </p>
         <p>
           harbor.jpg
-          <InlineSeparator mark='dot' />
+          <InlineSeparator mark='dot' className='mx-2' />
           October 1, 2026
-          <InlineSeparator mark='dot' />
+          <InlineSeparator mark='dot' className='mx-2' />
           4.2 MB
         </p>
         <p>
           Projects
-          <InlineSeparator mark='slash' />
+          <InlineSeparator mark='slash' className='mx-2' />
           Harbor
-          <InlineSeparator mark='dash' />
+          <InlineSeparator mark='dash' className='mx-2' />
           Archive
         </p>
       </div>

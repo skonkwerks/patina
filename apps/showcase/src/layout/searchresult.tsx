@@ -22,7 +22,7 @@ export const SearchResult = ({ entry }: { entry: CatalogEntry }) => (
     >
       {whereShown(entry).map((value, at) => (
         <Fragment key={value}>
-          {at > 0 && <InlineSeparator layer='overlay' />}
+          {at > 0 && <InlineSeparator layer='overlay' className='mx-1.5' />}
           {value}
         </Fragment>
       ))}

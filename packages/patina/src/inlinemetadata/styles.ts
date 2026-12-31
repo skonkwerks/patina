@@ -3,9 +3,9 @@ import { tv } from 'tailwind-variants';
 export const inlineMetadataStyles = tv({
   slots: {
     // One line: a row keeps its height whatever its values say, so values that do not fit are cut.
-    root: 'flex min-w-0 items-center overflow-hidden whitespace-nowrap',
-    // The pipe between values (`InlineSeparator`) brings its own space and its muted color.
-    item: 'flex min-w-0 shrink items-center',
+    root: 'flex min-w-0 items-center gap-x-2 overflow-hidden whitespace-nowrap',
+    // The pipe between values (`InlineSeparator`) brings its muted color; the gaps are the line's.
+    item: 'flex min-w-0 shrink items-center gap-x-2',
     value: 'min-w-0 truncate',
   },
   variants: {

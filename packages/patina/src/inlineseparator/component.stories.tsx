@@ -20,7 +20,7 @@ const marks: readonly NonNullable<InlineSeparatorProps['mark']>[] = [
 ];
 
 /**
- * In a line of text, each mark at the text's own size, with as much space before it as after. A
+ * In a line of text, each mark at the text's own size, with the space its caller gives it (`mx-2`). A
  * screen reader reads the text alone.
  */
 export const InText: Story = {
@@ -29,13 +29,13 @@ export const InText: Story = {
       {marks.map((mark) => (
         <p key={mark} className='text-sm'>
           <span>harbor.jpg</span>
-          <InlineSeparator {...args} mark={mark} />
+          <InlineSeparator {...args} mark={mark} className='mx-2' />
           <span>October 1, 2026</span>
         </p>
       ))}
       <p className='text-xl'>
         <span>Larger text</span>
-        <InlineSeparator {...args} mark='dot' />
+        <InlineSeparator {...args} mark='dot' className='mx-2' />
         <span>a larger dot</span>
       </p>
     </div>
@@ -64,13 +64,25 @@ export const InText: Story = {
   },
 };
 
-/** Between controls in a row that has a gap of its own, so the mark brings no space (`mx-0`). */
+/** Between controls in a row, whose gap alone sets the space around the mark. */
 export const BetweenControls: Story = {
   render: (args) => (
     <div className='bg-surface flex items-center gap-2 p-4 text-sm'>
       <Button>Rate</Button>
-      <InlineSeparator {...args} className='mx-0' />
+      <InlineSeparator {...args} />
       <Button>Favorite</Button>
     </div>
   ),
+  play: async ({ canvas, canvasElement }) => {
+    const mark = canvasElement.querySelector('div > [aria-hidden]');
+    const box = mark?.getBoundingClientRect();
+    const before = canvas.getByRole('button', { name: 'Rate' });
+    const after = canvas.getByRole('button', { name: 'Favorite' });
+    await expect(
+      (box?.left ?? 0) - before.getBoundingClientRect().right,
+    ).toBeCloseTo(8, 0);
+    await expect(
+      after.getBoundingClientRect().left - (box?.right ?? 0),
+    ).toBeCloseTo(8, 0);
+  },
 };
