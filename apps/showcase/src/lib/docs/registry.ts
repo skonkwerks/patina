@@ -21,6 +21,7 @@ import { filePickerDoc } from './filepicker.js';
 import { gaugeDoc } from './gauge.js';
 import { gridListRowDoc } from './gridlistrow.js';
 import { headerDoc } from './header.js';
+import { heroDoc } from './hero.js';
 import { iconMarkDoc } from './iconmark.js';
 import { imageOverlayDoc } from './imageoverlay.js';
 import { infoButtonDoc } from './infobutton.js';
@@ -32,16 +33,20 @@ import { mediaStripDoc } from './mediastrip.js';
 import { mediaViewerDoc } from './mediaviewer.js';
 import { multiSelectDoc } from './multiselect.js';
 import { navigationTreeDoc } from './navigationtree.js';
+import { pageDoc } from './page.js';
 import { paginationDoc } from './pagination.js';
+import { panScrollDoc } from './panscroll.js';
 import { pieChartDoc } from './piechart.js';
 import { pipelineDoc } from './pipeline.js';
 import { propertyListDoc } from './propertylist.js';
 import { scatterChartDoc } from './scatterchart.js';
+import { scrollAreaDoc } from './scrollarea.js';
 import { segmentedBarDoc } from './segmentedbar.js';
 import { selectionTrayDoc } from './selectiontray.js';
 import { sidebarDoc } from './sidebar.js';
 import { useSidePanelDoc } from './sidepanel.js';
 import { sparklineDoc } from './sparkline.js';
+import { spinnerDoc } from './spinner.js';
 import { splitButtonDoc } from './splitbutton.js';
 import { starRatingDoc } from './starrating.js';
 import { statDoc } from './stat.js';
@@ -49,6 +54,8 @@ import { stateDetailsDoc } from './statedetails.js';
 import { stepperDoc } from './stepper.js';
 import { textDropAreaDoc } from './textdroparea.js';
 import { textFilterDoc } from './textfilter.js';
+import { themeModeDoc } from './thememode.js';
+import { themePickerDoc } from './themepicker.js';
 import { timelineChartDoc } from './timelinechart.js';
 import { timeRangePickerDoc } from './timerangepicker.js';
 import type { ComponentDoc } from './types.js';
@@ -112,6 +119,13 @@ export const componentDocs: readonly ComponentDoc[] = [
   gridListRowDoc,
   iconMarkDoc,
   imageOverlayDoc,
+  heroDoc,
+  pageDoc,
+  themePickerDoc,
+  themeModeDoc,
+  spinnerDoc,
+  scrollAreaDoc,
+  panScrollDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

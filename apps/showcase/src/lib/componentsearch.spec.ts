@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { catalog } from './catalog.js';
+import { catalog, type CatalogEntry } from './catalog.js';
 import {
   searchComponents,
   sectionLink,
@@ -83,10 +83,14 @@ describe('where a component is shown', () => {
     });
   });
 
-  it('is the sample app for its page frame, with no section', () => {
-    const page = catalog.find((entry) => entry.name === 'Page');
-    expect(page && whereShown(page)).toEqual(['Sample app']);
-    expect(page && sectionLink(page)).toEqual({
+  it('is the sample app for one with neither a section nor a page of its own', () => {
+    const page: CatalogEntry = {
+      name: 'Example',
+      aliases: [],
+      page: '/tracker',
+    };
+    expect(whereShown(page)).toEqual(['Sample app']);
+    expect(sectionLink(page)).toEqual({
       to: '/tracker',
       hash: undefined,
     });

@@ -49,34 +49,20 @@ const allowsDrag = (target: EventTarget, press: Press) =>
 
 export type PanScrollProps = {
   /**
-   * The element whose horizontal scroll position the mouse drags, such as a `MediaStrip`'s grid. A
-   * collection there selects on press up (`shouldSelectOnPressUp`, as `MediaStrip` does), so the
-   * pointer down that starts a pan never selects; its classes include `panScrollTargetStyles`.
+   * A ref to the horizontally scrolling element, such as a `MediaStrip`. Other elements require the
+   * class names of `panScrollTargetStyles`.
    */
   target: RefObject<HTMLElement | null>;
-  /** What the drag starts on: the scroller, or anything around it. */
+  /** The area in which dragging scrolls `target`, which contains `target`. */
   children: ReactNode;
-  /** Layout only. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * Lets the mouse scroll `target` sideways by dragging anywhere in `children`, as touch and a
- * trackpad already scroll it, such as a `MediaStrip` laid out horizontally. The pan starts only
- * past a few pixels, so a click stays a click; the target selects on press up, which a pan never
- * reaches, so a drag never changes the selection. The browser's own drag of an image or a link is
- * cancelled here, and text here is not selected by a drag, since a mouse drag here is a pan. In a
- * collection whose items are dragged, such as a reorderable `MediaStrip`, the mouse picks an item
- * up only from its drag handle (`PAN_DRAG_HANDLE`) and pans from anywhere else, a disabled item's
- * handle included; a touch's or a pen's long press picks an item up anywhere, as it does without
- * the pan. Let go while moving and the scroll glides on, slowing evenly to a stop, left to right
- * or right to left (`scrollGlide`); a glide that reaches an end while still moving carries the
- * items past it and springs them back, through `PAN_OVERSCROLL` on the target, which the target
- * applies to its items as a horizontal shift. With reduced motion a release stops where it is.
- * While anything moves the target carries `PAN_MOVING`, so its items ignore the pointer passing
- * over them. A press, a key, or the wheel stops a glide or a rebound, so a click
- * never lands on a moving item and the keyboard's scrolling to the focused item is never
- * overwritten. Only the mouse pans: touch and a trackpad already scroll natively.
+ * Scrolls an element horizontally when the user drags it with a mouse, including inertia. Touch
+ * and trackpad scrolling remain native. Dragging does not select or activate items. With reduced
+ * motion, there is no inertia.
  */
 export const PanScroll = ({ target, children, className }: PanScrollProps) => {
   const reduceMotion = useReducedMotion();

@@ -6,12 +6,11 @@ import { spinnerStyles } from './styles.js';
 
 export type SpinnerProps = VariantProps<typeof spinnerStyles> & {
   /**
-   * What is working, as the spinner's accessible name, when it stands on its own. Omitted, the
-   * spinner is decoration beside text that already says so (a pending button's label) and is hidden
-   * from assistive technology.
+   * The accessible name, such as "Loading". Without it, the spinner is hidden from assistive
+   * technology.
    */
   'aria-label'?: string;
-  /** Extra classes, such as `size-8` for a spinner that stands alone on a page. */
+  /** Additional class names, such as a custom size. */
   className?: string;
 };
 
@@ -36,9 +35,8 @@ const renderRing = (props: SpinnerGlyphProps) => (
 );
 
 /**
- * A spinner, wherever a surface says that work is in progress: Patina's ring, or the app's own
- * glyph given by a `SpinnerProvider`, turning in place in the color of the text it stands in. It
- * stands still for a person who asked for less motion.
+ * A progress indicator for an operation of unknown duration. It uses the color of the surrounding
+ * text and does not rotate when the user prefers reduced motion.
  */
 export const Spinner = ({
   'aria-label': ariaLabel,

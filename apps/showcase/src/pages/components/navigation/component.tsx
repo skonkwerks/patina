@@ -180,6 +180,7 @@ const NavigationPage = () => (
       title='Hero'
       description="The section that opens a product's page"
       hint='Switch the color theme or the mode at the foot of the sidebar: the artwork beside the copy takes its colors. In a narrow window it steps aside.'
+      docs='hero'
     >
       <HeroBanner />
     </Example>
@@ -187,6 +188,7 @@ const NavigationPage = () => (
       title='Scroll area'
       description='A rail of years beside a timeline'
       hint='Move the pointer over the years, or scroll them: a thin scrollbar shows, and hides again.'
+      docs='scrollarea'
     >
       <YearRail />
     </Example>

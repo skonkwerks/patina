@@ -58,7 +58,14 @@ export type ComponentSlug =
   | 'inlinemetadata'
   | 'gridlistrow'
   | 'iconmark'
-  | 'imageoverlay';
+  | 'imageoverlay'
+  | 'hero'
+  | 'page'
+  | 'themepicker'
+  | 'thememode'
+  | 'spinner'
+  | 'scrollarea'
+  | 'panscroll';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

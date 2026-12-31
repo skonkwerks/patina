@@ -304,10 +304,7 @@ export type Messages = {
   };
   /** `ThemeMode`. */
   themeMode: {
-    /**
-     * The button's description: the mode in use, then the one a press moves to, which its icon
-     * shows, each in the app's words for it: "Dark, next: System".
-     */
+    /** The description of the button, with the current and the next mode: "Dark, next: System". */
     modeText: (current: string, next: string) => string;
   }; /** `TimelineChart`'s own words; it shares the rest with the other charts (`chart`). */
   timelineChart: {

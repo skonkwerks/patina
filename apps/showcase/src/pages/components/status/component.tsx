@@ -137,6 +137,7 @@ const StatusPage = () => (
     <Example
       title='Spinners'
       description='Spinners in three sizes, alone and beside words'
+      docs='spinner'
     >
       <Spinner size='sm' />
       <Spinner size='md' />

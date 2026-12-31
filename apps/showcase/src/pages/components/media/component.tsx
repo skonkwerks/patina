@@ -33,6 +33,7 @@ const MediaPage = () => (
       title='A strip that scrolls sideways'
       description='One row of compact tiles'
       hint='Drag the row with the mouse, as touch and a trackpad scroll it; click a tile to select it.'
+      docs='panscroll'
     >
       <SidewaysStrip />
     </Example>

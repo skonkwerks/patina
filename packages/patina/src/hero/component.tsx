@@ -8,38 +8,31 @@ import {
 import { heroStyles } from './styles.js';
 
 export type HeroProps = {
-  /** The headline: a short line that says what the page offers, such as "React Aria, refined." */
+  /** The heading. */
   title: ReactNode;
   /**
-   * The headline's heading element, which keeps the outline right: 2 by default, under the page's
-   * own heading; 1 for a hero that opens a page with no other heading, which is then the page's
-   * heading: it takes the focus when the focus would otherwise fall (`focusPageHeading`), without
-   * being a Tab stop, as `Header`'s does.
+   * The level of the heading element. Use `1` when the hero contains the heading of the page.
+   * Defaults to 2.
    */
   level?: HeadingLevel;
-  /** The lead under the headline: a sentence or two, in larger text. */
+  /** One or two sentences under the heading. */
   description?: ReactNode;
-  /** The ways in, under the lead, such as `LinkButton`s; they wrap onto more lines as needed. */
+  /** Links or buttons under the description, such as `LinkButton`s. */
   actions?: ReactNode;
-  /** Anything more the hero holds, after the actions, such as an install command. */
+  /** Content after the actions. */
   children?: ReactNode;
   /**
-   * Artwork filling the hero behind its copy: decorative, so hidden from assistive technology,
-   * passing the pointer through, and not drawn in forced colors or in print. It is masked out from
-   * behind the copy's column and comes in beside it, so the copy keeps its contrast; where the
-   * hero is no wider than the column, as on a phone, it is not seen. An `svg` or image that fills
-   * its box (`size-full`) and draws its subject at the end suits it.
+   * A decorative image behind the content, such as an `svg` with the class name `size-full`. It is
+   * hidden from assistive technology, behind the text and on narrow screens.
    */
   backdrop?: ReactNode;
-  /** Layout only, such as a margin; merged last. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * A hero, the section that opens a page and says what it offers: a headline, a lead, the ways in,
- * and anything more, over a decorative backdrop. The section is named by its headline, so it is a
- * region assistive technology can reach by that name; everything in it is real text and real
- * controls, the backdrop decoration alone.
+ * The introduction at the top of a landing page: a heading, a description and links, over an
+ * optional decorative image.
  */
 export const Hero = ({
   title,

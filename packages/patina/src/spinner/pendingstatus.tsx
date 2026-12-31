@@ -2,15 +2,14 @@ import { Spinner } from './component.js';
 import { pendingStatusStyles } from './styles.js';
 
 export type PendingStatusProps = {
-  /** The words that say the surface is working, such as "Loading". */
+  /** The description of the operation, such as "Loading orders". */
   text: string;
-  /** Layout and the text color of where it stands. */
+  /** Additional class names, such as a text color. */
   className?: string;
 };
 
 /**
- * What a surface shows while it waits for what it reads: the spinner, turning, and beside it the
- * words that say so, at the start of where the content will be.
+ * A spinner with a visible description, announced as a status.
  */
 export const PendingStatus = ({ text, className }: PendingStatusProps) => (
   <p role='status' className={pendingStatusStyles({ className })}>

@@ -8,30 +8,23 @@ import { themePickerStyles } from './styles.js';
 import type { ThemeOption } from './themes.js';
 
 export type ThemePickerProps<T extends string> = {
-  /** The control's name, which stays the same whatever the theme, such as "Color theme". */
+  /** The accessible name of the button, such as "Color theme". */
   'aria-label': string;
-  /**
-   * The themes the app offers, in the order the menu lists them: some or all of
-   * `BUILT_IN_THEMES`, themes of the app's own, or both.
-   */
+  /** The available themes: `BUILT_IN_THEMES`, custom themes, or both. */
   themes: readonly ThemeOption<T>[];
   /**
-   * The theme in use; the app holds it, sets it as `data-patina-theme` on <html>, and remembers it
-   * (`themeInUse` gives it from the person's choice and the app's default).
+   * The `id` of the current theme. The application sets it as `data-patina-theme` on the `html`
+   * element.
    */
   theme: NoInfer<T>;
-  /** Called with the theme the person chose. */
+  /** Called with the `id` of the selected theme. */
   onThemeChange: (theme: T) => void;
-  /** Layout only, such as `ms-auto` to stand at the end of a row; merged last. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * The color theme: an icon button, a color swatch, that opens a menu of the app's themes with the
- * one in use checked. Its name stays the same, shown as its tooltip on hover and focus; its
- * description is the theme in use, so it is said in words. In the sidebar's footer it steps aside
- * on the collapsed rail, as the theme mode does, since the theme is a rare choice; anywhere else
- * it always shows.
+ * An icon button that opens a menu of color themes. In a collapsed `Sidebar`, it is hidden.
  */
 export const ThemePicker = <T extends string>({
   'aria-label': label,

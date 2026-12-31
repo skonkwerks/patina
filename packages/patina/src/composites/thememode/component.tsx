@@ -6,7 +6,9 @@ import { useMessages } from '../../internal/messages.js';
 import { useSidebar } from '../sidebar/index.js';
 import { themeModeStyles } from './styles.js';
 
-/** How the app chooses its theme: following the operating system, or always light or dark. */
+/**
+ * The modes: `system` follows the operating system.
+ */
 export type ThemeModeValue = 'system' | 'light' | 'dark';
 
 /** Each mode and the one a press moves to: system, light, dark, then system again. */
@@ -20,32 +22,28 @@ const NEXT: Readonly<Record<ThemeModeValue, ThemeModeValue>> = {
 const ICONS = { system: IconDeviceDesktop, light: IconSun, dark: IconMoon };
 
 export type ThemeModeProps = {
-  /** The control's name, which stays the same whatever the mode, such as "Light or dark". */
+  /** The accessible name of the button, such as "Light or dark". */
   'aria-label': string;
-  /** The mode in use; the app holds it, applies it, and remembers it if it wants to. */
+  /**
+   * The current mode. The application applies it by setting the class name `light` or `dark` on the
+   * `html` element.
+   */
   mode: ThemeModeValue;
-  /** Called with the next mode in the cycle when the control is pressed. */
+  /** Called with the next mode when the button is pressed. */
   onModeChange: (mode: ThemeModeValue) => void;
-  /** The words for the mode that follows the operating system, such as "System". */
+  /** The name of the system mode. */
   systemLabel: string;
-  /** The words for the light mode, such as "Light". */
+  /** The name of the light mode. */
   lightLabel: string;
-  /** The words for the dark mode, such as "Dark". */
+  /** The name of the dark mode. */
   darkLabel: string;
-  /** Layout only, such as `ms-auto` to stand at the end of a row; merged last. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * The theme mode: one icon button that moves to the next mode on each press: system, light, dark,
- * then system again (owner's decision, 2026-11-18). Its icon shows where a press goes, not the
- * mode in use: a sun while following the system, a moon in light, a monitor for following the
- * system again in dark (owner's decision, 2026-12-28). Its name stays the same, shown as its
- * tooltip on hover and focus, since a label does not change with the state it controls; its
- * description says the mode in use and the one a press moves to, in words (`Messages`'
- * `themeMode`), so the icon's message is not the eye's alone. In the sidebar's footer it steps
- * aside on the collapsed rail, as the theme is a rare choice; it reads `useSidebar()` for that, so
- * every app gets the same behavior. Anywhere else it always shows.
+ * An icon button that switches between the system, light and dark modes. The icon represents the
+ * next mode. In a collapsed `Sidebar`, it is hidden.
  */
 export const ThemeMode = ({
   'aria-label': label,

@@ -126,7 +126,9 @@ describe.each(componentDocs)('the page $slug', (doc) => {
       expect(codeText(code)).toMatch(
         isHook(doc)
           ? new RegExp(`\\b${doc.name}(<\\w+>)?\\(`)
-          : new RegExp(`<${doc.name}`),
+          : new RegExp(
+              `<(${[doc, ...(doc.parts ?? [])].map(({ name }) => name).join('|')})`,
+            ),
       );
       expect(codeText(code)).not.toContain('displayName');
     }
