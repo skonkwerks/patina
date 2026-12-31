@@ -11,58 +11,42 @@ import type { OpenAction } from '../../internal/openaction.js';
 import { gridListRowStyles } from './styles.js';
 
 export type GridListRowProps = {
-  /** The item's stable id in the list. */
+  /** A unique identifier in the list. */
   id: string;
-  /** In a list whose rows can be dragged, the handle first in the row: an `IconButton` with `slot='drag'`. */
+  /** An `IconButton` with `slot="drag"`, for a list with `dragAndDropHooks`. */
   dragHandle?: ReactNode;
-  /** The unit's title: the row's first text, its typeahead text, and its accessible name. */
+  /** The title, which is also the accessible name of the row. */
   title: string;
-  /**
-   * The picture or the mark of the unit, before its title: a `RowTile`, which is one size in every
-   * list. A list in which one row has media has it in every row.
-   */
+  /** A `RowTile` before the title. Set it on all rows of a list or on none. */
   media?: ReactNode;
-  /** After the title: the unit's badges (category and states) and markers. */
+  /** Status labels after the title, such as `Chip`. */
   badges?: ReactNode;
-  /** The values on the line under the title, pipe-separated. */
+  /** Values displayed under the title as `InlineMetadata`. */
   metadata?: readonly InlineMetadataItem[];
-  /** A second line of values, about what the unit holds now, such as a slot's node. */
+  /** A second line of values. */
   secondaryMetadata?: readonly InlineMetadataItem[];
-  /**
-   * One muted line under the values, cut to one line: what the unit waits for, or what it is doing
-   * now. Never why it is in its state: that reason goes behind a details control beside its badge
-   * (or on its own page), so a row keeps its height.
-   */
+  /** A line of text under the values. It is truncated. */
   description?: string;
-  /** A value read at the right, before the actions, such as a price to compare. */
+  /** Content aligned to the end, before the actions, such as a price. */
   endContent?: ReactNode;
   /**
-   * For a row whose unit has a view of its own (its page): the row then ends with a chevron, after
-   * its actions, which opens that view with one press. `label` names the chevron ("Open" and the unit's
-   * name), and `onPress` does the opening. On the row itself a click selects, and a double click
-   * or Enter opens, which is the list's `onAction`.
+   * Displays a chevron button that opens the page of the item. Set `onAction` of the `GridList` to
+   * the same action.
    */
   openAction?: OpenAction;
-  /** The row's controls at the right: buttons and icon actions first, the vertical-dots menu last. */
+  /** Buttons at the end of the row. Place an `ActionMenu` last. */
   actions?: ReactNode;
   /**
-   * For a list in which only some rows have a menu, set on every row of it: a row that has no
-   * actions then keeps the place the menu takes in the others, so that the end value ends at
-   * the same place in every row.
+   * Whether space for an action menu is reserved in a row without `actions`. Set it when only some
+   * rows have a menu, so that `endContent` is aligned. Defaults to `false`.
    */
   hasActionSpace?: boolean;
-  /** What shows under the row's lines, such as a failure's Alert. */
+  /** Content below the row, such as an `Alert`. */
   children?: ReactNode;
 };
 
 /**
- * The one layout of a row in a `GridList`, so every list reads the same: an optional drag handle
- * and media, the title and its badges on the first line, the metadata lines and a description under
- * them, an end value, the chevron of a row that opens a view, and the actions centered at the
- * right, and anything else, such as a failure, below. The end values of a list are compared down its rows, so they end at one
- * place: a list in which only some rows have a menu says so on its rows (`hasActionSpace`), and
- * no caller pads a row itself. A row that needs a different layout is a reason to extend this
- * one, not to lay out a `GridListItem` by hand.
+ * A `GridListItem` with a standard layout for a title, status, metadata and actions.
  */
 export const GridListRow = ({
   id,

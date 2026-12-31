@@ -8,12 +8,14 @@ const PeoplePage = () => (
     <Example
       title='Avatars'
       description='Pictures, initials where there is none, and dots for presence'
+      docs='avatar'
     >
       <Avatars />
     </Example>
     <Example
       title='Avatar groups'
       description='Each tucked under the one before, the rest counted'
+      docs='avatar'
     >
       <AvatarGroups />
     </Example>

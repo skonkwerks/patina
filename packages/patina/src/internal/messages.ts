@@ -21,7 +21,7 @@ export type Messages = {
   };
   /** `AvatarGroup`. */
   avatarGroup: {
-    /** The name of the avatar that stands for the ones not shown, by their number: "4 more". */
+    /** The accessible name of the avatar that represents the remaining items: "4 more". */
     moreLabel: (count: number) => string;
   };
   /** `Board` and `BoardPalette`. */

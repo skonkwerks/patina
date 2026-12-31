@@ -11,79 +11,63 @@ import { graphemesOf, nameInitials } from './initials.js';
 import type { AvatarRadius } from './outline.js';
 import { avatarStyles } from './styles.js';
 
-/** A dot on an avatar: a person's presence or something waiting for them, in words as well. */
+/**
+ * A status dot on an `Avatar`.
+ */
 export type AvatarDot = Readonly<{
   /**
-   * Its color: `success` for online, `warning` for away, `error` for busy or unread, `neutral` for
-   * offline.
+   * The color of the dot, such as `success` for online, `warning` for away, `error` for busy and
+   * `neutral` for offline.
    */
   tone: StatusTone;
   /**
-   * Its shape: `solid` unless given, a `ring`, a `crescent`, or a `bar` across it. Where dots tell
-   * states apart, as a presence does, each state takes its own shape as well as its own tone, since
-   * a color alone is lost to many eyes: online a solid `success` dot, away a `warning` crescent,
-   * busy an `error` bar, offline a `neutral` ring. A dot that only says something is waiting, such
-   * as unread messages, stays solid, and stands at a top corner while a presence stands at a bottom
-   * one, so a solid dot's meaning shows in its place as well as its color.
+   * The shape of the dot. Use a different shape for each status, so that they can be distinguished
+   * without color. Defaults to `solid`.
    */
   shape?: AvatarDotShape;
-  /** What it says, for assistive technology, such as "Online" or "3 unread". */
+  /** The status as text for assistive technology, such as "Online". */
   label: string;
   /**
-   * The corner it stands at; `top end` unless given, the place of a mark of something waiting. A
-   * presence gives a bottom corner.
+   * The corner of the avatar. Use a bottom corner for presence and a top corner for notifications.
+   * Defaults to `top end`.
    */
   placement?: AvatarDotPlacement;
 }>;
 
 export type AvatarProps = {
   /**
-   * The person's or the thing's name: the avatar's accessible name, and where its initials come
-   * from (the first letter of the first word and of the last). A name that gives no initial draws a
-   * person icon.
+   * The name of the person or organization. It is the accessible name and the source of the
+   * initials.
    */
   name: string;
-  /**
-   * The letters drawn in place of a picture, in place of the ones taken from `name`, such as an
-   * organization's own short name. An empty string draws the person icon, as for an anonymous
-   * visitor.
-   */
+  /** Text displayed instead of the initials of `name`. An empty string displays a person icon. */
   initials?: string;
-  /**
-   * The picture's address. The initials show while it loads and if it fails; it fades in when it
-   * arrives.
-   */
+  /** The URL of a picture. The initials are displayed while it loads and when it fails to load. */
   src?: string;
-  /** 24, 32 or 40 pixels; `md` unless given. In an `AvatarGroup`, the group's size. */
+  /** The size: 24, 32 or 40 pixels. An `AvatarGroup` overrides it. Defaults to `md`. */
   size?: AvatarSize;
   /**
-   * A circle (`full`, the default) or a square with rounded corners (`md`). In an `AvatarGroup`,
-   * the group's.
+   * The shape: `full` for a circle and `md` for a rounded square. An `AvatarGroup` overrides it.
+   * Defaults to `full`.
    */
   radius?: AvatarRadius;
-  /**
-   * A dot on the outline, in its tone and shape and with its words, at a corner. Not drawn in an
-   * `AvatarGroup`, nor its words read: the avatars overlap there, so a dot would be cut or covered.
-   * A presence belongs where each person shows in full, such as a list of members.
-   */
+  /** A status dot. It is not displayed in an `AvatarGroup`. */
   dot?: AvatarDot;
   /**
-   * The name is already shown beside the avatar, so assistive technology skips it rather than read
-   * the name twice. A dot's words are still read.
+   * Whether the avatar is hidden from assistive technology because the name is displayed next to
+   * it. The label of `dot` remains available. Defaults to `false`.
    */
   isDecorative?: boolean;
   /**
-   * Layout only, such as a margin; merged last. A larger avatar sets `[--avatar-size:4rem]` here.
+   * Additional class names for layout. For a custom size, set the CSS variable `--avatar-size`,
+   * such as `[--avatar-size:4rem]`.
    */
   className?: string;
 };
 
 /**
- * A person, or an organization or a bot, as their picture, or their initials when there is no
- * picture or it fails to load, or a person icon when the name gives no initial. It is drawn as one
- * SVG, so it is sharp at any size and the initials scale with it. A dot marks presence or
- * something waiting, cut into the outline with a gap. In an `AvatarGroup` it takes the group's
- * size and shape, tucks under the avatar before it, and draws no dot.
+ * The picture of a person or organization. Without a picture, it displays initials, or an icon
+ * when there are none.
  */
 export const Avatar = ({
   name,

@@ -2,7 +2,9 @@ import { createContext } from 'react';
 
 import type { AvatarRadius } from './outline.js';
 
-/** The avatar scale, the naming spec's words: 24, 32 (the default) and 40 pixels. */
+/**
+ * The sizes of an avatar: 24, 32 and 40 pixels.
+ */
 export type AvatarSize = 'sm' | 'md' | 'lg';
 
 /**

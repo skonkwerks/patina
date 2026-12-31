@@ -1,8 +1,7 @@
 import { DOT_RADIUS } from './geometry.js';
 
 /**
- * A dot's shape, so a state shows in more than its color: `solid`, a `ring`, a `crescent`, or a
- * `bar` across it.
+ * The shapes of a status dot.
  */
 export type AvatarDotShape = 'solid' | 'ring' | 'crescent' | 'bar';
 

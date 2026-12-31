@@ -4,20 +4,27 @@ import { alertDialogDoc } from './alertdialog.js';
 import { appShellDoc } from './appshell.js';
 import { areaChartDoc } from './areachart.js';
 import { areaRangeChartDoc } from './arearangechart.js';
+import { avatarDoc } from './avatar.js';
 import { barChartDoc } from './barchart.js';
 import { boardDoc } from './board.js';
 import { bubbleChartDoc } from './bubblechart.js';
 import { carouselDoc } from './carousel.js';
 import { cartesianChartDoc } from './cartesianchart.js';
+import { chipDoc } from './chip.js';
 import { collectionPreferencesDoc } from './collectionpreferences.js';
 import { columnChartDoc } from './columnchart.js';
 import { commandPaletteDoc } from './commandpalette.js';
+import { countDoc } from './count.js';
 import { dropZoneDoc } from './dropzone.js';
 import { emptyStateDoc } from './emptystate.js';
 import { filePickerDoc } from './filepicker.js';
 import { gaugeDoc } from './gauge.js';
+import { gridListRowDoc } from './gridlistrow.js';
 import { headerDoc } from './header.js';
+import { iconMarkDoc } from './iconmark.js';
+import { imageOverlayDoc } from './imageoverlay.js';
 import { infoButtonDoc } from './infobutton.js';
+import { inlineMetadataDoc } from './inlinemetadata.js';
 import { laneChartDoc } from './lanechart.js';
 import { lineChartDoc } from './linechart.js';
 import { loadStatusDoc } from './loadstatus.js';
@@ -28,6 +35,7 @@ import { navigationTreeDoc } from './navigationtree.js';
 import { paginationDoc } from './pagination.js';
 import { pieChartDoc } from './piechart.js';
 import { pipelineDoc } from './pipeline.js';
+import { propertyListDoc } from './propertylist.js';
 import { scatterChartDoc } from './scatterchart.js';
 import { segmentedBarDoc } from './segmentedbar.js';
 import { selectionTrayDoc } from './selectiontray.js';
@@ -96,6 +104,14 @@ export const componentDocs: readonly ComponentDoc[] = [
   actionMenuDoc,
   splitButtonDoc,
   infoButtonDoc,
+  avatarDoc,
+  chipDoc,
+  countDoc,
+  propertyListDoc,
+  inlineMetadataDoc,
+  gridListRowDoc,
+  iconMarkDoc,
+  imageOverlayDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

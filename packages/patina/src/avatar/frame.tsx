@@ -7,7 +7,9 @@ import { DOT_RADIUS, edgeInset, GAP, GROUP_STEP } from './geometry.js';
 import { type AvatarRadius, Outline } from './outline.js';
 import { avatarStyles } from './styles.js';
 
-/** Where an avatar's dot stands: a corner, `end` and `start` following the reading direction. */
+/**
+ * The corners for a status dot. `start` and `end` follow the reading direction.
+ */
 export type AvatarDotPlacement =
   'top end' | 'bottom end' | 'top start' | 'bottom start';
 

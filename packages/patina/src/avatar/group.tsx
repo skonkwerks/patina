@@ -6,34 +6,27 @@ import type { AvatarRadius } from './outline.js';
 import { avatarGroupStyles } from './styles.js';
 
 export type AvatarGroupProps<T extends Readonly<{ id: Key }>> = {
-  /** The group's name, for assistive technology, such as "Project members". */
+  /** The accessible name of the group, such as "Project members". */
   'aria-label': string;
-  /** The people, or things, in the group, first on top, each with an `id` that stays its own. */
+  /** The data of the avatars. Each item requires an `id`. */
   items: readonly T[];
-  /**
-   * One item's avatar, such as `(person) => <Avatar name={person.name} src={person.picture} />`.
-   */
+  /** Renders the `Avatar` of an item. */
   children: (item: T) => ReactNode;
   /**
-   * The most avatars shown; the rest are counted in one more avatar after them, "+4", named "4
-   * more". All are shown unless given.
+   * The maximum number of avatars. Remaining items are displayed as a number, such as "+4".
+   * Defaults to all items.
    */
   maxVisible?: number;
-  /** Every avatar's size: 24, 32 or 40 pixels; `md` unless given. */
+  /** The size of all avatars. Defaults to `md`. */
   size?: AvatarSize;
-  /** Every avatar's shape: circles (`full`, the default) or squares with rounded corners (`md`). */
+  /** The shape of all avatars. Defaults to `full`. */
   radius?: AvatarRadius;
-  /** Layout only, such as a margin; merged last. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * A few people as one row of avatars, each tucked under the one before it so only a crescent of it
- * shows, the first on top. The cut is a mask with a gap, so it shows the page behind on any
- * background and in either reading direction. Every avatar takes the group's size and shape, and
- * draws no dot, which the overlap would cut or cover. With `maxVisible`, the rest are one more
- * avatar, their count. Like React Aria's collections, it takes
- * its `items` and draws each with `children`, keyed by the item's `id`.
+ * A row of overlapping avatars.
  */
 export const AvatarGroup = <T extends Readonly<{ id: Key }>>({
   'aria-label': label,

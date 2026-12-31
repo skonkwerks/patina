@@ -3,32 +3,30 @@ import type { ReactNode } from 'react';
 import { InlineSeparator } from '../inlineseparator/index.js';
 import { inlineMetadataStyles } from './styles.js';
 
+/**
+ * A value of an `InlineMetadata`.
+ */
 export type InlineMetadataItem = Readonly<{
-  /** Stable within the line, such as the property the value shows. */
+  /** A unique identifier. */
   id: string;
-  /** Text from the vocabulary or the data, or an element that renders one, such as a price or a `code` command. */
+  /** The text or element to display. */
   value: ReactNode;
 }>;
 
 export type InlineMetadataProps = {
-  /** The values, in order. */
+  /** The values, in display order. */
   items: readonly InlineMetadataItem[];
-  /** `sm` (the default) under a row's title; `md` is body size, for a line that stands on its own. */
+  /** The text size. Defaults to `sm`. */
   size?: 'sm' | 'md';
-  /**
-   * The values in the muted text color (the default), as under a row's title, where they are
-   * secondary. `false` draws them in the body text color, for a line that is the content itself,
-   * such as a chart's legend of figures; the pipe between them stays muted.
-   */
+  /** Whether the values are displayed in the muted text color. Defaults to `true`. */
   isMuted?: boolean;
-  /** Layout only: the line's place in its parent. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * One line of metadata values, muted under a row's title (`isMuted`), never wrapping (each value is
- * cut where it runs out of room), separated by a spaced pipe, Patina's `InlineSeparator`. The values are a list, so assistive technology reads them as separate items; the
- * pipe is decorative and hidden from it.
+ * A single line of values separated by vertical lines, for secondary information about an item.
+ * Values that do not fit are truncated.
  */
 export const InlineMetadata = ({
   items,

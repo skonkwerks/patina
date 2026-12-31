@@ -37,6 +37,7 @@ const CollectionsPage = () => (
       title='Rows in a grid list'
       description='Files in the row layout every list shares'
       hint='Double-click a row, press Enter on it, or press its chevron to open it.'
+      docs='gridlistrow'
     >
       <FilesList />
     </Example>
@@ -88,6 +89,7 @@ const CollectionsPage = () => (
     <Example
       title='Property list and inline metadata'
       description="An order's values, and a line of values under a name"
+      docs='propertylist'
     >
       <PropertyList
         className='w-full max-w-md'

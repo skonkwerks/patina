@@ -1,6 +1,8 @@
 import { SQUARE_CORNER } from './geometry.js';
 
-/** An avatar's shape: a circle, or a square with rounded corners for an organization or a bot. */
+/**
+ * The shapes of an avatar: a rounded square or a circle.
+ */
 export type AvatarRadius = 'md' | 'full';
 
 export type OutlineProps = {

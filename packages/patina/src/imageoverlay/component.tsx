@@ -3,22 +3,19 @@ import type { ReactNode } from 'react';
 import { imageOverlayStyles } from './styles.js';
 
 export type ImageOverlayProps = {
-  /** The icon, such as a Tabler icon with `aria-hidden`; the marker sizes it. */
+  /** An icon with `aria-hidden`. Its size is set by the component. */
   children: ReactNode;
   /**
-   * What the marker means, as its accessible name. Left out, the marker is decorative and hidden
-   * from assistive technology, for a meaning already said elsewhere (such as a video's own name).
+   * The meaning of the icon for assistive technology. Without it, the overlay is hidden from
+   * assistive technology.
    */
   'aria-label'?: string;
-  /** Placement over the picture, such as `absolute top-2 right-2`. */
+  /** Additional class names for the position, such as `absolute top-2 right-2`. */
   className?: string;
 };
 
 /**
- * A non-interactive marker drawn over a picture, such as a mark that the item is a video. Named, it
- * is an image with a name; unnamed, it is decoration. It shows no hover text, since words a pointer
- * alone can reach are lost to keyboard and touch. A control over a picture is an `IconButton`, not
- * this.
+ * An icon on a contrasting background, displayed over a picture. It is not interactive.
  */
 export const ImageOverlay = ({
   children,

@@ -2,29 +2,34 @@ import type { ReactNode } from 'react';
 
 import { propertyListStyles } from './styles.js';
 
+/**
+ * A property of a `PropertyList`.
+ */
 export type PropertyListItem = Readonly<{
-  /** Stable within the list, such as the property's field name; the row's identity. */
+  /** A unique identifier. */
   id: string;
-  /** The property's name, in words. */
+  /** The name of the property. */
   label: string;
-  /** The value: text, or an element such as a link or a chip. Empty (`''`, `null`, or left out) shows `emptyValue`. */
+  /** The value. `emptyValue` is displayed when it is empty. */
   value?: ReactNode;
 }>;
 
 export type PropertyListProps = {
-  /** The properties, in order: each a label and its value. */
+  /** The properties, in display order. */
   items: readonly PropertyListItem[];
-  /** What a property with no value shows, such as "None", so an empty value is said rather than left blank. */
+  /** The text displayed for a property without a value, such as "None". */
   emptyValue: string;
-  /** `horizontal` (the default): label beside value; `stacked`: label above value, for a narrow panel. */
+  /**
+   * The position of the labels: `horizontal` places them beside the values, and `stacked` above the
+   * values. Defaults to `horizontal`.
+   */
   layout?: 'horizontal' | 'stacked';
-  /** Layout only, such as a width or a margin. */
+  /** Additional class names for layout, such as a width. */
   className?: string;
 };
 
 /**
- * A description list of a thing's properties: each label is a term (`dt`) and each value its
- * description (`dd`), so assistive technology reads every pair together.
+ * Displays the properties of an item as a description list.
  */
 export const PropertyList = ({
   items,

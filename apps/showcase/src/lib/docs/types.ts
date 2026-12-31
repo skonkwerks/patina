@@ -50,7 +50,15 @@ export type ComponentSlug =
   | 'statedetails'
   | 'actionmenu'
   | 'splitbutton'
-  | 'infobutton';
+  | 'infobutton'
+  | 'avatar'
+  | 'chip'
+  | 'count'
+  | 'propertylist'
+  | 'inlinemetadata'
+  | 'gridlistrow'
+  | 'iconmark'
+  | 'imageoverlay';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding
