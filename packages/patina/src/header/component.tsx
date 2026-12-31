@@ -9,45 +9,52 @@ import {
 import { PhoneLayoutContext } from '../internal/phone.js';
 import { headerStyles } from './styles.js';
 
-/** `page` for the page's own heading; `section` for a heading under it, one size smaller. */
+/**
+ * `page` is the heading of a page. `section` is the heading of a section, one size smaller.
+ */
 export type HeaderVariant = 'page' | 'section';
 
-/** The heading element: 1 for the page, 2 for a section, 3 and 4 for sections nested deeper. */
+/**
+ * The level of the heading element, from 1 to 4.
+ */
 export type HeaderLevel = HeadingLevel;
 
 export type HeaderProps = {
-  /** The look, as `HeaderVariant` says. `page` by default. */
+  /** The size of the header. Defaults to `page`. */
   variant?: HeaderVariant;
-  /** The heading element, which keeps the outline correct: by default 1 for `page` and 2 for `section`. */
+  /**
+   * The level of the heading element. Set it for sections nested in a section. Defaults to 1 for
+   * `page` and 2 for `section`.
+   */
   level?: HeaderLevel;
   /** The heading text. */
   title: string;
   /**
-   * The heading element's id, for a component named by the title through `aria-labelledby`, such
-   * as a carousel or a list the section holds. Its name then reads the count too, as the heading
-   * does.
+   * The `id` of the heading element, for `aria-labelledby` of another element. The resulting name
+   * includes the count.
    */
   titleId?: string;
-  /** A count after the title in muted text, formatted by the caller, such as `(3)`. Give it once the number is known. */
+  /** The number of items as text, such as "(3)". Displayed after the title in muted text. */
   count?: string;
-  /** One short phrase under the title, on one line, cut at its end. Instructions belong in the page's help, not here. */
+  /** A short description under the title. It is limited to one line and truncated. */
   description?: string;
-  /** Artwork before the title and description, in a square as tall as both. */
+  /**
+   * An image or icon before the title and description, displayed as a square of the same height.
+   */
   media?: ReactNode;
-  /** The info control right beside the title, such as an `InfoButton` that opens the page's help. */
+  /** An information button after the title, such as `InfoButton`. */
   info?: ReactNode;
-  /** Badges after the info control, such as a state `Chip`. */
+  /** Status badges after the information button, such as `Chip`. */
   badges?: ReactNode;
-  /** The controls that act on the whole page or section, at the right; an overflow menu comes last. */
+  /** The actions of the page or section, aligned to the end. Place an overflow menu last. */
   actions?: ReactNode;
 };
 
 /**
- * The one header for pages and sections: the title with an optional count, the info control and
- * badges beside it, the actions at the right, and a description under the title. A page renders it
- * through `Page`; a section renders it directly with `variant='section'`, and a section inside a
- * section also passes `level={3}`. A page's heading takes the focus when the focus would otherwise
- * fall (`focusPageHeading`), without being a Tab stop.
+ * The heading of a page or section, with an optional count, description, information button,
+ * badges and actions. `Page` renders it for the page heading. Use `variant="section"` for
+ * sections. The heading of a page can receive focus from `focusPageHeading` without being in the
+ * tab order.
  */
 export const Header = ({
   variant = 'page',

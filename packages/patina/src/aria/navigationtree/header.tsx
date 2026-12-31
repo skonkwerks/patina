@@ -11,15 +11,17 @@ export const navigationTreeHeaderStyles = tv({
 });
 
 export type NavigationTreeHeaderProps = {
-  /** The group's name. */
+  /** The name of the section. */
   children: ReactNode;
-  /** Visually hidden on the collapsed rail; it still names its group. */
+  /**
+   * Whether the header is visually hidden. It continues to name the section for assistive
+   * technology. Defaults to `false`.
+   */
   isHidden?: boolean;
 };
 
 /**
- * A group's header: small, muted text over its destinations. On the collapsed rail it is visually
- * hidden (`isHidden`) and keeps naming its group.
+ * The visible name of a `NavigationTreeSection`.
  */
 export const NavigationTreeHeader = ({
   children,

@@ -30,20 +30,22 @@ export type NavigationTreeLinkProps = Omit<
   AriaNavigationTreeItemProps,
   'children' | 'className' | 'focusMode'
 > & {
-  /** The link's content: an icon and the destination's name. */
+  /** The content of the link: an icon and the name of the page. */
   children: ReactNode;
-  /** Shown beside the link on hover and focus; for a rail where the name is visually hidden. */
+  /**
+   * Text displayed in a tooltip on hover and keyboard focus, for links whose name is visually
+   * hidden.
+   */
   tooltip?: string;
   /**
-   * The current page is below this destination: the item is marked like the current one, and the
-   * link is announced as the current location rather than the current page.
+   * Whether the current page is below this link in the hierarchy. The link is styled as current and
+   * exposed as `aria-current="location"`. Defaults to `false`.
    */
   isCurrentSection?: boolean;
 };
 
 /**
- * One destination. Focus moves to the link itself, so a tooltip shows on keyboard focus as well as on
- * hover.
+ * A link in a `NavigationTree`. It requires an `id`, an `href` and a `textValue`.
  */
 export const NavigationTreeLink = ({
   children,

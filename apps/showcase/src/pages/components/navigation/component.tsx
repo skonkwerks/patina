@@ -119,6 +119,7 @@ const NavigationPage = () => (
       title='Section header'
       description="A section's header with every part"
       hint="Press the info control to open the section's help in the side panel."
+      docs='header'
     >
       <ActivityHeader />
     </Example>
@@ -126,6 +127,7 @@ const NavigationPage = () => (
       title='Navigation tree'
       description="A few of the site's pages, the current one marked"
       hint='Tab reaches the tree once, and the arrow keys move between its links.'
+      docs='navigationtree'
     >
       <GalleryNavigation />
     </Example>
@@ -169,6 +171,7 @@ const NavigationPage = () => (
       title='Command palette'
       description='Commands to search and run'
       hint='Press Commands, type a few letters, and press Enter to run the command.'
+      docs='commandpalette'
     >
       <Palette />
     </Example>

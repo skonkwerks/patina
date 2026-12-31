@@ -14,20 +14,15 @@ import { ScrollBars } from '../../scrollbars/bars.js';
 import { useOpenShortcut } from './shortcut.js';
 import { commandPaletteStyles } from './styles.js';
 
-/**
- * Who filters the commands as the person types: the palette, by their text, or the app, which holds
- * the search's text and passes the commands it found.
- */
+/** Whether the component or the application filters the commands. */
 type CommandPaletteSearch =
   | {
       /**
-       * The search field's text, held by the app, which then filters and orders the commands
-       * itself, such as through a search index that forgives a typo or knows another name: the
-       * palette shows the commands it is given, in their order, and filters none. Without it the
-       * palette filters them by their text.
+       * The text of the search field (controlled). When set, the application filters and orders the
+       * commands. Without it, the component filters commands by their text.
        */
       inputValue: string;
-      /** Called with the search field's new text as the person types or clears it. */
+      /** Called when the text of the search field changes. Required with `inputValue`. */
       onInputChange: (value: string) => void;
     }
   | { inputValue?: undefined; onInputChange?: undefined };
@@ -44,46 +39,37 @@ export type CommandPaletteProps<T extends object> = Omit<
   | 'aria-labelledby'
 > & {
   /**
-   * Runs a command, given its key. The palette closes once the command has run; when it returns a
-   * promise, such as a navigation's (`navigate()` in TanStack Router), the palette holds open until
-   * the promise settles, as a dialog does while a write started from it is pending: nothing
-   * dismisses it, the command shows the pending spinner, and no other command runs. On a phone that matters: the palette is a sheet, and a router that puts
-   * every scrolled element's position back once the new page renders would set a sheet closing as
-   * the navigation starts back up, leaving it stuck over the page.
+   * Called with the `id` of the selected command. When it returns a promise, the palette stays open
+   * with a progress indicator until the promise settles, and cannot be dismissed. Return the
+   * promise of a navigation, so that the palette closes after the new page is rendered.
    */
   onAction?: (key: Key) => void | Promise<unknown>;
-  /** Whether the palette is open; it is opened from state, by its shortcut or by a control. */
+  /** Whether the palette is open. */
   isOpen: boolean;
-  /** Called with `true` when the shortcut opens it, and with `false` when it closes. */
+  /** Called when the palette opens by `shortcutKey` or closes. */
   onOpenChange: (isOpen: boolean) => void;
-  /** The dialog's title, which also names the list of commands, such as "Commands". */
+  /** The title of the dialog, which also names the list of commands. */
   title: string;
-  /** Accessible name of the icon-only close control in the title row, such as "Close". */
+  /** The accessible name of the close button. */
   closeLabel: string;
-  /** Accessible name of the search field, such as "Search commands". */
+  /** The accessible name of the search field. */
   searchLabel: string;
-  /** A short hint in the search field, never a label: what it covers, such as "Search commands". */
+  /**
+   * Placeholder text for the search field, such as an example. It does not replace `searchLabel`.
+   */
   placeholder?: string;
-  /** What the list says when the search matches no command, such as "No matching commands". */
+  /** The text displayed when no command matches. */
   emptyText: string;
   /**
-   * The key that opens the palette from anywhere on the page together with the platform's command
-   * modifier (Command on Apple's systems, Control elsewhere), such as `k`. None by default: which
-   * shortcut an application claims is its own choice.
+   * A key that opens the palette in combination with Command on Apple platforms and Control on
+   * others, such as `k`. Without it, there is no shortcut.
    */
   shortcutKey?: string;
 } & CommandPaletteSearch;
 
 /**
- * A command palette: a search field over a list of commands in a modal, React Aria's `Autocomplete`
- * around a `Menu`. Typing filters the commands (by their text, ignoring case and accents, or, when
- * the app holds the search's text, as the app finds them), the arrow keys move through what is
- * left while the focus stays in the field, and Enter or a press runs a command (its `onAction`, or
- * the palette's) and closes the palette, once the palette's `onAction` has settled when it returns
- * a promise. Escape clears the search first, as every search field
- * does, and closes the palette once it is empty; the focus then returns to where it was. The
- * commands are `MenuItem`s, which may be grouped by `MenuSeparator`s; a command that cannot apply
- * now is left out of them, not disabled.
+ * A modal dialog with a search field and a list of commands. Commands are `MenuItem`s, optionally
+ * grouped by `MenuSeparator`. Omit commands that are not available instead of disabling them.
  */
 export const CommandPalette = <T extends object>({
   isOpen,

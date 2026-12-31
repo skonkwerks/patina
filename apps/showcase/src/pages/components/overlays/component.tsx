@@ -41,6 +41,7 @@ const OverlaysPage = () => (
       title='A dialog of steps'
       description='An import in three steps'
       hint='Move with Next and Back, or press a step under the title.'
+      docs='stepper'
     >
       <ImportDialog />
     </Example>

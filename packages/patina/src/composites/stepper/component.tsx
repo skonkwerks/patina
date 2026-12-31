@@ -1,36 +1,38 @@
 import { ButtonBase } from '../../aria/button/base.js';
 import { stepperStyles, stepStyles } from './styles.js';
 
+/**
+ * A step of a `Stepper`.
+ */
 export type Step = Readonly<{
-  /** The step's stable id. */
+  /** A unique identifier, used in `currentStep`. */
   id: string;
-  /** The step's name, in words. */
+  /** The name of the step. */
   label: string;
-  /** Why the step cannot be moved to now, as the dialog's own Back and Next say it; while it is given, the step is disabled and says why. */
+  /** The explanation of why the step is not available. Setting it disables the step. */
   disabledReason?: string;
-  /** The step cannot be moved to and there is nothing to say, such as while the dialog is at work. */
+  /**
+   * Whether the step is disabled without an explanation, such as while the form is submitted.
+   * Defaults to `false`.
+   */
   isDisabled?: boolean;
 }>;
 
 export type StepperProps = {
   /** The steps, in order. */
   steps: readonly Step[];
-  /** The id of the step the dialog is on. */
+  /** The `id` of the current step. */
   currentStep: string;
-  /** The steps' name, such as "Import steps": the list has no visible heading. */
+  /** The accessible name, such as "Import steps". */
   'aria-label': string;
-  /** Moves to another step. It is not called for the current one, which there is no moving to. */
+  /** Called with the `id` of the step the user selects. It is not called for the current step. */
   onStepChange: (id: string) => void;
 };
 
 /**
- * The steps of a dialog of steps, under its title, in order, with the current one marked
- * (`aria-current="step"`). Each step is a button that moves to that step under the same rules as the
- * dialog's own Back and Next: a step that cannot be moved to is disabled and says why. The current
- * step stays a focusable button whose press does nothing, on purpose: the step that was pressed
- * keeps the focus once it becomes current, and `aria-current="step"` says that it is where the
- * dialog is, so it needs no reason of its own. An ordered list of buttons fits: no React Aria
- * widget is a sequence of independent actions in order.
+ * Displays the steps of a multi-step form in order and navigates between them. Steps are buttons
+ * in an ordered list. Apply the same conditions to `disabledReason` as to the Back and Next
+ * buttons of the form.
  */
 export const Stepper = ({
   steps,

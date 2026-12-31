@@ -7,16 +7,15 @@ export const navigationTreeSectionStyles = tv({
 });
 
 export type NavigationTreeSectionProps = {
-  /** The section's key, unique among every key in the tree, its items' included. */
+  /** A unique identifier among all sections and links of the tree. */
   id: string;
-  /** The section's header (`NavigationTreeHeader`) and its items. */
+  /** A `NavigationTreeHeader` followed by `NavigationTreeLink`s. */
   children: ReactNode;
 };
 
 /**
- * A group of destinations under a `NavigationTreeHeader`, which names the group to assistive
- * technology. A group after the first is set off from the one above by a line, which stays on the
- * collapsed rail, where the header is hidden, so the groups still read as groups there.
+ * A group of links in a `NavigationTree`, named by its `NavigationTreeHeader`. Sections are
+ * separated by a line.
  */
 export const NavigationTreeSection = ({
   id,

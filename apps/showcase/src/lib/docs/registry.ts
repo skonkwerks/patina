@@ -7,11 +7,14 @@ import { carouselDoc } from './carousel.js';
 import { cartesianChartDoc } from './cartesianchart.js';
 import { collectionPreferencesDoc } from './collectionpreferences.js';
 import { columnChartDoc } from './columnchart.js';
+import { commandPaletteDoc } from './commandpalette.js';
 import { gaugeDoc } from './gauge.js';
+import { headerDoc } from './header.js';
 import { laneChartDoc } from './lanechart.js';
 import { lineChartDoc } from './linechart.js';
 import { mediaViewerDoc } from './mediaviewer.js';
 import { multiSelectDoc } from './multiselect.js';
+import { navigationTreeDoc } from './navigationtree.js';
 import { paginationDoc } from './pagination.js';
 import { pieChartDoc } from './piechart.js';
 import { pipelineDoc } from './pipeline.js';
@@ -20,6 +23,7 @@ import { segmentedBarDoc } from './segmentedbar.js';
 import { selectionTrayDoc } from './selectiontray.js';
 import { sparklineDoc } from './sparkline.js';
 import { statDoc } from './stat.js';
+import { stepperDoc } from './stepper.js';
 import { textFilterDoc } from './textfilter.js';
 import { timelineChartDoc } from './timelinechart.js';
 import { timeRangePickerDoc } from './timerangepicker.js';
@@ -56,6 +60,10 @@ export const componentDocs: readonly ComponentDoc[] = [
   textFilterDoc,
   collectionPreferencesDoc,
   multiSelectDoc,
+  headerDoc,
+  navigationTreeDoc,
+  stepperDoc,
+  commandPaletteDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

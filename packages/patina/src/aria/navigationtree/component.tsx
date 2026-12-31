@@ -11,17 +11,16 @@ export type NavigationTreeProps<T extends object> = Omit<
   AriaNavigationTreeProps<T>,
   'className'
 > & {
-  /** Layout only. */
+  /** Additional class names for layout, such as a width. */
   className?: string;
-  /** The tree's element, such as for the scrollbar Patina draws over it. */
+  /** A ref to the element of the tree. */
   ref?: Ref<HTMLDivElement>;
 };
 
 /**
- * Navigation through a set of destinations. React Aria supplies the tree semantics, arrow-key
- * movement, typeahead, and `aria-current='page'` on the item whose `href` matches `selectedRoute`,
- * which is the current page's path.
- * Place it inside a `<nav>` landmark with an `aria-label`.
+ * A tree of links to the pages of an application. The link whose `href` equals `selectedRoute` is
+ * identified as the current page. Place it in a `<nav>` element with an `aria-label`. `Sidebar`
+ * includes it.
  */
 export const NavigationTree = <T extends object>({
   className,
