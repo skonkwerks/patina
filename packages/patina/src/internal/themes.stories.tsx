@@ -332,8 +332,8 @@ const meetChartRules = async (
 /**
  * Every built-in theme meets the token contract in both modes: each text reaches 4.5:1 on its fill
  * and its hover, and as an action's or a status's color on a layer; a control's edge and the focus
- * ring reach 3:1 on every layer, and the ring on a selected row (primary at 10% and 12% on the
- * surface). Each gives its own chart palette, and the palette keeps to the contract's lightness
+ * ring reach 3:1 on every layer. On a selected row (primary at 10% on the surface, and at 12% under
+ * the pointer) the surface's text and its muted text reach 4.5:1, and the ring 3:1. Each gives its own chart palette, and the palette keeps to the contract's lightness
  * band and chroma floor, with each pair of neighbors apart for readers with protanopia or
  * deuteranopia and for every reader. The story's own colors are the themes', not the one
  * Storybook draws in.
@@ -377,6 +377,15 @@ export const MeetTheContract: Story = {
           contrastRatio(color('focus-ring'), selected),
           `${name}: focus-ring on primary at ${String(share * 100)}%`,
         ).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
+        for (const text of [
+          'surface-foreground',
+          'surface-foreground-muted',
+        ] as const) {
+          await expect(
+            contrastRatio(color(text), selected),
+            `${name}: ${text} on primary at ${String(share * 100)}%`,
+          ).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+        }
       }
     }
   },

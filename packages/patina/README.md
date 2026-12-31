@@ -159,7 +159,7 @@ const ColorTheme = () => {
 
 The theme takes effect once the app has rendered. To show a remembered theme from the first paint, set `data-patina-theme` from your storage in a small script file that the page's `<head>` loads: a file, not an inline script, so a Content Security Policy can forbid inline scripts.
 
-**A theme of your own:** copy one of the theme files into your app, give the theme its own name in its selector (`[data-patina-theme='acme']`), and change the colors: each token's light value is its `--patina-light-*`, and its dark one its `--patina-dark-*`. Keep each text color at 4.5:1 on its fill and the edges at 3:1. An app that would rather keep its own variable names can still define the `--color-*` tokens itself, in a Tailwind `@theme inline` block, in place of `theme.css`, and then gives the page its base look itself: the font, the canvas and its text, and the color scheme.
+**A theme of your own:** copy one of the theme files into your app, give the theme its own name in its selector (`[data-patina-theme='acme']`), and change the colors: each token's light value is its `--patina-light-*`, and its dark one its `--patina-dark-*`. Keep each text color at 4.5:1 on its fill and the edges at 3:1. The surface's text and muted text also stand on a selected row, which is `primary` at 10% on the surface, and at 12% under the pointer, so keep them at 4.5:1 there too. An app that would rather keep its own variable names can still define the `--color-*` tokens itself, in a Tailwind `@theme inline` block, in place of `theme.css`, and then gives the page its base look itself: the font, the canvas and its text, and the color scheme.
 
 ## The app shell
 

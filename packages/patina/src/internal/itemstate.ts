@@ -6,8 +6,9 @@ import { focusRing } from './focus.js';
 /**
  * The states of an item in a collection on a surface, defined once for a `GridList`'s rows and
  * tiles, a `Tree`'s rows and a `Table`'s rows: the focus ring inside its edge, a hover fill, a selected fill, and the
- * disabled look. The selected fills are light enough for the muted text and the chips an item holds
- * to keep their contrast on them; an app checks its text contrast on these two fills.
+ * disabled look. The surface's text and its muted text keep 4.5:1 on both selected fills in every
+ * built-in theme, as the token contract asks of any theme (`patina.css`) and the Themes story
+ * checks.
  *
  * A fill is never the only sign of selection, since color is never the only signal: a row adds
  * `rowStateStyles`' bar (a `Table`'s row draws the same bar in its first cell), and a tile its

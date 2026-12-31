@@ -17,16 +17,16 @@
   /* The light mode. */
   --patina-light-canvas: #faf4ed; /* base */
   --patina-light-canvas-foreground: #575279; /* text */
-  --patina-light-canvas-foreground-muted: #6b6789; /* adjusted for contrast */
+  --patina-light-canvas-foreground-muted: #6a6587; /* adjusted for contrast */
   --patina-light-canvas-border: #dfdad9; /* highlight med */
   --patina-light-surface: #fffaf3; /* surface */
   --patina-light-surface-foreground: #575279; /* text */
-  --patina-light-surface-foreground-muted: #6b6789; /* adjusted for contrast */
+  --patina-light-surface-foreground-muted: #6a6587; /* adjusted for contrast */
   --patina-light-surface-border: #dfdad9; /* highlight med */
   --patina-light-surface-hover: #f4ede8; /* highlight low */
   --patina-light-overlay: #fffaf3; /* surface */
   --patina-light-overlay-foreground: #575279; /* text */
-  --patina-light-overlay-foreground-muted: #6b6789; /* adjusted for contrast */
+  --patina-light-overlay-foreground-muted: #6a6587; /* adjusted for contrast */
   --patina-light-overlay-border: #cecacd; /* highlight high */
   --patina-light-overlay-hover: #f4ede8; /* highlight low */
   --patina-light-input: #fffaf3; /* surface */

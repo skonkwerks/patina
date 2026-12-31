@@ -21,7 +21,9 @@
  *
  * A fill's text, `{name}-foreground` and `{name}-foreground-muted`, must reach 4.5:1 against the
  * fill and, where the fill has one, against its `{name}-hover`, in every mode: a button's text
- * under the pointer, a hovered row's, a sortable table heading's.
+ * under the pointer, a hovered row's, a sortable table heading's. A selected row is `primary` at 10%
+ * on the surface, and at 12% under the pointer: `surface-foreground` and
+ * `surface-foreground-muted` must reach 4.5:1 on both.
  *
  *   Layers, back to front
  *   canvas   canvas-foreground   canvas-foreground-muted   canvas-border

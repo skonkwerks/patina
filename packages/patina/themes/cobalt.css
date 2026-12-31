@@ -19,21 +19,21 @@
   /* The light mode. */
   --patina-light-canvas: #f8fafc; /* background */
   --patina-light-canvas-foreground: #0f172a; /* foreground */
-  --patina-light-canvas-foreground-muted: #607087; /* muted-foreground, adjusted */
+  --patina-light-canvas-foreground-muted: #5b6b82; /* muted-foreground, adjusted */
   --patina-light-canvas-border: #e2e8f0; /* border */
   --patina-light-surface: #ffffff; /* card */
   --patina-light-surface-foreground: #0f172a; /* foreground */
-  --patina-light-surface-foreground-muted: #607087; /* muted-foreground, adjusted */
+  --patina-light-surface-foreground-muted: #5b6b82; /* muted-foreground, adjusted */
   --patina-light-surface-border: #e2e8f0; /* border */
   --patina-light-surface-hover: #f1f5f9; /* accent */
   --patina-light-overlay: #ffffff; /* popover */
   --patina-light-overlay-foreground: #0f172a; /* foreground */
-  --patina-light-overlay-foreground-muted: #607087; /* muted-foreground, adjusted */
+  --patina-light-overlay-foreground-muted: #5b6b82; /* muted-foreground, adjusted */
   --patina-light-overlay-border: #e2e8f0; /* border */
   --patina-light-overlay-hover: #f1f5f9; /* accent */
   --patina-light-input: #ffffff; /* card */
   --patina-light-input-foreground: #0f172a; /* foreground */
-  --patina-light-input-placeholder: #607087; /* muted-foreground, adjusted */
+  --patina-light-input-placeholder: #5b6b82; /* muted-foreground, adjusted */
   --patina-light-input-border: #e2e8f0; /* input */
   --patina-light-input-readonly: #f8fafc; /* background */
   --patina-light-input-readonly-foreground: #0f172a; /* foreground */
