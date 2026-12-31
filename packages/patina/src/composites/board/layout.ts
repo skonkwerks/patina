@@ -180,9 +180,8 @@ export const layoutWith = (
 };
 
 /**
- * The layout with an item added in the first place it fits, at the size it starts at. An item
- * already in it is left where it is. `BoardPalette` does this itself; it is for an app's own way of
- * adding an item.
+ * Returns the layout with an item added at the first free position, in its initial size. An item that
+ * is already in the layout is unchanged. Use it for a custom add control; `BoardPalette` calls it.
  */
 export const addToBoard = (
   layout: BoardLayout,
@@ -191,7 +190,7 @@ export const addToBoard = (
     items,
     columns = DEFAULT_COLUMNS,
   }: Readonly<{
-    /** Every item there is, as the board has them. */
+    /** The same `items` as the board. */
     items: readonly BoardEntry[];
     /** The board's `columns`, when it sets them. */
     columns?: number;
@@ -210,8 +209,7 @@ export const addToBoard = (
 };
 
 /**
- * The layout without an item, whose place the others close. A `BoardItem`'s own remove control does
- * this itself; it is for an app's own way of removing an item, such as from a menu.
+ * Returns the layout without an item. Use it for a custom remove control; `BoardItem` calls it.
  */
 export const removeFromBoard = (layout: BoardLayout, id: string): BoardLayout =>
   layout.filter((placement) => placement.id !== id);

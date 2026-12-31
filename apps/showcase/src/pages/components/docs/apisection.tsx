@@ -1,15 +1,67 @@
 import { Link } from '@skonkwerks/patina';
 
-import type { ComponentDoc, ComponentSource } from '../../../lib/docs/types.js';
+import type {
+  ComponentDoc,
+  ComponentSource,
+  PropertyLayout,
+} from '../../../lib/docs/types.js';
 import { sectionId } from '../../../lib/gallery.js';
+import type { Property } from '../../../lib/properties.js';
+import { CodeBlock } from './codeblock.js';
 import { ColoredCode } from './coloredcode.js';
 import { InlineText } from './inlinetext.js';
 import { PropertyRows } from './propertyrows.js';
 import { Reference } from './reference.js';
 import { Section, Subsection } from './section.js';
 
+/** A component's properties: the main ones, then the rest in groups that open. */
+const PropertyReference = ({
+  name,
+  layout,
+  properties,
+  source,
+  idPrefix,
+}: {
+  name: string;
+  layout: PropertyLayout;
+  properties: readonly Property[];
+  source: ComponentSource;
+  idPrefix: string;
+}) => {
+  const named = (names: readonly string[]) =>
+    names.flatMap((each) =>
+      properties.filter((property) => property.name === each),
+    );
+  return (
+    <Reference
+      headings={['Name', 'Type', 'Default']}
+      groups={layout.groups.map(({ title, names, isOpen }) => ({
+        id: `${idPrefix}-${sectionId(title)}`,
+        title,
+        isOpen,
+        content: (
+          <PropertyRows
+            label={title}
+            source={source}
+            properties={named(names)}
+          />
+        ),
+      }))}
+    >
+      {layout.main.length > 0 && (
+        <PropertyRows
+          label={name}
+          source={source}
+          properties={named(layout.main)}
+        />
+      )}
+    </Reference>
+  );
+};
+PropertyReference.displayName = 'PropertyReference';
+
 /**
- * A component's API: its properties, then the types they use. A page with a `base` lists its own part
+ * A component's API: its properties and its parts', then the types they use. A page with a `base` lists its own part
  * and leads to the rest.
  */
 export const ApiSection = ({
@@ -23,10 +75,6 @@ export const ApiSection = ({
   base: ComponentDoc | undefined;
 }) => {
   const { api } = source;
-  const named = (names: readonly string[]) =>
-    names.flatMap((name) =>
-      api.properties.filter((each) => each.name === name),
-    );
   return (
     <Section title='API'>
       {base !== undefined && (
@@ -42,28 +90,30 @@ export const ApiSection = ({
         </p>
       )}
       <Subsection title={doc.name}>
-        <Reference
-          headings={['Name', 'Type', 'Default']}
-          groups={doc.properties.groups.map(({ title, names, isOpen }) => ({
-            id: `properties-${sectionId(title)}`,
-            title,
-            isOpen,
-            content: (
-              <PropertyRows
-                label={title}
-                source={source}
-                properties={named(names)}
-              />
-            ),
-          }))}
-        >
-          <PropertyRows
-            label={doc.name}
-            source={source}
-            properties={named(doc.properties.main)}
-          />
-        </Reference>
+        <PropertyReference
+          name={doc.name}
+          layout={doc.properties}
+          properties={api.properties}
+          source={source}
+          idPrefix='properties'
+        />
       </Subsection>
+      {doc.parts?.map(({ name, summary, properties }) => (
+        <Subsection key={name} title={name}>
+          <p className='text-canvas-foreground max-w-prose text-sm leading-6'>
+            <InlineText text={summary} />
+          </p>
+          <PropertyReference
+            name={name}
+            layout={properties}
+            properties={
+              api.parts.find((part) => part.name === name)?.properties ?? []
+            }
+            source={source}
+            idPrefix={`properties-${sectionId(name)}`}
+          />
+        </Subsection>
+      ))}
       {api.types.length > 0 && (
         <Subsection title='Types'>
           <Reference
@@ -98,6 +148,28 @@ export const ApiSection = ({
                 ),
               }),
             )}
+          />
+        </Subsection>
+      )}
+      {api.functions.length > 0 && (
+        <Subsection title='Functions'>
+          <Reference
+            groups={api.functions.map(({ name, summary }) => ({
+              id: `function-${sectionId(name)}`,
+              title: name,
+              isOpen: true,
+              content: (
+                <div className='flex flex-col gap-3 px-4 py-3 text-sm leading-6'>
+                  <p className='max-w-prose'>
+                    <InlineText text={summary} />
+                  </p>
+                  <CodeBlock
+                    code={source.functions[name] ?? []}
+                    label={`Signature of ${name}`}
+                  />
+                </div>
+              ),
+            }))}
           />
         </Subsection>
       )}

@@ -17,7 +17,11 @@ export type ComponentSlug =
   | 'timelinechart'
   | 'segmentedbar'
   | 'gauge'
-  | 'sparkline';
+  | 'sparkline'
+  | 'stat'
+  | 'pipeline'
+  | 'board'
+  | 'timerangepicker';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding
@@ -56,23 +60,51 @@ export type ComponentDoc = Readonly<{
   /** What it does for assistive technology, and what it asks of the app. */
   accessibility: readonly string[];
   /** Its properties; a spec holds them to the component's, each listed once. */
-  properties: Readonly<{
-    /** Those every use needs, listed first and always shown. */
-    main: readonly string[];
-    /** The rest by purpose, each group a row that opens; the ones used most start open. */
-    groups: readonly Readonly<{
-      title: string;
-      names: readonly string[];
-      isOpen?: boolean;
-    }>[];
-  }>;
+  properties: PropertyLayout;
+  /** The components used inside it or with it, which its page describes too. */
+  parts?: readonly Readonly<{
+    name: string;
+    summary: string;
+    properties: PropertyLayout;
+  }>[];
+  /** The functions the package exports for use with it, which its page describes too. */
+  functions?: readonly string[];
   /** What it takes from the React Aria component it wraps, with a link to that one's page. */
   inherited?: string;
-  /** The types a page with a `base` describes; any other page describes all its properties use. */
+  /**
+   * The types a page with a `base` describes. Any other page describes all its properties use that
+   * are named after the component, and these besides.
+   */
   types?: readonly string[];
   /** The group of `Messages` with its own words, and code that replaces one. */
   words?: Readonly<{ group: string; example: string }>;
 }>;
+
+/** The order a component's properties are listed in. */
+export type PropertyLayout = Readonly<{
+  /** Those every use needs, listed first and always shown. */
+  main: readonly string[];
+  /** The rest by purpose, each group a row that opens; the ones used most start open. */
+  groups: readonly Readonly<{
+    title: string;
+    names: readonly string[];
+    isOpen?: boolean;
+  }>[];
+}>;
+
+/** What a page lists from the package's source: its component's API, and its parts' properties. */
+export type PageApi = ComponentApi &
+  Readonly<{
+    parts: readonly Readonly<{
+      name: string;
+      properties: ComponentApi['properties'];
+    }>[];
+    functions: readonly Readonly<{
+      name: string;
+      summary: string;
+      signature: string;
+    }>[];
+  }>;
 
 export type ComponentExample = Readonly<{
   title: string;
@@ -83,13 +115,15 @@ export type ComponentExample = Readonly<{
 
 /** What a component's page shows from source. */
 export type ComponentSource = Readonly<{
-  api: ComponentApi;
+  api: PageApi;
   /** The line that imports it. */
   importCode: Code;
   /** The examples' code, by their modules' names. */
   examples: Readonly<Record<string, Code>>;
   /** The code that replaces a message. */
   wordsCode: Code | undefined;
+  /** The functions' signatures, by their names. */
+  functions: Readonly<Record<string, Code>>;
   /** The types of its properties, by their text. */
   types: Readonly<Record<string, Code>>;
   /** Where each type is described: on the page, or on its `base`'s. */

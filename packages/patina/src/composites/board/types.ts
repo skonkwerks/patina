@@ -1,63 +1,62 @@
-/** Where an item stands on the board and how much of it the item takes, in columns and rows. */
+/** A position and size on the board, in columns and rows. */
 export type BoardPosition = Readonly<{
-  /** The item's first column, counted from 0 at the start edge. */
+  /** The first column, starting at `0` at the inline start. */
   column: number;
-  /** The item's first row, counted from 0 at the top. */
+  /** The first row, starting at `0` at the top. */
   row: number;
-  /** How many columns it takes. */
+  /** The width in columns. */
   columnSpan: number;
-  /** How many rows it takes. */
+  /** The height in rows. */
   rowSpan: number;
 }>;
 
-/** One item on the board, and its place. Plain data, so an app saves it as JSON. */
+/** The position of one item. The object is serializable as JSON. */
 export type BoardPlacement = BoardPosition &
   Readonly<{
-    /** The id of the item in `items`. */
+    /** The `id` of the item in `items`. */
     id: string;
     /**
-     * Its place while the board has fewer columns, by their number, once a person has arranged the
-     * board at that width. Without one, the board works the place out from the full width's.
+     * Positions set by the user at narrower board widths, by the number of columns. Without an
+     * entry, the position is derived from the full-width one.
      */
     byColumns?: Readonly<Record<number, BoardPosition>>;
   }>;
 
-/** The items on the board and their places. An item that is not in it is off the board. */
+/** The positions of the items on the board. An item without an entry is not on the board. */
 export type BoardLayout = readonly BoardPlacement[];
 
-/** What an item can be: its id and title, and the size it starts at and never goes below. */
+/** An item that can be placed on the board. Extend the type with the data that the item renders. */
 export type BoardEntry = Readonly<{
-  /** What the layout calls the item. It stays the same from one visit to the next. */
+  /** A unique identifier, stored in the layout. It must not change between sessions. */
   id: string;
-  /** The item's title, on the board and in the palette. */
+  /** The title, displayed on the board and in the palette. */
   title: string;
-  /** What the item shows, in a phrase, under its title in the palette. */
+  /** Text below the title in the palette. */
   description?: string;
-  /** How many columns it takes when it is added: a third of the board's by default. */
+  /** The initial width in columns. Defaults to a third of `columns`. */
   columnSpan?: number;
-  /** How many rows it takes when it is added: 2 by default. */
+  /** The initial height in rows. Defaults to 2. */
   rowSpan?: number;
-  /** The fewest columns it can be resized to: 1 by default. */
+  /** The minimum width in columns. Defaults to 1. */
   minColumnSpan?: number;
-  /** The fewest rows it can be resized to: 1 by default. */
+  /** The minimum height in rows. Defaults to 1. */
   minRowSpan?: number;
 }>;
 
-/** What a `Board` and its `BoardPalette` share: give both the same. */
+/** The properties shared by `Board` and `BoardPalette`. Pass the same values to both. */
 export type BoardData<Entry extends BoardEntry = BoardEntry> = Readonly<{
-  /** Every item there is, on the board or not. */
-  items: readonly Entry[];
-  /** The items on the board and their places, held by the app. */
-  layout: BoardLayout;
   /**
-   * A person moved, resized, added or removed an item. It is called once, when they finish, so an
-   * app can save the layout each time.
+   * All available items, whether or not they are on the board. `Entry` is `BoardEntry` or a type
+   * that extends it. Keep the array stable between renders.
    */
+  items: readonly Entry[];
+  /** The positions of the items on the board. */
+  layout: BoardLayout;
+  /** Called once when the user finishes moving, resizing, adding or removing an item. */
   onLayoutChange: (layout: BoardLayout) => void;
   /**
-   * How many columns the board has at its full width: 6 by default, of which two are a third and
-   * three are half. Under 720 pixels it has half as many, and under 440 it has one. A saved layout
-   * counts in these columns, so an app settles on a number before people save.
+   * The number of columns at full width. The board has half as many below 720 pixels and one below
+   * 440 pixels. Saved layouts depend on this value. Defaults to 6.
    */
   columns?: number;
 }>;

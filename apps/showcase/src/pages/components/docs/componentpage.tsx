@@ -5,9 +5,12 @@ import { Link, Page } from '@skonkwerks/patina';
 import { Trail } from '../../../layout/trail.js';
 import { usageLead } from '../../../lib/docs/markdown.js';
 import { componentDocs, variantsOf } from '../../../lib/docs/registry.js';
-import type { ComponentDoc, ComponentSource } from '../../../lib/docs/types.js';
+import type {
+  ComponentDoc,
+  ComponentSource,
+  PageApi,
+} from '../../../lib/docs/types.js';
 import { galleryGroups } from '../../../lib/gallery.js';
-import type { ComponentApi } from '../../../lib/properties.js';
 import { ApiSection } from './apisection.js';
 import { CodeBlock } from './codeblock.js';
 import { Contents, type ContentsEntry } from './contents.js';
@@ -27,7 +30,7 @@ const PROSE = 'text-canvas-foreground max-w-prose text-sm leading-6';
 /** The page's parts, for its contents. */
 const contentsOf = (
   doc: ComponentDoc,
-  api: ComponentApi,
+  api: PageApi,
   hasVariants: boolean,
 ): readonly ContentsEntry[] =>
   [
@@ -39,10 +42,12 @@ const contentsOf = (
     { title: 'Accessibility', isShown: doc.accessibility.length > 0 },
     {
       title: 'API',
-      parts: [{ title: doc.name }, { title: 'Types' }].slice(
-        0,
-        api.types.length > 0 ? 2 : 1,
-      ),
+      parts: [
+        { title: doc.name },
+        ...(doc.parts ?? []).map(({ name }) => ({ title: name })),
+        ...(api.types.length > 0 ? [{ title: 'Types' }] : []),
+        ...(api.functions.length > 0 ? [{ title: 'Functions' }] : []),
+      ],
       isShown: true,
     },
     { title: 'Localization', isShown: doc.words !== undefined },

@@ -1,40 +1,46 @@
-/** A unit a relative range counts back in. */
+/** The unit of a relative range. */
 export type TimeUnit =
   'second' | 'minute' | 'hour' | 'day' | 'week' | 'month' | 'year';
 
-/**
- * A range that ends now and reaches back `amount` `unit`s, such as the last 7 days. `key` names the
- * option it was chosen from, if it was one of the picker's `relativeOptions`.
- */
+/** A range that ends at the current time, such as the last 7 days. */
 export type RelativeTimeRange = Readonly<{
+  /** Identifies a relative range. */
   type: 'relative';
+  /** The number of units before the current time. */
   amount: number;
+  /** The unit of `amount`. */
   unit: TimeUnit;
+  /** The `key` of the option in `relativeOptions`. Not set for a custom range. */
   key?: string;
 }>;
 
-/**
- * A range between two fixed times, as ISO 8601 strings: instants always in UTC, whichever clock the
- * times were typed on
- * (`2026-12-01T00:00:00.000Z`), or calendar dates (`2026-12-01`) when the picker takes dates only
- * (`isDateOnly`), the end date included.
- */
+/** A range between two fixed times. */
 export type AbsoluteTimeRange = Readonly<{
+  /** Identifies an absolute range. */
   type: 'absolute';
+  /**
+   * The start as an ISO 8601 string: a UTC time, such as `2026-12-01T00:00:00.000Z`, or a date,
+   * such as `2026-12-01`, with `isDateOnly`.
+   */
   startDate: string;
+  /** The end, in the same format as `startDate`. An end date is included in the range. */
   endDate: string;
 }>;
 
-/** A time range: relative to now, or between two fixed times. Cloudscape's `DateRangePicker` value. */
+/** A relative or absolute time range. The object is serializable as JSON. */
 export type TimeRange = RelativeTimeRange | AbsoluteTimeRange;
 
-/** A relative range the picker offers by name, such as the last 24 hours. */
+/** A predefined relative range. */
 export type RelativeTimeOption = Readonly<{
+  /** Identifies a relative range. */
   type: 'relative';
+  /** A unique identifier, stored in the value. */
   key: string;
+  /** The number of units before the current time. */
   amount: number;
+  /** The unit of `amount`. */
   unit: TimeUnit;
 }>;
 
-/** Which kinds of range the picker offers: both, with a choice between them, or one alone. */
+/** The types of range that the user can select. */
 export type TimeRangeKinds = 'both' | 'relative' | 'absolute';

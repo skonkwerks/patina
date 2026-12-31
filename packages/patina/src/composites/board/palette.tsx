@@ -9,17 +9,18 @@ import { boardPaletteStyles } from './styles.js';
 import type { BoardData, BoardEntry } from './types.js';
 
 export type BoardPaletteProps = BoardData & {
-  /** What the list is, for assistive technology: "Charts to add". */
+  /** The accessible name, such as "Charts to add". */
   'aria-label': string;
-  /** What it shows once every item is on the board, such as an `EmptyState`. */
+  /** Content displayed when all items are on the board. */
   emptyState?: ReactNode;
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * The items that are not on a `Board`, given the same data as the board. Each is dragged to a place
- * on the board, or added by its button in the first place it fits. It stands wherever the app puts
- * it: beside the board, or in a side panel.
+ * Lists the items that are not on the `Board`. An item is dragged to a position on the board, or
+ * added with its button at the first free position. Render it next to the board, in a side panel or
+ * in a non-modal popover.
  */
 export const BoardPalette = ({
   'aria-label': ariaLabel,

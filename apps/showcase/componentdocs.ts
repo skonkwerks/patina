@@ -71,6 +71,7 @@ export const componentSource = async (
   const api = pageApi(read, doc);
   const types = [
     ...api.properties,
+    ...api.parts.flatMap((part) => part.properties),
     ...api.types.flatMap((type) => type.properties),
   ].map(({ type }) => type);
   const definitions = api.types.flatMap(({ definition }) => definition ?? []);
@@ -84,6 +85,9 @@ export const componentSource = async (
       ]),
     ),
     wordsCode: doc.words === undefined ? undefined : colored(doc.words.example),
+    functions: Object.fromEntries(
+      api.functions.map(({ name, signature }) => [name, colored(signature)]),
+    ),
     types: Object.fromEntries(
       [...new Set([...types, ...definitions])].map((type) => [
         type,

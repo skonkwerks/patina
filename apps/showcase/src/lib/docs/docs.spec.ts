@@ -11,21 +11,31 @@ import { codeText } from './code.js';
 import { inlineParts } from './inline.js';
 import { pageApi } from './pageapi.js';
 import { componentDocs } from './registry.js';
+import type { PropertyLayout } from './types.js';
 
 const PAGES = new URL('../../pages/components/', import.meta.url);
 const source = readPackageApi();
 
 describe.each(componentDocs)('the page $slug', (doc) => {
   const api = pageApi(source, doc);
-  const grouped = [
-    ...doc.properties.main,
-    ...doc.properties.groups.flatMap((group) => group.names),
+  const namesOf = ({ main, groups }: PropertyLayout) => [
+    ...main,
+    ...groups.flatMap((group) => group.names),
+  ];
+  const described = [
+    { layout: doc.properties, properties: api.properties },
+    ...(doc.parts ?? []).map((part, at) => ({
+      layout: part.properties,
+      properties: api.parts[at]?.properties ?? [],
+    })),
   ];
 
-  it('lists every property of the component, each once', () => {
-    expect([...grouped].sort()).toEqual(
-      api.properties.map((property) => property.name).sort(),
-    );
+  it('lists every property of the component and its parts, each once', () => {
+    for (const { layout, properties } of described) {
+      expect(namesOf(layout).sort()).toEqual(
+        properties.map(({ name }) => name).sort(),
+      );
+    }
   });
 
   it('describes every type it names', () => {
@@ -35,15 +45,26 @@ describe.each(componentDocs)('the page $slug', (doc) => {
   });
 
   it('shows every required property without opening a group', () => {
-    const required = api.properties
-      .filter(({ isRequired }) => isRequired)
-      .map(({ name }) => name);
-    expect(doc.properties.main).toEqual(expect.arrayContaining(required));
+    for (const { layout, properties } of described) {
+      const required = properties
+        .filter(({ isRequired }) => isRequired)
+        .map(({ name }) => name);
+      expect(layout.main).toEqual(expect.arrayContaining(required));
+    }
+  });
+
+  it('says what every function does', () => {
+    expect(api.functions.map(({ name }) => name)).toEqual(doc.functions ?? []);
+    expect(
+      api.functions
+        .filter(({ summary }) => summary.length < 10)
+        .map(({ name }) => name),
+    ).toEqual([]);
   });
 
   it('says what every property, type and word is', () => {
     const undescribed = [
-      ...api.properties,
+      ...described.flatMap(({ properties }) => properties),
       ...api.types.flatMap((type) => type.properties),
       ...api.words,
     ].filter(({ description }) => description.length < 10);
@@ -72,7 +93,10 @@ describe.each(componentDocs)('the page $slug', (doc) => {
       'Accessibility',
       'API',
       doc.name,
+      ...(doc.parts ?? []).map(({ name }) => name),
       'Types',
+      'Functions',
+      ...api.functions.map(({ name }) => `function-${name}`),
       'Localization',
     ].map(sectionId);
     expect(ids.filter((id, at) => ids.indexOf(id) !== at)).toEqual([]);
@@ -81,7 +105,7 @@ describe.each(componentDocs)('the page $slug', (doc) => {
   it('colors its code and types, and changes none of their text', async () => {
     const { importCode, examples, types, links } = await componentSource(doc);
     expect(codeText(importCode)).toBe(
-      `import { ${doc.name} } from '@skonkwerks/patina';`,
+      `import { ${[doc.name, ...api.parts.map(({ name }) => name)].join(', ')} } from '@skonkwerks/patina';`,
     );
     for (const code of Object.values(examples)) {
       expect(new Set(code.flat().map(([kind]) => kind)).size).toBeGreaterThan(
@@ -90,7 +114,7 @@ describe.each(componentDocs)('the page $slug', (doc) => {
       expect(codeText(code)).toContain(`<${doc.name}`);
       expect(codeText(code)).not.toContain('displayName');
     }
-    for (const { type } of api.properties) {
+    for (const { type } of described.flatMap(({ properties }) => properties)) {
       expect(codeText(types[type] ?? [])).toBe(type);
     }
     // A type stands apart as a piece of its own, which is what makes it a link.
@@ -112,7 +136,7 @@ describe.each(componentDocs)('the page $slug', (doc) => {
     for (const { title } of doc.examples) {
       expect(text).toContain(`### ${title}\n`);
     }
-    for (const name of grouped) {
+    for (const name of described.flatMap(({ layout }) => namesOf(layout))) {
       expect(text).toContain(`\n- \`${name}\``);
     }
     expect(text).not.toContain('displayName');

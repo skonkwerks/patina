@@ -6,38 +6,33 @@ import { StatGroupContext } from './context.js';
 import { statStyles } from './styles.js';
 
 export type StatProps = {
-  /** What the number is, such as "Orders". */
+  /** The name of the value, such as "Orders". */
   label: ReactNode;
   /**
-   * The value: a number, which it writes in the locale's format (1,234), or the value formatted by
-   * the caller, such as a currency, a percentage or a duration. `null` is a value that does not
-   * exist, such as the next delivery when none is due: shown as a dash and read as `emptyText`. Not
-   * for a value still being read or one whose read failed, which the page shows as its loading or
-   * failure state. `0` is a value, shown as 0. A value keeps its size: write a large number
-   * compactly (`Intl.NumberFormat` with `notation: 'compact'`: $1.2M) where room is short.
+   * The value. A number is formatted in the current locale; pass a formatted string for a currency,
+   * a percentage or a duration. `null` indicates that no value exists and is displayed as a dash.
+   * Do not use `null` while loading or after an error.
    */
   value: ReactNode;
-  /** A line under the value, such as its unit or what it covers: "in the last 7 days". */
+  /** Text below the value, such as its unit or period. */
   description?: ReactNode;
-  /**
-   * The value's size, relative to its layout: `md` (the default) is a list's text size and a grid's
-   * or a lone stat's large figure; `sm` and `lg` a step smaller and larger.
-   */
+  /** The size of the value, relative to the layout of the group. Defaults to `md`. */
   size?: 'sm' | 'md' | 'lg';
   /**
-   * Whether the value is drawn muted. By default a zero or a missing value is, so the eye goes to
-   * what is there; give it for a value passed formatted, such as "0 days".
+   * Whether the value is displayed in the muted text color. Set it for a formatted zero, such as "0
+   * days". Defaults to `true` for `0` and `null`, otherwise `false`.
    */
   isMuted?: boolean;
-  /** What assistive technology reads for a missing value: `Messages`' `stat.emptyText` ("No data") unless given. */
+  /**
+   * The text announced by assistive technology for a `null` value. Defaults to the `stat.emptyText`
+   * message, "No data".
+   */
   emptyText?: string;
 };
 
 /**
- * One stat: a label (`dt`), its value (`dd`) and an optional description (`dd`). Inside a
- * `StatGroup`, which gives it its layout and its layer; on its own, a plain stat on the surface in a
- * description list of its own. A missing value is a dash, hidden from assistive technology, which
- * reads `emptyText` in its place.
+ * Displays a label with its value and an optional description. Inside a `StatGroup` it takes the
+ * layout and surface colors of the group; on its own it renders a description list with one entry.
  */
 export const Stat = ({
   label,

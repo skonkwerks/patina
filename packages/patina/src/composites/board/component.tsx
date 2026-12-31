@@ -36,30 +36,25 @@ const SPARE_ROWS = 2;
 
 export type BoardProps<Entry extends BoardEntry = BoardEntry> =
   BoardData<Entry> & {
-    /** What the board is, for assistive technology: "Sales dashboard". */
+    /** The accessible name, such as "Sales dashboard". */
     'aria-label': string;
-    /** Draws an item, as a `BoardItem` with what it shows inside. */
+    /** Renders an item. Return a `BoardItem` with the content. */
     children: (item: Entry) => ReactElement;
-    /** One row's height in pixels: 96 by default. There are 16 pixels between items. */
+    /** The height of a row in pixels. The gap between items is 16 pixels. Defaults to 96. */
     rowHeight?: number;
-    /** Shows the board with no controls to move, resize or remove an item. */
+    /** Whether moving, resizing and removing items is disabled. Defaults to `false`. */
     isReadOnly?: boolean;
-    /** What an empty board shows, such as an `EmptyState` that says how to add an item. */
+    /** Content displayed when the board has no items, such as an `EmptyState`. */
     emptyState?: ReactNode;
+    /** Additional class names for layout, such as margins. */
     className?: string;
   };
 
 /**
- * A dashboard a person arranges: charts, tables, figures or anything else in a grid of columns,
- * each a `BoardItem` that is dragged or stepped to a new place and size while the others make room.
- * It is not a kanban board. Every move also works from the keyboard and by a press alone.
- *
- * The app holds the layout, which is plain data, and saves it wherever it likes: `onLayoutChange`
- * is called once a change is finished, and `parseBoardLayout` reads what was saved. On a narrower
- * screen the board has fewer columns, and keeps its own arrangement for them. A `BoardPalette`
- * given the same data lists the items that are not on the board.
- *
- * A `CartesianChart` with `isFullHeight` fills its item and follows its size.
+ * Displays items, such as charts, tables and figures, in a grid that the user can rearrange. Items
+ * are moved and resized by dragging, with the keyboard, or with buttons; the other items make room.
+ * The layout is controlled and serializable: store it in `onLayoutChange` and restore it with
+ * `parseBoardLayout`. Narrower boards have fewer columns and keep their own positions.
  */
 export const Board = <Entry extends BoardEntry>({
   'aria-label': ariaLabel,

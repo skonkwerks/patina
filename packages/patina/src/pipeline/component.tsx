@@ -5,19 +5,18 @@ import type { Layer } from '../internal/layer.js';
 import { Stat, StatGroup } from '../stat/index.js';
 import { pipelineStyles } from './styles.js';
 
-/** One stage of a pipeline. */
+/** A stage of the pipeline. */
 export type PipelineStage = Readonly<{
-  /** Stable within the pipeline, such as the stage's key; its identity. */
+  /** A unique identifier within the pipeline. */
   id: string;
-  /** The stage's name, such as "Packed". */
+  /** The name of the stage, such as "Packed". */
   label: ReactNode;
   /**
-   * How many are at this stage: a number, written in the locale's format, or the value formatted
-   * by the caller. `null` is a value that does not exist, shown as a dash; not for a value still
-   * being read or one whose read failed, which the page shows as its loading or failure state.
+   * The number of items at the stage. A number is formatted in the current locale; a string is
+   * displayed as provided. `null` indicates that no value exists and is displayed as a dash.
    */
   value: ReactNode;
-  /** A line under the value, such as its unit. */
+  /** Text below the value, such as its unit. */
   description?: ReactNode;
 }>;
 
@@ -29,13 +28,15 @@ const TILE_LAYER: Readonly<Record<Layer, Layer>> = {
 };
 
 export type PipelineProps = {
-  /** The stages, in the order things move through them. */
+  /** The stages, in process order. */
   stages: readonly PipelineStage[];
-  /** The pipeline's name, which its list carries, such as "Orders by stage". */
+  /** The accessible name of the list, such as "Orders by stage". */
   'aria-label': string;
-  /** The layer the pipeline stands on: `surface` (the default), `canvas` or `overlay`. */
+  /**
+   * The surface the pipeline is rendered on, which determines its colors. Defaults to `surface`.
+   */
   layer?: Layer;
-  /** Layout only, such as a margin. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
@@ -46,11 +47,9 @@ export type PipelineProps = {
 const ROW_FROM = ['sm', 'sm', 'sm', 'xl', '3xl', '5xl', '7xl'] as const;
 
 /**
- * Things moving through stages in order, each stage a `Stat` with how many are at it: an ordered
- * list, named, so its order is read; each stage a tile, arrows between, which are decoration. A
- * zero stage is muted, so a pipeline that is mostly empty shows at a glance where things are. It
- * lays its stages out in a row when its container gives each about 10rem, and in a column when it
- * does not, so a stage's value keeps its size.
+ * Displays the number of items at each stage of a process as an ordered list of tiles connected by
+ * arrows. The stages are arranged in a row when each has about 10rem of width, otherwise in a
+ * column; seven or more are always in a column. A value of `0` is muted.
  */
 export const Pipeline = ({
   stages,

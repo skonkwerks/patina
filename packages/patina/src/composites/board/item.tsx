@@ -10,36 +10,31 @@ import { useBoardCell } from './context.js';
 import { boardItemStyles } from './styles.js';
 
 export type BoardItemProps = {
-  /** What the item shows: a chart, a table, figures. It scrolls when it is taller than the item. */
+  /** The content. It scrolls when it is taller than the item. */
   children: ReactNode;
-  /** The info control right beside the title, such as an `InfoButton` that says what a chart measures. */
+  /** A control next to the title, such as an `InfoButton`. */
   info?: ReactNode;
-  /** Badges after the info control, such as a state `Chip`. */
+  /** Badges after the title and `info`, such as a status `Chip`. */
   badges?: ReactNode;
   /**
-   * Controls at the end of the title bar, such as an `ActionMenu`. They stay on a read-only board,
-   * so an app leaves out those that change it.
+   * Controls at the end of the title bar, such as an `ActionMenu`. They are also displayed on a
+   * read-only board.
    */
   actions?: ReactNode;
   /**
-   * Whether the controls of a chart in the item, its choice of Chart or Table and its zoom's, fold
-   * into one menu in the title bar, after `actions`, which leaves the drawing the room they take.
-   * Without it they stand under the drawing. The item then holds one chart.
+   * Whether the view and zoom controls of the chart in the item are collapsed into a menu in the
+   * title bar. The item must contain a single chart. Defaults to `false`.
    */
   hasChartMenu?: boolean;
-  /** The title's heading element, which keeps the page's outline correct: 2 by default. */
+  /** The heading level of the title, from 1 to 4. Defaults to 2. */
   level?: HeadingLevel;
-  /**
-   * Whether a person can take the item off the board: on by default. A `BoardPalette` lets them
-   * bring it back.
-   */
+  /** Whether the user can remove the item from the board. Defaults to `true`. */
   allowsRemoving?: boolean;
 };
 
 /**
- * One item on a `Board`: its title, from the board's `items`, with its `info` and `badges`, between
- * the control that moves it and its actions, its content under them, and the control that resizes it in the bottom corner. It is
- * what the board's `children` draws.
+ * The frame of an item on a `Board`: a title bar with the move control, title and actions, the
+ * content, and the resize control. The title is that of the entry in `items`.
  */
 export const BoardItem = ({
   children,

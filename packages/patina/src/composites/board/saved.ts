@@ -55,10 +55,9 @@ const parsed = (saved: unknown): unknown => {
 };
 
 /**
- * Reads a layout an app saved, from the browser's storage or its own server: the JSON text, or the
- * value already parsed. With nothing saved, or something that is not a layout, it gives `fallback`,
- * the layout a new person starts with. A placement it cannot read is left out, and so is a second
- * one of the same item. An empty layout is one a person emptied, so it is kept.
+ * Parses a stored layout, from a JSON string or a parsed value. Returns `fallback` when the value is
+ * missing or is not a layout. Invalid and duplicate placements are omitted. An empty layout is
+ * valid, because the user can remove every item.
  */
 export const parseBoardLayout = (
   saved: unknown,

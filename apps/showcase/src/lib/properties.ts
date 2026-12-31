@@ -143,13 +143,17 @@ export const propertiesOf = (api: PackageApi, name: string): Property[] => {
   if (declaration === undefined) {
     return [];
   }
-  const { bodies, outside } = bracesOf(
-    declaration.text.replace(/^.*?=\s*/s, ''),
+  const [head = '', parameters = ''] =
+    /^(?:export )?type \w+(?:<(.*?)>)?\s*=\s*/s.exec(declaration.text) ?? [];
+  // A parameter's name can be another type's too, which it is not.
+  const own = new Set(
+    [...parameters.matchAll(/(\w+) extends/g)].map(([, each]) => each),
   );
+  const { bodies, outside } = bracesOf(declaration.text.slice(head.length));
   const all = [
     ...bodies.flatMap(membersIn),
     ...[...outside.matchAll(/\b[A-Z]\w+\b/g)].flatMap(([type]) =>
-      propertiesOf(api, type),
+      own.has(type) ? [] : propertiesOf(api, type),
     ),
   ];
   return [...new Set(all.map((each) => each.name))].flatMap((each) =>
@@ -212,13 +216,14 @@ const typesUsed = (
   api: PackageApi,
   component: string,
   properties: readonly Property[],
+  also: readonly string[],
 ) => {
   const found = new Map<string, PropertyType>();
   const follow = (from: readonly string[]) => {
     for (const type of from) {
       for (const [name] of type.matchAll(/\b[A-Z]\w+\b/g)) {
         if (
-          name.startsWith(component) &&
+          (name.startsWith(component) || also.includes(name)) &&
           typeOf(api, name) !== undefined &&
           !found.has(name)
         ) {
@@ -232,7 +237,7 @@ const typesUsed = (
       }
     }
   };
-  follow(properties.map((property) => property.type));
+  follow([...properties.map((property) => property.type), ...also]);
   return [...found.values()].filter(
     (type) => type.properties.length > 0 || type.definition !== undefined,
   );
@@ -261,6 +266,8 @@ export const componentApi = (
   name: string,
   /** The group of `Messages` its words are in. */
   group = `${name.charAt(0).toLowerCase()}${name.slice(1)}`,
+  /** The types to describe besides those named after it. */
+  also: readonly string[] = [],
 ): ComponentApi => {
   if (declarationOf(api, name) === undefined) {
     throw new Error(`The package has no component named ${name}`);
@@ -268,7 +275,7 @@ export const componentApi = (
   const properties = propertiesOf(api, `${name}Props`);
   return {
     properties,
-    types: typesUsed(api, name, properties),
+    types: typesUsed(api, name, properties, also),
     words: wordsIn(api, group),
   };
 };

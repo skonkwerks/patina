@@ -8,38 +8,22 @@ import { FieldContextBoundary } from './fieldcontextboundary.js';
 const WORD_JOINER = '\u2060';
 
 /**
- * What every field whose label stands above its control takes for its header, beside its `label`
- * (each field says what its own `label` names). A field's header is, from the top: the label row
- * (the label with `optionalText` inside it, then `info` beside it), then the `description`, then
- * the control; the field's error stands under the control.
+ * The header properties of every field with a label above its control. The label row holds the
+ * label, `optionalText` and `info`; the `description` is below it. The React Aria contexts of the
+ * field do not reach `info`, so a button there is not taken for a part of the field.
  */
 export type FieldHeaderProps = {
   /**
-   * Text after the label for a field the person may leave empty, such as "(optional)", in the
-   * layer's muted color at normal weight; Patina adds no words or punctuation of its own. It is
-   * drawn only, and does not change validation: whether the field may be left empty is
-   * `isRequired`. It stands inside the label, so it is part of the field's accessible name ("Path
-   * to content (optional)"), and a field without a visible label shows none; a label that wraps
-   * takes it onto its next line whole. Unset by default, as in a group whose heading already says
-   * its fields are optional.
+   * Text after the label of an optional field, such as "(optional)". It is part of the accessible
+   * name and does not affect validation. Not displayed without a visible `label`.
    */
   optionalText?: string;
   /**
-   * A control beside the label, outside it (a label holds no interactive content), such as an
-   * `InfoButton` that opens the app's help panel, or a link to the help. The field's own React Aria
-   * contexts do not reach it, so a button here is never taken for one of the field's parts. It
-   * follows the label's last word, on whatever line the label ends, and is never parted from it;
-   * it makes no line taller, so a field with one starts its control where a field without one
-   * does. A field in a dialog, in the modal drawer (`DialogModal` with `placement='right'`) or in
-   * a form in the side panel takes none: the help panel it opens lies behind a modal, and in the
-   * side panel it would take the form's place. Patina does not enforce this; the app leaves
-   * `info` unset there.
+   * A control next to the label, such as an `InfoButton` that opens a help panel. Do not use it in
+   * a modal dialog or a side panel, where the help panel cannot be displayed.
    */
   info?: ReactNode;
-  /**
-   * What the field is for, in a sentence, under the label and above the control. It describes the
-   * control (`aria-describedby`), so it is read when the control takes the focus.
-   */
+  /** Help text below the label, associated with the control through `aria-describedby`. */
   description?: string;
 };
 

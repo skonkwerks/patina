@@ -26,49 +26,49 @@ export type Messages = {
   };
   /** `Board` and `BoardPalette`. */
   board: {
-    /** The control that moves an item, by its title: "Move Sales". */
+    /** The label of the move control: "Move Sales". */
     moveLabel: (title: string) => string;
-    /** The control that resizes an item: "Resize Sales". */
+    /** The label of the resize control: "Resize Sales". */
     resizeLabel: (title: string) => string;
-    /** The control that takes an item off the board: "Remove Sales". */
+    /** The label of the remove control: "Remove Sales". */
     removeLabel: (title: string) => string;
-    /** The menu of a chart's controls in an item's title bar: "Chart options for Sales". */
+    /** The label of the chart options menu: "Chart options for Sales". */
     chartMenuLabel: (title: string) => string;
-    /** The control that puts an item from the palette on the board: "Add Sales". */
+    /** The label of the add button in the palette: "Add Sales". */
     addLabel: (title: string) => string;
-    /** The four steps that move an item: "Move left". */
+    /** The label of the button that moves an item left: "Move left". */
     leftLabel: string;
-    /** "Move right". */
+    /** The label of the button that moves an item right. */
     rightLabel: string;
-    /** "Move up". */
+    /** The label of the button that moves an item up. */
     upLabel: string;
-    /** "Move down". */
+    /** The label of the button that moves an item down. */
     downLabel: string;
-    /** The four steps that resize an item: "Narrower". */
+    /** The label of the button that decreases the width: "Narrower". */
     narrowerLabel: string;
-    /** "Wider". */
+    /** The label of the button that increases the width. */
     widerLabel: string;
-    /** "Shorter". */
+    /** The label of the button that decreases the height. */
     shorterLabel: string;
-    /** "Taller". */
+    /** The label of the button that increases the height. */
     tallerLabel: string;
-    /** The control that keeps the change: "Done". */
+    /** The label of the button that applies the change: "Done". */
     finishLabel: string;
-    /** Said as an item is held for the arrow keys: how to move it, keep the change and cancel. */
+    /** Announced when keyboard arrangement starts. */
     stepsText: string;
-    /** Said at each step of a move, both counted from 1: "Sales: column 2, row 1". */
+    /** Announced after each move, with one-based positions: "Sales: column 2, row 1". */
     placeText: (title: string, column: number, row: number) => string;
-    /** Said at each step of a resize: "Sales: 2 wide, 3 tall". */
+    /** Announced after each resize: "Sales: 2 wide, 3 tall". */
     sizeText: (title: string, columns: number, rows: number) => string;
-    /** Said when an item can go no further, or be no larger or smaller: "No further that way". */
+    /** Announced when an item cannot move or resize further: "No further that way". */
     edgeText: string;
-    /** Said once the change is kept: "Sales is in place". */
+    /** Announced when a change is applied: "Sales is in place". */
     finishedText: (title: string) => string;
-    /** Said once the change is cancelled: "Cancelled". */
+    /** Announced when a change is cancelled: "Cancelled". */
     cancelledText: string;
-    /** Said once an item is added: "Sales added to the board". */
+    /** Announced when an item is added: "Sales added to the board". */
     addedText: (title: string) => string;
-    /** Said once an item is removed: "Sales removed from the board". */
+    /** Announced when an item is removed: "Sales removed from the board". */
     removedText: (title: string) => string;
   };
   /** `CartesianChart`. */
@@ -298,7 +298,7 @@ export type Messages = {
   };
   /** `Stat`. */
   stat: {
-    /** What assistive technology reads for a stat with no value, in place of its dash: "No data". */
+    /** Announced for a missing value: "No data". */
     emptyText: string;
   };
   /** `ThemeMode`. */
@@ -352,56 +352,53 @@ export type Messages = {
 
   /** `TimeRangePicker`. */
   timeRange: {
-    /** What the trigger shows with no range chosen: "Choose a time range". */
+    /** The text displayed without a value: "Choose a time range". */
     placeholder: string;
-    /** The name of the choice between the two kinds of range: "Range type". */
+    /** The label of the range type selection: "Range type". */
     kindLabel: string;
-    /** The choice of a range that ends now: "Relative range". */
+    /** The relative range type: "Relative range". */
     relativeLabel: string;
-    /** The choice of a range between two fixed times: "Absolute range". */
+    /** The absolute range type: "Absolute range". */
     absoluteLabel: string;
-    /** The name of the relative ranges, above them: "Choose a range". */
+    /** The label of the predefined ranges: "Choose a range". */
     relativeOptionsLabel: string;
-    /** The relative range a person sets: "Custom range". */
+    /** The custom range option: "Custom range". */
     customLabel: string;
-    /** What the custom range is: "Set how far back the range reaches." */
+    /** The description of the custom range option: "Set how far back the range reaches.". */
     customDescription: string;
-    /** The custom range's number: "Duration". */
+    /** The label of the custom duration: "Duration". */
     durationLabel: string;
-    /** The custom range's unit: "Unit of time". */
+    /** The label of the custom unit: "Unit of time". */
     unitLabel: string;
-    /** The absolute range's first day: "Start date". */
+    /** The label of the start date: "Start date". */
     startDateLabel: string;
-    /** The time it starts at on that day: "Start time". */
+    /** The label of the start time: "Start time". */
     startTimeLabel: string;
-    /** The absolute range's last day: "End date". */
+    /** The label of the end date: "End date". */
     endDateLabel: string;
-    /** The time it ends at on that day: "End time". */
+    /** The label of the end time: "End time". */
     endTimeLabel: string;
-    /** The name of the choice of whose clock an absolute range's times are on: "Time zone". */
+    /** The label of the time zone selection: "Time zone". */
     zoneLabel: string;
-    /** The choice of the person's own zone: "Local time". */
+    /** The local time zone option: "Local time". */
     localZoneLabel: string;
-    /** The choice of Coordinated Universal Time: "UTC". */
+    /** The UTC option: "UTC". */
     utcZoneLabel: string;
-    /**
-     * Under the absolute range's times, the zone they are in, by its name in the locale ("Coordinated
-     * Universal Time"): "Times in Coordinated Universal Time".
-     */
+    /** The time zone displayed below the absolute times: "Times in Coordinated Universal Time". */
     zoneText: (zone: string) => string;
-    /** The button that makes the range the value: "Apply". */
+    /** The label of the apply button: "Apply". */
     applyLabel: string;
-    /** The button that closes the picker and keeps the value: "Cancel". */
+    /** The label of the cancel button: "Cancel". */
     cancelLabel: string;
-    /** The button in the field that leaves no range chosen: "Clear". */
+    /** The label of the clear button: "Clear". */
     clearLabel: string;
-    /** A relative range, by its duration in the locale's words ("7 days"): "Last 7 days". */
+    /** A relative range, from its formatted duration: "Last 7 days". */
     lastText: (duration: string) => string;
-    /** A range shown as its two strings, when they are not dates: "2026-12-01 – 2026-12-07". */
+    /** A range whose values are not valid dates: "2026-12-01 – 2026-12-07". */
     rangeText: (start: string, end: string) => string;
-    /** Under a custom range's number that cannot be applied: "Enter a whole number, 1 or more." */
+    /** The error for an invalid custom duration: "Enter a whole number, 1 or more.". */
     amountErrorText: string;
-    /** Under an end that is not after its start: "The start must come before the end." */
+    /** The error for an end before the start: "The start must come before the end.". */
     reversedErrorText: string;
   };
   /** `SelectionTray`. */

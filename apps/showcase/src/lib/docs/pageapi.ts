@@ -1,11 +1,39 @@
-import type { PackageApi } from '../apireference.js';
+import { declarationOf, type PackageApi, wordsOf } from '../apireference.js';
 import { sectionId } from '../gallery.js';
-import { type ComponentApi, componentApi } from '../properties.js';
-import type { ComponentDoc, TypeHref } from './types.js';
+import { componentApi } from '../properties.js';
+import type { ComponentDoc, PageApi, TypeHref } from './types.js';
+
+/** The API of a page's component and of its parts, each type they use once. */
+const wholeApi = (api: PackageApi, doc: ComponentDoc): PageApi => {
+  const own = componentApi(api, doc.name, doc.words?.group, doc.types);
+  const parts = (doc.parts ?? []).map(({ name }) => ({
+    name,
+    ...componentApi(api, name),
+  }));
+  const types = [own, ...parts].flatMap((each) => each.types);
+  return {
+    ...own,
+    types: types.filter(
+      ({ name }, at) => types.findIndex((each) => each.name === name) === at,
+    ),
+    parts: parts.map(({ name, properties }) => ({ name, properties })),
+    functions: (doc.functions ?? []).map((name) => {
+      const declaration = declarationOf(api, name);
+      if (declaration === undefined || !api.exported.has(name)) {
+        throw new Error(`The package exports no function named ${name}`);
+      }
+      return {
+        name,
+        summary: wordsOf(declaration.comment),
+        signature: declaration.text.replace(/^export /, ''),
+      };
+    }),
+  };
+};
 
 /** What a page lists of its component's API: all of it, or on a page with a `base` its own part. */
-export const pageApi = (api: PackageApi, doc: ComponentDoc): ComponentApi => {
-  const whole = componentApi(api, doc.name, doc.words?.group);
+export const pageApi = (api: PackageApi, doc: ComponentDoc): PageApi => {
+  const whole = wholeApi(api, doc);
   if (doc.base === undefined) {
     return whole;
   }
@@ -19,6 +47,8 @@ export const pageApi = (api: PackageApi, doc: ComponentDoc): ComponentApi => {
       whole.types.filter((type) => type.name === name),
     ),
     words: doc.words === undefined ? [] : whole.words,
+    parts: whole.parts,
+    functions: whole.functions,
   };
 };
 
@@ -29,15 +59,13 @@ export const typeLinks = (
 ): Readonly<Record<string, TypeHref>> => {
   const here = new Set(pageApi(api, doc).types.map(({ name }) => name));
   return Object.fromEntries(
-    componentApi(api, doc.name).types.flatMap(
-      ({ name }): [string, TypeHref][] => {
-        if (here.has(name)) {
-          return [[name, `#${sectionId(name)}`]];
-        }
-        return doc.base === undefined
-          ? []
-          : [[name, `/components/${doc.base}#${sectionId(name)}`]];
-      },
-    ),
+    wholeApi(api, doc).types.flatMap(({ name }): [string, TypeHref][] => {
+      if (here.has(name)) {
+        return [[name, `#${sectionId(name)}`]];
+      }
+      return doc.base === undefined
+        ? []
+        : [[name, `/components/${doc.base}#${sectionId(name)}`]];
+    }),
   );
 };

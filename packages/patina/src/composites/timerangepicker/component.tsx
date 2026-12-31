@@ -26,73 +26,60 @@ import type { RelativeTimeOption, TimeRange, TimeRangeKinds } from './types.js';
 
 export type TimeRangePickerProps = (
   | {
-      /** The visible label: it names the trigger and the popover. */
+      /** The visible label, which is also the accessible name of the field and its popover. */
       label: string;
       'aria-label'?: undefined;
     }
   | {
       label?: undefined;
-      /** The picker's name without a visible label, for one in a filter row. */
+      /** The accessible name. Required without a visible `label`. */
       'aria-label': string;
     }
 ) &
   FieldHeaderProps &
   Readonly<{
-    /** The range chosen, or `null` for none. */
+    /** The selected range, or `null`. */
     value: TimeRange | null;
-    /** Called with the range Apply makes the value, or `null` when Clear leaves none. */
+    /** Called when the user applies a range, or with `null` when the range is cleared. */
     onChange: (value: TimeRange | null) => void;
-    /** The relative ranges offered by name, such as the last 24 hours and the last 7 days. */
+    /** The predefined relative ranges. */
     relativeOptions?: readonly RelativeTimeOption[];
-    /**
-     * The kinds of range offered: `both` (the default), with a choice between them, `relative`
-     * alone (the options and a custom range) or `absolute` alone (a start and an end).
-     */
+    /** The types of range that the user can select. Defaults to `both`. */
     ranges?: TimeRangeKinds;
-    /** Whether an absolute range is of dates alone, with no times, written as calendar dates. */
+    /** Whether absolute ranges consist of dates without times. Defaults to `false`. */
     isDateOnly?: boolean;
     /**
-     * The clock an absolute range's times are typed and shown on. It is for the person alone:
-     * `onChange` always reports those times in UTC, whichever clock is chosen. `local` is the
-     * person's own zone, `UTC` is UTC, and an IANA name such as `America/New_York` is that zone,
-     * fixed. Left out, the picker starts on `local`, offers the choice of `UTC`, and keeps the
-     * choice until it leaves the page. Give `timeRangeBounds` and a chart's `xAxis` the same zone.
+     * The time zone in which absolute times are entered and displayed: `local`, `UTC` or an IANA
+     * name such as `America/New_York`. It does not affect the value, which is always in UTC. When
+     * omitted, the picker starts in local time and the user can switch to UTC.
      */
     timeZone?: string;
     /**
-     * Called when Apply changes the clock, for an app that holds the choice: it gives it back as
-     * `timeZone`, and saves it if the next visit should start on it. With `timeZone` and without
-     * this, the clock is fixed.
+     * Called when the user applies a different time zone. Provide it with `timeZone` to control the
+     * selection; `timeZone` without it is fixed.
      */
     onTimeZoneChange?: (timeZone: TimeZone) => void;
     /**
-     * The app's own rule for a range, checked on Apply: the reason it cannot be, or nothing. The
-     * reason stays above the buttons until the next Apply.
+     * Validates a range when it is applied. Return an error message to reject the range, or `null`
+     * to accept it.
      */
     validate?: (value: TimeRange) => string | null | undefined;
-    /**
-     * Whether a chosen range can be cleared, by a control in the field that leaves none; `true` by
-     * default.
-     */
+    /** Whether the range can be cleared. Defaults to `true`. */
     isClearable?: boolean;
+    /** Whether the field is disabled. Defaults to `false`. */
     isDisabled?: boolean;
-    /** What the trigger shows with no range chosen; `Messages`' "Choose a time range" by default. */
+    /** Text displayed without a value. Defaults to the `timeRange.placeholder` message. */
     placeholder?: string;
-    /** The error to show under the trigger; also marks it invalid. */
+    /** An error message displayed below the field, which is then marked as invalid. */
     errorMessage?: string;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   }>;
 
 /**
- * A time range for a page's charts and queries, after Cloudscape's `DateRangePicker`: a relative
- * range that ends now (the app's options, such as the last 7 days, or a custom amount and unit), an
- * absolute range between two times (a calendar of two months, and a start and an end to type, each a
- * date and a time), or both, with a
- * choice between them. A trigger shows the range in words; a popover holds the choice until Apply.
- * An absolute range's times are on the person's own clock or UTC's, as they choose, and are saved in
- * UTC either way. Its value is plain data (`TimeRange`); `timeRangeBounds` turns it into the start and end a chart's
- * `xAxis` and the page's query take.
+ * Selects a time range for charts and queries: a relative range that ends now, such as the last 7
+ * days, or an absolute range between two dates and times. The selection takes effect when it is
+ * applied. The value is serializable; convert it to a start and end time with `timeRangeBounds`.
  */
 export const TimeRangePicker = ({
   value,

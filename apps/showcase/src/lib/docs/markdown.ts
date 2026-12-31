@@ -1,14 +1,14 @@
-import type { ComponentApi, Property } from '../properties.js';
+import type { Property } from '../properties.js';
 import { builtOn } from '../reactaria.js';
-import type { ComponentDoc } from './types.js';
+import type { ComponentDoc, PageApi, PropertyLayout } from './types.js';
 
 /** An example's code as its page shows it: without the line that names it for React's tools. */
 export const shownCode = (source: string) =>
   source.replace(/^\w+\.displayName = .*\n/m, '').trim();
 
-/** The line that imports a component. */
+/** The line that imports a component, and the parts used with it. */
 export const importLine = (doc: ComponentDoc) =>
-  `import { ${doc.name} } from '@skonkwerks/patina';`;
+  `import { ${[doc.name, ...(doc.parts ?? []).map(({ name }) => name)].join(', ')} } from '@skonkwerks/patina';`;
 
 /** What leads into when to use it: the component by its name, or one way to use it by its title. */
 export const usageLead = (doc: ComponentDoc) => {
@@ -28,18 +28,27 @@ const propertyLine = (property: Property) =>
 /** A component's page in Markdown, for coding agents: all that the page says, in its order. */
 export const componentMarkdown = (
   doc: ComponentDoc,
-  api: ComponentApi,
+  api: PageApi,
   site: string,
   codeOf: (file: string) => string,
   /** The pages about one way each to use it. */
   variants: readonly ComponentDoc[] = [],
 ) => {
   const aria = builtOn(doc.name);
-  const listed = (names: readonly string[]) =>
-    names
-      .flatMap((name) => api.properties.filter((each) => each.name === name))
-      .map(propertyLine)
-      .join('\n');
+  const listed = (layout: PropertyLayout, from: readonly Property[]) => {
+    const linesOf = (names: readonly string[]) =>
+      names
+        .flatMap((name) => from.filter((each) => each.name === name))
+        .map(propertyLine)
+        .join('\n');
+    return [
+      ...(layout.main.length === 0 ? [] : [linesOf(layout.main)]),
+      ...layout.groups.flatMap(({ title, names }) => [
+        `#### ${title}`,
+        linesOf(names),
+      ]),
+    ];
+  };
   const sections: readonly (string | readonly string[] | undefined)[] = [
     `# ${doc.title}`,
     `\`${doc.name}\`. ${doc.summary} Live at ${site}/components/${doc.slug}`,
@@ -81,10 +90,14 @@ export const componentMarkdown = (
       : `All other properties, interaction, accessibility and localization: ${site}/components/${doc.base}.md`,
     doc.inherited,
     `### ${doc.name}`,
-    listed(doc.properties.main),
-    doc.properties.groups.flatMap(({ title, names }) => [
-      `#### ${title}`,
-      listed(names),
+    listed(doc.properties, api.properties),
+    (doc.parts ?? []).flatMap(({ name, summary, properties }) => [
+      `### ${name}`,
+      summary,
+      ...listed(
+        properties,
+        api.parts.find((part) => part.name === name)?.properties ?? [],
+      ),
     ]),
     api.types.length === 0 ? undefined : '### Types',
     api.types.flatMap(({ name, summary, definition, properties }) => [
@@ -94,6 +107,12 @@ export const componentMarkdown = (
       ...(properties.length === 0
         ? []
         : [properties.map(propertyLine).join('\n')]),
+    ]),
+    api.functions.length === 0 ? undefined : '### Functions',
+    api.functions.flatMap(({ name, summary, signature }) => [
+      `#### ${name}`,
+      summary,
+      fence(signature),
     ]),
     doc.words === undefined
       ? undefined

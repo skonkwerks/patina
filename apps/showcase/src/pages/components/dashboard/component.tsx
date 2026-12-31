@@ -22,12 +22,14 @@ const DashboardPage = () => (
       title='Stages'
       description='Things moving through steps in order, under a sentence on where they stand'
       hint='Turn on the busy day: the empty stages fill in. In a narrow window the stages stack.'
+      docs='pipeline'
     >
       <Stages />
     </Example>
     <Example
       title='Lead figure'
       description='The number that matters most, with the rest beside it'
+      docs='stat'
     >
       <LeadFigure />
     </Example>
@@ -35,6 +37,7 @@ const DashboardPage = () => (
       title='A board people arrange'
       description='Charts and figures that are moved, resized, taken off and added back, and kept for the next visit'
       hint='Drag an item by its handle, or by its corner to resize it. The board’s cells light up as you do, so you can count how much of the width the item takes: two of the six columns are a third. Or press the handle and use the arrow keys or the arrows. Remove an item and it waits under Add item, from which it is dragged or added. Narrow the window: the board has fewer columns, and remembers its own arrangement for them. Your arrangement is saved in this browser.'
+      docs='board'
     >
       <Arranged />
     </Example>
@@ -126,6 +129,7 @@ const DashboardPage = () => (
       title='Stat grid'
       description='Independent figures of equal weight, each at its full size'
       hint='Narrow the window: a stat that no longer fits goes on to the next line, and every figure keeps its size.'
+      docs='stat'
     >
       <StatGrid />
     </Example>
