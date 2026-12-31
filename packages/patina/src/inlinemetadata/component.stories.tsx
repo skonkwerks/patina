@@ -59,11 +59,13 @@ export const Figures: Story = {
     await expect(
       getComputedStyle(canvas.getByText('Web 1,204 (48%)')).color,
     ).toBe(colorOf('text-surface-foreground'));
-    const [pipe] = canvas.getAllByText('|');
-    if (pipe === undefined) {
+    const pipe = canvas
+      .getByRole('list')
+      .querySelector<HTMLElement>('[aria-hidden]');
+    if (pipe === null) {
       throw new Error('The line draws no separator.');
     }
-    await expect(getComputedStyle(pipe).color).toBe(
+    await expect(getComputedStyle(pipe).borderInlineStartColor).toBe(
       colorOf('text-surface-foreground-muted'),
     );
   },

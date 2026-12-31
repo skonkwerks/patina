@@ -40,16 +40,25 @@ export const InText: Story = {
       </p>
     </div>
   ),
-  play: async ({ canvas }) => {
-    for (const character of ['|', '–', '/']) {
-      const mark = canvas.getByText(character);
-      await expect(mark).toHaveAttribute('aria-hidden', 'true');
+  play: async ({ canvas, canvasElement }) => {
+    const separators = [
+      ...canvasElement.querySelectorAll<HTMLElement>('p > [aria-hidden]'),
+    ];
+    await expect(separators).toHaveLength(marks.length + 1);
+    for (const mark of separators) {
+      await expect(getComputedStyle(mark).cursor).toBe('default');
       const box = mark.getBoundingClientRect();
       const before = mark.previousElementSibling?.getBoundingClientRect();
       const after = mark.nextElementSibling?.getBoundingClientRect();
       await expect(box.left - (before?.right ?? 0)).toBeCloseTo(8, 0);
       await expect((after?.left ?? 0) - box.right).toBeCloseTo(8, 0);
     }
+    // The pipe is a line of one pixel, clear of the text's line above and below.
+    const pipe = separators[0]?.getBoundingClientRect();
+    const line = separators[0]?.parentElement?.getBoundingClientRect();
+    await expect(pipe?.width).toBe(1);
+    await expect((pipe?.top ?? 0) - (line?.top ?? 0)).toBeGreaterThan(2);
+    await expect((line?.bottom ?? 0) - (pipe?.bottom ?? 0)).toBeGreaterThan(2);
     const [small, large] = canvas.getAllByText('·');
     await expect(large?.offsetHeight).toBeGreaterThan(small?.offsetHeight ?? 0);
   },

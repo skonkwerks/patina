@@ -5,16 +5,16 @@ import { inlineSeparatorStyles } from './styles.js';
 
 type Mark = NonNullable<VariantProps<typeof inlineSeparatorStyles>['mark']>;
 
-/** The character each mark is drawn with. */
-const MARKS: Readonly<Record<Mark, string>> = {
-  pipe: '|',
+/** The character each mark is written with; none for the pipe, a line its style draws. */
+const MARKS: Readonly<Record<Mark, string | undefined>> = {
+  pipe: undefined,
   dot: '·',
   dash: '–',
   slash: '/',
 };
 
 export type InlineSeparatorProps = {
-  /** What is drawn: a `pipe` (the default), a `dot`, a `dash` or a `slash`. */
+  /** What is drawn: a `pipe` (the default), a thin line a little shorter than the text, a `dot`, a `dash` or a `slash`. */
   mark?: Mark;
   /** The layer it stands on, whose muted text color it takes: `surface` unless given. */
   layer?: Layer;
