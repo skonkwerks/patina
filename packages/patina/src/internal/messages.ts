@@ -195,38 +195,43 @@ export type Messages = {
   };
   /** `LaneChart`'s own words; it shares the rest with the other charts (`chart`). */
   laneChart: {
-    /** What assistive technology calls the plot, after its name: "lane chart". */
+    /** The `aria-roledescription` of the plot: "lane chart". */
     roleDescription: string;
-    /** A value and the one that fills its lane, both written: "3 of 8". */
+    /** A value and the maximum of its lane, both formatted: "3 of 8". */
     ofMaxText: (value: string, max: string) => string;
-    /** An amount that moved, and its two lanes: "3 from Harbor to Uptown". */
+    /**
+     * A transfer, from its formatted amount and the names of its lanes: "3 from Harbor to Uptown".
+     */
     flowText: (amount: string, from: string, to: string) => string;
-    /** A hidden lane's name, in those words: "Harbor (hidden)". */
+    /** The name of a hidden lane referenced by a transfer: "Harbor (hidden)". */
     hiddenLaneText: (lane: string) => string;
-    /** An interval at its start, its name and its label if it has one: "Reservation starts: No. 12". */
+    /**
+     * An interval in the tooltip or table where it starts, from the series name and the label, if
+     * any: "Reservation starts: No. 12".
+     */
     intervalStartText: (name: string, label: string | undefined) => string;
-    /** An interval already open: "Reservation open: No. 12". */
+    /** An interval that is open at the x value: "Reservation open: No. 12". */
     intervalOpenText: (name: string, label: string | undefined) => string;
-    /** An interval at its end: "Reservation ends: No. 12". */
+    /** An interval where it ends: "Reservation ends: No. 12". */
     intervalEndText: (name: string, label: string | undefined) => string;
-    /** A marker: "Recount: No. 12". */
+    /** A marker, from the series name and the label, if any: "Recount: No. 12". */
     markerText: (name: string, label: string | undefined) => string;
-    /** A lane's name and what its values are, in the tooltip and the table: "Harbor, Bikes". */
+    /** A lane name with the title of the y-axis, in the tooltip and table: "Harbor, Bikes". */
     laneTitleText: (lane: string, title: string) => string;
-    /** How many more intervals overlap than the lane has room to draw: "+3". */
+    /** The number of overlapping intervals that do not fit in the lane: "+3". */
     moreIntervalsText: (count: string) => string;
     /**
-     * In the drawing's place while every lane is hidden: "Every lane is hidden. Show one to see the
-     * chart."
+     * Displayed in place of the plot when all lanes are hidden: "Every lane is hidden. Show one to
+     * see the chart."
      */
     allHiddenText: string;
-    /** In the table's row in effect at the chosen time: "At the cursor". */
+    /** Identifies the table row that applies at the cursor: "At the cursor". */
     cursorRowText: string;
-    /** The mark at the present time: "Now". */
+    /** The label of the current time: "Now". */
     nowText: string;
-    /** Beside a legend item whose lane is hidden, so it is too: "Hidden with Harbor". */
+    /** The status of a legend item that is hidden with its lane: "Hidden with Harbor". */
     hiddenByLaneText: (lane: string) => string;
-    /** The name of the table's pages: "Table pages". */
+    /** The accessible name of the table pagination: "Table pages". */
     pagesLabel: string;
   };
   /** A `MenuItem`, such as a `CommandPalette`'s command. */
@@ -305,34 +310,43 @@ export type Messages = {
     modeText: (current: string, next: string) => string;
   }; /** `TimelineChart`'s own words; it shares the rest with the other charts (`chart`). */
   timelineChart: {
-    /** What assistive technology calls the plot, after its name: "timeline chart". */
+    /** The `aria-roledescription` of the plot: "timeline chart". */
     roleDescription: string;
-    /** What it calls a row's bar, a step within it, and a mark on the events' row. */
+    /** The `aria-roledescription` of a row: "span". */
     spanRoleDescription: string;
+    /** The `aria-roledescription` of a step within a span: "step". */
     tickRoleDescription: string;
+    /** The `aria-roledescription` of an event: "event". */
     eventRoleDescription: string;
-    /** The table's columns, and the names of the tooltip's lines. */
+    /** The header of the name column in the table: "Name". */
     nameColumnLabel: string;
+    /** The header of the series column in the table: "Series". */
     seriesColumnLabel: string;
+    /** The label of the start time in the table and tooltip: "Start". */
     startColumnLabel: string;
+    /** The label of the end time in the table and tooltip: "End". */
     endColumnLabel: string;
+    /** The label of the duration in the table and tooltip: "Duration". */
     durationColumnLabel: string;
+    /** The label of the status in the table and tooltip: "Status". */
     statusColumnLabel: string;
+    /** The label of the target in the table and tooltip: "Target". */
     targetColumnLabel: string;
+    /** The label of the steps in the table and tooltip: "Steps". */
     stepsColumnLabel: string;
-    /** In the place of an end that has not come: "Open". */
+    /** The end time displayed for an open span: "Open". */
     openText: string;
-    /** How long an open one has taken: "4 min so far". */
+    /** The duration of an open span: "4 min so far". */
     soFarText: (duration: string) => string;
-    /** After a duration longer than its target: "over the 1 min target". */
+    /** Follows a duration that exceeds the target: "over the 1 min target". */
     overTargetText: (target: string) => string;
-    /** A step's time after its row's start: "+12 sec". */
+    /** The time of a step relative to the start of its span: "+12 sec". */
     afterStartText: (duration: string) => string;
-    /** The target's name, unless the app gives one: "Target". */
+    /** The default name of the target: "Target". */
     targetLabel: string;
-    /** After a selected row's words: "selected". */
+    /** Announced after the content of a selected row: "selected". */
     selectedText: string;
-    /** The name of the table's pages: "Table pages". */
+    /** The accessible name of the table pagination: "Table pages". */
     pagesLabel: string;
   };
 

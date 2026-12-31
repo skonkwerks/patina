@@ -4,9 +4,11 @@ import { barChartDoc } from './barchart.js';
 import { bubbleChartDoc } from './bubblechart.js';
 import { cartesianChartDoc } from './cartesianchart.js';
 import { columnChartDoc } from './columnchart.js';
+import { laneChartDoc } from './lanechart.js';
 import { lineChartDoc } from './linechart.js';
 import { pieChartDoc } from './piechart.js';
 import { scatterChartDoc } from './scatterchart.js';
+import { timelineChartDoc } from './timelinechart.js';
 import type { ComponentDoc } from './types.js';
 
 /** The components that have a page of their own, each after the page it is part of. */
@@ -20,6 +22,8 @@ export const componentDocs: readonly ComponentDoc[] = [
   scatterChartDoc,
   bubbleChartDoc,
   pieChartDoc,
+  laneChartDoc,
+  timelineChartDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

@@ -38,21 +38,17 @@ const LANES_AWAITED = 3;
 const LANE_HEIGHT = 64;
 
 /**
- * A swimlane chart: a few levels on one time axis, a lane for each, drawn as steps on one scale, and
- * the amounts that moved from one lane to another, with stretches of time and moments marked on a
- * lane or across them all. It shows each level at a time, and what changed. For values that slope
- * from one to the next, or many series compared in one plot, use `CartesianChart`, whose interface
- * this one matches wherever the two have the same part.
+ * Displays the values of several entities over time as a swimlane chart: one lane per entity,
+ * rendered as steps on a shared scale, with transfers between lanes, intervals and markers. The API
+ * matches `CartesianChart` where the two overlap; use that component for values that change
+ * continuously, or to compare many series in one plot.
  *
- * The reader chooses a time, the `cursor`: each lane's name then shows its value at it, and the app
- * can show more of that time beside the chart. Pointing only looks: the crosshair and its tooltip
- * follow, and leave the cursor. A press sets the cursor at the nearest time something changed, and a
- * press where it stands pins the tooltip. From the keyboard, Tab reaches the plot, the arrow keys
- * move the cursor from one change to the next (Home and End to the first and last, Page Up and Page
- * Down a tenth at a time), a live readout says it, and Enter pins.
- *
- * The legend shows and hides each series, a choice of Chart and Table shows the same as a table, and
- * the chart zooms and keeps its size in every state as `CartesianChart` does.
+ * - The cursor is the selected x value. The value of each lane at the cursor is displayed beside its
+ *   name. Hovering moves the crosshair and tooltip only; pressing, the arrow keys and table rows
+ *   move the cursor. Each new position is announced.
+ * - Legend items toggle series visibility, and a segmented control switches between the chart and an
+ *   equivalent table.
+ * - The plot keeps its dimensions in the loading, empty and error states.
  */
 export const LaneChart = ({
   series,

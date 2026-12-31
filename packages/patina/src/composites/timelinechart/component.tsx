@@ -30,22 +30,17 @@ import { TimelineTables } from './tables.js';
 import type { TimelineChartProps } from './types.js';
 
 /**
- * A timeline chart, as a Gantt chart is: things that started and ended, a row for each, on one time
- * axis, such as the runs of a job, deliveries or the steps of a release. Each row is named at its start and says how long it took at its end; an open
- * one runs to `now`. Moments that belong to no row stand on a row of their own at the top. It
- * shows when each ran, for how long, and what overlapped. For values over time, use
- * `CartesianChart`, and for a few levels in lanes, `LaneChart`; the three share every part they have in
- * common.
+ * Displays spans of time as a timeline (Gantt) chart: horizontal bars on a shared time axis, one row
+ * per span, with the name and duration of each. Open spans extend to `now`. Spans can have steps, a
+ * status and a target duration, and events are rendered in a separate row. The API matches
+ * `CartesianChart` and `LaneChart` where they overlap.
  *
- * Pointing at a bar, a step or an event shows its tooltip, and a press pins it. With
- * `selectionMode='single'` a press on a row selects it instead, for a page that shows its details
- * beside the chart, and the names are a list the keyboard moves through. From the keyboard, Tab
- * reaches the plot: Up and Down move between rows, Left and Right along one, a live readout says
- * each, and Enter pins or selects.
- *
- * The legend shows and hides each series, a choice of Chart and Table shows the same as tables, and
- * the chart zooms and keeps its place in every state as `CartesianChart` does. Zoomed, it draws only
- * the rows in the range.
+ * - Hovering a span, step or event displays its tooltip, and pressing it pins the tooltip. With
+ *   `selectionMode='single'`, pressing a row selects it instead. The plot is keyboard-navigable, and
+ *   the active item is announced.
+ * - Legend items toggle series visibility, and a segmented control switches between the chart and
+ *   equivalent tables.
+ * - The plot keeps its dimensions in the loading, empty and error states.
  */
 export const TimelineChart = ({
   series,

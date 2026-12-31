@@ -24,6 +24,7 @@ import { Route as ComponentsColumnchartRouteImport } from './routes/components/c
 import { Route as ComponentsDashboardRouteImport } from './routes/components/dashboard';
 import { Route as ComponentsDatesRouteImport } from './routes/components/dates';
 import { Route as ComponentsFormsRouteImport } from './routes/components/forms';
+import { Route as ComponentsLanechartRouteImport } from './routes/components/lanechart';
 import { Route as ComponentsLinechartRouteImport } from './routes/components/linechart';
 import { Route as ComponentsMediaRouteImport } from './routes/components/media';
 import { Route as ComponentsNavigationRouteImport } from './routes/components/navigation';
@@ -33,6 +34,7 @@ import { Route as ComponentsPiechartRouteImport } from './routes/components/piec
 import { Route as ComponentsScatterchartRouteImport } from './routes/components/scatterchart';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
+import { Route as ComponentsTimelinechartRouteImport } from './routes/components/timelinechart';
 import { Route as ComponentsTimerangeRouteImport } from './routes/components/timerange';
 import { Route as TrackerIndexRouteImport } from './routes/tracker/index';
 import { Route as TrackerSettingsRouteImport } from './routes/tracker/settings';
@@ -116,6 +118,11 @@ const ComponentsFormsRoute = ComponentsFormsRouteImport.update({
   path: '/components/forms',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsLanechartRoute = ComponentsLanechartRouteImport.update({
+  id: '/components/lanechart',
+  path: '/components/lanechart',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsLinechartRoute = ComponentsLinechartRouteImport.update({
   id: '/components/linechart',
   path: '/components/linechart',
@@ -161,6 +168,11 @@ const ComponentsTextRoute = ComponentsTextRouteImport.update({
   path: '/components/text',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsTimelinechartRoute = ComponentsTimelinechartRouteImport.update({
+  id: '/components/timelinechart',
+  path: '/components/timelinechart',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsTimerangeRoute = ComponentsTimerangeRouteImport.update({
   id: '/components/timerange',
   path: '/components/timerange',
@@ -203,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/forms': typeof ComponentsFormsRoute;
+  '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
@@ -212,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
@@ -234,6 +248,7 @@ export interface FileRoutesByTo {
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/forms': typeof ComponentsFormsRoute;
+  '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
@@ -243,6 +258,7 @@ export interface FileRoutesByTo {
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components': typeof ComponentsIndexRoute;
@@ -266,6 +282,7 @@ export interface FileRoutesById {
   '/components/dashboard': typeof ComponentsDashboardRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/forms': typeof ComponentsFormsRoute;
+  '/components/lanechart': typeof ComponentsLanechartRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
@@ -275,6 +292,7 @@ export interface FileRoutesById {
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
@@ -299,6 +317,7 @@ export interface FileRouteTypes {
     | '/components/dashboard'
     | '/components/dates'
     | '/components/forms'
+    | '/components/lanechart'
     | '/components/linechart'
     | '/components/media'
     | '/components/navigation'
@@ -308,6 +327,7 @@ export interface FileRouteTypes {
     | '/components/scatterchart'
     | '/components/status'
     | '/components/text'
+    | '/components/timelinechart'
     | '/components/timerange'
     | '/tracker/settings'
     | '/components/'
@@ -330,6 +350,7 @@ export interface FileRouteTypes {
     | '/components/dashboard'
     | '/components/dates'
     | '/components/forms'
+    | '/components/lanechart'
     | '/components/linechart'
     | '/components/media'
     | '/components/navigation'
@@ -339,6 +360,7 @@ export interface FileRouteTypes {
     | '/components/scatterchart'
     | '/components/status'
     | '/components/text'
+    | '/components/timelinechart'
     | '/components/timerange'
     | '/tracker/settings'
     | '/components'
@@ -361,6 +383,7 @@ export interface FileRouteTypes {
     | '/components/dashboard'
     | '/components/dates'
     | '/components/forms'
+    | '/components/lanechart'
     | '/components/linechart'
     | '/components/media'
     | '/components/navigation'
@@ -370,6 +393,7 @@ export interface FileRouteTypes {
     | '/components/scatterchart'
     | '/components/status'
     | '/components/text'
+    | '/components/timelinechart'
     | '/components/timerange'
     | '/tracker/settings'
     | '/components/'
@@ -393,6 +417,7 @@ export interface RootRouteChildren {
   ComponentsDashboardRoute: typeof ComponentsDashboardRoute;
   ComponentsDatesRoute: typeof ComponentsDatesRoute;
   ComponentsFormsRoute: typeof ComponentsFormsRoute;
+  ComponentsLanechartRoute: typeof ComponentsLanechartRoute;
   ComponentsLinechartRoute: typeof ComponentsLinechartRoute;
   ComponentsMediaRoute: typeof ComponentsMediaRoute;
   ComponentsNavigationRoute: typeof ComponentsNavigationRoute;
@@ -402,6 +427,7 @@ export interface RootRouteChildren {
   ComponentsScatterchartRoute: typeof ComponentsScatterchartRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
+  ComponentsTimelinechartRoute: typeof ComponentsTimelinechartRoute;
   ComponentsTimerangeRoute: typeof ComponentsTimerangeRoute;
   TrackerSettingsRoute: typeof TrackerSettingsRoute;
   ComponentsIndexRoute: typeof ComponentsIndexRoute;
@@ -517,6 +543,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsFormsRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/lanechart': {
+      id: '/components/lanechart';
+      path: '/components/lanechart';
+      fullPath: '/components/lanechart';
+      preLoaderRoute: typeof ComponentsLanechartRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/linechart': {
       id: '/components/linechart';
       path: '/components/linechart';
@@ -580,6 +613,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsTextRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/timelinechart': {
+      id: '/components/timelinechart';
+      path: '/components/timelinechart';
+      fullPath: '/components/timelinechart';
+      preLoaderRoute: typeof ComponentsTimelinechartRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/timerange': {
       id: '/components/timerange';
       path: '/components/timerange';
@@ -633,6 +673,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsDashboardRoute: ComponentsDashboardRoute,
   ComponentsDatesRoute: ComponentsDatesRoute,
   ComponentsFormsRoute: ComponentsFormsRoute,
+  ComponentsLanechartRoute: ComponentsLanechartRoute,
   ComponentsLinechartRoute: ComponentsLinechartRoute,
   ComponentsMediaRoute: ComponentsMediaRoute,
   ComponentsNavigationRoute: ComponentsNavigationRoute,
@@ -642,6 +683,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsScatterchartRoute: ComponentsScatterchartRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
   ComponentsTextRoute: ComponentsTextRoute,
+  ComponentsTimelinechartRoute: ComponentsTimelinechartRoute,
   ComponentsTimerangeRoute: ComponentsTimerangeRoute,
   TrackerSettingsRoute: TrackerSettingsRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,

@@ -12,235 +12,307 @@ import type {
 } from '../cartesianchart/types.js';
 
 type BaseSeries = Readonly<{
-  /** Stable among the chart's series; the series' name stands for it when it has none. */
+  /** A unique identifier, referenced by `visibleSeries`. Defaults to `name`. */
   id?: string;
-  /** The series' name, which the legend and the table show. */
+  /** The display name, used in the legend and table. */
   name: string;
   /**
-   * Any CSS color; a theme color is named by its variable, such as `var(--patina-clr-chart-3)`.
-   * Spans and events without one take the chart palette's next color, eight in all; a threshold
-   * without one is the text's quieter color.
+   * A CSS color. Spans and events default to the next of the eight colors in the theme's chart
+   * palette, thresholds to the muted text color.
    */
   color?: string;
 }>;
 
-/** A step within a span, such as a check that passed. */
+/** A step within a span, such as a completed check. */
 export type TimelineChartTick = Readonly<{
-  /** Milliseconds since 1970. */
+  /** The time of the step, in milliseconds since the Unix epoch. */
   at: number;
-  /** What happened; without it, the step is listed by its time alone. */
+  /** The display name. Without it, the step is listed by its time. */
   name?: string;
 }>;
 
-/** One row: something that started and ended, or is still open. */
+/** A span, rendered as one row with a bar from `start` to `end`. */
 export type TimelineChartSpan = Readonly<{
-  /** Stable among all the chart's rows: what `selectedKeys` names it by. */
+  /** A unique identifier across all rows of the chart, referenced by `selectedKeys`. */
   id: string;
-  /** The row's name at its start; in full in the tooltip and the table where it is cut short. */
+  /** The row name. Truncated names are displayed in full in the tooltip and table. */
   name: string;
-  /** A quieter second part of the name, such as a short number. */
+  /** Secondary text rendered with the name, such as a run number. */
   description?: string;
   /**
-   * Milliseconds since 1970. `NaN` when it is not known: the row is listed, with no bar.
+   * The start time, in milliseconds since the Unix epoch. With `NaN`, the start is unknown and the
+   * row is listed without a bar.
    */
   start: number;
-  /** Milliseconds since 1970, or `null` while it is open, when it is measured to `now`. */
+  /**
+   * The end time, in milliseconds since the Unix epoch, or `null` while the span is open. Open
+   * spans extend to `now`.
+   */
   end: number | null;
-  /** Steps within it, each a mark across the bar. */
+  /** Steps within the span, each rendered as a mark on the bar. */
   ticks?: readonly TimelineChartTick[];
   /**
-   * How it ended, when that matters, such as "Failed" in `error`: a line of the tooltip and a cell
-   * of the table, and the color of the bar's end.
+   * The outcome, such as "Failed" with the `error` tone. It is displayed in the tooltip and table,
+   * and colors the end of the bar.
    */
   status?: Readonly<{ name: string; tone: 'success' | 'warning' | 'error' }>;
   /**
-   * This row's own target, in milliseconds after its start, in place of the chart's `target`;
-   * `null` for none. It counts only while the chart has a `target`.
+   * The target duration of this row in milliseconds, or `null` for none. Overrides `target.after`.
+   * Ignored unless the chart has a `target`.
    */
   target?: number | null;
 }>;
 
-/** Rows of one kind, such as the runs of one job. */
+/** Spans of one kind, such as the runs of one job. */
 export type TimelineChartSpanSeries = BaseSeries &
-  Readonly<{ type: 'span'; data: readonly TimelineChartSpan[] }>;
+  Readonly<{
+    /** The series type. */
+    type: 'span';
+    /** The spans. */
+    data: readonly TimelineChartSpan[];
+  }>;
 
-/** Something that happened at one time. */
+/** An event at a single point in time. */
 export type TimelineChartEvent = Readonly<{
-  /** Milliseconds since 1970. */
+  /** The time of the event, in milliseconds since the Unix epoch. */
   at: number;
-  /** What happened, as the tooltip and the table say it. */
+  /** The display name, used in the tooltip and table. */
   name: string;
-  /** Stable among its series' events. */
+  /** An identifier that is unique within the series. */
   id?: string;
 }>;
 
-/** Moments, on one row of their own above the spans. */
+/** Events, rendered as markers in a separate row above the spans. */
 export type TimelineChartEventSeries = BaseSeries &
   Readonly<{
+    /** The series type. */
     type: 'event';
+    /** The events. */
     data: readonly TimelineChartEvent[];
-    /** The marks' shape, a diamond unless given. */
+    /** The marker configuration. `symbol` sets the shape. Defaults to `diamond`. */
     marker?: Readonly<{ symbol?: CartesianChartMarkerSymbol }>;
   }>;
 
-/** A named line down every row at one time, such as a release. */
+/** A labeled vertical line across all rows at a point in time, such as a deadline. */
 export type TimelineChartThresholdSeries = BaseSeries &
-  Readonly<{ type: 'x-threshold'; value: number; dashStyle?: DashStyle }>;
+  Readonly<{
+    /** The series type. */
+    type: 'x-threshold';
+    /** The time of the line, in milliseconds since the Unix epoch. */
+    value: number;
+    /** The line style. */
+    dashStyle?: DashStyle;
+  }>;
 
+/** A series of any type, discriminated by `type`. */
 export type TimelineChartSeries =
   | TimelineChartSpanSeries
   | TimelineChartEventSeries
   | TimelineChartThresholdSeries;
 
+/** The time axis configuration. */
 export type TimelineChartXAxis = Readonly<{
-  /** The axis' name, over it, such as "Time (UTC)". */
+  /** The axis title. */
   title?: string;
-  /** The app's own end values, which win over the data's. A row outside them is not drawn. */
+  /**
+   * The start of the axis. Rows and events outside the axis are not displayed. Defaults to a bound
+   * derived from the data.
+   */
   min?: number;
+  /** The end of the axis. Defaults to a bound derived from the data. */
   max?: number;
-  /** The step between the axis' ticks; round steps for its length unless given. */
+  /**
+   * The interval between ticks in milliseconds, such as `3_600_000` for one hour. Increased to a
+   * multiple where labels would overlap. Calculated from the axis length unless provided.
+   */
   tickInterval?: number;
   /**
-   * How a time is written on the axis, and everywhere else unless `timeFormatter` is given. Unless
-   * given, a tick is as short as its neighbors allow.
+   * Formats times on the axis, and elsewhere unless `timeFormatter` is set. By default, ticks use
+   * the shortest unambiguous form.
    */
   valueFormatter?: (value: number) => string;
-  /** Where the axis sets its ticks and writes its times: in UTC (the default) or `local`. */
+  /**
+   * The time zone of ticks and formatted times: `UTC`, or `local` for the time zone of the browser.
+   * Defaults to `UTC`.
+   */
   timeZone?: TimeZone;
 }>;
 
-/** What a tooltip is about: a bar, one or more steps at one place on it, or events. */
+/** The item a tooltip describes, passed to the tooltip functions. */
 export type TimelineChartTooltipProps = Readonly<{
+  /** The kind of item: a span, one or more steps at the same position, or one or more events. */
   stop: 'span' | 'tick' | 'event';
-  /** Its time; a span's is its start. */
+  /** The time of the item. For a span, its start. */
   at: number;
-  /** The row, for a span and its steps. */
+  /** The span, or the span that contains the steps. */
   span?: Readonly<{
     series: TimelineChartSpanSeries;
     data: TimelineChartSpan;
-    /** In milliseconds, to `now` while it is open; `NaN` without a start. */
+    /**
+     * The duration in milliseconds, measured to `now` for an open span. `NaN` when the start is
+     * unknown.
+     */
     duration: number;
     isOpen: boolean;
     isOverTarget: boolean;
   }>;
-  /** The steps at that place, in order. */
+  /** The steps at this position, in ascending order. */
   ticks?: readonly (TimelineChartTick & Readonly<{ tickIndex: number }>)[];
-  /** The events and thresholds at that place, in order. */
+  /** The events and thresholds at this position, in ascending order. */
   marks?: readonly (
     | Readonly<{ series: TimelineChartEventSeries; event: TimelineChartEvent }>
     | Readonly<{ series: TimelineChartThresholdSeries }>
   )[];
 }>;
 
+/** The tooltip configuration. */
 export type TimelineChartTooltip = Readonly<{
-  /** How wide the tooltip is: `sm`, `md` (the default) or `lg`. */
+  /** The tooltip width. Defaults to `md`. */
   width?: 'sm' | 'md' | 'lg';
-  /** Its lines, each a name and a value, in place of the chart's own. */
+  /** Overrides the default rows with key-value pairs. */
   details?: (
     props: TimelineChartTooltipProps,
   ) => readonly Readonly<{ key: ReactNode; value: ReactNode }>[];
-  /** The tooltip's heading; the row's name, or the time of events, unless given. */
+  /** Overrides the header. Defaults to the row name, or the time for events. */
   header?: (props: TimelineChartTooltipProps) => ReactNode;
-  /** Everything between the heading and the footer. */
+  /** Replaces all content between the header and the footer. */
   body?: (props: TimelineChartTooltipProps) => ReactNode;
-  /** Under it all, such as a link, which is reached once the tooltip is pinned. */
+  /**
+   * Content rendered below the rows, such as a link. Interactive content is reachable once the
+   * tooltip is pinned.
+   */
   footer?: (props: TimelineChartTooltipProps) => ReactNode;
 }>;
 
-/** What an app can ask of the chart through its `ref`: what it can of a `CartesianChart`. */
+/** The imperative handle exposed through `ref`. It has the methods of `CartesianChartRef`. */
 export type TimelineChartRef = CartesianChartRef;
 
 export type TimelineChartProps = Readonly<{
+  /**
+   * A ref to the imperative handle, for controlling series visibility and zoom from outside the
+   * chart.
+   */
   ref?: Ref<TimelineChartRef>;
-  /** The series, in the order the legend lists them and the palette colors them. */
+  /** The data series, in legend and palette order. */
   series: readonly TimelineChartSeries[];
-  /** The rows' order: by series (the default), or every row by its start. */
+  /** The row order: grouped by series, or all rows by start time. Defaults to `series`. */
   rowOrder?: 'series' | 'start';
-  /** The name of the events' row, such as "Releases"; an app with events or thresholds gives one. */
+  /**
+   * The name of the event row, such as "Releases". Set it when the chart has events or thresholds.
+   */
   eventsTitle?: string;
+  /** The time axis configuration. */
   xAxis?: TimelineChartXAxis;
   /**
-   * How a time is written in the tooltip and the table: in full to the second unless given, or as
-   * the axis' `valueFormatter` writes it.
+   * Formats times in the tooltip and table. Defaults to `xAxis.valueFormatter`, or to the full date
+   * and time with seconds.
    */
   timeFormatter?: (value: number) => string;
-  /** How a length of time is written, from milliseconds: "1 min 30 sec" unless given. */
+  /**
+   * Formats durations given in milliseconds. Defaults to the two largest units, such as "1 min 30
+   * sec".
+   */
   durationFormatter?: (duration: number) => string;
   /**
-   * The time open rows are measured to, in milliseconds since 1970: when the chart first showed
-   * unless given. The chart does not advance it; a live page gives a new one.
+   * The current time, in milliseconds since the Unix epoch, to which open spans extend. It is not
+   * advanced automatically; update it to animate open spans. Defaults to the time of the first
+   * render.
    */
   now?: number;
   /**
-   * How long a row should take at most, in milliseconds: a mark in each row that long after its
-   * start, and a row that took longer is said to be over it. `name` is "Target" unless given.
+   * The target duration of every row, `after` its start in milliseconds, rendered as a mark in each
+   * row. Rows that exceed it are identified in the tooltip and table. `name` defaults to "Target".
    */
   target?: Readonly<{ after: number; name?: string }>;
+  /** Overrides the tooltip width and content. */
   tooltip?: TimelineChartTooltip;
-  /** Whether a tooltip follows the pointer and the keys; `true` by default. */
+  /** Whether a tooltip is displayed on hover and keyboard focus. Defaults to `true`. */
   hasTooltip?: boolean;
   /**
-   * Whether the legend names the series under the plot, each a toggle that shows or hides it;
-   * `true` by default, and never drawn for one series.
+   * Whether the legend is displayed. Each legend item toggles the visibility of its series. The
+   * legend is omitted for a single series. Defaults to `true`.
    */
   hasLegend?: boolean;
-  /** The legend's visible name, above its items. */
+  /** The visible title of the legend. */
   legendTitle?: string;
-  /** Controls at the end of the legend's row, such as a button that exports the data. */
+  /** Actions rendered at the end of the legend row, such as an export button. */
   legendActions?: ReactNode;
-  /** Whether a choice of Chart and Table offers the data as tables; `true` by default. */
+  /**
+   * Whether a control for switching between the chart and equivalent data tables is displayed.
+   * Defaults to `true`.
+   */
   hasTableView?: boolean;
-  /** Controls in a row at the chart's top, which stand in every state. */
+  /** The filter row above the plot. It remains visible in the loading, empty and error states. */
   filter?: CartesianChartFilter;
   /**
-   * The series shown, by `id` (or name): every one by default. With it, the chart is controlled,
-   * and `onVisibleSeriesChange` says what the legend asks for.
+   * The `id`s of the visible series. Setting it makes visibility controlled; update it in
+   * `onVisibleSeriesChange`. Defaults to all series.
    */
   visibleSeries?: readonly string[];
+  /**
+   * Called with the `id`s of the visible series when visibility changes through the legend, the
+   * series filter or the `ref`.
+   */
   onVisibleSeriesChange?: (visibleSeries: string[]) => void;
   /**
-   * Whether the reader can zoom into a range of time: by a drag across the plot, or with the Zoom
-   * button and then a press, or Enter, at each end. Only the rows in the range are then drawn.
+   * Whether a time range can be selected to zoom in, by dragging or from the keyboard. Only rows
+   * within the range are displayed.
    */
   isZoomable?: boolean;
-  /** Whether the Zoom and Reset zoom buttons stand in the legend's row; `true` by default. */
+  /**
+   * Whether the zoom and reset buttons are displayed in the legend row. When `false`, provide
+   * equivalent controls through the `ref` methods. Defaults to `true`.
+   */
   hasZoomControls?: boolean;
-  /** The range the chart is zoomed into, `null` for the full range, when the app holds it. */
+  /**
+   * The current zoom range, or `null` for the full range. Setting it makes the zoom controlled;
+   * update it in `onZoomRangeChange`.
+   */
   zoomRange?: CartesianChartZoomRange | null;
+  /** Called with the new range when the user zooms, or with `null` when the zoom is reset. */
   onZoomRangeChange?: (zoomRange: CartesianChartZoomRange | null) => void;
   /**
-   * What the app calls the range it shows, such as `hour` or `day`. Another one ends the reader's
-   * zoom into the last, which a new `xAxis.min` or `now` alone does not.
+   * An identifier for the displayed time range, such as `day`. Changing it resets the zoom; changes
+   * to `xAxis.min` or `now` alone do not.
    */
   rangeKey?: string;
-  /** The words over the rows' names and over their durations, such as "Run" and "Took". */
+  /** The header of the name column, such as "Run". */
   rowsTitle?: string;
+  /** The header of the duration column, such as "Duration". */
   durationTitle?: string;
-  /** Each row's height in pixels, 32 by default. */
+  /** The height of each row in pixels. Defaults to 32. */
   rowHeight?: number;
-  /** The plot's greatest height in pixels; more rows scroll under the axis. */
+  /** The maximum height of the plot in pixels. Additional rows scroll below the axis. */
   maxChartHeight?: number;
-  /** Whether the chart takes its container's full height, as in a dashboard card. */
+  /**
+   * Whether the chart fills the height of its container. The container must have a definite height.
+   */
   isFullHeight?: boolean;
-  /** The least height of the plot when it takes its container's, in pixels: 80 by default. */
+  /** The minimum height of the plot in pixels when `isFullHeight` is set. Defaults to 80. */
   chartMinHeight?: number;
   /**
-   * The least width of the plot, in pixels: in a narrower container it scrolls sideways, the names
-   * and the durations staying in view.
+   * The minimum width of the plot in pixels. In a narrower container, the plot scrolls horizontally
+   * and the names and durations stay in view.
    */
   chartMinWidth?: number;
   /**
-   * A failed read or refresh, such as Patina's `LoadFailure`: in the plot's place while there is
-   * nothing to draw; above the drawing, which stays as last read, when there is.
+   * Error content, such as a `LoadFailure`. It replaces the plot when there is no data, and is
+   * rendered above the plot when previously loaded data is available. Falsy values are ignored.
    */
   error?: ReactNode;
-  /** In the plot's place when no row and no event is in the axis' range, saying what is empty. */
+  /**
+   * Content displayed in place of the plot when no row or event is within the axis, such as text or
+   * an `EmptyState`.
+   */
   emptyState: ReactNode;
-  /** A short summary of what the chart shows, which a screen reader reads with its name. */
+  /** A summary of the data for assistive technology. */
   'aria-description'?: string;
-  /** The layer the chart stands on: `surface` (the default, a card), `canvas` or `overlay`. */
+  /**
+   * The surface the chart is rendered on, which determines its text, grid and separator colors.
+   * Defaults to `surface`.
+   */
   layer?: Layer;
-  /** Layout only, such as a margin. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 }> &
   Readonly<CartesianChartNameProps> &
@@ -255,18 +327,25 @@ export type TimelineChartProps = Readonly<{
       }
     | {
         /**
-         * With `single`, a press on a row selects it, for a page that shows the row's details beside
-         * the chart: the names are then a list the keyboard moves through. A press on a row with
-         * `none` (the default) pins its tooltip instead.
+         * Whether rows can be selected. With `single`, pressing a row selects it and the row names
+         * are a keyboard-navigable list. With `none`, pressing a row pins its tooltip. Defaults to
+         * `none`.
          */
         selectionMode: 'single';
-        /** The name of the list of rows, such as "Runs". */
+        /**
+         * The accessible name of the list of rows, such as "Runs". Required when `selectionMode` is
+         * `single`.
+         */
         rowsLabel: string;
-        /** The selected row's id, when the app holds it. */
+        /** The `id` of the selected row, in an array (controlled). */
         selectedKeys?: readonly string[];
+        /** The `id` of the initially selected row, in an array (uncontrolled). */
         defaultSelectedKeys?: readonly string[];
+        /**
+         * Called with the `id` of the selected row, or an empty set when the selection is cleared.
+         */
         onSelectionChange?: (keys: ReadonlySet<string>) => void;
-        /** Whether a row stays selected when it is pressed again. */
+        /** Whether pressing the selected row again keeps it selected. */
         disallowEmptySelection?: boolean;
       }
   > &
@@ -274,11 +353,14 @@ export type TimelineChartProps = Readonly<{
     | { isPending?: false; pendingText?: undefined }
     | {
         /**
-         * Whether the chart's data is being read. With nothing drawn yet it shows `pendingText`;
-         * with a drawing, it keeps it, dimmed, until the new data comes.
+         * Whether data is loading. Without data, a spinner and `pendingText` replace the plot. With
+         * data, the current chart remains visible and is dimmed.
          */
         isPending: boolean;
-        /** The words beside the spinner while the first data is read. */
+        /**
+         * The status text displayed beside the spinner during the initial load. Required when
+         * `isPending` is set.
+         */
         pendingText: string;
       }
   >;

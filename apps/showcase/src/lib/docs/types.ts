@@ -12,7 +12,9 @@ export type ComponentSlug =
   | 'barchart'
   | 'scatterchart'
   | 'bubblechart'
-  | 'piechart';
+  | 'piechart'
+  | 'lanechart'
+  | 'timelinechart';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

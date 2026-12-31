@@ -14,292 +14,407 @@ import type {
 
 type BaseSeries = Readonly<{
   /**
-   * Stable among the chart's series; the series' name stands for it when it has none. A lane that
-   * another series names needs one, since a name may be translated.
+   * A unique identifier, referenced by `visibleSeries`, `from`, `to` and `lane`. Defaults to
+   * `name`. Set it on every referenced lane, because names may be localized.
    */
   id?: string;
-  /** The series' name, which the legend, the tooltip and the table show. */
+  /** The display name, used in the legend, tooltip and table. */
   name: string;
   /**
-   * Any CSS color; a theme color is named by its variable, such as `var(--patina-clr-chart-3)`. A
-   * lane without one takes the chart palette's next color, eight in all; a flow without one is the
-   * text's color; an interval or a marker without one takes its lane's.
+   * A CSS color. Lanes default to the next of the eight colors in the theme's chart palette, flows
+   * to the text color, and intervals and markers to the color of their lane.
    */
   color?: string;
 }>;
 
-/** A value that holds from `x` until the next one's `x`. */
-export type LaneChartStep = Readonly<{ x: number; y: number }>;
+/** A value that applies from `x` until the `x` of the next step. */
+export type LaneChartStep = Readonly<{
+  /** The x value from which `y` applies. */
+  x: number;
+  /** The value. */
+  y: number;
+}>;
 
-/** One row of the plot: one level, as it changed over time. */
+/** A lane: one row of the plot that displays a value over time as steps. */
 export type LaneChartLaneSeries = BaseSeries &
   Readonly<{
+    /** The series type. */
     type: 'lane';
     /**
-     * The lane's value from each `x` until the next point's, in order: it is drawn as steps, never
-     * as a slope. `null` is unknown from there on: no fill, and written as `Messages`' "No data".
-     * Before the first point the value is unknown too. Of several points at one `x`, the last
-     * holds. The last value runs to `now`, or to the axis' end.
+     * The values, in ascending order of `x`. Each applies until the next `x`, and is rendered as a
+     * step, never as a slope. If several points share an `x`, the last one applies. The last value
+     * extends to `now`, or to the end of the axis.
      */
-    data: readonly Readonly<{ x: number; y: number | null }>[];
-    /** A second line under the name beside the lane, such as a street address. */
+    data: readonly Readonly<{
+      /** The x value from which `y` applies. */
+      x: number;
+      /**
+       * The value, or `null` when it is unknown. Unknown values have no fill and are displayed as
+       * "No data", as is the time before the first point.
+       */
+      y: number | null;
+    }>[];
+    /** Secondary content rendered below the lane name, such as an address. */
     description?: ReactNode;
     /**
-     * The value that fills this lane, when it is not the shared `yAxis.max`: a number, or steps when
-     * it changes over time.
+     * The value that fills the lane, or steps when it changes over time. Overrides `yAxis.max` for
+     * this lane.
      */
     max?: number | readonly LaneChartStep[];
-    /** How solid the fill is, from 0 (clear) to 1: 0.3 unless given. */
+    /** The opacity of the fill, from `0` to `1`. Defaults to `0.3`. */
     fillOpacity?: number;
   }>;
 
-/** Amounts that moved from one lane to another, each at one time. */
+/** Transfers between lanes, each rendered as an arrow at one x value. */
 export type LaneChartFlowSeries = BaseSeries &
   Readonly<{
+    /** The series type. */
     type: 'flow';
+    /** The transfers. */
     data: readonly Readonly<{
+      /** The x value at which the transfer occurs. */
       x: number;
-      /** The lanes it left and reached, by `id`. */
+      /** The `id` of the source lane. */
       from: string;
+      /** The `id` of the target lane. */
       to: string;
+      /** The amount transferred, formatted with `yAxis.valueFormatter`. */
       amount: number;
+      /** A unique identifier for the item, passed to the tooltip functions. */
       id?: string;
-      /** Words beside the arrow, where there is room; the amount is in the tooltip without them. */
+      /**
+       * The text rendered beside the arrow when there is room. The amount is always included in the
+       * tooltip.
+       */
       label?: string;
     }>[];
   }>;
 
-/** Stretches of time on one lane, such as a reservation, or across them all, such as a holiday. */
+/** Intervals of time on one lane, such as reservations, or across all lanes, such as a holiday. */
 export type LaneChartIntervalSeries = BaseSeries &
   Readonly<{
+    /** The series type. */
     type: 'interval';
-    /** The lane it is drawn on, by `id`; across every lane without one. */
+    /** The `id` of the lane the intervals are rendered on. Without it, they span all lanes. */
     lane?: string;
+    /** The intervals. */
     data: readonly Readonly<{
+      /** The x value at which the interval starts. */
       start: number;
-      /** Where it ends, not included; still open without one. */
+      /** The x value at which the interval ends, exclusive. Without it, the interval is open. */
       end?: number;
+      /** A unique identifier for the item, passed to the tooltip functions. */
       id?: string;
+      /** The text that identifies the interval in the plot, tooltip and table. */
       label?: string;
     }>[];
-    /** `Dash` unless given. */
+    /** The line style of the outline. Defaults to `Dash`. */
     dashStyle?: DashStyle;
   }>;
 
-/** Moments on one lane, or on the whole chart. */
+/** Points in time on one lane, or on the whole chart. */
 export type LaneChartMarkerSeries = BaseSeries &
   Readonly<{
+    /** The series type. */
     type: 'marker';
-    /** The lane it is drawn on, by `id`; a line across every lane without one. */
+    /**
+     * The `id` of the lane the markers are rendered on. Without it, each marker is a line across
+     * all lanes.
+     */
     lane?: string;
-    data: readonly Readonly<{ x: number; id?: string; label?: string }>[];
-    /** The marks' shape, a circle unless given. */
+    /** The markers. */
+    data: readonly Readonly<{
+      /** The x value of the marker. */
+      x: number;
+      /** A unique identifier for the item, passed to the tooltip functions. */
+      id?: string;
+      /** The text that identifies the marker in the plot, tooltip and table. */
+      label?: string;
+    }>[];
+    /** The marker configuration. `symbol` sets the shape. Defaults to `circle`. */
     marker?: Readonly<{ symbol?: CartesianChartMarkerSymbol }>;
   }>;
 
+/** A series of any type, discriminated by `type`. */
 export type LaneChartSeries =
   | LaneChartLaneSeries
   | LaneChartFlowSeries
   | LaneChartIntervalSeries
   | LaneChartMarkerSeries;
 
+/** The x-axis configuration. */
 export type LaneChartXAxis = Readonly<{
-  /** `linear` (the default), or `datetime`: milliseconds since 1970. */
+  /**
+   * The scale. On a `datetime` axis, x values are milliseconds since the Unix epoch. Defaults to
+   * `linear`.
+   */
   type?: 'linear' | 'datetime';
-  /** The axis' name, under it, such as "Time (UTC)". */
+  /** The axis title. */
   title?: string;
-  /** The app's own end values, which win over the data's. */
+  /** The lower bound of the axis. Defaults to a bound derived from the data. */
   min?: number;
+  /** The upper bound of the axis. Defaults to a bound derived from the data. */
   max?: number;
-  /** The step between the axis' ticks; round steps for its length unless given. */
+  /**
+   * The interval between ticks, in axis units, such as `3_600_000` for one hour on a `datetime`
+   * axis. Increased to a multiple where labels would overlap. Calculated from the axis length
+   * unless provided.
+   */
   tickInterval?: number;
   /**
-   * How a time is written everywhere: the ticks, the cursor, the tooltip and the table. Unless
-   * given, a tick is as short as its neighbors allow, and a time elsewhere is in full, with seconds
-   * or milliseconds where two times in view need them to be told apart.
+   * Formats x values in ticks, cursor, tooltip and table. By default, ticks use the shortest
+   * unambiguous form and other times are written in full, with seconds or milliseconds where needed
+   * to distinguish them.
    */
   valueFormatter?: (value: number) => string;
-  /** Where a time axis sets its ticks and writes its times: in UTC (the default) or `local`. */
+  /**
+   * The time zone of ticks and formatted times on a `datetime` axis: `UTC`, or `local` for the time
+   * zone of the browser. Defaults to `UTC`.
+   */
   timeZone?: TimeZone;
 }>;
 
+/** The value scale shared by all lanes. */
 export type LaneChartYAxis = Readonly<{
-  /** What a value is, such as "Bikes", said with a lane's name in the tooltip and the table. */
+  /**
+   * The unit or measure, such as "Bikes", displayed with the lane name in the tooltip and table.
+   */
   title?: string;
-  /** The value at every lane's foot: 0 unless given. */
+  /** The value at the bottom of each lane. Defaults to `0`. */
   min?: number;
   /**
-   * The value that fills a lane, such as the total there is: a number, or steps when it changes
-   * over time. The greatest one in view sets the scale, so a value has one height across the view.
-   * The largest value in view, and at least 1, unless given.
+   * The value that fills a lane, such as a capacity, or steps when it changes over time. The
+   * greatest one in view sets the scale. Defaults to the greatest value in view, and at least `1`.
    */
   max?: number | readonly LaneChartStep[];
-  /** How a value is written; the locale's number format unless given. */
+  /** Formats values and amounts. Defaults to `Intl.NumberFormat` in the current locale. */
   valueFormatter?: (value: number) => string;
 }>;
 
-/** A lane's value at a time. */
+/** The value of a lane at an x value. */
 export type LaneChartTooltipItem = Readonly<{
+  /** The x value. */
   x: number;
+  /** The value of the lane, or `null` when it is unknown. */
   y: number | null;
-  /** The value that fills the lane then, if it was given one. */
+  /** The value that fills the lane at `x`, if one is set. */
   max: number | undefined;
+  /** The lane the value belongs to. */
   series: LaneChartLaneSeries;
 }>;
 
-/** An amount that moved at a time; its lanes, hidden ones included. */
+/** A transfer, with its lanes resolved. Hidden lanes are included. */
 export type LaneChartFlowItem = Readonly<{
+  /** The x value at which the transfer occurs. */
   x: number;
+  /** The source lane. */
   from: LaneChartLaneSeries;
+  /** The target lane. */
   to: LaneChartLaneSeries;
+  /** The amount transferred. */
   amount: number;
+  /** The identifier of the item, if one is set. */
   id?: string | undefined;
+  /** The text of the item, if one is set. */
   label?: string | undefined;
+  /** The series the item belongs to. */
   series: LaneChartFlowSeries;
 }>;
 
+/** An interval, with its lane resolved. */
 export type LaneChartIntervalItem = Readonly<{
+  /** The x value at which the interval starts. */
   start: number;
+  /** The x value at which the interval ends, or `undefined` when it is open. */
   end: number | undefined;
+  /** The identifier of the item, if one is set. */
   id?: string | undefined;
+  /** The text of the item, if one is set. */
   label?: string | undefined;
+  /** The lane of the interval, or `undefined` when it spans all lanes. */
   lane: LaneChartLaneSeries | undefined;
+  /** The series the item belongs to. */
   series: LaneChartIntervalSeries;
 }>;
 
+/** A marker, with its lane resolved. */
 export type LaneChartMarkerItem = Readonly<{
+  /** The x value of the marker. */
   x: number;
+  /** The identifier of the item, if one is set. */
   id?: string | undefined;
+  /** The text of the item, if one is set. */
   label?: string | undefined;
+  /** The lane of the marker, or `undefined` when it spans all lanes. */
   lane: LaneChartLaneSeries | undefined;
+  /** The series the item belongs to. */
   series: LaneChartMarkerSeries;
 }>;
 
-/** Everything the chart shows at a time, as the tooltip's functions receive it. */
+/** The content of the chart at an x value, passed to the tooltip functions. */
 export type LaneChartTooltipAt = Readonly<{
+  /** The x value. */
   x: number;
-  /** The visible lanes. */
+  /** The values of the visible lanes. */
   items: readonly LaneChartTooltipItem[];
-  /** The flows and markers at exactly `x`. */
+  /** The transfers at exactly `x`. */
   flows: readonly LaneChartFlowItem[];
+  /** The markers at exactly `x`. */
   markers: readonly LaneChartMarkerItem[];
-  /** The intervals open at `x`, and those that end there. */
+  /** The intervals that are open at `x` or end at `x`. */
   intervals: readonly LaneChartIntervalItem[];
 }>;
 
+/** The tooltip configuration. */
 export type LaneChartTooltip = Readonly<{
-  /** How wide the tooltip is: `sm`, `md` (the default) or `lg`. */
+  /** The tooltip width. Defaults to `md`. */
   width?: 'sm' | 'md' | 'lg';
-  /** Over the plot beside the time (`middle`, the default), or past its foot (`outside`). */
+  /**
+   * The tooltip placement: `middle` renders it beside the crosshair, `outside` below the plot.
+   * Defaults to `middle`.
+   */
   placement?: 'middle' | 'outside';
-  /** One lane's row, such as its value with its parts under it (`subItems`). */
+  /** Overrides the content of a lane row, such as to add `subItems`. */
   point?: (
     props: Readonly<{ item: LaneChartTooltipItem }>,
   ) => CartesianChartTooltipPoint;
-  /** The tooltip's heading; the time in full unless given. */
+  /** Overrides the header. Defaults to the formatted x value. */
   header?: (at: LaneChartTooltipAt) => ReactNode;
-  /** Everything between the heading and the footer. */
+  /** Replaces all rows between the header and the footer. */
   body?: (at: LaneChartTooltipAt) => ReactNode;
-  /** Under it all, such as a link to the records at that time, reached once it is pinned. */
+  /**
+   * Content rendered below the rows, such as a link. Interactive content is reachable once the
+   * tooltip is pinned.
+   */
   footer?: (at: LaneChartTooltipAt) => ReactNode;
 }>;
 
-/** What an app can ask of the chart through its `ref`: what it can of a `CartesianChart`, and the cursor. */
+/**
+ * The imperative handle exposed through `ref`: the methods of `CartesianChartRef`, and `setCursor`.
+ */
 export type LaneChartRef = CartesianChartRef &
   Readonly<{
     /**
-     * Sets the cursor, such as from a "Now" button; `null` clears it. A controlled chart asks for it
-     * through `onCursorChange`.
+     * Sets the cursor, or clears it with `null`. In controlled mode, it calls `onCursorChange` and
+     * leaves the state to the caller.
      */
     setCursor: (cursor: number | null) => void;
   }>;
 
 export type LaneChartProps = Readonly<{
+  /**
+   * A ref to the imperative handle, for controlling the cursor, series visibility and zoom from
+   * outside the chart.
+   */
   ref?: Ref<LaneChartRef>;
-  /** The series, in the order the legend lists them; the lanes stand from the top in it. */
+  /**
+   * The data series, in legend and palette order. Lanes are rendered from top to bottom in this
+   * order.
+   */
   series: readonly LaneChartSeries[];
+  /** The x-axis configuration. */
   xAxis?: LaneChartXAxis;
+  /** The value scale shared by all lanes. */
   yAxis?: LaneChartYAxis;
   /**
-   * The present time, marked in the plot. The last values and the open intervals stop there, and
-   * what is after it is not drawn.
+   * The current time in x-axis units, marked in the plot. The last values and open intervals extend
+   * to it, and later data is not rendered.
    */
   now?: number;
-  /**
-   * The time chosen, `null` for none. With it, the cursor is controlled: a press or a key asks for
-   * a time through `onCursorChange`, and nothing moves until the app gives it back.
-   */
+  /** The selected x value, or `null` for none (controlled). */
   cursor?: number | null;
-  /** The time chosen at first, when the chart holds it, such as the latest event's. */
+  /** The initially selected x value (uncontrolled). */
   defaultCursor?: number;
-  /** Called when a time is chosen: by a press, a key, a row of the table, or the `ref`. */
+  /**
+   * Called when an x value is selected with the pointer, the keyboard, a table row or the `ref`.
+   */
   onCursorChange?: (cursor: number | null) => void;
+  /** Overrides the tooltip width, placement and content. */
   tooltip?: LaneChartTooltip;
-  /** Whether the tooltip follows the pointer and the keys, and can be pinned; `true` by default. */
+  /** Whether a tooltip is displayed on hover and keyboard focus. Defaults to `true`. */
   hasTooltip?: boolean;
   /**
-   * Whether the legend names the series under the plot, each a toggle that shows or hides it;
-   * `true` by default, and never drawn for one series.
+   * Whether the legend is displayed. Each legend item toggles the visibility of its series. The
+   * legend is omitted for a single series. Defaults to `true`.
    */
   hasLegend?: boolean;
-  /** The legend's visible name, above its items. */
+  /** The visible title of the legend. */
   legendTitle?: string;
-  /** Controls at the end of the legend's row, such as a button that exports the data. */
+  /** Actions rendered at the end of the legend row, such as an export button. */
   legendActions?: ReactNode;
   /**
-   * Whether a choice of Chart and Table offers the data as a table in the drawing's place: a row
-   * for each time something changed. `true` by default.
+   * Whether a control for switching between the chart and an equivalent data table is displayed.
+   * The table has a row for each x value at which the data changes. Defaults to `true`.
    */
   hasTableView?: boolean;
-  /** Controls in a row at the chart's top, which stand in every state. */
+  /** The filter row above the plot. It remains visible in the loading, empty and error states. */
   filter?: CartesianChartFilter;
   /**
-   * The series shown, by `id` (or name): every one by default. With it, the chart is controlled,
-   * and `onVisibleSeriesChange` says what the legend asks for.
+   * The `id`s of the visible series. Setting it makes visibility controlled; update it in
+   * `onVisibleSeriesChange`. Defaults to all series.
    */
   visibleSeries?: readonly string[];
+  /**
+   * Called with the `id`s of the visible series when visibility changes through the legend, the
+   * series filter or the `ref`.
+   */
   onVisibleSeriesChange?: (visibleSeries: string[]) => void;
   /**
-   * Whether the reader can zoom into a range of time: by a drag across the plot, or with the Zoom
-   * button and then a press, or Enter, at each end. The table shows the same range.
+   * Whether a range of the x-axis can be selected to zoom in, by dragging or from the keyboard. The
+   * table shows the same range.
    */
   isZoomable?: boolean;
-  /** Whether the Zoom and Reset zoom buttons stand in the legend's row; `true` by default. */
+  /**
+   * Whether the zoom and reset buttons are displayed in the legend row. When `false`, provide
+   * equivalent controls through the `ref` methods. Defaults to `true`.
+   */
   hasZoomControls?: boolean;
-  /** The range the chart is zoomed into, `null` for the full range, when the app holds it. */
+  /**
+   * The current zoom range, or `null` for the full range. Setting it makes the zoom controlled;
+   * update it in `onZoomRangeChange`.
+   */
   zoomRange?: CartesianChartZoomRange | null;
+  /** Called with the new range when the user zooms, or with `null` when the zoom is reset. */
   onZoomRangeChange?: (zoomRange: CartesianChartZoomRange | null) => void;
   /**
-   * Each lane's height in pixels, 64 by default. A chart with a `chartHeight` or `isFullHeight`
-   * shares that height among its lanes instead. No lane is lower than 24.
+   * The height of each lane in pixels, at least 24. Ignored when `chartHeight` or `isFullHeight` is
+   * set. Defaults to 64.
    */
   laneHeight?: number;
-  /** The plot's height in pixels, without the axis and the legend; from `laneHeight` unless given. */
+  /**
+   * The height of the plot in pixels, excluding the axis, filter row and legend, divided among the
+   * lanes. Defaults to the sum of the lane heights.
+   */
   chartHeight?: number;
-  /** Whether the chart takes its container's full height, as in a dashboard card. */
+  /**
+   * Whether the chart fills the height of its container. The container must have a definite height.
+   */
   isFullHeight?: boolean;
-  /** The least height of the plot when it takes its container's, in pixels: 80 by default. */
+  /** The minimum height of the plot in pixels when `isFullHeight` is set. Defaults to 80. */
   chartMinHeight?: number;
   /**
-   * The least width of the plot, in pixels: in a narrower container it scrolls sideways, the lanes'
-   * names staying in view.
+   * The minimum width of the plot in pixels. In a narrower container, the plot scrolls horizontally
+   * and the lane names stay in view.
    */
   chartMinWidth?: number;
   /**
-   * A failed read or refresh, such as Patina's `LoadFailure`: in the plot's place while there is
-   * nothing to draw; above the drawing, which stays as last read, when there is.
+   * Error content, such as a `LoadFailure`. It replaces the plot when there is no data, and is
+   * rendered above the plot when previously loaded data is available. Falsy values are ignored.
    */
   error?: ReactNode;
   /**
-   * In the plot's place when no lane has a value, saying what is empty. Lanes whose values are all
-   * 0 are not empty.
+   * Content displayed in place of the plot when no lane has a value, such as text or an
+   * `EmptyState`. A value of `0` is data.
    */
   emptyState: ReactNode;
-  /** A short summary of what the chart shows, which a screen reader reads with its name. */
+  /** A summary of the data for assistive technology. */
   'aria-description'?: string;
-  /** The layer the chart stands on: `surface` (the default, a card), `canvas` or `overlay`. */
+  /**
+   * The surface the chart is rendered on, which determines its text, grid and separator colors.
+   * Defaults to `surface`.
+   */
   layer?: Layer;
-  /** Layout only, such as a margin. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 }> &
   Readonly<CartesianChartNameProps> &
@@ -307,11 +422,14 @@ export type LaneChartProps = Readonly<{
     | { isPending?: false; pendingText?: undefined }
     | {
         /**
-         * Whether the chart's data is being read. With nothing drawn yet it shows `pendingText`;
-         * with a drawing, it keeps it, dimmed, until the new data comes.
+         * Whether data is loading. Without data, a spinner and `pendingText` replace the plot. With
+         * data, the current chart remains visible and is dimmed.
          */
         isPending: boolean;
-        /** The words beside the spinner while the first data is read. */
+        /**
+         * The status text displayed beside the spinner during the initial load. Required when
+         * `isPending` is set.
+         */
         pendingText: string;
       }
   >;
