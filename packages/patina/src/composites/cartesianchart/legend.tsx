@@ -7,7 +7,12 @@ import { type cartesianChartStyles, legendItemStyles } from './styles.js';
 type Styles = ReturnType<typeof cartesianChartStyles>;
 
 /** One item of a chart's legend: what it toggles, and what it shows, its key and its words. */
-export type LegendItem = Readonly<{ key: string; content: ReactNode }>;
+export type LegendItem = Readonly<{
+  key: string;
+  content: ReactNode;
+  /** The id of words that describe it, such as why pressing it shows nothing. */
+  describedBy?: string | undefined;
+}>;
 
 type LegendProps = Readonly<{
   items: readonly LegendItem[];
@@ -55,10 +60,11 @@ export const Legend = ({
       aria-label={title ?? label}
       className={styles.legendItems()}
     >
-      {items.map(({ key, content }) => (
+      {items.map(({ key, content, describedBy }) => (
         <ToggleButton
           key={key}
           id={key}
+          aria-describedby={describedBy}
           onHoverStart={() => onHighlight(key)}
           onHoverEnd={() => onHighlight(undefined)}
           onFocus={() => onHighlight(key)}

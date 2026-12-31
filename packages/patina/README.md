@@ -47,7 +47,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Layout and navigation:** `AppShell`, `Sidebar`, the side panel (`useSidePanel`, `useSidePanelHold`, `useCloseSidePanelWhenGone`, and `SidePanel` with `SidePanelProvider` for an app with a shell of its own), `Page`, `Header`, `focusPageHeading`, `SelectionTray` (what a person has picked for one action, such as products to compare, in a bar under the page: `AppShell`'s `tray`), `Hero` (a page's opening section: a headline, a lead and the ways in over a decorative backdrop), `Breadcrumbs`, `NavigationTree`, `Tabs` (a tab can be an icon whose name is its tooltip, and can carry a sign at its end), `Disclosure`, `Separator`, `ThemeMode`, `ThemePicker` (with `themeInUse` and `BUILT_IN_THEMES`), `CommandPalette` and `ScrollArea` (a small area that scrolls under a thin scrollbar Patina draws; its `ref` is the element that scrolls, to focus a named area from code).
 - **Overlays:** `Dialog`, `DialogModal`, `AlertDialog`, `Confirmation` (an alert dialog's content, inside a dialog of its own, or a question in place of other content inside a dialog that goes on), `Stepper`, `Popover` and `Tooltip`.
 - **Status:** `Alert`, `ToastRegion` (with `showToast`), `Chip`, `Count`, `StateDetails`, `EmptyState`, `LoadStatus`, `LoadFailure`, `Spinner` (with `SpinnerProvider` for a spinner of your own), `PendingStatus`, `ProgressBar`, `Meter` and `Gauge`.
-- **Dashboard:** `Stat` in a `StatGroup` (a label, a value and a description: independent figures in a `grid` that wraps, each stat as wide as its content, so a figure keeps its size and a stat that does not fit goes on to the next line; a `list`; or `plain`, for a lead figure), `Pipeline` (things moving through stages in order, each with its count, in a row once each stage has room), `SegmentedBar` (a whole's parts, with a legend that names each), `Board` with its `BoardItem`s and a `BoardPalette` (a dashboard a person arranges: charts, tables or figures that they move, resize, take off and add back, by drag, keyboard or presses alone, with a layout your app saves as JSON and reads back with `parseBoardLayout`; a chart with `isFullHeight` fills its item), `CartesianChart` (series over time, numbers or categories: lines, areas, columns, bands, scatters and bubbles, with error bars, thresholds and zones, areas and columns stacked, columns as horizontal bars, zoom by a drag or from the keyboard, a crosshair and tooltip from the pointer and the keyboard, a pinned tooltip, a legend of toggles, a table view and a row for filters such as a time range or the series shown; its interface after Cloudscape's), `PieChart` (a whole and its few parts as a pie, or a donut with a figure in its middle, each part named with its value and percentage in a legend that shows or hides it, with a tooltip that can be pinned and a table view; its interface after Cloudscape's too) and `Sparkline` (a trend under a figure, its latest value marked).
+- **Dashboard:** `Stat` in a `StatGroup` (a label, a value and a description: independent figures in a `grid` that wraps, each stat as wide as its content, so a figure keeps its size and a stat that does not fit goes on to the next line; a `list`; or `plain`, for a lead figure), `Pipeline` (things moving through stages in order, each with its count, in a row once each stage has room), `SegmentedBar` (a whole's parts, with a legend that names each), `Board` with its `BoardItem`s and a `BoardPalette` (a dashboard a person arranges: charts, tables or figures that they move, resize, take off and add back, by drag, keyboard or presses alone, with a layout your app saves as JSON and reads back with `parseBoardLayout`; a chart with `isFullHeight` fills its item), `CartesianChart` (series over time, numbers or categories: lines, areas, columns, bands, scatters and bubbles, with error bars, thresholds and zones, areas and columns stacked, columns as horizontal bars, zoom by a drag or from the keyboard, a crosshair and tooltip from the pointer and the keyboard, a pinned tooltip, a legend of toggles, a table view and a row for filters such as a time range or the series shown; its interface after Cloudscape's), `PieChart` (a whole and its few parts as a pie, or a donut with a figure in its middle, each part named with its value and percentage in a legend that shows or hides it, with a tooltip that can be pinned and a table view; its interface after Cloudscape's too), `LaneChart` (a swimlane chart: a few levels on one time axis, a lane for each, drawn as steps, the amounts that moved from one lane to another, and a time a person chooses that the page can follow; with `CartesianChart`'s zoom, legend, tooltip and table) and `Sparkline` (a trend under a figure, its latest value marked).
 - **People:** `Avatar`, a person's picture, initials or icon with a dot for presence (in a shape as well as a color), and `AvatarGroup`.
 - **Media and files:** `MediaViewer`, `MediaViewerDialog`, `MediaStrip`, `Carousel`, `ZoomablePicture`, `ZoomablePictureGroup`, `ImageOverlay`, `IconMark`, `PanScroll`, `DropZone`, `DropTarget`, and the `useDragAndDrop` and `useFileDrop` hooks.
 
@@ -315,6 +315,91 @@ const changeTimeZone = (next: TimeZone) => {
 - **Links.** Put a link to the records behind a part in `tooltip.footer`. A press on the slice, or Enter, pins the tooltip so the link can be reached.
 - **From Cloudscape.** `series`, the inner area, `segmentTitle`, `segmentDescription`, `visibleSegments` and the tooltip's functions keep their names. `onVisibleSegmentsChange` is given the ids themselves; a press on a legend item hides or shows that part alone; the states are `isPending`, `error`, `emptyState` and `noMatchState`; and there is no filter of segments built in.
 
+## Swimlane charts
+
+`LaneChart` is a swimlane chart: a few levels on one time axis, such as the number of bikes at each depot, with a lane for each, its height the level, and an arrow for each amount that moved from one lane to another. A value holds until the next one, so it is drawn as steps. For values that slope from one to the next, or many series compared in one plot, use a `CartesianChart`.
+
+```tsx
+const X_AXIS = { type: 'datetime' } as const;
+const Y_AXIS = { title: 'Bikes', max: 18 };
+const SERIES: LaneChartSeries[] = [
+  { type: 'lane', id: 'harbor', name: 'Harbor', data: harbor },
+  { type: 'lane', id: 'station', name: 'Station', data: station },
+  {
+    type: 'flow',
+    name: 'Bikes moved',
+    data: [{ x: noon, from: 'harbor', to: 'station', amount: 3 }],
+  },
+];
+
+<LaneChart
+  aria-label='Bikes at each depot'
+  xAxis={X_AXIS}
+  yAxis={Y_AXIS}
+  now={now}
+  cursor={time}
+  onCursorChange={setTime}
+  series={SERIES}
+  emptyState='No bikes yet'
+/>;
+```
+
+- **Give each lane every value it had,** as `{ x, y }` from when it began. The chart does not work out a lane's value from the flows, nor check that they agree. `null` is unknown from then on.
+- **The cursor is the time a person chose.** Pointing only looks. A press, an arrow key or a row of the table chooses the nearest time something changed, and each lane's name shows its value then. Give `defaultCursor` to start with one, such as the latest change, or hold `cursor` yourself to show that time's details beside the chart. A second press where the cursor stands, or Enter, pins the tooltip.
+- **One scale.** Every lane is drawn on one scale, so heights can be compared. `yAxis.max` is the value that fills a lane, such as the total there is, and is written with each value ("3 of 18"). It can change over time. A lane can have a `max` of its own.
+- **Stretches and moments.** An `interval` series marks stretches of time, such as a reservation, and a `marker` series moments. With a `lane` they stand on it; without one, across every lane.
+- **Many changes.** Keep `series` and the axes the same objects from one render to the next, outside the component or in `useMemo`, and hold `now` in state. The lanes are then not drawn again each time the cursor moves.
+- **Now.** Give `now` when the data is live: the last values and what is still open are drawn up to it, and nothing after it.
+- **The rest is `CartesianChart`'s:** `isZoomable`, the legend, `filter`, `tooltip`, the table, `isFullHeight` in a `BoardItem`, and the states.
+
+## Timeline charts
+
+`TimelineChart` is a timeline chart, as a Gantt chart is: things that start and end, a row for each on one time axis: the runs of a job, deliveries, the steps of a release. A row's bar shows when it ran, its end says how long it took, and one still open runs to `now`. For values over time use a `CartesianChart`, and for a few levels in lanes, a `LaneChart`.
+
+```tsx
+const SERIES: TimelineChartSeries[] = [
+  {
+    type: 'span',
+    id: 'import',
+    name: 'Import orders',
+    data: [
+      {
+        id: 'run-101',
+        name: 'Import orders',
+        description: '#101',
+        start: Date.UTC(2026, 11, 1, 9, 2),
+        end: Date.UTC(2026, 11, 1, 9, 10),
+        ticks: [{ at: Date.UTC(2026, 11, 1, 9, 4), name: 'Downloaded' }],
+      },
+    ],
+  },
+  { type: 'event', name: 'Releases', data: releases },
+];
+const TARGET = { after: 10 * 60_000 };
+
+<TimelineChart
+  aria-label='Runs today'
+  series={SERIES}
+  eventsTitle='Releases'
+  now={now}
+  target={TARGET}
+  selectionMode='single'
+  rowsLabel='Runs'
+  selectedKeys={selected}
+  onSelectionChange={(keys) => setSelected([...keys])}
+  emptyState='No runs today'
+/>;
+```
+
+- **Rows.** Each item of a `span` series is a row, with an `id` of its own among all the chart's rows. `end: null` is still open. Rows stand in the order given; `rowOrder='start'` puts every row in the order it started. `ticks` mark steps within a row, and `status` how it ended, such as "Failed".
+- **Moments.** An `event` series' items, and an `x-threshold`'s line, stand on one row over the others, which `eventsTitle` names.
+- **Now.** Hold `now` in state and give a new one as often as the page should move on; the chart does not advance it. Without it, open rows run to the time the chart first showed.
+- **A press pins or selects.** By default a press on a row pins its tooltip. With `selectionMode='single'` it selects the row, for a page that shows the row's details beside the chart; put the row's links and actions there. The names are then a list the keyboard moves through, which `rowsLabel` names.
+- **A target.** `target.after` marks how long a row should take at most, and a row that took longer says so. A row can have a `target` of its own, or `null` for none.
+- **The range.** `xAxis.min` and `max` show a part of the time, and only the rows in it are drawn. When the reader chooses that range ("Last hour"), give its name as `rangeKey`, so choosing another ends a zoom into the last.
+- **Many rows.** Give `maxChartHeight`, or `isFullHeight` in a `BoardItem`: the rows then scroll under the axis. Keep `series`, `xAxis`, `target` and `tooltip` the same objects from one render to the next, outside the component or in `useMemo`. The rows are then not drawn again each time the pointer moves.
+- **The rest is `CartesianChart`'s:** `isZoomable`, the legend, `filter`, the table, `isFullHeight`, and the states.
+
 ## A dashboard people arrange
 
 `Board` lets a person move, resize, remove and add the charts, tables and figures of a dashboard. Your app holds two things: the items there are, and the layout, which says which of them are on the board and where.
@@ -366,7 +451,7 @@ const Dashboard = () => {
 
 - **Saving.** The layout is plain data. `onLayoutChange` is called once a change is finished, not at each step of a drag, so save it there, in the browser or on your server. `parseBoardLayout` takes what you saved, as text or already parsed, and gives your first layout when there is none or it cannot be read. An item your app no longer has is left out.
 - **Widths.** The board has six columns: two are a third of the width, three are half. Set `columns` for another number, and settle on it early, since a saved layout counts in columns. Under 720 pixels the board has half as many, and under 440 one; each keeps an arrangement of its own, so a person who rearranges it on a phone finds the desktop as they left it.
-- **Charts.** Give a `CartesianChart` or a `PieChart` `isFullHeight`, and it fills its item and follows its size. Its controls, the choice of Chart or Table and the zoom's, stand under it beside the legend. `hasChartMenu` on the `BoardItem` folds them into one menu in the title bar instead, and the drawing takes their room.
+- **Charts.** Give a `CartesianChart`, a `PieChart` or a `LaneChart` `isFullHeight`, and it fills its item and follows its size. Its controls, the choice of Chart or Table and the zoom's, stand under it beside the legend. `hasChartMenu` on the `BoardItem` folds them into one menu in the title bar instead, and the drawing takes their room.
 - **The title bar.** `info` stands right beside the title, such as an `InfoButton` that opens what the chart measures; `badges` come after it, such as a `Chip` that says the numbers are sample data; `actions` are at the end.
 - **The items not on the board** wait in `BoardPalette`. Place it where you like: beside the board, in a side panel, or in a `Popover` with `isNonModal`, which leaves the board free to be dropped on. Without one, `allowsRemoving={false}` on each `BoardItem` keeps a person from removing what they could not bring back. `addToBoard` and `removeFromBoard` are for controls of your own.
 - **To show and not change it,** give the board `isReadOnly`.

@@ -27,6 +27,7 @@ import { stackSeries } from './stack.js';
 import { cartesianChartStyles } from './styles.js';
 import { ChartTable } from './table.js';
 import type { CartesianChartProps } from './types.js';
+import { hasValues } from './values.js';
 import { chartView } from './view.js';
 import { useVisibleSeries } from './visibility.js';
 import { useZoom } from './zoom.js';
@@ -175,8 +176,8 @@ export const CartesianChart = ({
     [locale, geometry, xAxis, yAxis, sizeAxis, messages.detailText],
   );
   const view = chartView({
-    models,
-    shown: shownModels,
+    hasData: models.some(hasValues),
+    isHidden: shownModels.length === 0,
     legendItems,
     positions: geometry.positions,
     width,

@@ -39,10 +39,13 @@ export const useZoom = ({
   isZoomable,
   zoomRange,
   onZoomRangeChange,
+  rangeKey,
 }: Readonly<{
   isZoomable: boolean;
   zoomRange: CartesianChartProps['zoomRange'];
   onZoomRangeChange: CartesianChartProps['onZoomRangeChange'];
+  /** What the app calls the range it chose: another one ends the zoom within the last, unsaid. */
+  rangeKey?: string | undefined;
 }>): Zoom => {
   const [ownRange, setOwnRange] = useState<CartesianChartZoomRange | null>(
     null,
@@ -51,6 +54,13 @@ export const useZoom = ({
     Readonly<{ start: number | undefined }> | undefined
   >(undefined);
   const [lastEvent, setLastEvent] = useState<ZoomEvent | undefined>(undefined);
+  const [lastRangeKey, setLastRangeKey] = useState(rangeKey);
+  if (lastRangeKey !== rangeKey) {
+    setLastRangeKey(rangeKey);
+    setOwnRange(null);
+    setChoice(undefined);
+    setLastEvent(undefined);
+  }
   const range = zoomRange === undefined ? ownRange : zoomRange;
   const span = useMemo(
     () => (isZoomable ? toZoomSpan(range) : undefined),

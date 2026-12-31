@@ -2,7 +2,7 @@ import type { ChartGeometry } from './geometry.js';
 import type { cartesianChartStyles } from './styles.js';
 
 type ZoomBandProps = Readonly<{
-  geometry: ChartGeometry;
+  geometry: Pick<ChartGeometry, 'isInverted' | 'x' | 'slotWidth'>;
   /** The range chosen so far, its ends in either order. */
   from: number;
   to: number;

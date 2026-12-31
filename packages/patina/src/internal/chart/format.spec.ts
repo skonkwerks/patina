@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { numberTickFormat, timeTickFormat, timeValueFormat } from './format.js';
+import {
+  durationFormat,
+  exactTimeFormat,
+  numberTickFormat,
+  timeTickFormat,
+  timeValueFormat,
+} from './format.js';
 
 describe('numberTickFormat', () => {
   it('writes as many decimals as the tick step needs', () => {
@@ -31,5 +37,35 @@ describe('timeValueFormat', () => {
     );
     const day = Date.UTC(2026, 11, 28);
     expect(timeValueFormat('en-US', 'UTC', [day])(day)).toBe('Dec 28, 2026');
+  });
+});
+
+describe('exactTimeFormat', () => {
+  const minute = Date.UTC(2026, 11, 28, 14, 5);
+  const write = (...times: number[]) =>
+    exactTimeFormat('en-US', 'UTC', times)(times[0] ?? 0);
+
+  it('has seconds, or milliseconds, only where two times need them', () => {
+    expect(write(minute, minute + 60_000)).toMatch(/2:05\sPM/);
+    expect(write(minute, minute + 9000)).toMatch(/2:05:00\sPM/);
+    expect(write(minute, minute + 9)).toMatch(/2:05:00\.000\sPM/);
+  });
+});
+
+describe('durationFormat', () => {
+  const write = (seconds: number) => durationFormat('en-US')(seconds * 1000);
+
+  it('writes the two largest units, and never sixty of one', () => {
+    expect([0, 45, 60, 90, 3599.6, 7500, 7169, 7180, -5].map(write)).toEqual([
+      '0 sec',
+      '45 sec',
+      '1 min',
+      '1 min 30 sec',
+      '1 hr',
+      '2 hr 5 min',
+      '1 hr 59 min',
+      '2 hr',
+      '0 sec',
+    ]);
   });
 });

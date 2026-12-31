@@ -6,7 +6,7 @@ import type { CartesianChartFilter } from './types.js';
 
 type ChartFiltersProps = Readonly<{
   filter: CartesianChartFilter | undefined;
-  legendItems: readonly SeriesModel[];
+  legendItems: readonly Pick<SeriesModel, 'key' | 'name'>[];
   visible: ReadonlySet<string>;
   onVisibleChange: (visible: readonly string[]) => void;
   messages: Messages['chart'];

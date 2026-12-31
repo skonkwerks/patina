@@ -4,7 +4,7 @@ import type { SeriesModel } from './model.js';
 
 type SeriesFilterProps = Readonly<{
   /** The series that lead a legend item. */
-  items: readonly SeriesModel[];
+  items: readonly Pick<SeriesModel, 'key' | 'name'>[];
   visible: ReadonlySet<string>;
   onChange: (visible: readonly string[]) => void;
   messages: Messages['chart'];

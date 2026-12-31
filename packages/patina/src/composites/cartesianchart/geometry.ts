@@ -18,7 +18,7 @@ import { isInZoom, zoomOn, type ZoomSpan } from './zoomspan.js';
  * About how far apart, in pixels, ticks stand: along the chart's foot, where a time takes more room
  * than a number, and up its side, where a category needs only its line of text.
  */
-const FOOT_TICK_SPACING = { time: 104, other: 72 };
+export const FOOT_TICK_SPACING = { time: 104, other: 72 };
 const SIDE_TICK_SPACING = { category: 20, other: 56 };
 
 export type ChartGeometry = Readonly<{
@@ -73,7 +73,7 @@ type GeometryInput = Readonly<{
  * An axis' ticks: round values for its length, or every multiple of the step the app sets
  * (`tickInterval`), a time axis' on the clock of its zone. A logarithmic axis keeps its own.
  */
-const ticksEvery = (
+export const ticksEvery = (
   scale: Scale,
   interval: number | undefined,
   count: number,

@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
+import { type ReactNode, useCallback, useState } from 'react';
 
+import type { cartesianChartStyles } from './styles.js';
 import { TooltipContent, type TooltipContentProps } from './tooltipcontent.js';
 
 /** The gap between the crosshair and a tooltip beside it, in pixels. */
@@ -11,16 +12,20 @@ const TOOLTIP_WIDTH = { sm: '14rem', md: '18rem', lg: '24rem' };
 /** How far a tooltip under or over the crosshair stands from the plot's end, in pixels. */
 const PLOT_INSET = 8;
 
-type TooltipProps = TooltipContentProps &
+type TooltipPlace = Readonly<{
+  /** The crosshair's place along the x axis, and that axis' length, to set the tooltip beside it. */
+  at: number;
+  length: number;
+  placement: 'middle' | 'outside';
+  /** Whether the x axis runs down the plot, so the tooltip stands under or over the crosshair. */
+  isInverted: boolean;
+}>;
+
+type TooltipBoxProps = TooltipPlace &
   Readonly<{
-    /** The crosshair's place along the x axis, and that axis' length, to set the tooltip beside it. */
-    at: number;
-    length: number;
-    /** The range being chosen, written: the tooltip says it alone, in place of the values. */
-    text: string | undefined;
-    placement: 'middle' | 'outside';
-    /** Whether the x axis runs down the plot, so the tooltip stands under or over the crosshair. */
-    isInverted: boolean;
+    size: keyof typeof TOOLTIP_WIDTH;
+    styles: ReturnType<typeof cartesianChartStyles>;
+    children: ReactNode;
   }>;
 
 /**
@@ -31,15 +36,15 @@ type TooltipProps = TooltipContentProps &
  * focus moves, and out of the focus order, so a link the app puts in it is reached only once the
  * tooltip is pinned.
  */
-export const Tooltip = ({
+export const TooltipBox = ({
   at,
   length,
-  text,
   placement: asked,
   isInverted,
-  ...content
-}: TooltipProps) => {
-  const size = content.options?.width ?? 'md';
+  size,
+  styles,
+  children,
+}: TooltipBoxProps) => {
   // Past an inverted plot's end the page may have no room for it; it then stands in the middle. Its
   // width is its own, so one look as it comes up settles it.
   const [isPastPage, setIsPastPage] = useState(false);
@@ -91,17 +96,40 @@ export const Tooltip = ({
     <div
       ref={measureRef}
       inert
-      className={content.styles.tooltip({
-        width: size,
-        placement,
-      })}
+      className={styles.tooltip({ width: size, placement })}
       style={place}
     >
-      {text === undefined ? (
-        <TooltipContent {...content} />
-      ) : (
-        <div className={content.styles.tooltipHeader()}>{text}</div>
-      )}
+      {children}
     </div>
   );
 };
+
+/** The tooltip of the series' values at the crosshair. */
+export const Tooltip = ({
+  at,
+  length,
+  placement,
+  isInverted,
+  text,
+  ...content
+}: TooltipPlace &
+  TooltipContentProps &
+  Readonly<{
+    /** The range being chosen, written: the tooltip says it alone, in place of the values. */
+    text: string | undefined;
+  }>) => (
+  <TooltipBox
+    at={at}
+    length={length}
+    placement={placement}
+    isInverted={isInverted}
+    size={content.options?.width ?? 'md'}
+    styles={content.styles}
+  >
+    {text === undefined ? (
+      <TooltipContent {...content} />
+    ) : (
+      <div className={content.styles.tooltipHeader()}>{text}</div>
+    )}
+  </TooltipBox>
+);

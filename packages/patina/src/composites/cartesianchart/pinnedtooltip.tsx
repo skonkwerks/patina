@@ -11,7 +11,7 @@ type PinnedTooltipProps = Readonly<{
   /** The mark the tooltip stands beside: its look, and where it is in the plot, in pixels. */
   anchor: Readonly<{
     className: string;
-    place: Readonly<{ left?: number; top?: number }>;
+    place: Readonly<{ left?: number; top?: number; height?: number }>;
   }>;
   /** The side of the mark it stands on. */
   placement: PopoverProps['placement'];
@@ -46,14 +46,14 @@ export const PinnedTooltip = ({
   const headerId = useId();
   const [mark, setMark] = useState<HTMLDivElement | null>(null);
   const markRef = useMemo(() => ({ current: mark }), [mark]);
-  const { left, top } = anchor.place;
+  const { left, top, height } = anchor.place;
   return (
     <>
       <div
-        key={`${String(left)},${String(top)}`}
+        key={`${String(left)},${String(top)},${String(height)}`}
         ref={setMark}
         className={anchor.className}
-        style={{ left, top }}
+        style={{ left, top, height }}
       />
       {mark !== null && (
         <Popover

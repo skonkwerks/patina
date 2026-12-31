@@ -10,7 +10,9 @@ import Spread from './spread.js';
 import StackedTrend from './stackedtrend.js';
 import Stages from './stages.js';
 import StatGrid from './statgrid.js';
+import Swimlanes from './swimlanes.js';
 import ThreeMeasures from './threemeasures.js';
+import Timeline from './timeline.js';
 import Trend from './trend.js';
 
 const DashboardPage = () => (
@@ -80,6 +82,20 @@ const DashboardPage = () => (
       hint='Hide a part from the legend: the percentages and the figure in the middle follow. The orders lost are too few to see at their true size, so their slice is drawn at the least that shows, and the legend has the true figure. From the keyboard, the arrow keys move from slice to slice and Enter pins the tooltip.'
     >
       <Shares />
+    </Example>
+    <Example
+      title='Swimlane chart'
+      description='The bikes in each depot’s 16 spaces through an afternoon, and the trips that moved them'
+      hint='Press anywhere in the chart to choose a time: each depot’s name shows what it had, and the list under the chart follows. Press the same place again, or Enter, to pin the tooltip. From the keyboard, the arrow keys go from one change to the next. Drag across it to zoom. Hide a depot from the legend: the bikes it sent are short arrows, so none goes unseen.'
+    >
+      <Swimlanes />
+    </Example>
+    <Example
+      title='Timeline chart'
+      description='A shop’s jobs through a morning, each against its 15 minute target, and the releases between them'
+      hint='Press a row, its name or its bar, to see that run under the chart. Point at a bar for its times, or at a mark on it for a step. Drag across the chart to zoom: only the runs in that stretch stay. From the keyboard, Up and Down move from run to run and Left and Right through one’s steps. The run still open grows as time passes in a live page.'
+    >
+      <Timeline />
     </Example>
     <Example
       title='Parts of a whole'

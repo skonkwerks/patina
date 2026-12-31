@@ -192,6 +192,42 @@ export type Messages = {
      */
     nothingChangedReason: string;
   };
+  /** `LaneChart`'s own words; it shares the rest with the other charts (`chart`). */
+  laneChart: {
+    /** What assistive technology calls the plot, after its name: "lane chart". */
+    roleDescription: string;
+    /** A value and the one that fills its lane, both written: "3 of 8". */
+    ofMaxText: (value: string, max: string) => string;
+    /** An amount that moved, and its two lanes: "3 from Harbor to Uptown". */
+    flowText: (amount: string, from: string, to: string) => string;
+    /** A hidden lane's name, in those words: "Harbor (hidden)". */
+    hiddenLaneText: (lane: string) => string;
+    /** An interval at its start, its name and its label if it has one: "Reservation starts: No. 12". */
+    intervalStartText: (name: string, label: string | undefined) => string;
+    /** An interval already open: "Reservation open: No. 12". */
+    intervalOpenText: (name: string, label: string | undefined) => string;
+    /** An interval at its end: "Reservation ends: No. 12". */
+    intervalEndText: (name: string, label: string | undefined) => string;
+    /** A marker: "Recount: No. 12". */
+    markerText: (name: string, label: string | undefined) => string;
+    /** A lane's name and what its values are, in the tooltip and the table: "Harbor, Bikes". */
+    laneTitleText: (lane: string, title: string) => string;
+    /** How many more intervals overlap than the lane has room to draw: "+3". */
+    moreIntervalsText: (count: string) => string;
+    /**
+     * In the drawing's place while every lane is hidden: "Every lane is hidden. Show one to see the
+     * chart."
+     */
+    allHiddenText: string;
+    /** In the table's row in effect at the chosen time: "At the cursor". */
+    cursorRowText: string;
+    /** The mark at the present time: "Now". */
+    nowText: string;
+    /** Beside a legend item whose lane is hidden, so it is too: "Hidden with Harbor". */
+    hiddenByLaneText: (lane: string) => string;
+    /** The name of the table's pages: "Table pages". */
+    pagesLabel: string;
+  };
   /** A `MenuItem`, such as a `CommandPalette`'s command. */
   menu: {
     /** The name of the spinner on an item whose command is running: "Running". */
@@ -264,7 +300,39 @@ export type Messages = {
      * shows, each in the app's words for it: "Dark, next: System".
      */
     modeText: (current: string, next: string) => string;
+  }; /** `TimelineChart`'s own words; it shares the rest with the other charts (`chart`). */
+  timelineChart: {
+    /** What assistive technology calls the plot, after its name: "timeline chart". */
+    roleDescription: string;
+    /** What it calls a row's bar, a step within it, and a mark on the events' row. */
+    spanRoleDescription: string;
+    tickRoleDescription: string;
+    eventRoleDescription: string;
+    /** The table's columns, and the names of the tooltip's lines. */
+    nameColumnLabel: string;
+    seriesColumnLabel: string;
+    startColumnLabel: string;
+    endColumnLabel: string;
+    durationColumnLabel: string;
+    statusColumnLabel: string;
+    targetColumnLabel: string;
+    stepsColumnLabel: string;
+    /** In the place of an end that has not come: "Open". */
+    openText: string;
+    /** How long an open one has taken: "4 min so far". */
+    soFarText: (duration: string) => string;
+    /** After a duration longer than its target: "over the 1 min target". */
+    overTargetText: (target: string) => string;
+    /** A step's time after its row's start: "+12 sec". */
+    afterStartText: (duration: string) => string;
+    /** The target's name, unless the app gives one: "Target". */
+    targetLabel: string;
+    /** After a selected row's words: "selected". */
+    selectedText: string;
+    /** The name of the table's pages: "Table pages". */
+    pagesLabel: string;
   };
+
   /** `TimeRangePicker`. */
   timeRange: {
     /** What the trigger shows with no range chosen: "Choose a time range". */
@@ -465,6 +533,27 @@ export const englishMessages: Messages = {
     saveLabel: 'Save',
     nothingChangedReason: 'Nothing has changed',
   },
+  laneChart: {
+    roleDescription: 'lane chart',
+    ofMaxText: (value, max) => `${value} of ${max}`,
+    flowText: (amount, from, to) => `${amount} from ${from} to ${to}`,
+    hiddenLaneText: (lane) => `${lane} (hidden)`,
+    intervalStartText: (name, label) =>
+      label === undefined ? `${name} starts` : `${name} starts: ${label}`,
+    intervalOpenText: (name, label) =>
+      label === undefined ? `${name} open` : `${name} open: ${label}`,
+    intervalEndText: (name, label) =>
+      label === undefined ? `${name} ends` : `${name} ends: ${label}`,
+    markerText: (name, label) =>
+      label === undefined ? name : `${name}: ${label}`,
+    laneTitleText: (lane, title) => `${lane}, ${title}`,
+    moreIntervalsText: (count) => `+${count}`,
+    allHiddenText: 'Every lane is hidden. Show one to see the chart.',
+    cursorRowText: 'At the cursor',
+    nowText: 'Now',
+    hiddenByLaneText: (lane) => `Hidden with ${lane}`,
+    pagesLabel: 'Table pages',
+  },
   menu: {
     runningLabel: 'Running',
   },
@@ -501,6 +590,27 @@ export const englishMessages: Messages = {
   },
   themeMode: {
     modeText: (current, next) => `${current}, next: ${next}`,
+  },
+  timelineChart: {
+    roleDescription: 'timeline chart',
+    spanRoleDescription: 'span',
+    tickRoleDescription: 'step',
+    eventRoleDescription: 'event',
+    nameColumnLabel: 'Name',
+    seriesColumnLabel: 'Series',
+    startColumnLabel: 'Start',
+    endColumnLabel: 'End',
+    durationColumnLabel: 'Duration',
+    statusColumnLabel: 'Status',
+    targetColumnLabel: 'Target',
+    stepsColumnLabel: 'Steps',
+    openText: 'Open',
+    soFarText: (duration) => `${duration} so far`,
+    overTargetText: (target) => `over the ${target} target`,
+    afterStartText: (duration) => `+${duration}`,
+    targetLabel: 'Target',
+    selectedText: 'selected',
+    pagesLabel: 'Table pages',
   },
   timeRange: {
     placeholder: 'Choose a time range',
@@ -584,11 +694,13 @@ export const overrideMessages = (
     base.collectionPreferences,
     given?.collectionPreferences,
   ),
+  laneChart: overrideGroup(base.laneChart, given?.laneChart),
   menu: overrideGroup(base.menu, given?.menu),
   pagination: overrideGroup(base.pagination, given?.pagination),
   pieChart: overrideGroup(base.pieChart, given?.pieChart),
   stat: overrideGroup(base.stat, given?.stat),
   themeMode: overrideGroup(base.themeMode, given?.themeMode),
+  timelineChart: overrideGroup(base.timelineChart, given?.timelineChart),
   timeRange: overrideGroup(base.timeRange, given?.timeRange),
   selectionTray: overrideGroup(base.selectionTray, given?.selectionTray),
   zoomablePicture: overrideGroup(base.zoomablePicture, given?.zoomablePicture),

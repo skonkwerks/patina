@@ -143,3 +143,85 @@ export const timeValueFormat = (
   });
   return (value: number) => format.format(value);
 };
+
+/** A time in full to the second, or the millisecond: "Dec 28, 2026, 2:05:09 PM UTC". */
+export const timeToSecondFormat = (
+  locale: string,
+  timeZone: TimeZone,
+  hasMilliseconds = false,
+) => {
+  const format = new Intl.DateTimeFormat(locale, {
+    ...zoneOption(timeZone),
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit',
+    ...(hasMilliseconds ? { fractionalSecondDigits: 3 as const } : {}),
+    ...(timeZone === 'UTC' ? { timeZoneName: 'short' as const } : {}),
+  });
+  return (value: number) => format.format(value);
+};
+
+/**
+ * A time in full, as exact as tells the times shown apart: to the minute, with seconds where two of
+ * them share a minute, and milliseconds where two share a second. It is one form for them all.
+ */
+export const exactTimeFormat = (
+  locale: string,
+  timeZone: TimeZone,
+  /** The times shown, in order. */
+  times: readonly number[],
+) => {
+  const share = (unit: number) =>
+    times.some((time, index) => {
+      const next = times[index + 1];
+      return (
+        next !== undefined &&
+        Math.floor(time / unit) === Math.floor(next / unit)
+      );
+    });
+  if (!share(MINUTE)) {
+    return timeValueFormat(locale, timeZone, times);
+  }
+  return timeToSecondFormat(locale, timeZone, share(1000));
+};
+
+/**
+ * A length of time in its two largest units, the locale's way: "45 sec", "1 min 30 sec", "2 hr 5
+ * min". It is rounded to the second, or from an hour on to the minute, before it is split, so no
+ * part is ever 60. A negative one is none.
+ */
+export const durationFormat = (locale: string) => {
+  const unit = (name: 'hour' | 'minute' | 'second') => {
+    const format = new Intl.NumberFormat(locale, {
+      style: 'unit',
+      unit: name,
+      unitDisplay: 'short',
+    });
+    return (value: number) => format.format(value);
+  };
+  const [hours, minutes, seconds] = [
+    unit('hour'),
+    unit('minute'),
+    unit('second'),
+  ];
+  const list = new Intl.ListFormat(locale, { style: 'narrow', type: 'unit' });
+  return (duration: number) => {
+    const all = Math.round(Math.max(0, duration) / 1000);
+    const [large, small, writeLarge, writeSmall] =
+      all < 3600
+        ? [Math.floor(all / 60), all % 60, minutes, seconds]
+        : [
+            Math.floor(Math.round(all / 60) / 60),
+            Math.round(all / 60) % 60,
+            hours,
+            minutes,
+          ];
+    return list.format([
+      ...(large > 0 ? [writeLarge(large)] : []),
+      ...(small > 0 || large === 0 ? [writeSmall(small)] : []),
+    ]);
+  };
+};
