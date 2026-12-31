@@ -38,46 +38,46 @@ const DashboardPage = () => (
       <Arranged />
     </Example>
     <Example
-      title='Trend over a time range'
+      title='Line chart'
       description='Two lines against a target over the range chosen in the chart’s filter row, the hour still in progress dashed'
       hint='Choose a shorter range: the chart keeps only its hours. The sample’s clock stands at 8 PM UTC on December 1, 2026. Its times are on your own clock, or in UTC if you choose it under Absolute range. In the chart, the arrow keys move the crosshair and Enter pins the tooltip. Drag across it to zoom, or use its Zoom button.'
     >
       <Trend />
     </Example>
     <Example
-      title='Spread between two lines'
+      title='Area range chart'
       description='The typical delivery and the slow one, the gap between them shaded'
       hint='Hide p95 from the legend: the shading goes too, and the axis fits p50 alone. Link a band to every line its edges trace, as this one is to p50 and p95; linked to one, it would still draw the line you hid. A range with no lines of its own, such as a normal range, needs no link and gets its own legend item.'
     >
       <Spread />
     </Example>
     <Example
-      title='Parts over time'
+      title='Stacked column chart'
       description='Each day’s orders by channel, stacked to the day’s whole'
       hint='Choose the channels shown from the list or from the legend: they are one choice.'
     >
       <StackedTrend />
     </Example>
     <Example
-      title='Ranking'
+      title='Horizontal bar chart'
       description='Horizontal bars with room for long names, each with its likely range'
     >
       <Ranking />
     </Example>
     <Example
-      title='Three measures at once'
+      title='Bubble chart'
       description='Bubbles placed by price and rating, their areas the sales'
     >
       <ThreeMeasures />
     </Example>
     <Example
-      title='Figures with their trends'
+      title='Sparklines'
       description='Each figure over the week that led to it, its latest value marked'
     >
       <FigureTrends />
     </Example>
     <Example
-      title='Shares of a whole'
+      title='Donut chart'
       description='How each order ended, with their number in the middle'
       hint='Hide a part from the legend: the percentages and the figure in the middle follow. The orders lost are too few to see at their true size, so their slice is drawn at the least that shows, and the legend has the true figure. From the keyboard, the arrow keys move from slice to slice and Enter pins the tooltip.'
     >
@@ -98,7 +98,7 @@ const DashboardPage = () => (
       <Timeline />
     </Example>
     <Example
-      title='Parts of a whole'
+      title='Segmented bar'
       description='A bar of the parts and a legend naming each, a zero included'
     >
       <PartsOfAWhole />

@@ -700,7 +700,7 @@ export const catalog: readonly CatalogEntry[] = [
       'segments',
     ],
     page: '/components/dashboard',
-    section: 'Parts of a whole',
+    section: 'Segmented bar',
   },
   {
     name: 'Board',
@@ -742,7 +742,7 @@ export const catalog: readonly CatalogEntry[] = [
       'zoom',
     ],
     page: '/components/dashboard',
-    section: 'Trend over a time range',
+    section: 'Line chart',
   },
   {
     name: 'PieChart',
@@ -759,7 +759,7 @@ export const catalog: readonly CatalogEntry[] = [
       'composition',
     ],
     page: '/components/dashboard',
-    section: 'Shares of a whole',
+    section: 'Donut chart',
   },
   {
     name: 'LaneChart',
@@ -794,7 +794,7 @@ export const catalog: readonly CatalogEntry[] = [
     name: 'Sparkline',
     aliases: ['spark line', 'trend line', 'mini chart', 'micro chart', 'trend'],
     page: '/components/dashboard',
-    section: 'Figures with their trends',
+    section: 'Sparklines',
   },
   // People
   {
