@@ -9,7 +9,11 @@ import {
   clampScale,
   isFitted,
   scrollFor,
+  zoomedCenter,
 } from './rules.js';
+
+/** A picture that was not moved on its own. */
+const NO_OFFSET = { x: 0, y: 0 };
 
 /** Two scroll positions this close are one: the browser keeps whole pixels, or a device's. */
 const SAME_SCROLL = 1;
@@ -36,6 +40,10 @@ type ViewOptions = Readonly<{
   fit: number;
   isCurrent: boolean;
   view: ZoomablePictureView | null | undefined;
+  /** What the view holds this picture's own offset by; none for one that is not moved alone. */
+  viewKey: string | undefined;
+  /** Whether every pan of this picture is its own, and not the view's. */
+  isMovedAlone: boolean;
   onViewChange: ((view: ZoomablePictureView | null) => void) | undefined;
 }>;
 
@@ -46,7 +54,9 @@ type ViewOptions = Readonly<{
  * from. A change a person makes, a zoom (`changeScale`) or a pan (which the room's scroll reports),
  * is a new view, given to `onViewChange`; the room is then scrolled to the view, and kept there as
  * the room is resized, so a view the app holds is what is shown, whoever moved it, and a pan the
- * app does not take is undone, as a controlled field's typing is. It holds the room's ref, since it
+ * app does not take is undone, as a controlled field's typing is. A picture with a `viewKey` can be
+ * moved on its own: the pan is then its offset from the view's center, which the view holds, and it
+ * shows the two together. It holds the room's ref, since it
  * sets the room's scroll.
  */
 export const usePictureView = ({
@@ -58,6 +68,8 @@ export const usePictureView = ({
   fit,
   isCurrent,
   view,
+  viewKey,
+  isMovedAlone,
   onViewChange,
 }: ViewOptions) => {
   const room = useRef<HTMLDivElement>(null);
@@ -81,6 +93,14 @@ export const usePictureView = ({
   const shown = isControlled ? view : own?.src === src ? own.view : null;
   const scale = shown === null ? fit : clampScale(shown.scale, fit);
   const isZoomed = !isFitted(scale, fit);
+  const offset =
+    (viewKey === undefined ? undefined : shown?.offsets?.[viewKey]) ??
+    NO_OFFSET;
+  // The point this picture shows at its room's middle, or as near it as it reaches.
+  const ownCenter = shown && {
+    x: shown.center.x + offset.x,
+    y: shown.center.y + offset.y,
+  };
 
   const changeView = (next: ZoomablePictureView | null) => {
     if (!isControlled) {
@@ -105,6 +125,26 @@ export const usePictureView = ({
       return;
     }
     if (!element || (shown !== null && clamped === scale)) {
+      return;
+    }
+    if (shown?.offsets !== undefined) {
+      const zoomed = (side: 'x' | 'y', roomLength: number, length: number) =>
+        zoomedCenter({
+          center: shown.center[side],
+          offset: offset[side],
+          anchor: anchor?.[side],
+          room: roomLength,
+          lengthBefore: length * scale,
+          lengthAfter: length * clamped,
+        });
+      changeView({
+        ...shown,
+        scale: clamped,
+        center: {
+          x: zoomed('x', element.clientWidth, width),
+          y: zoomed('y', element.clientHeight, height),
+        },
+      });
       return;
     }
     const axis = (
@@ -137,33 +177,80 @@ export const usePictureView = ({
   /**
    * The room's scroll, as a pan when it moved away from the view: a drag, an arrow key, the wheel
    * or a scroll bar. The room's move to the view is no pan, so a picture following another's view
-   * reports nothing back.
+   * reports nothing back. `isAlone` makes it this picture's own offset, and not the view's center.
    */
-  const onScroll = () => {
+  const reportPan = (isAlone: boolean) => {
     const element = room.current;
     // A fitted picture has no pan: it is whole in its room.
-    if (!element || shown === null || !isZoomed) {
+    if (!element || shown === null || ownCenter === null || !isZoomed) {
       return;
     }
     const roomX = element.clientWidth;
     const roomY = element.clientHeight;
-    if (
-      Math.abs(
-        element.scrollLeft - scrollFor(shown.center.x, roomX, width * scale),
-      ) <= SAME_SCROLL &&
-      Math.abs(
-        element.scrollTop - scrollFor(shown.center.y, roomY, height * scale),
-      ) <= SAME_SCROLL
-    ) {
+    // Where the room stands for the view as it is drawn.
+    const left = scrollFor(ownCenter.x, roomX, width * scale);
+    const top = scrollFor(ownCenter.y, roomY, height * scale);
+    const isStillX = Math.abs(element.scrollLeft - left) <= SAME_SCROLL;
+    const isStillY = Math.abs(element.scrollTop - top) <= SAME_SCROLL;
+    // A pan reported and not drawn yet, then taken back, is a pan too.
+    const pan = panned.current;
+    const isReported =
+      pan === undefined ||
+      (pan.left === element.scrollLeft && pan.top === element.scrollTop);
+    if (isStillX && isStillY && isReported) {
       return;
     }
-    const next = {
-      scale,
-      center: {
-        x: centerAt(element.scrollLeft, roomX, width * scale),
-        y: centerAt(element.scrollTop, roomY, height * scale),
-      },
+    const at = {
+      x: centerAt(element.scrollLeft, roomX, width * scale),
+      y: centerAt(element.scrollTop, roomY, height * scale),
     };
+    let next: ZoomablePictureView;
+    if (viewKey === undefined && shown.offsets === undefined) {
+      next = { scale, center: at };
+    } else {
+      // Among pictures with offsets, one at its edge shows another point than it was to show. Where
+      // it did not move, it keeps that point, or its offset would take the difference.
+      const point = {
+        x: isStillX ? ownCenter.x : at.x,
+        y: isStillY ? ownCenter.y : at.y,
+      };
+      if (isAlone && viewKey !== undefined) {
+        next = {
+          ...shown,
+          scale,
+          offsets: {
+            ...shown.offsets,
+            [viewKey]: {
+              x: point.x - shown.center.x,
+              y: point.y - shown.center.y,
+            },
+          },
+        };
+      } else {
+        // The others move by as much as this one did. One at its edge goes back there, until the
+        // others are where it is in line with them, rather than have them jump to it.
+        const moved = (still: boolean, to: number, from: number) =>
+          still ? 0 : to - from;
+        const center = {
+          x:
+            shown.center.x +
+            moved(isStillX, at.x, centerAt(left, roomX, width * scale)),
+          y:
+            shown.center.y +
+            moved(isStillY, at.y, centerAt(top, roomY, height * scale)),
+        };
+        next = { ...shown, scale, center };
+        // Here, before the browser paints, and not in the render after it, so it does not shake.
+        const backX = scrollFor(center.x + offset.x, roomX, width * scale);
+        const backY = scrollFor(center.y + offset.y, roomY, height * scale);
+        if (Math.abs(element.scrollLeft - backX) > SAME_SCROLL) {
+          element.scrollLeft = backX;
+        }
+        if (Math.abs(element.scrollTop - backY) > SAME_SCROLL) {
+          element.scrollTop = backY;
+        }
+      }
+    }
     panned.current = {
       left: element.scrollLeft,
       top: element.scrollTop,
@@ -176,11 +263,39 @@ export const usePictureView = ({
     countPan();
   };
 
+  const onScroll = () => {
+    const element = room.current;
+    const pan = panned.current;
+    // A pan `moveAlone` has reported, whose scroll the browser says after it, is not another.
+    if (
+      element &&
+      pan !== undefined &&
+      pan.left === element.scrollLeft &&
+      pan.top === element.scrollTop
+    ) {
+      return;
+    }
+    reportPan(isMovedAlone);
+  };
+
+  /**
+   * Pans this picture alone by so many pixels, or does nothing and says so for one that cannot be.
+   * It is reported here, not from the room's scroll, which does not know what moved it.
+   */
+  const moveAlone = (left: number, top: number): boolean => {
+    if (viewKey === undefined) {
+      return false;
+    }
+    room.current?.scrollBy({ left, top });
+    reportPan(true);
+    return true;
+  };
+
   // After the view, the scale, or the room's size changes, and after every pan, before the
   // browser paints: the room scrolls to the view, unless it is where the room's own pan left it.
   // It is the DOM's scroll, which React does not render.
-  const centerX = shown?.center.x;
-  const centerY = shown?.center.y;
+  const centerX = ownCenter?.x;
+  const centerY = ownCenter?.y;
   useLayoutEffect(() => {
     const element = room.current;
     const pan = panned.current;
@@ -224,5 +339,6 @@ export const usePictureView = ({
     chosen: shown?.scale,
     changeScale,
     onScroll,
+    moveAlone,
   };
 };

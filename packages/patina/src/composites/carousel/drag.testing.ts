@@ -27,6 +27,7 @@ const pointerEvent = (
   pointerType: PointerKind,
   clientX: number,
   clientY: number,
+  shiftKey = false,
 ) => {
   const isPressed = type !== 'pointerup';
   // A finger has a size; a mouse is a point.
@@ -45,6 +46,7 @@ const pointerEvent = (
     height: size,
     clientX,
     clientY,
+    shiftKey,
   });
 };
 
@@ -103,11 +105,15 @@ export const dragSideways = async (
  * Presses at the middle of `element` with the mouse and moves it `x` and `y` CSS pixels, in steps a
  * frame apart, then releases it, as a person pans something in both directions. Its events carry
  * the page coordinates a real pointer's do, which React Aria's `useMove` measures by, unlike
- * Storybook's simulated pointer.
+ * Storybook's simulated pointer. `shiftKey` holds Shift through it.
  */
 export const dragBy = async (
   element: HTMLElement,
-  { x, y }: Readonly<{ x: number; y: number }>,
+  {
+    x,
+    y,
+    shiftKey = false,
+  }: Readonly<{ x: number; y: number; shiftKey?: boolean }>,
 ) => {
   const window = element.ownerDocument.defaultView;
   if (window === null) {
@@ -116,7 +122,9 @@ export const dragBy = async (
   const box = element.getBoundingClientRect();
   const startX = box.left + box.width / 2;
   const startY = box.top + box.height / 2;
-  element.dispatchEvent(pointerEvent('pointerdown', 'mouse', startX, startY));
+  element.dispatchEvent(
+    pointerEvent('pointerdown', 'mouse', startX, startY, shiftKey),
+  );
   for (let step = 1; step <= STEPS; step += 1) {
     await nextFrame(window);
     element.dispatchEvent(
@@ -125,12 +133,13 @@ export const dragBy = async (
         'mouse',
         startX + (x * step) / STEPS,
         startY + (y * step) / STEPS,
+        shiftKey,
       ),
     );
   }
   await nextFrame(window);
   element.dispatchEvent(
-    pointerEvent('pointerup', 'mouse', startX + x, startY + y),
+    pointerEvent('pointerup', 'mouse', startX + x, startY + y, shiftKey),
   );
   await nextFrame(window);
 };

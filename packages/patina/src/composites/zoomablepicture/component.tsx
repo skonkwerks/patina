@@ -8,10 +8,17 @@ import Picture from './picture.js';
  * its left or top edge, 1 at its right or bottom one). Given to two pictures side by side, it shows
  * each at the same scale of its own pixels, with the same point in the middle, whatever the size of
  * each room.
+ *
+ * A picture moved on its own (`viewKey`) shows another point: `center` and its own offset from it,
+ * in `offsets`, as shares of its width and height, so it holds at every scale. The view keeps the
+ * offsets through every zoom and pan, and a picture that fits has no view, so fitting the pictures
+ * puts them back in line.
  */
 export type ZoomablePictureView = Readonly<{
   scale: number;
   center: Readonly<{ x: number; y: number }>;
+  /** How far each picture moved on its own is from `center`, by its `viewKey`. */
+  offsets?: Readonly<Record<string, Readonly<{ x: number; y: number }>>>;
 }>;
 
 export type ZoomablePictureProps = {
@@ -77,6 +84,22 @@ export type ZoomablePictureProps = {
    * picture then falls behind the pointer.
    */
   onViewChange?: (view: ZoomablePictureView | null) => void;
+  /**
+   * What a shared view calls this picture, such as the photo's id, which lets it be moved on its
+   * own, to line it up with the others: zoomed in, a drag or an arrow key with Shift held moves it
+   * alone, and so does every pan while `isMovedAlone`. The view holds how far it was moved
+   * (`offsets`), and the pictures then pan and zoom together with it kept. A picture at its edge
+   * stops there while the others go on, dragged itself or not, and is back in its place as they
+   * return; a zoom at the pointer keeps every picture in line rather than such a picture's point. Another photo in
+   * its place has another key, and so no offset.
+   */
+  viewKey?: string;
+  /**
+   * Whether a pan of this picture moves it alone, such as while a toggle of the app's is on: for a
+   * touch screen, and for a person who does not know of Shift. It needs a `viewKey`. A zoom is
+   * still every picture's.
+   */
+  isMovedAlone?: boolean;
   /**
    * The app's own controls for the picture, one or several, at the end of the zoom controls' bar,
    * after a pipe that sets them apart, such as an `IconToggle` that shows boxes around the faces in

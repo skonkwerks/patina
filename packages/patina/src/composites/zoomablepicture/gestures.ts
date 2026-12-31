@@ -4,6 +4,7 @@ import {
   type RefObject,
   useEffect,
   useEffectEvent,
+  useRef,
 } from 'react';
 import { mergeProps, useMove } from 'react-aria';
 
@@ -29,7 +30,11 @@ type GestureOptions = Readonly<{
   scale: number;
   fit: number;
   isZoomed: boolean;
+  /** Whether every pan is this picture's own: a pinch, whose zoom is not, then pans nothing. */
+  isMovedAlone: boolean;
   changeScale: (next: number, anchor?: Anchor) => void;
+  /** Pans the picture alone, in pixels, and says whether it can. */
+  moveAlone: (left: number, top: number) => boolean;
 }>;
 
 /**
@@ -42,6 +47,8 @@ type GestureOptions = Readonly<{
  *   drag in the press's capture phase, before `useMove` sees the press, so the picture's own mark
  *   (`CAROUSEL_OWN_DRAG`, on the same element while zoomed in) is what keeps that drag from
  *   starting. Fitted, the element takes neither, and they turn the carousel.
+ *   With Shift held, a picture that can be moved on its own (`viewKey`) moves alone, unless
+ *   the key is on the controls, which are for every picture that shares the view.
  * - **Zooming by keys**: `+` (or `=`) and `-` a step, `0` to fit, `1` to the actual size.
  * - **An element that keeps its keys or its press**, such as a text field the app draws on the
  *   picture, keeps them. The picture takes neither its zoom keys nor its arrows from an element
@@ -70,21 +77,32 @@ export const useRoomGestures = ({
   scale,
   fit,
   isZoomed,
+  isMovedAlone,
   changeScale,
+  moveAlone,
 }: GestureOptions) => {
+  // Facts of the gesture under way, which nothing renders: whether two fingers pinch, and whether
+  // the last key came from the controls, which stand for every picture that shares the view.
+  const isPinching = useRef(false);
+  const isOnControls = useRef(false);
   const { moveProps } = useMove({
     onMove: (event) => {
       const element = room.current;
-      if (!element) {
+      if (!element || (isPinching.current && isMovedAlone)) {
         return;
       }
-      if (event.pointerType === 'keyboard') {
-        element.scrollBy({
-          left: event.deltaX * ARROW_PAN * element.clientWidth,
-          top: event.deltaY * ARROW_PAN * element.clientHeight,
-        });
-      } else {
-        element.scrollBy({ left: -event.deltaX, top: -event.deltaY });
+      const [left, top] =
+        event.pointerType === 'keyboard'
+          ? [
+              event.deltaX * ARROW_PAN * element.clientWidth,
+              event.deltaY * ARROW_PAN * element.clientHeight,
+            ]
+          : [-event.deltaX, -event.deltaY];
+      const isAlone =
+        event.shiftKey &&
+        !(event.pointerType === 'keyboard' && isOnControls.current);
+      if (!isAlone || !moveAlone(left, top)) {
+        element.scrollBy({ left, top });
       }
     },
   });
@@ -136,6 +154,7 @@ export const useRoomGestures = ({
       touches.set(event.pointerId, pointIn(event));
       if (touches.size === 2) {
         pinch = { distance: distance(), scale: currentScale() };
+        isPinching.current = true;
       }
     };
     const onMove = (event: PointerEvent) => {
@@ -154,6 +173,7 @@ export const useRoomGestures = ({
     const onUp = (event: PointerEvent) => {
       if (touches.delete(event.pointerId)) {
         pinch = null;
+        isPinching.current = false;
       }
     };
     const onWheel = (event: WheelEvent) => {
@@ -199,6 +219,9 @@ export const useRoomGestures = ({
     ...zoomed,
     onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
       if (isFromWithin(event) && !keepsItsKeys(event.target)) {
+        isOnControls.current = !(
+          event.target instanceof Node && room.current?.contains(event.target)
+        );
         zoomed.onKeyDown(event);
       }
     },

@@ -32,6 +32,8 @@ const C = ({
   children,
   isCurrent = true,
   view,
+  viewKey,
+  isMovedAlone = false,
   onViewChange,
   actions,
   className,
@@ -51,7 +53,7 @@ const C = ({
 
   const picture = { width, height };
   const fit = fitScale(roomSize, picture);
-  const { room, scale, isZoomed, chosen, changeScale, onScroll } =
+  const { room, scale, isZoomed, chosen, changeScale, onScroll, moveAlone } =
     usePictureView({
       roomWidth: roomSize.width,
       roomHeight: roomSize.height,
@@ -61,9 +63,14 @@ const C = ({
       fit,
       isCurrent,
       view,
+      viewKey,
+      isMovedAlone,
       onViewChange,
     });
-  const styles = zoomablePictureStyles({ isZoomed });
+  const styles = zoomablePictureStyles({
+    isZoomed,
+    isMovedAlone: isMovedAlone && viewKey !== undefined,
+  });
 
   /**
    * Asks the app for the full-size picture, once, when the picture shown at `atScale` needs more
@@ -132,7 +139,15 @@ const C = ({
     }
   }, [scale, isMeasured]);
 
-  const gestures = useRoomGestures({ room, scale, fit, isZoomed, changeScale });
+  const gestures = useRoomGestures({
+    room,
+    scale,
+    fit,
+    isZoomed,
+    isMovedAlone,
+    changeScale,
+    moveAlone,
+  });
   const controls = { scale, fit, isZoomed, onZoom: changeScale, actions };
   // Of pictures that share a view, the one with the smallest fit is zoomed in whenever any is, so
   // its controls are the ones that can always take the view out again.

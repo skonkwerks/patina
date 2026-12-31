@@ -140,6 +140,33 @@ export const scrollFor = (
   );
 
 /**
+ * The center of a view shared by pictures with offsets after a zoom, along one axis: the point under
+ * `anchor` (the pointer) stays there, for a picture that shows `center` and its own `offset`, and
+ * with no anchor the center stays. It is not kept to what this picture's room can show, which
+ * another picture's may, so zooming out and in again brings every picture back to where it was.
+ */
+export const zoomedCenter = (
+  axis: Readonly<{
+    center: number;
+    offset: number;
+    anchor: number | undefined;
+    room: number;
+    lengthBefore: number;
+    lengthAfter: number;
+  }>,
+): number => {
+  if (axis.anchor === undefined) {
+    return axis.center;
+  }
+  const own =
+    axis.center +
+    axis.offset +
+    (axis.anchor - axis.room / 2) *
+      (1 / axis.lengthBefore - 1 / axis.lengthAfter);
+  return Math.min(Math.max(own, 0), 1) - axis.offset;
+};
+
+/**
  * Whether a picture shown at `scale` shows more pixels than the fitted picture has, so the larger
  * one is wanted: its width at that scale is past the fitted picture's own.
  */

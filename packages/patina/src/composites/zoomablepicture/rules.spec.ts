@@ -11,6 +11,7 @@ import {
   MAX_SCALE,
   scrollFor,
   wantsFullSize,
+  zoomedCenter,
   zoomedIn,
   zoomedOut,
   zoomSteps,
@@ -162,6 +163,35 @@ describe('centerAt and scrollFor', () => {
     expect(centerAt(0, 500, 200)).toBe(0.5);
     expect(scrollFor(0.9, 500, 200)).toBe(0);
     expect(centerAt(0, 500, 0)).toBe(0.5);
+  });
+});
+
+describe('zoomedCenter', () => {
+  const axis = { center: 0.5, offset: 0.1, room: 400, anchor: undefined };
+  it('keeps the center of a zoom from the controls', () => {
+    expect(
+      zoomedCenter({ ...axis, lengthBefore: 1000, lengthAfter: 2000 }),
+    ).toBe(0.5);
+  });
+  it('keeps the point under the pointer, for a picture with an offset', () => {
+    // At 300 in the room, 100 past its middle: 0.6 + 0.1 of the picture before, and after.
+    const center = zoomedCenter({
+      ...axis,
+      anchor: 300,
+      lengthBefore: 1000,
+      lengthAfter: 2000,
+    });
+    expect(center + 0.1 + 100 / 2000).toBeCloseTo(0.7, 9);
+    // Zoomed out again at the same place, the center is back.
+    expect(
+      zoomedCenter({
+        ...axis,
+        center,
+        anchor: 300,
+        lengthBefore: 2000,
+        lengthAfter: 1000,
+      }),
+    ).toBeCloseTo(0.5, 9);
   });
 });
 

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { IconDots, IconFaceId } from '@tabler/icons-react';
+import { IconArrowsMove, IconDots, IconFaceId } from '@tabler/icons-react';
 import { useState } from 'react';
 import { I18nProvider } from 'react-aria-components';
 import { expect, waitFor, within } from 'storybook/test';
@@ -1314,6 +1314,127 @@ export const InAGroup: Story = {
     await userEvent.click(less);
     await expect(canvas.queryAllByRole('img')).toHaveLength(1);
     await expect(zoomIns()).toEqual([zoomIn]);
+  },
+};
+
+const LINED_UP = ['North pier', 'South pier'];
+
+const LinedUp = () => {
+  const [view, setView] = useState<ZoomablePictureView | null>(null);
+  const [isAlone, setIsAlone] = useState(false);
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <IconToggle
+        aria-label='Move North pier on its own'
+        isSelected={isAlone}
+        onChange={setIsAlone}
+      >
+        {() => <IconArrowsMove aria-hidden className='size-4' />}
+      </IconToggle>
+      <ZoomablePictureGroup className='flex gap-2'>
+        {LINED_UP.map((name, index) => (
+          <div key={name} className='h-[240px] w-[320px]'>
+            <ZoomablePicture
+              src={FITTED}
+              alt={name}
+              width={1600}
+              height={1200}
+              view={view}
+              viewKey={name}
+              onViewChange={setView}
+              isMovedAlone={isAlone && index === 0}
+            />
+          </div>
+        ))}
+      </ZoomablePictureGroup>
+    </div>
+  );
+};
+
+/**
+ * One picture moved on its own, to line it up with the other: with Shift held, by a drag or an
+ * arrow, or by any pan while the app says so. The two then pan and zoom together with the distance
+ * kept, at every scale and past an edge that stops one of them; Fit puts them back in line.
+ */
+export const MovedOnItsOwn: Story = {
+  render: () => <LinedUp />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const north = roomNamed(canvasElement, 'North pier');
+    const south = roomNamed(canvasElement, 'South pier');
+    const press = (name: string) =>
+      userEvent.click(canvas.getByRole('button', { name }));
+    /** Where the two rooms are scrolled to: north's left and top, then south's. */
+    const isAt = (...places: readonly number[]) =>
+      waitFor(() => {
+        const now = [north, south].flatMap((room) => [
+          room.scrollLeft,
+          room.scrollTop,
+        ]);
+        // Within two pixels, as the browser rounds each scroll.
+        void expect(
+          now.map((place, index) => {
+            const wanted = places[index] ?? 0;
+            return Math.abs(place - wanted) < 2 ? wanted : place;
+          }),
+        ).toEqual(places);
+      });
+    await canvas.findByRole('button', { name: 'Actual size' });
+    await press('Actual size');
+    await isAt(640, 480, 640, 480);
+
+    // In whole pixels a step, as a pointer moves: the browser rounds each scroll.
+    // Shift and a drag: north alone. Without Shift, both, with the distance kept.
+    await dragBy(north, { x: -40, y: -24, shiftKey: true });
+    await isAt(680, 504, 640, 480);
+    await dragBy(south, { x: 96, y: 0 });
+    await isAt(584, 504, 544, 480);
+    await dragBy(north, { x: -16, y: 0 });
+    await isAt(600, 504, 560, 480);
+    await dragBy(north, { x: 16, y: 0 });
+    await isAt(584, 504, 544, 480);
+
+    // A step in and out: each keeps its own point in the middle.
+    await press('Zoom in');
+    await isAt(956, 816, 896, 780);
+    await press('Zoom out');
+    await isAt(584, 504, 544, 480);
+
+    // Shift and an arrow, then the app's toggle and an arrow: a tenth of the room each.
+    north.focus();
+    await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}');
+    await isAt(616, 504, 544, 480);
+    await press('Move North pier on its own');
+    await expect(getComputedStyle(north).cursor).toBe('move');
+    north.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await isAt(648, 504, 544, 480);
+    await press('Move North pier on its own');
+    // On the bar, which stands for both, an arrow moves both, Shift or not.
+    canvas.getByRole('button', { name: 'Fit' }).focus();
+    await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}');
+    await isAt(680, 504, 576, 480);
+    await userEvent.keyboard('{ArrowLeft}');
+    await isAt(648, 504, 544, 480);
+
+    // South goes on to its end, where north stopped before it; north is back in its place after.
+    await dragBy(south, { x: -904, y: 0 });
+    await isAt(1280, 504, 1280, 480);
+    // Moved down alone while it is stopped there, north keeps its distance across.
+    await dragBy(north, { x: 0, y: -16, shiftKey: true });
+    await isAt(1280, 520, 1280, 480);
+    await dragBy(south, { x: 200, y: 0 });
+    await isAt(1184, 520, 1080, 480);
+    // Dragged back from its end itself, north waits there until south is in line with it.
+    await dragBy(south, { x: -200, y: 0 });
+    await isAt(1280, 520, 1280, 480);
+    await dragBy(north, { x: 16, y: 0 });
+    await isAt(1280, 520, 1264, 480);
+    await dragBy(north, { x: 184, y: 0 });
+    await isAt(1184, 520, 1080, 480);
+
+    await press('Fit');
+    await press('Actual size');
+    await isAt(640, 480, 640, 480);
   },
 };
 

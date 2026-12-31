@@ -32,7 +32,11 @@ export const zoomablePictureStyles = tv({
       true: { room: 'cursor-grab touch-none overflow-auto' },
       false: { room: 'touch-pan-y overflow-hidden' },
     },
+    isMovedAlone: { true: '' },
   },
+  compoundVariants: [
+    { isZoomed: true, isMovedAlone: true, class: { room: 'cursor-move' } },
+  ],
 });
 
 /** A group of pictures: what its one set of controls stands in the corner of. */
