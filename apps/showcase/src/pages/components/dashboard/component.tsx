@@ -79,6 +79,7 @@ const DashboardPage = () => (
     </Example>
     <Example
       title='Pie chart'
+      docs='piechart'
       description='A week’s orders by channel, each slice with its name and number beside it'
       hint='Point at a slice for its share, or press it to pin the tooltip. Hide a channel from the legend and the others fill the whole.'
     >
@@ -86,6 +87,7 @@ const DashboardPage = () => (
     </Example>
     <Example
       title='Donut chart'
+      docs='piechart'
       description='How each order ended, with their number in the middle'
       hint='Hide a part from the legend: the percentages and the figure in the middle follow. The orders lost are too few to see at their true size, so their slice is drawn at the least that shows, and the legend has the true figure. From the keyboard, the arrow keys move from slice to slice and Enter pins the tooltip.'
     >

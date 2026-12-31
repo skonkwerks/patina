@@ -1,6 +1,7 @@
 import MiniSearch from 'minisearch';
 
 import { catalog, type CatalogEntry } from './catalog.js';
+import { docOf } from './docs/registry.js';
 import { galleryGroups, sectionId } from './gallery.js';
 
 /** A name's words, lowercase: `DateRangePicker` is "date", "range" and "picker". */
@@ -127,8 +128,17 @@ export const whereShown = (entry: CatalogEntry): readonly string[] => {
     : [group.title, entry.section];
 };
 
-/** The link to a component's section, for the router: its page, and the section's id. */
-export const sectionLink = (entry: CatalogEntry) => ({
-  to: entry.page,
-  hash: entry.section === undefined ? undefined : sectionId(entry.section),
-});
+/**
+ * The link to a component, for the router: its own page where it has one, and otherwise its gallery
+ * page and the section's id.
+ */
+export const sectionLink = (entry: CatalogEntry) => {
+  const doc = docOf(entry.name);
+  return doc === undefined
+    ? {
+        to: entry.page,
+        hash:
+          entry.section === undefined ? undefined : sectionId(entry.section),
+      }
+    : { to: `/components/${doc.slug}` as const, hash: undefined };
+};

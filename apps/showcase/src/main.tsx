@@ -38,7 +38,13 @@ createRoot(rootElement).render(
     <I18nProvider locale={SITE_LOCALE}>
       {/* Every React Aria href is an address already, its parameters filled in. */}
       <AriaRouterProvider
-        navigate={(href, options) => void router.navigate({ ...options, href })}
+        navigate={(href, options) =>
+          void router.navigate(
+            href.startsWith('#')
+              ? { ...options, to: '.', hash: href.slice(1) }
+              : { ...options, href },
+          )
+        }
         useHref={(href) => href}
       >
         <RouterProvider router={router} />

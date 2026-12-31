@@ -248,44 +248,46 @@ export type Messages = {
   };
   /** `PieChart`'s words. */
   pieChart: {
-    /** What assistive technology calls the chart's plot, after its name: "pie chart". */
+    /** The `aria-roledescription` of the plot: "pie chart". */
     roleDescription: string;
-    /** What it calls each slice, after its name and value: "segment". */
+    /** The `aria-roledescription` of each slice: "segment". */
     segmentRoleDescription: string;
-    /** The legend's name, when it has no visible title: "Legend". */
+    /** The accessible name of the legend when `legendTitle` is not set: "Legend". */
     legendLabel: string;
-    /** A segment's value, in the tooltip: "Value". */
+    /** The label of the value row in the tooltip: "Value". */
     valueLabel: string;
-    /** Its part of the segments shown, in the tooltip: "Percentage". */
+    /** The label of the percentage row in the tooltip: "Percentage". */
     percentageLabel: string;
-    /** Beside a hidden segment in the legend and the table: "Hidden". */
+    /** The status of a hidden segment in the legend and table: "Hidden". */
     hiddenText: string;
-    /** The value of a segment that has none: "No data". */
+    /** The value displayed for a `null` segment: "No data". */
     noValueText: string;
-    /** A share too small to write, the least written one given: "<0.1%". */
+    /** The percentage displayed for a non-zero share below 0.1%: "<0.1%". */
     lessThanText: (share: string) => string;
-    /** A share just under the whole, the most written one given: ">99.9%". */
+    /** The percentage displayed for a share that would otherwise round to 100%: ">99.9%". */
     moreThanText: (share: string) => string;
-    /** The close button's name on a pinned tooltip: "Close". */
+    /** The accessible name of the close button in a pinned tooltip: "Close". */
     closeLabel: string;
     /**
-     * In the ring's place while every segment is hidden: "Every segment is hidden. Show one to see
-     * the chart."
+     * The default `noMatchState`, displayed when all segments are hidden: "Every segment is hidden.
+     * Show one to see the chart."
      */
     allHiddenText: string;
-    /** The name of the choice between the drawing and the table: "View". */
+    /** The accessible name of the chart and table view control: "View". */
     viewLabel: string;
-    /** The choice that shows the drawing: "Chart". */
+    /** The chart option of the view control: "Chart". */
     chartLabel: string;
-    /** The choice that shows the segments as a table: "Table". */
+    /** The table option of the view control: "Table". */
     tableLabel: string;
-    /** The table's headings: "Name", "Value" and "Percentage". */
+    /** The header of the name column in the table: "Name". */
     nameColumnLabel: string;
+    /** The header of the value column in the table: "Value". */
     valueColumnLabel: string;
+    /** The header of the percentage column in the table: "Percentage". */
     percentageColumnLabel: string;
-    /** The table's last row, the sum of the segments: "Total". */
+    /** The label of the total row in the table: "Total". */
     totalLabel: string;
-    /** The same row while a segment is hidden: "Total shown". */
+    /** The label of the total row while any segment is hidden: "Total shown". */
     totalShownLabel: string;
   };
   /** `Stat`. */

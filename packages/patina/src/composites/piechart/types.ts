@@ -2,172 +2,207 @@ import type { ReactNode, Ref } from 'react';
 
 import type { Layer } from '../../internal/layer.js';
 
-/** One segment of the whole. */
+/** A single data point of the series. */
 export type PieChartSegment = Readonly<{
-  /** The segment's name, such as "Delivered". */
+  /** The display name, used in the label, legend, tooltip and table. */
   name: string;
   /**
-   * How much of the whole it is. `0` and `null` draw no slice: `0` is written as a value, and
-   * `null` as `Messages`' "No data".
+   * The numeric value. `0` and `null` render no slice but remain in the legend and table, where
+   * `null` displays `messages.pieChart.noValueText`.
    */
   y: number | null;
-  /** What `visibleSegments` names it by; its `name` unless given. */
+  /** A unique identifier, referenced by `visibleSegments`. Defaults to `name`. */
   id?: string;
   /**
-   * Any CSS color; a theme color is named by its variable, such as `var(--patina-clr-success)`.
-   * Segments without one take the theme's chart palette in order, eight colors in all. Color every
-   * segment of a chart, or none.
+   * A CSS color, such as `var(--patina-clr-success)`. Defaults to the next of the eight colors in
+   * the theme's chart palette. Set it on every segment or on none: a custom color is not checked
+   * for contrast against adjacent palette colors.
    */
   color?: string;
 }>;
 
-/** A chart's one series: its segments, drawn as a pie or, with an inner area, a donut. */
+/** The data series rendered by the chart. */
 export type PieChartSeries = Readonly<{
+  /**
+   * The chart variant. `donut` renders a ring and supports `innerAreaTitle` and
+   * `innerAreaDescription`.
+   */
   type: 'pie' | 'donut';
-  /** What the segments are parts of, read with the chart's name. */
+  /**
+   * The name of the measure, such as "Orders". Exposed to assistive technology as part of the
+   * accessible description.
+   */
   name: string;
-  /** The segments, clockwise from the top in this order. */
+  /** The segments, rendered clockwise from 12 o'clock in array order. */
   data: readonly PieChartSegment[];
-  /** Accepted, so a series written for Cloudscape's `PieChart` fits; not used. */
+  /** Ignored. Accepted for compatibility with Cloudscape's `PieChart` series. */
   id?: string;
-  /** Accepted, so a series written for Cloudscape's `PieChart` fits; not used. */
+  /** Ignored. Accepted for compatibility with Cloudscape's `PieChart` series. */
   color?: string;
 }>;
 
-/** A segment as the chart's functions are given it. */
+/** The argument passed to the label and tooltip render functions. */
 export type PieChartSegmentProps = Readonly<{
+  /** The `id` of the segment, if one was provided. */
   segmentId?: string;
+  /** The `name` of the segment. */
   segmentName: string;
+  /** The `y` value of the segment. */
   segmentValue: number;
-  /** The sum of the segments shown. */
+  /** The sum of all visible segments. */
   totalValue: number;
 }>;
 
-/** A line of the tooltip: what it is, and its value. */
+/** A key-value row in the tooltip. */
 export type PieChartTooltipDetail = Readonly<{
+  /** The row label, such as "Orders". */
   key: ReactNode;
+  /** The row value, aligned to the end of the row. */
   value: ReactNode;
 }>;
 
+/** Tooltip size and content overrides. */
 export type PieChartTooltip = Readonly<{
-  /** How wide the tooltip is: `sm`, `md` (the default) or `lg`. */
+  /** The tooltip width. Defaults to `md`. */
   width?: 'sm' | 'md' | 'lg';
-  /** Its lines, in place of the segment's value and percentage. */
+  /** Returns the key-value rows. Replaces the default value and percentage rows. */
   details?: (props: PieChartSegmentProps) => readonly PieChartTooltipDetail[];
-  /** Its heading, in place of the segment's color mark and name. */
+  /** Returns the header content. Replaces the default color marker and segment name. */
   header?: (props: PieChartSegmentProps) => ReactNode;
-  /** Everything between its heading and its footer, in place of its lines. */
+  /** Returns the content between the header and footer. Takes precedence over `details`. */
   body?: (props: PieChartSegmentProps) => ReactNode;
   /**
-   * Under its lines, such as a link to the records behind the segment, which is reached once the
-   * tooltip is pinned.
+   * Returns content rendered below the body, such as a link. Interactive content is reachable only
+   * while the tooltip is pinned.
    */
   footer?: (props: PieChartSegmentProps) => ReactNode;
 }>;
 
-/** The chart's name, which a screen reader announces: its own words, or its card's heading. */
+/** The accessible name of the chart. Exactly one of the two properties is required. */
 export type PieChartNameProps =
   | {
-      /** The name itself, such as "How orders end"; it should match the card's heading. */
+      /** The accessible name of the chart. Required unless `aria-labelledby` is set. */
       'aria-label': string;
       'aria-labelledby'?: undefined;
     }
   | {
       'aria-label'?: undefined;
-      /** The id of the chart's visible heading, such as its card's. */
+      /** The `id` of the element that labels the chart, such as a card heading. Required unless `aria-label` is set. */
       'aria-labelledby': string;
     };
 
+/** The filter row rendered above the plot. */
 export type PieChartFilter = Readonly<{
-  /** The app's controls, such as a `TimeRangePicker`. */
+  /** The filter controls, such as a `TimeRangePicker` or `Select`. */
   additionalFilters?: ReactNode;
-  /** Where they stand: at the row's `end` (the default), or from its `start`. */
+  /** The horizontal alignment of the controls. Defaults to `end`. */
   align?: 'start' | 'end';
 }>;
 
-/** What an app can ask of the chart through its `ref`. */
+/** The imperative handle exposed through `ref`. */
 export type PieChartRef = Readonly<{
   /**
-   * Shows these segments, by `id` (or name), and hides the rest. A controlled chart asks for them
-   * through `onVisibleSegmentsChange`.
+   * Shows only the segments with the given `id`s. In controlled mode, it calls
+   * `onVisibleSegmentsChange` and leaves the state to the caller.
    */
   setVisibleSegments: (visibleSegments: readonly string[]) => void;
-  /** Shows every segment, such as from a button in `noMatchState`. */
+  /**
+   * Shows every segment. In controlled mode, it calls `onVisibleSegmentsChange` with every `id`.
+   */
   showAllSegments: () => void;
 }>;
 
 export type PieChartProps = Readonly<{
+  /** A ref to the imperative handle, for controlling segment visibility from outside the chart. */
   ref?: Ref<PieChartRef>;
-  /** The series, or `null` before there is one. */
+  /** The data series. Pass `null` while no data is available. */
   series: PieChartSeries | null;
   /**
-   * The figure in a donut's middle, such as "144". The chart never changes it: an app whose figure
-   * follows the segments shown holds `visibleSegments` and writes it from them.
+   * The primary text in the center of a donut, such as a total. Static: it is not recalculated when
+   * segments are hidden. Ignored when `series.type` is `pie`.
    */
   innerAreaTitle?: string;
-  /** The line under that figure, such as "orders ended". */
+  /** The secondary text below `innerAreaTitle`. Ignored when `series.type` is `pie`. */
   innerAreaDescription?: string;
-  /** The label beside a slice: the segment's name unless given; `''` leaves it to the legend. */
+  /**
+   * Returns the label rendered beside a slice. Return an empty string to omit it. Defaults to the
+   * segment `name`.
+   */
   segmentTitle?: (props: PieChartSegmentProps) => string;
-  /** The line under that label, such as "119, 83%". */
+  /** Returns a second line rendered below the label. Omitted unless provided. */
   segmentDescription?: (props: PieChartSegmentProps) => string;
-  /** How a value is written everywhere: the locale's number format unless given. */
+  /**
+   * Formats values in the legend, tooltip and table. Percentages are not affected. Defaults to
+   * `Intl.NumberFormat` in the current locale.
+   */
   formatValue?: (value: number) => string;
-  /** Whether a segment shows its details under the pointer and the focus; `true` by default. */
+  /** Whether a tooltip is displayed on hover and keyboard focus. Defaults to `true`. */
   hasTooltip?: boolean;
+  /** Overrides the tooltip width and content. */
   tooltip?: PieChartTooltip;
   /**
-   * Whether the legend names every segment under the chart, with its value and percentage, each a
-   * toggle that shows or hides it; `true` by default. Without it, the segments with no label beside
-   * their slice are still named there, so none is told by its color alone.
+   * Whether the legend is displayed. Each legend item toggles the visibility of its segment. When
+   * `false`, a segment whose label does not fit beside its slice is still listed. Defaults to
+   * `true`.
    */
   hasLegend?: boolean;
-  /** The legend's visible name, above its items. */
+  /** The visible title of the legend. */
   legendTitle?: string;
-  /** Controls at the end of the legend's row, such as a button that exports the data. */
+  /** Actions rendered at the end of the legend row, such as an export button. */
   legendActions?: ReactNode;
   /**
-   * The segments shown, by `id` (or name): every one by default. With it, the chart is controlled,
-   * and `onVisibleSegmentsChange` says what the legend asks for.
+   * The `id`s of the visible segments. Setting it makes visibility controlled; update it in
+   * `onVisibleSegmentsChange`. Defaults to all segments.
    */
   visibleSegments?: readonly string[];
+  /**
+   * Called with the `id`s of the visible segments when visibility changes through the legend or the
+   * `ref`.
+   */
   onVisibleSegmentsChange?: (visibleSegments: string[]) => void;
-  /** Controls in a row at the chart's top, which stand in every state. */
+  /** The filter row above the plot. It remains visible in the loading, empty and error states. */
   filter?: PieChartFilter;
-  /** The plot's height in pixels, without the legend: 240 by default. */
+  /**
+   * The height of the plot in pixels, excluding the filter row and legend. Ignored when
+   * `isFullHeight` is set. Defaults to 240.
+   */
   chartHeight?: number;
-  /** Whether the chart takes its container's full height, as in a dashboard card. */
+  /**
+   * Whether the chart fills the height of its container. The container must have a definite height.
+   */
   isFullHeight?: boolean;
-  /** The least height of the plot when it takes its container's, in pixels: 80 by default. */
+  /** The minimum height of the plot in pixels when `isFullHeight` is set. Defaults to 80. */
   chartMinHeight?: number;
-  /** The least width of the plot, in pixels: in a narrower container it scrolls sideways. */
+  /**
+   * The minimum width of the plot in pixels. In a narrower container, the plot scrolls
+   * horizontally.
+   */
   chartMinWidth?: number;
   /**
-   * A failed read or refresh, such as Patina's `LoadFailure`: in the plot's place while there is
-   * nothing to draw; above the drawing, which stays as last read, when there is. A falsy value is
-   * no failure.
+   * Error content, such as a `LoadFailure`. It replaces the plot when there is no data, and is
+   * rendered above the plot when previously loaded data is available. Falsy values are ignored.
    */
   error?: ReactNode;
-  /**
-   * In the plot's place when every segment is `0` or `null`, saying what is empty, such as "No
-   * orders ended in this range".
-   */
+  /** Content displayed in place of the plot when no segment has a value greater than zero. */
   emptyState: ReactNode;
-  /** In the plot's place while the reader has hidden every segment that has a slice. */
+  /**
+   * Content displayed in place of the plot when every segment with a value is hidden. Defaults to
+   * `messages.pieChart.allHiddenText`.
+   */
   noMatchState?: ReactNode;
   /**
-   * Whether a choice of Chart and Table at the end of the legend's row offers the segments as a
-   * table, in the drawing's place; `true` by default.
+   * Whether a control for switching between the chart and an equivalent data table is displayed.
+   * Defaults to `true`.
    */
   hasTableView?: boolean;
-  /**
-   * A short summary of what the chart shows, such as "119 of 144 orders were delivered", which a
-   * screen reader reads with its name.
-   */
+  /** A summary of the data for assistive technology, such as "119 of 144 orders were delivered". */
   'aria-description'?: string;
-  /** The layer the chart stands on: `surface` (the default, a card), `canvas` or `overlay`. */
+  /**
+   * The surface the chart is rendered on, which determines its text and separator colors. Defaults
+   * to `surface`.
+   */
   layer?: Layer;
-  /** Layout only, such as a margin. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 }> &
   Readonly<PieChartNameProps> &
@@ -175,11 +210,14 @@ export type PieChartProps = Readonly<{
     | { isPending?: false; pendingText?: undefined }
     | {
         /**
-         * Whether the chart's data is being read. With nothing drawn yet it shows `pendingText`;
-         * with a drawing, it keeps it, dimmed, until the new data comes.
+         * Whether data is loading. Without data, a spinner and `pendingText` replace the plot. With
+         * data, the current chart remains visible and is dimmed.
          */
         isPending: boolean;
-        /** The words beside the spinner while the first data is read. */
+        /**
+         * The status text displayed beside the spinner during the initial load. Required when
+         * `isPending` is set.
+         */
         pendingText: string;
       }
   >;

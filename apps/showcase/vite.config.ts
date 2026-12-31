@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 import { agentGuide } from './agentguide.js';
+import { componentDocsSource } from './componentdocs.js';
 
 export default defineConfig({
   resolve: {
@@ -34,5 +35,6 @@ export default defineConfig({
     react(),
     tailwindcss(),
     agentGuide(),
+    componentDocsSource(),
   ],
 });

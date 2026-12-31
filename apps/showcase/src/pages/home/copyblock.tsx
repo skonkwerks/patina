@@ -1,7 +1,9 @@
 import { IconCopy } from '@tabler/icons-react';
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 
-import { IconButton, showToast } from '@skonkwerks/patina';
+import { IconButton } from '@skonkwerks/patina';
+
+import { useCopy } from '../../hooks/copy.js';
 
 /**
  * Text to paste elsewhere, in the code font, with a button that copies it. A copy the browser
@@ -26,21 +28,7 @@ export const CopyBlock = ({
   /** The text as it is shown. */
   children: ReactNode;
 }) => {
-  const [hasFailed, setHasFailed] = useState(false);
-  const copy = () => {
-    try {
-      navigator.clipboard.writeText(text).then(
-        () => {
-          setHasFailed(false);
-          showToast({ title: copiedTitle, tone: 'success' });
-        },
-        () => setHasFailed(true),
-      );
-    } catch {
-      // No clipboard at all (an insecure address, some embedded browsers) is a refusal too.
-      setHasFailed(true);
-    }
-  };
+  const { hasFailed, copy } = useCopy(() => text, copiedTitle);
   return (
     <div className='flex flex-col gap-2'>
       <div className='bg-surface text-surface-foreground border-surface-border flex items-start gap-2 rounded-lg border py-2 ps-4 pe-2'>

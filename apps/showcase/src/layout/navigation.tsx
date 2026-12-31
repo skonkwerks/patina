@@ -37,6 +37,7 @@ import { PatinaMark } from '../components/brand/mark.js';
 import { PatinaWordmark } from '../components/brand/wordmark.js';
 import { useStoredPreference } from '../hooks/storedpreference.js';
 import { useThemeMode, useThemeName } from '../hooks/theme.js';
+import { componentDocs } from '../lib/docs/registry.js';
 import { galleryGroups } from '../lib/gallery.js';
 import { isBoolean } from '../lib/preference.js';
 
@@ -163,6 +164,11 @@ export const Navigation = () => {
             href={group.href}
             icon={galleryIcons[group.href]}
             label={group.title}
+            isCurrentSection={componentDocs.some(
+              (doc) =>
+                doc.group === group.href &&
+                pathname === `/components/${doc.slug}`,
+            )}
           />
         ))}
       </SidebarGroup>

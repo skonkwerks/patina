@@ -31,11 +31,11 @@ const PAIRS: Readonly<Record<string, number>> = {
   '}': -1,
 };
 // A comment, a string or any one character: what a scan steps over, so a bracket in words is none.
-const STEP =
+export const STEP =
   /\/\*.*?\*\/|\/\/[^\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|=>|./gsy;
 
 /** The text from `start` up to the first `end` outside every bracket, or `undefined`. */
-const textUntil = (source: string, start: number, end: ';' | '=>') => {
+export const textUntil = (source: string, start: number, end: ';' | '=>') => {
   let depth = 0;
   STEP.lastIndex = start;
   for (let step = STEP.exec(source); step !== null; step = STEP.exec(source)) {
@@ -156,6 +156,12 @@ const find = (api: PackageApi, name: string, from?: string) => {
 export const declarationOf = (api: PackageApi, name: string) => {
   const found = find(api, name);
   return found?.isType === false ? found : undefined;
+};
+
+/** The declaration of one of the package's types. */
+export const typeOf = (api: PackageApi, name: string) => {
+  const found = find(api, name);
+  return found?.isType === true ? found : undefined;
 };
 
 /** A look's options (`tone: 'neutral' | 'info'`), from its `tv` call, one a line. */

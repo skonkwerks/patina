@@ -1,0 +1,153 @@
+import { readdirSync } from 'node:fs';
+
+import { describe, expect, it } from 'vitest';
+
+import { agentGuideFiles, readPackageApi } from '../../../agentguide.js';
+import { componentSource } from '../../../componentdocs.js';
+import { catalog } from '../catalog.js';
+import { sectionId } from '../gallery.js';
+import { componentApi } from '../properties.js';
+import { codeText } from './code.js';
+import { inlineParts } from './inline.js';
+import { componentDocs } from './registry.js';
+
+const PAGES = new URL('../../pages/components/', import.meta.url);
+const source = readPackageApi();
+
+describe.each(componentDocs)('the page of $name', (doc) => {
+  const api = componentApi(source, doc.name);
+  const grouped = [
+    ...doc.properties.main,
+    ...doc.properties.groups.flatMap((group) => group.names),
+  ];
+
+  it('lists every property of the component, each once', () => {
+    expect([...grouped].sort()).toEqual(
+      api.properties.map((property) => property.name).sort(),
+    );
+  });
+
+  it('shows every required property without opening a group', () => {
+    const required = api.properties
+      .filter(({ isRequired }) => isRequired)
+      .map(({ name }) => name);
+    expect(doc.properties.main).toEqual(expect.arrayContaining(required));
+  });
+
+  it('says what every property, type and word is', () => {
+    const undescribed = [
+      ...api.properties,
+      ...api.types.flatMap((type) => type.properties),
+      ...api.words,
+    ].filter(({ description }) => description.length < 10);
+    expect(undescribed.map(({ name }) => name)).toEqual([]);
+    expect(
+      api.types.filter(({ summary }) => summary === '').map(({ name }) => name),
+    ).toEqual([]);
+    expect(api.words.length > 0).toBe(doc.words !== undefined);
+  });
+
+  it('shows every example its folder has', () => {
+    const files = readdirSync(new URL(`${doc.slug}/examples/`, PAGES)).map(
+      (name) => name.replace('.tsx', ''),
+    );
+    expect(doc.examples.map(({ file }) => file).sort()).toEqual(files.sort());
+  });
+
+  it('gives each part an id of its own', () => {
+    const ids = [
+      ...doc.examples.map(({ title }) => title),
+      ...doc.interactions.map(({ title }) => title),
+      ...api.types.map(({ name }) => name),
+      'Usage',
+      'Examples',
+      'Interaction',
+      'Accessibility',
+      'API',
+      doc.name,
+      'Types',
+      'Localization',
+    ].map(sectionId);
+    expect(ids.filter((id, at) => ids.indexOf(id) !== at)).toEqual([]);
+  });
+
+  it('colors its code and types, and changes none of their text', async () => {
+    const { importCode, examples, types } = await componentSource(doc);
+    expect(codeText(importCode)).toBe(
+      `import { ${doc.name} } from '@skonkwerks/patina';`,
+    );
+    for (const code of Object.values(examples)) {
+      expect(new Set(code.flat().map(([kind]) => kind)).size).toBeGreaterThan(
+        3,
+      );
+      expect(codeText(code)).toContain(`<${doc.name}`);
+      expect(codeText(code)).not.toContain('displayName');
+    }
+    for (const { type } of api.properties) {
+      expect(codeText(types[type] ?? [])).toBe(type);
+    }
+    // A type stands apart as a piece of its own, which is what makes it a link.
+    const pieces = Object.values(types)
+      .flat(2)
+      .map(([, text]) => text);
+    expect(pieces).toEqual(
+      expect.arrayContaining(api.types.map(({ name }) => name)),
+    );
+  });
+
+  it('is found by search and has the same content for coding agents', () => {
+    expect(catalog.map(({ name }) => name)).toContain(doc.name);
+    const text = agentGuideFiles().get(`components/${doc.slug}.md`) ?? '';
+    for (const { title } of doc.examples) {
+      expect(text).toContain(`### ${title}\n`);
+    }
+    for (const name of grouped) {
+      expect(text).toContain(`\n- \`${name}\``);
+    }
+    expect(text).not.toContain('displayName');
+  });
+});
+
+describe('a property read from the source', () => {
+  const { properties, types } = componentApi(source, 'PieChart');
+  const named = (name: string) =>
+    properties.find((property) => property.name === name);
+
+  it('has its type, whether it is required, and what it is when left out', () => {
+    expect(named('series')).toMatchObject({
+      type: 'PieChartSeries | null',
+      isRequired: true,
+      defaultText: undefined,
+    });
+    expect(named('chartHeight')?.defaultText).toBe('240');
+    expect(named('hasLegend')?.defaultText).toBe('`true`');
+    expect(named('isFullHeight')?.defaultText).toBe('`false`');
+    expect(named('layer')?.type).toBe("'canvas' | 'surface' | 'overlay'");
+  });
+
+  it('is not required where one form of the type leaves it out', () => {
+    expect(named('aria-label')).toMatchObject({
+      type: 'string',
+      isRequired: false,
+    });
+    expect(named('pendingText')?.isRequired).toBe(false);
+  });
+
+  it('leads to the types it uses, and those they use', () => {
+    expect(types.map(({ name }) => name)).toEqual(
+      expect.arrayContaining(['PieChartSeries', 'PieChartSegment']),
+    );
+  });
+});
+
+describe('a documentation text', () => {
+  it('has its code and its links apart from its words', () => {
+    expect(inlineParts('Use `a` or [this](https://a.test/b).')).toEqual([
+      { kind: 'text', text: 'Use ' },
+      { kind: 'code', text: 'a' },
+      { kind: 'text', text: ' or ' },
+      { kind: 'link', text: 'this', href: 'https://a.test/b' },
+      { kind: 'text', text: '.' },
+    ]);
+  });
+});

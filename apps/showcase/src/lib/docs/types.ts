@@ -1,0 +1,72 @@
+import type { GalleryHref } from '../gallery.js';
+import type { ComponentApi } from '../properties.js';
+import type { Code } from './code.js';
+
+/** The components with a page of their own, by its name in the address. */
+export type ComponentSlug = 'piechart';
+
+/**
+ * A component's page as data, which the site draws and `/components/<page>.md` writes for coding
+ * agents, so the two say the same. Text is plain but for `code` in backticks and links written
+ * `[words](address)`.
+ */
+export type ComponentDoc = Readonly<{
+  /** The component, as the package exports it. */
+  name: string;
+  /** The page's name in its address: `/components/<slug>`. */
+  slug: ComponentSlug;
+  /** What people call it, such as "Pie chart". */
+  title: string;
+  /** What it is, in a sentence or two. */
+  summary: string;
+  /** The gallery page its group is on. */
+  group: GalleryHref;
+  /** Where its source is, from the package's `src/`. */
+  source: string;
+  /** When it is the right choice, a sentence each. */
+  uses: readonly string[];
+  /** What to take in its place, by the need. */
+  alternatives: readonly Readonly<{ need: string; use: string }>[];
+  /** The examples, the simplest first; each is a module of the page's `examples/` folder. */
+  examples: readonly ComponentExample[];
+  /** What a person can do with it, by the way they do it. */
+  interactions: readonly Readonly<{
+    title: string;
+    rows: readonly Readonly<{ input: string; result: string }>[];
+  }>[];
+  /** What it does for assistive technology, and what it asks of the app. */
+  accessibility: readonly string[];
+  /** Its properties; a spec holds them to the component's, each listed once. */
+  properties: Readonly<{
+    /** Those every use needs, listed first and always shown. */
+    main: readonly string[];
+    /** The rest by purpose, each group a row that opens; the ones used most start open. */
+    groups: readonly Readonly<{
+      title: string;
+      names: readonly string[];
+      isOpen?: boolean;
+    }>[];
+  }>;
+  /** The group of `Messages` with its own words, and code that replaces one. */
+  words?: Readonly<{ group: string; example: string }>;
+}>;
+
+export type ComponentExample = Readonly<{
+  title: string;
+  text: string;
+  /** Its module's name in the page's `examples/` folder. */
+  file: string;
+}>;
+
+/** What a component's page shows from source. */
+export type ComponentSource = Readonly<{
+  api: ComponentApi;
+  /** The line that imports it. */
+  importCode: Code;
+  /** The examples' code, by their modules' names. */
+  examples: Readonly<Record<string, Code>>;
+  /** The code that replaces a message. */
+  wordsCode: Code | undefined;
+  /** The types of its properties, by their text. */
+  types: Readonly<Record<string, Code>>;
+}>;

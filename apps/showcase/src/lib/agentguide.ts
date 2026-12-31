@@ -6,6 +6,7 @@ import {
   wordsOf,
 } from './apireference.js';
 import type { CatalogEntry } from './catalog.js';
+import type { ComponentDoc } from './docs/types.js';
 import { builtOn, REACT_ARIA, REACT_ARIA_PAGES } from './reactaria.js';
 
 /** The site's address, for links that must hold wherever an agent read the text. */
@@ -246,6 +247,7 @@ export const llmsText = (
   catalog: readonly CatalogEntry[],
   notInGallery: readonly string[],
   api: PackageApi,
+  docs: readonly ComponentDoc[],
 ) => {
   const all = [...catalog.map((entry) => entry.name), ...notInGallery];
   const own = all.filter((name) => !(name in REACT_ARIA_PAGES));
@@ -286,6 +288,17 @@ ${groups
   .map(
     ({ href, title, description }) =>
       `- [${title}](${SITE}${href}.md): ${description}. ${namesOn(href)}`,
+  )
+  .join('\n')}
+
+## Component pages
+
+Complete documentation per component: usage guidance, examples with source, interaction and accessibility behavior, the full property reference and localizable messages.
+
+${docs
+  .map(
+    ({ name, slug, title, summary }) =>
+      `- [${title}](${SITE}/components/${slug}.md): \`${name}\`. ${summary}`,
   )
   .join('\n')}
 

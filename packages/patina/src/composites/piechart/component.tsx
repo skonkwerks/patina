@@ -39,20 +39,20 @@ import type { SegmentWriter } from './words.js';
 const NO_SEGMENTS: readonly never[] = [];
 
 /**
- * The parts of a whole as a pie, or as a donut with a figure in its middle, after the interface of
- * Cloudscape's `PieChart`: for a few segments that together make the whole, each unit in exactly
- * one. A single share is a `Gauge`; parts beside each other in a row are a `SegmentedBar`; a whole
- * that changes over time is a stacked `CartesianChart`. Its interface matches `CartesianChart`
- * wherever the two have the same part.
+ * Displays the proportions of a whole as a pie or donut chart. The API follows Cloudscape's
+ * `PieChart`, and matches `CartesianChart` where the two overlap.
  *
- * Each slice is labelled beside the ring where there is room, and the legend names every segment
- * with its value and its percentage, as a toggle that shows or hides it, so no segment is told by
- * its color alone. Percentages are of the segments shown. Pointing at a slice shows its tooltip and
- * a press pins it; from the keyboard, Tab reaches the plot, the arrow keys move from slice to slice
- * and Enter pins. A choice of Chart and Table shows the same values as a table.
+ * Use it for a small number of mutually exclusive categories. Use `Gauge` for a single proportion,
+ * `SegmentedBar` for a compact linear layout, and a stacked `CartesianChart` for proportions over
+ * time.
  *
- * The chart keeps its size in every state, as `CartesianChart` does: with nothing to draw it shows
- * `pendingText`, `error` or `emptyState`, never an empty ring; a refresh keeps the drawing.
+ * Slices are labeled where space permits, and the legend lists every segment with its value and
+ * percentage, so color is never the only identifier. Percentages are calculated from the visible
+ * segments. The plot is a single tab stop with arrow key navigation; press or Enter pins the
+ * tooltip. A table view exposes the same data as text.
+ *
+ * The plot keeps its dimensions in the loading, empty and error states. While refreshing, the
+ * current data remains visible.
  */
 export const PieChart = ({
   series,

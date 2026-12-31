@@ -22,6 +22,7 @@ import { Route as ComponentsMediaRouteImport } from './routes/components/media';
 import { Route as ComponentsNavigationRouteImport } from './routes/components/navigation';
 import { Route as ComponentsOverlaysRouteImport } from './routes/components/overlays';
 import { Route as ComponentsPeopleRouteImport } from './routes/components/people';
+import { Route as ComponentsPiechartRouteImport } from './routes/components/piechart';
 import { Route as ComponentsStatusRouteImport } from './routes/components/status';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
 import { Route as ComponentsTimerangeRouteImport } from './routes/components/timerange';
@@ -95,6 +96,11 @@ const ComponentsPeopleRoute = ComponentsPeopleRouteImport.update({
   path: '/components/people',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsPiechartRoute = ComponentsPiechartRouteImport.update({
+  id: '/components/piechart',
+  path: '/components/piechart',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsStatusRoute = ComponentsStatusRouteImport.update({
   id: '/components/status',
   path: '/components/status',
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
   '/components/people': typeof ComponentsPeopleRoute;
+  '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
   '/components/people': typeof ComponentsPeopleRoute;
+  '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
@@ -190,6 +198,7 @@ export interface FileRoutesById {
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
   '/components/people': typeof ComponentsPeopleRoute;
+  '/components/piechart': typeof ComponentsPiechartRoute;
   '/components/status': typeof ComponentsStatusRoute;
   '/components/text': typeof ComponentsTextRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
@@ -214,6 +223,7 @@ export interface FileRouteTypes {
     | '/components/navigation'
     | '/components/overlays'
     | '/components/people'
+    | '/components/piechart'
     | '/components/status'
     | '/components/text'
     | '/components/timerange'
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/components/navigation'
     | '/components/overlays'
     | '/components/people'
+    | '/components/piechart'
     | '/components/status'
     | '/components/text'
     | '/components/timerange'
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/components/navigation'
     | '/components/overlays'
     | '/components/people'
+    | '/components/piechart'
     | '/components/status'
     | '/components/text'
     | '/components/timerange'
@@ -281,6 +293,7 @@ export interface RootRouteChildren {
   ComponentsNavigationRoute: typeof ComponentsNavigationRoute;
   ComponentsOverlaysRoute: typeof ComponentsOverlaysRoute;
   ComponentsPeopleRoute: typeof ComponentsPeopleRoute;
+  ComponentsPiechartRoute: typeof ComponentsPiechartRoute;
   ComponentsStatusRoute: typeof ComponentsStatusRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
   ComponentsTimerangeRoute: typeof ComponentsTimerangeRoute;
@@ -384,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsPeopleRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/piechart': {
+      id: '/components/piechart';
+      path: '/components/piechart';
+      fullPath: '/components/piechart';
+      preLoaderRoute: typeof ComponentsPiechartRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/status': {
       id: '/components/status';
       path: '/components/status';
@@ -449,6 +469,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsNavigationRoute: ComponentsNavigationRoute,
   ComponentsOverlaysRoute: ComponentsOverlaysRoute,
   ComponentsPeopleRoute: ComponentsPeopleRoute,
+  ComponentsPiechartRoute: ComponentsPiechartRoute,
   ComponentsStatusRoute: ComponentsStatusRoute,
   ComponentsTextRoute: ComponentsTextRoute,
   ComponentsTimerangeRoute: ComponentsTimerangeRoute,

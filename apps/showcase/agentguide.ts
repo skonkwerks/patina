@@ -7,17 +7,23 @@ import {
   functionsReference,
   llmsText,
   pageGuide,
+  SITE,
   themesGuide,
 } from './src/lib/agentguide.js';
 import { readApi } from './src/lib/apireference.js';
 import { catalog, notInGallery } from './src/lib/catalog.js';
+import { componentMarkdown } from './src/lib/docs/markdown.js';
+import { componentDocs } from './src/lib/docs/registry.js';
 import { galleryGroups } from './src/lib/gallery.js';
+import { componentApi } from './src/lib/properties.js';
 
-const PAGES = new URL('src/pages/', import.meta.url);
-const PACKAGE = new URL('../../packages/patina/', import.meta.url);
+/** The site's pages. */
+export const PAGES = new URL('src/pages/', import.meta.url);
+/** The package's folder. */
+export const PACKAGE = new URL('../../packages/patina/', import.meta.url);
 
 /** The package's modules, by their paths from its `src/`, without its stories and specs. */
-const packageSources = () => {
+export const packageSources = () => {
   const root = new URL('src/', PACKAGE);
   return new Map(
     readdirSync(root, { recursive: true, encoding: 'utf8' })
@@ -31,13 +37,19 @@ const packageSources = () => {
   );
 };
 
+/** The package's components, types and functions, read from its source as it is now. */
+export const readPackageApi = () => readApi(packageSources());
+
 /** The files a coding agent reads, by their path on the site, made from the site's own source. */
 export const agentGuideFiles = (): ReadonlyMap<string, string> => {
-  const api = readApi(packageSources());
+  const api = readPackageApi();
   const readme = readFileSync(new URL('README.md', PACKAGE), 'utf8');
   const stylesheet = readFileSync(new URL('patina.css', PACKAGE), 'utf8');
   return new Map([
-    ['llms.txt', llmsText(galleryGroups, catalog, notInGallery, api)],
+    [
+      'llms.txt',
+      llmsText(galleryGroups, catalog, notInGallery, api, componentDocs),
+    ],
     ['guide.md', readme],
     ['themes.md', themesGuide(readme, stylesheet)],
     ['reference/functions.md', functionsReference(api)],
@@ -47,6 +59,15 @@ export const agentGuideFiles = (): ReadonlyMap<string, string> => {
         componentReference(api, entry),
       ],
     ),
+    ...componentDocs.map((doc): [string, string] => [
+      `components/${doc.slug}.md`,
+      componentMarkdown(doc, componentApi(api, doc.name), SITE, (file) =>
+        readFileSync(
+          new URL(`components/${doc.slug}/examples/${file}.tsx`, PAGES),
+          'utf8',
+        ),
+      ),
+    ]),
     ...galleryGroups.map((group): [string, string] => {
       const folder = new URL(`.${group.href}/`, PAGES);
       const files = readdirSync(folder)

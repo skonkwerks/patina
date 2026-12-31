@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { Header } from '@skonkwerks/patina';
+import { Header, LinkButton } from '@skonkwerks/patina';
 
+import type { ComponentSlug } from '../../lib/docs/types.js';
 import { sectionId } from '../../lib/gallery.js';
 
 const FRAME = 'flex flex-wrap items-start gap-4 rounded-lg border p-6';
@@ -19,6 +20,7 @@ export const Example = ({
   title,
   description,
   hint,
+  docs,
   isOnCanvas = false,
   children,
 }: {
@@ -27,11 +29,24 @@ export const Example = ({
   description: string;
   /** A sentence on what to try, such as which key to press. */
   hint?: string;
+  /** The component whose own page has the rest, linked beside the title. */
+  docs?: ComponentSlug;
   isOnCanvas?: boolean;
   children: ReactNode;
 }) => (
   <section id={sectionId(title)} className='flex scroll-mt-6 flex-col gap-3'>
-    <Header variant='section' title={title} description={description} />
+    <Header
+      variant='section'
+      title={title}
+      description={description}
+      actions={
+        docs !== undefined && (
+          <LinkButton size='sm' href={`/components/${docs}`}>
+            Full documentation
+          </LinkButton>
+        )
+      }
+    />
     {hint !== undefined && (
       <p className='text-canvas-foreground-muted text-sm'>{hint}</p>
     )}

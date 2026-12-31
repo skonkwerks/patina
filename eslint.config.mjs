@@ -265,7 +265,9 @@ const baseRules = {
       pattern: { ts: 'never', tsx: 'never', js: 'always', jsx: 'always' },
     },
   ],
-  'import-x/no-unresolved': 'error',
+  // A `virtual:` module is made by a Vite plugin, so there is no file to find; its type declaration
+  // is what checks it.
+  'import-x/no-unresolved': ['error', { ignore: ['^virtual:'] }],
   'no-restricted-imports': [
     'error',
     { patterns: crossWorkspaceSource, paths: [noReactFC] },
