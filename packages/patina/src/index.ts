@@ -88,6 +88,7 @@ export * from './hero/index.js';
 export * from './iconmark/index.js';
 export * from './imageoverlay/index.js';
 export * from './inlinemetadata/index.js';
+export * from './inlineseparator/index.js';
 export * from './page/index.js';
 export * from './panscroll/index.js';
 export * from './pipeline/index.js';

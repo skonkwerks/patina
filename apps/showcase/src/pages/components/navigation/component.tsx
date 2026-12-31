@@ -6,6 +6,7 @@ import {
   DisclosureGroup,
   DisclosureHeader,
   DisclosurePanel,
+  InlineSeparator,
   Separator,
   Tab,
   TabList,
@@ -18,6 +19,7 @@ import { GalleryPage } from '../gallerypage.js';
 import ActivityHeader from './activityheader.js';
 import GalleryNavigation from './gallerynavigation.js';
 import HeroBanner from './herobanner.js';
+import IconTabs from './icontabs.js';
 import Palette from './palette.js';
 import YearRail from './yearrail.js';
 
@@ -45,7 +47,7 @@ const NavigationPage = () => (
       isOnCanvas
       title='Tabs'
       description='Three views of a project'
-      hint='Use the arrow keys to move between the tabs.'
+      hint='Use the arrow keys to move between the tabs, and rest on an icon for its name.'
     >
       <Tabs className='w-full'>
         <TabList aria-label='Project'>
@@ -67,6 +69,7 @@ const NavigationPage = () => (
           </p>
         </TabPanel>
       </Tabs>
+      <IconTabs />
     </Example>
     <Example
       isOnCanvas
@@ -128,7 +131,7 @@ const NavigationPage = () => (
     </Example>
     <Example
       title='Separators'
-      description='Lines between parts, across a column and down a row'
+      description='Lines between parts, and marks between items on one line'
     >
       <div className='flex w-full max-w-md flex-col gap-3 text-sm'>
         <p>The project&apos;s files, shared with the team.</p>
@@ -141,6 +144,25 @@ const NavigationPage = () => (
           <Separator orientation='vertical' />
           <span>Settings</span>
         </div>
+        <p>
+          harbor.jpg
+          <InlineSeparator />
+          October 1, 2026
+        </p>
+        <p>
+          harbor.jpg
+          <InlineSeparator mark='dot' />
+          October 1, 2026
+          <InlineSeparator mark='dot' />
+          4.2 MB
+        </p>
+        <p>
+          Projects
+          <InlineSeparator mark='slash' />
+          Harbor
+          <InlineSeparator mark='dash' />
+          Archive
+        </p>
       </div>
     </Example>
     <Example

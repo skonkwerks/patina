@@ -528,6 +528,12 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Separators',
   },
   {
+    name: 'InlineSeparator',
+    aliases: ['dot separator', 'middot', 'pipe', 'bullet separator', 'slash'],
+    page: '/components/navigation',
+    section: 'Separators',
+  },
+  {
     name: 'CommandPalette',
     aliases: ['command menu', 'cmdk', 'spotlight', 'quick open', 'launcher'],
     page: '/components/navigation',

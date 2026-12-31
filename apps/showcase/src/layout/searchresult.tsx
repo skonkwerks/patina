@@ -1,6 +1,8 @@
 import { Fragment } from 'react';
 import { Text } from 'react-aria-components';
 
+import { InlineSeparator } from '@skonkwerks/patina';
+
 import type { CatalogEntry } from '../lib/catalog.js';
 import { whereShown } from '../lib/componentsearch.js';
 
@@ -20,12 +22,7 @@ export const SearchResult = ({ entry }: { entry: CatalogEntry }) => (
     >
       {whereShown(entry).map((value, at) => (
         <Fragment key={value}>
-          {at > 0 && (
-            <>
-              {' '}
-              <span aria-hidden>|</span>{' '}
-            </>
-          )}
+          {at > 0 && <InlineSeparator layer='overlay' />}
           {value}
         </Fragment>
       ))}

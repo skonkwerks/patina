@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { InlineSeparator } from '../inlineseparator/index.js';
 import { inlineMetadataStyles } from './styles.js';
 
 export type InlineMetadataItem = Readonly<{
@@ -26,8 +27,7 @@ export type InlineMetadataProps = {
 
 /**
  * One line of metadata values, muted under a row's title (`isMuted`), never wrapping (each value is
- * cut where it runs out of room), separated by a spaced pipe, the one separator Patina uses between
- * adjacent values. The values are a list, so assistive technology reads them as separate items; the
+ * cut where it runs out of room), separated by a spaced pipe, Patina's `InlineSeparator`. The values are a list, so assistive technology reads them as separate items; the
  * pipe is decorative and hidden from it.
  */
 export const InlineMetadata = ({
@@ -42,11 +42,7 @@ export const InlineMetadata = ({
     <ul role='list' className={styles.root({ className })}>
       {items.map(({ id, value }, index) => (
         <li key={id} className={styles.item()}>
-          {index > 0 && (
-            <span aria-hidden className={styles.separator()}>
-              |
-            </span>
-          )}
+          {index > 0 && <InlineSeparator />}
           <span className={styles.value()}>{value}</span>
         </li>
       ))}
