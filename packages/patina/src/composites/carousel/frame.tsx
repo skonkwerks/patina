@@ -16,7 +16,11 @@ import { type Key, useLocale } from 'react-aria-components';
 
 import { FrameSlideContext } from '../../internal/framecontext.js';
 import { FrameControls } from '../../internal/framecontrols.js';
-import { keepsItsPress, keyTargetOf } from '../../internal/keytarget.js';
+import {
+  isFromWithin,
+  keepsItsPress,
+  keyTargetOf,
+} from '../../internal/keytarget.js';
 import {
   dragBounds,
   stripPosition,
@@ -215,7 +219,13 @@ const C = <T extends CarouselItem>({
               // listener left it: it starts no drag, so it can focus the field and select text.
               const keyTarget = keyTargetOf(target);
               const isItsOwn = keyTarget !== null && keepsItsPress(keyTarget);
-              if (isDraggable && !isOwnDrag && !isItsOwn) {
+              // So is one in something a slide opened, such as a dialog, drawn over the page.
+              if (
+                isDraggable &&
+                isFromWithin(event) &&
+                !isOwnDrag &&
+                !isItsOwn
+              ) {
                 dragControls.start(event);
               }
             }}

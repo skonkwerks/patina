@@ -1,11 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { IconDots, IconFaceId } from '@tabler/icons-react';
 import { useState } from 'react';
 import { I18nProvider } from 'react-aria-components';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
 import { Dialog, DialogModal, DialogTrigger } from '../../aria/dialog/index.js';
+import { IconButton } from '../../aria/iconbutton/index.js';
+import { Menu, MenuItem, MenuTrigger } from '../../aria/menu/index.js';
 import { TextField } from '../../aria/textfield/index.js';
+import { IconToggle } from '../../aria/togglegroup/index.js';
+import { Tooltip, TooltipTrigger } from '../../aria/tooltip/index.js';
 import { nextFrame, nextFrames } from '../../internal/frame.testing.js';
 import { pressTab } from '../../internal/keyboard.testing.js';
 import { pause } from '../../internal/time.testing.js';
@@ -593,10 +598,308 @@ export const ControlsStandStill: Story = {
       { name: 'The harbor' },
     );
     await within(dialog).findByRole('button', { name: 'Zoom in' });
+    // A drag in the dialog is the dialog's, and does not turn the carousel under it.
+    await dragBy(roomNamed(dialog, 'In the dialog'), { x: 300, y: 0 });
+    await nextFrames(view);
+    await expect(
+      within(carousel)
+        .getByText('Open the picture')
+        .closest('[aria-roledescription]'),
+    ).not.toHaveAttribute('inert');
     await userEvent.click(
       within(dialog).getByRole('button', { name: 'Close' }),
     );
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
+  },
+};
+
+/** An app's own controls for a picture: a toggle that shows the faces in it, and a menu. */
+const FaceActions = ({
+  isShown,
+  onShow,
+}: {
+  isShown: boolean;
+  onShow: (isShown: boolean) => void;
+}) => (
+  <>
+    <TooltipTrigger>
+      <IconToggle
+        size='sm'
+        aria-label='Show faces'
+        isSelected={isShown}
+        onChange={onShow}
+      >
+        {() => <IconFaceId aria-hidden className='size-4' />}
+      </IconToggle>
+      <Tooltip>Show faces</Tooltip>
+    </TooltipTrigger>
+    <MenuTrigger>
+      <IconButton size='sm' aria-label='More'>
+        <IconDots aria-hidden className='size-4' />
+      </IconButton>
+      <Menu aria-label='More'>
+        <MenuItem id='faces' onAction={() => onShow(!isShown)}>
+          {isShown ? 'Hide the faces' : 'Show the faces'}
+        </MenuItem>
+        <MenuItem id='copy'>Copy</MenuItem>
+        <MenuItem id='print'>Print</MenuItem>
+      </Menu>
+    </MenuTrigger>
+  </>
+);
+
+/** The pipe in the bar that holds a control: the bar's one decoration beside its icons. */
+const pipesBeside = (control: HTMLElement) =>
+  [...(control.parentElement?.children ?? [])].filter(
+    (child) => child.localName === 'span' && child.ariaHidden === 'true',
+  );
+
+const PictureWithActions = () => {
+  const [isShown, setIsShown] = useState(false);
+  return (
+    <div className='flex flex-wrap gap-3'>
+      <div className='h-[360px] w-[480px]'>
+        <ZoomablePicture
+          src={FITTED}
+          alt='The harbor at dusk'
+          width={1600}
+          height={1200}
+          actions={<FaceActions isShown={isShown} onShow={setIsShown} />}
+        />
+      </div>
+      <div className='h-[240px] w-[160px]'>
+        <ZoomablePicture
+          src={FITTED}
+          alt='In a narrow room'
+          width={1600}
+          height={1200}
+          actions={<FaceActions isShown={isShown} onShow={setIsShown} />}
+        />
+      </div>
+      <div className='h-[360px] w-[480px]'>
+        <ZoomablePicture
+          src={FITTED}
+          alt='With none'
+          width={1600}
+          height={1200}
+          actions={null}
+        />
+      </div>
+    </div>
+  );
+};
+
+/**
+ * The app's own controls stand after the zoom controls, set apart by a pipe; with none there is no
+ * pipe. Space and Enter press them and leave the picture as it is, the zoom keys on them zoom it,
+ * and the keys in a menu one of them opens are the menu's. In a room too narrow for one row, the
+ * bar wraps and stays inside it.
+ */
+export const WithActions: Story = {
+  render: () => <PictureWithActions />,
+  play: async ({ canvasElement, userEvent }) => {
+    const rooms = ['The harbor at dusk', 'In a narrow room', 'With none'].map(
+      (name) => roomNamed(canvasElement, name).parentElement,
+    );
+    const [wide, narrow, none] = rooms;
+    if (!wide || !narrow || !none) {
+      throw new Error('A picture is missing.');
+    }
+    const toggle = await within(wide).findByRole('button', {
+      name: 'Show faces',
+    });
+    const actualSize = within(wide).getByRole('button', {
+      name: 'Actual size',
+    });
+    const [pipe, ...others] = pipesBeside(toggle);
+    await expect(others).toHaveLength(0);
+    await expect(actualSize.nextElementSibling).toBe(pipe);
+    await expect(pipe?.nextElementSibling).toBe(toggle);
+    await expect(
+      pipesBeside(within(none).getByRole('button', { name: 'Actual size' })),
+    ).toHaveLength(0);
+
+    const percent = () => within(wide).getByText(/^\d+%$/).textContent;
+    const fitted = percent();
+    toggle.focus();
+    await userEvent.keyboard(' ');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.keyboard('{Enter}');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(percent()).toBe(fitted);
+    await userEvent.keyboard('+');
+    const zoomed = percent();
+    await expect(zoomed).not.toBe(fitted);
+
+    await userEvent.click(within(wide).getByRole('button', { name: 'More' }));
+    const page = within(canvasElement.ownerDocument.body);
+    await page.findByRole('menu', { name: 'More' });
+    await userEvent.keyboard('0');
+    await expect(percent()).toBe(zoomed);
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() =>
+      expect(page.queryByRole('menu')).not.toBeInTheDocument(),
+    );
+
+    const box = narrow.getBoundingClientRect();
+    for (const button of within(narrow).getAllByRole('button')) {
+      const { left, right } = button.getBoundingClientRect();
+      await expect(left).toBeGreaterThanOrEqual(box.left);
+      await expect(right).toBeLessThanOrEqual(box.right);
+    }
+  },
+};
+
+type FacesItem = Readonly<{
+  id: string;
+  kind: 'faces' | 'compare' | 'plain';
+}>;
+
+const FACES: readonly FacesItem[] = [
+  { id: 'first', kind: 'faces' },
+  { id: 'second', kind: 'faces' },
+  { id: 'compare', kind: 'compare' },
+  { id: 'plain', kind: 'plain' },
+];
+
+const FacesSlide = ({ item }: { item: FacesItem }) => {
+  const [isShown, setIsShown] = useState(false);
+  const [view, setView] = useState<ZoomablePictureView | null>(null);
+  const picture = (name: string, width = 1600) => (
+    <ZoomablePicture
+      src={FITTED}
+      alt={name}
+      width={width}
+      height={(width * 3) / 4}
+      actions={
+        item.kind !== 'plain' && (
+          <FaceActions isShown={isShown} onShow={setIsShown} />
+        )
+      }
+      {...(item.kind === 'compare' ? { view, onViewChange: setView } : {})}
+    />
+  );
+  return item.kind === 'compare' ? (
+    <div className='grid size-full grid-cols-2 gap-2'>
+      {picture('compare left', 800)}
+      {picture('compare right')}
+    </div>
+  ) : (
+    picture(item.id)
+  );
+};
+
+const FacesGallery = () => {
+  const state = useCarouselState({ items: FACES });
+  return (
+    <DialogTrigger>
+      <Button>Open the photos</Button>
+      <DialogModal>
+        <Dialog title='Photos' closeLabel='Close'>
+          <Carousel
+            {...carouselText}
+            state={state}
+            aria-label='Harbor'
+            shape={{ width: 4, height: 3 }}
+            renderSlide={(item) => <FacesSlide item={item} />}
+            className='h-80'
+          />
+        </Dialog>
+      </DialogModal>
+    </DialogTrigger>
+  );
+};
+
+/**
+ * In a carousel, here in a dialog, the app's controls stand in the frame's bar with the zoom
+ * controls: still through a turn, keeping the focus, each for the slide shown, and drawn once for
+ * two pictures that share a view. A slide that gives none has no pipe, and the carousel takes the
+ * focus they held. Their tooltips show over the dialog, and an arrow in a menu of theirs does not
+ * turn the carousel.
+ */
+export const ActionsInACarousel: Story = {
+  render: () => <FacesGallery />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const view = canvasElement.ownerDocument.defaultView ?? window;
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Open the photos' }),
+    );
+    const carousel = await page.findByRole('region', { name: 'Harbor' });
+    const toggles = () =>
+      within(carousel).queryAllByRole('button', { name: 'Show faces' });
+    await waitFor(() => expect(toggles()).toHaveLength(1));
+    const [toggle] = toggles();
+    if (toggle === undefined) {
+      throw new Error('The carousel has no toggle.');
+    }
+
+    // Reached by the keyboard, its tooltip shows over the dialog.
+    within(carousel).getByRole('button', { name: 'Fit' }).focus();
+    pressTab(canvasElement.ownerDocument);
+    pressTab(canvasElement.ownerDocument);
+    await expect(toggle).toHaveFocus();
+    await expect(await page.findByRole('tooltip')).toBeVisible();
+    await userEvent.keyboard(' ');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+    // An arrow turns the carousel: the toggle stands still, keeps the focus, and is the next's.
+    const place = toggle.getBoundingClientRect().left;
+    await userEvent.keyboard('{ArrowRight}');
+    for (let frame = 0; frame < 10; frame += 1) {
+      await nextFrame(view);
+      await expect(toggle.getBoundingClientRect().left).toBe(place);
+    }
+    await expect(toggles()).toEqual([toggle]);
+    await expect(toggle).toHaveFocus();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+    // An arrow in the menu is the menu's.
+    await userEvent.click(
+      within(carousel).getByRole('button', { name: 'More' }),
+    );
+    await page.findByRole('menu', { name: 'More' });
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() =>
+      expect(page.queryByRole('menu')).not.toBeInTheDocument(),
+    );
+    await expect(roomNamed(carousel, 'second')).toBeVisible();
+
+    // An item that changes the picture gives the focus back to the menu's button, not the carousel.
+    const more = within(carousel).getByRole('button', { name: 'More' });
+    more.focus();
+    await userEvent.keyboard('{Enter}');
+    await page.findByRole('menu', { name: 'More' });
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() =>
+      expect(page.queryByRole('menu')).not.toBeInTheDocument(),
+    );
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await nextFrames(view);
+    await expect(more).toHaveFocus();
+
+    // Two that share a view: once, for both.
+    toggle.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() =>
+      expect(roomNamed(carousel, 'compare right')).toBeVisible(),
+    );
+    await expect(toggles()).toEqual([toggle]);
+    await expect(toggle).toHaveFocus();
+    await expect(pipesBeside(toggle)).toHaveLength(1);
+
+    // None on the last: no pipe, and the carousel takes the focus, so an arrow still turns it.
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() => expect(toggles()).toHaveLength(0));
+    await expect(
+      pipesBeside(
+        within(carousel).getByRole('button', { name: 'Actual size' }),
+      ),
+    ).toHaveLength(0);
+    await expect(carousel).toHaveFocus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await waitFor(() => expect(toggles()).toHaveLength(1));
   },
 };
 

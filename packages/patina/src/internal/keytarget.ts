@@ -3,6 +3,16 @@
  * or presses on its own element, such as a carousel or a zoomable picture, leaves them to them.
  */
 
+import type { SyntheticEvent } from 'react';
+
+/**
+ * Whether an event comes from inside the element that handles it on the page too, and not in React
+ * alone, which also hands an element the events of what is opened from inside it and drawn
+ * elsewhere, such as a menu, whose keys and presses are its own.
+ */
+export const isFromWithin = (event: SyntheticEvent): boolean =>
+  event.target instanceof Node && event.currentTarget.contains(event.target);
+
 /** What of an element decides whether it keeps keys or a press for itself. */
 export type KeyTarget = Readonly<{
   localName: string;

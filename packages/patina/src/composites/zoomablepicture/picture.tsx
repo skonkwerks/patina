@@ -33,6 +33,7 @@ const C = ({
   isCurrent = true,
   view,
   onViewChange,
+  actions,
   className,
 }: ZoomablePictureProps) => {
   const [roomSize, setRoomSize] = useState<Size>({ width: 0, height: 0 });
@@ -132,7 +133,7 @@ const C = ({
   }, [scale, isMeasured]);
 
   const gestures = useRoomGestures({ room, scale, fit, isZoomed, changeScale });
-  const controls = { scale, fit, isZoomed, onZoom: changeScale };
+  const controls = { scale, fit, isZoomed, onZoom: changeScale, actions };
   // Of pictures that share a view, the one with the smallest fit is zoomed in whenever any is, so
   // its controls are the ones that can always take the view out again.
   const drawsControls = useFrameControls({

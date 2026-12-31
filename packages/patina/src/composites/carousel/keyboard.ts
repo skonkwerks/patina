@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react';
 import { useLocale } from 'react-aria-components';
 
-import { keyTargetOf } from '../../internal/keytarget.js';
+import { isFromWithin, keyTargetOf } from '../../internal/keytarget.js';
 import { arrowStep } from './rules.js';
 import type { CarouselItem, CarouselState } from './state.js';
 
@@ -13,7 +13,8 @@ import type { CarouselItem, CarouselState } from './state.js';
  * dialog (React Aria's `Dialog` passes no keyboard handler on, so they go on the element its
  * `render` draws). A press a control already handled (React Aria's slider, radio
  * group, or toolbar stop the keys they use), one from an element that uses the arrows itself (a
- * text field, a native select, a video's own player), and one with a modifier are left alone. In a
+ * text field, a native select, a video's own player), one in something opened from the element, such
+ * as a menu, and one with a modifier are left alone. In a
  * right-to-left layout the left arrow goes on. The press it takes is prevented, so a host around a
  * `Carousel` that takes them too does not turn it twice. While `isPending` (the carousel holds
  * still, `CarouselPending`), it takes none.
@@ -25,7 +26,7 @@ export const useCarouselKeyboard = <T extends CarouselItem>(
   const { direction } = useLocale();
   return {
     onKeyDown: (event: KeyboardEvent) => {
-      if (isPending) {
+      if (isPending || !isFromWithin(event)) {
         return;
       }
       const step = arrowStep(

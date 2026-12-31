@@ -77,6 +77,16 @@ export type ZoomablePictureProps = {
    * picture then falls behind the pointer.
    */
   onViewChange?: (view: ZoomablePictureView | null) => void;
+  /**
+   * The app's own controls for the picture, one or several, at the end of the zoom controls' bar,
+   * after a pipe that sets them apart, such as an `IconToggle` that shows boxes around the faces in
+   * it: icon controls of size `sm`, as the bar's own are, each with its name as its tooltip. None,
+   * and no pipe, when left out or `null`. In a `Carousel` or a `MediaViewer` they stand in the
+   * frame's bar with the zoom controls, outside the slide, so a context the slide gives does not
+   * reach them, and each slide that gives the same ones keeps the focus on them through a turn.
+   * Give pictures that share a view the same ones: they are drawn once.
+   */
+  actions?: ReactNode;
   /** Layout only: the room's size, when it is not the slide's. */
   className?: string;
 };
@@ -96,7 +106,7 @@ export type ZoomablePictureProps = {
  * new picture (`src`), or one shown again after another, starts fitted, unless the app holds its
  * view, and asks for its own full size. The app is told when either picture fails to load
  * (`onError`, `onFullSizeError`), and can draw on the picture (`children`), following its zoom and
- * pan. The app can hold its view (`view` and `onViewChange`), so that pictures shown side by side
+ * pan. It can add controls of its own after the zoom controls (`actions`). The app can hold its view (`view` and `onViewChange`), so that pictures shown side by side
  * zoom and pan as one. It fills the box it is given; a box with no height shows nothing. Its pan is
  * React Aria's `useMove`; its controls are `IconButton`s whose names show as tooltips. In a
  * `Carousel` or a `MediaViewer`, the frame draws them, in its bottom end corner, for the slide it

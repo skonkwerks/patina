@@ -8,6 +8,7 @@ import {
 import { mergeProps, useMove } from 'react-aria';
 
 import {
+  isFromWithin,
   keepsItsPress,
   keyTargetOf,
   usesArrowKeys,
@@ -48,6 +49,8 @@ type GestureOptions = Readonly<{
  *   player). A press on an element whose press is its own (`keepsItsPress`: an input, a select, a
  *   text area, or editable text) starts no pan, which would cancel the press's default, so a field
  *   could take no focus and select no text.
+ * - **Something opened from the picture or its controls**, such as a menu or a dialog, is inside
+ *   them for React and elsewhere on the page: its keys and presses are its own.
  * - **The pinch**: two fingers, by their distance, at their middle. React Aria has no pinch, so it
  *   follows the touch pointers itself, in listeners outside React (on the room for a finger's
  *   press, which `useMove` stopping a press does not reach, and on the window for its moves and
@@ -185,7 +188,7 @@ export const useRoomGestures = ({
   if (!isZoomed) {
     return {
       onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
-        if (!keepsItsKeys(event.target)) {
+        if (isFromWithin(event) && !keepsItsKeys(event.target)) {
           keyProps.onKeyDown(event);
         }
       },
@@ -195,12 +198,12 @@ export const useRoomGestures = ({
   return {
     ...zoomed,
     onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
-      if (!keepsItsKeys(event.target)) {
+      if (isFromWithin(event) && !keepsItsKeys(event.target)) {
         zoomed.onKeyDown(event);
       }
     },
     onPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (!keepsItsPressOf(event.target)) {
+      if (isFromWithin(event) && !keepsItsPressOf(event.target)) {
         zoomed.onPointerDown?.(event);
       }
     },

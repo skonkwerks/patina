@@ -32,8 +32,8 @@ const drawnOffer = (offers: readonly Offer[]): Offer | undefined => {
 type FrameControlsProps = {
   frame: RefObject<HTMLElement | null>;
   /**
-   * Called once the controls have gone, or moved between the frame and the slide, and with them the
-   * focus, if they held it.
+   * Called once the controls have changed, gone, or moved between the frame and the slide: the focus
+   * may have gone with one that is no longer drawn.
    */
   onGone: () => void;
   /** The slides. */
@@ -74,11 +74,10 @@ export const FrameControls = ({
     }),
     [frame, isEachOwn],
   );
-  const hasControls = drawn !== undefined;
   const onControlsGone = useEffectEvent(onGone);
   useLayoutEffect(() => {
     onControlsGone();
-  }, [hasControls, isEachOwn]);
+  }, [drawn, isEachOwn]);
   return (
     <FrameContext value={context}>
       {children}
