@@ -60,23 +60,16 @@ export type DatePickerProps<T extends DateValue> = Omit<
 > &
   FieldHeaderProps &
   ValidationDependenciesProps & {
-    /**
-     * The visible label; a picker in a toolbar may carry `aria-label` instead. A read-only field
-     * without one shows a value: its faint edge alone does not mark where an empty box stands.
-     */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A date typed segment by segment as in `DateField`, with a button that opens a `Calendar` in a
- * popover. Alt+Down Arrow in the field opens it too; choosing a day closes it, and so does Escape,
- * with the focus back where it was. React Aria names the button ("Calendar") and the popover. The
- * value is an `@internationalized/date` object the picker only passes through; `minValue`,
- * `maxValue` and `isDateUnavailable` hold for the field and the calendar alike.
+ * A `DateField` with a button that opens a `Calendar`.
  */
 export const DatePicker = <T extends DateValue>({
   label,

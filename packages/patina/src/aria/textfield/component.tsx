@@ -31,24 +31,18 @@ export const textFieldInputStyles = tv({
 export type TextFieldProps = Omit<AriaTextFieldProps, 'className'> &
   FieldHeaderProps &
   ValidationDependenciesProps & {
-    /**
-     * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
-     * without one shows a value: its faint edge alone does not mark where an empty box stands.
-     */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** A short hint, never a label: an example value. */
+    /** Placeholder text, such as an example value. It does not replace the label. */
     placeholder?: string;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A labeled single-line text input, under the shared field header, with its error under it.
- * Read-only (`isReadOnly`), its box is shaded, with a faint edge, the arrow pointer and no caret,
- * and its value stays readable (4.5:1), so it reads as a value shown rather than a place to type
- * (`fieldBoxStyles`).
+ * A single-line text field. With `isReadOnly`, the value is displayed on a shaded background.
  */
 export const TextField = ({
   label,

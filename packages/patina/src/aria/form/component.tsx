@@ -18,34 +18,25 @@ export const formStyles = tv({
 });
 
 export type FormProps = Omit<AriaFormProps, 'onSubmit' | 'className'> & {
-  /** Called on submit, only when every field is valid: the submit button, or Enter in a field. */
+  /** Called when the form is submitted and all fields are valid. */
   onSubmit: () => void;
   /**
-   * The action row at the form's foot, at the end of the line: Cancel, then the form's one action
-   * (its submit button); on a later step of a dialog of steps, Back takes Cancel's place. No action
-   * stands at the start of the row. On a page or in the side panel the app's `FormActions` fills
-   * it; in a dialog, centered or the modal drawer (`placement='right'`), it is the dialog's own
-   * action row: its `DialogCancel`, then the action.
+   * The buttons at the end of the form, such as `FormActions`, or `DialogCancel` and a submit
+   * button in a dialog.
    */
   actions?: ReactNode;
   /**
-   * The message of a rejected submit, such as the server's refusal, directly above the action row,
-   * where it is not hidden under the buttons. It stays until the next submit: a message that went
-   * when a field changed or was left would move the action row from under the pointer just as the
-   * submit button is pressed, and the press would be lost. The form adds no live region of its
-   * own: the message announces itself, as an error `Alert` does.
+   * The error of a rejected submission, such as an `Alert`, displayed above the actions. Keep it
+   * until the next submission.
    */
   errorText?: ReactNode;
-  /** Layout only: the form's place and width in its parent. */
+  /** Additional class names for layout, such as a width. */
   className?: string;
 };
 
 /**
- * A form, on a page or in a dialog: its fields (the children) in one column, then `errorText` and
- * the `actions` row at its foot. React Aria validates every field on submit; when one is invalid,
- * nothing is submitted, each invalid field shows its error, and focus moves to the first of them.
- * Every other React Aria prop passes through, such as `validationErrors` for a server's answer
- * about one field.
+ * A form with its fields in a column, an error and actions. When a field is invalid, its error is
+ * displayed, and the first invalid field receives focus.
  */
 export const Form = ({
   onSubmit,

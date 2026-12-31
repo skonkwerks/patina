@@ -28,23 +28,16 @@ export type TimeFieldProps<T extends TimeValue> = Omit<
 > &
   FieldHeaderProps &
   ValidationDependenciesProps & {
-    /**
-     * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
-     * without one shows a value: its faint edge alone does not mark where an empty box stands.
-     */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A labeled time of day, typed segment by segment as a `DateField` is, in the same box. The locale
- * decides the 12- or 24-hour clock unless `hourCycle` sets it; `granularity` sets the smallest unit
- * shown (`hour`, `minute`, the default, or `second`). The value is an `@internationalized/date`
- * object the field only passes through: a `Time`, or a `CalendarDateTime` or `ZonedDateTime` of
- * which only the time is shown.
+ * A field for entering a time of day with the keyboard. The format follows the locale.
  */
 export const TimeField = <T extends TimeValue>({
   label,

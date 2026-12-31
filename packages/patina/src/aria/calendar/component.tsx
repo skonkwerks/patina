@@ -18,19 +18,14 @@ export type CalendarProps<
   T extends DateValue,
   M extends CalendarSelectionMode = 'single',
 > = Omit<AriaCalendarProps<T, M>, 'className' | 'children' | 'render'> & {
-  /** The error to show under the calendar; also marks the chosen day invalid. */
+  /** The error displayed under the calendar. Setting it marks the selection as invalid. */
   errorMessage?: string;
-  /** Layout only: the calendar's place in its parent. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * A month of days to choose one from (or several, with `selectionMode='multiple'`). The arrow keys
- * move a day or a week, Page Up and Page Down a month (with Shift, a year), Home and End to the
- * month's first and last day, and Enter or Space chooses the focused day.
- * `visibleDuration={{ months: 2 }}` shows months side by side. React Aria names the calendar from
- * the months it shows; an `aria-label` says what the date is for. The value is an
- * `@internationalized/date` object the calendar only passes through.
+ * A calendar for selecting one or several dates.
  */
 export const Calendar = <
   T extends DateValue,

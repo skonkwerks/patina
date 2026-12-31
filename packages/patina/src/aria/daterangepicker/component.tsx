@@ -56,23 +56,16 @@ export type DateRangePickerProps<T extends DateValue> = Omit<
 > &
   FieldHeaderProps &
   ValidationDependenciesProps & {
-    /**
-     * The visible label; a picker in a toolbar may carry `aria-label` instead. A read-only field
-     * without one shows a value: its faint edge alone does not mark where an empty box stands.
-     */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A range of two dates, start and end, each typed segment by segment as in `DateField`, with a
- * button that opens a `RangeCalendar` in a popover; it looks and behaves as `DatePicker` does.
- * React Aria names the two dates ("Start Date", "End Date") and the button. The value is a
- * `{ start, end }` of `@internationalized/date` objects the picker only passes through; `startName`
- * and `endName` submit the two dates with a form.
+ * Two date fields for the start and end of a range, with a button that opens a `RangeCalendar`.
  */
 export const DateRangePicker = <T extends DateValue>({
   label,

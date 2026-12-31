@@ -31,11 +31,13 @@ export const tokenStyles = tv({
 });
 
 export type TokenProps = Omit<AriaTokenProps, 'className' | 'children'> & {
-  /** The token's text, usually the segment's `text`. */
+  /** The text of the token. */
   children: string;
 };
 
-/** One token of a `TokenField`'s value, rendered by the field's `children` for each token segment. */
+/**
+ * A token in the value of a `TokenField`.
+ */
 export const Token = (props: TokenProps) => (
   <AriaToken
     {...props}

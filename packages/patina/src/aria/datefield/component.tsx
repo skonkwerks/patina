@@ -34,23 +34,17 @@ export type DateFieldProps<T extends DateValue> = Omit<
 > &
   FieldHeaderProps &
   ValidationDependenciesProps & {
-    /**
-     * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
-     * without one shows a value: its faint edge alone does not mark where an empty box stands.
-     */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A labeled date, typed segment by segment: the arrow keys move between the segments and step the
- * focused one, and digits fill it. The order and the separators of the segments follow the locale,
- * as React Aria formats them. The value is an `@internationalized/date` object, which the field
- * only passes through: `CalendarDate` for a day, `CalendarDateTime` or `ZonedDateTime` with a
- * `granularity` finer than a day.
+ * A field for entering a date with the keyboard. The order of day, month and year follows the
+ * locale.
  */
 export const DateField = <T extends DateValue>({
   label,

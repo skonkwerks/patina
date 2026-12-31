@@ -32,32 +32,20 @@ export type TokenFieldProps<V extends TokenFieldValue = TokenFieldValue> = Omit<
   'className' | 'children'
 > &
   FieldHeaderProps & {
-    /**
-     * The visible label; a field without one carries `aria-label`. A read-only field without one
-     * shows a value: its faint edge alone does not mark where an empty box stands.
-     */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** A short hint, never a label: an example value. */
+    /** Placeholder text, such as an example value. It does not replace the label. */
     placeholder?: string;
-    /** Renders each token of the value, usually as a `Token` holding the segment's text. */
+    /** Renders a token of the value, typically as a `Token`. */
     children: TokenInputProps<V>['children'];
-    /** React 19 ref prop: the editable area, such as for a popover of suggestions anchored to it. */
+    /** A ref to the editable element. */
     inputRef?: Ref<HTMLDivElement>;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A labeled text field under the shared field header whose value holds tokens inline with the
- * text, such as mentions, hashtags, or a list of tags. The value is a `TokenFieldValue`, which
- * Patina re-exports with its segment types; a subclass that overrides `tokenize` decides which
- * typed text becomes a token. A token is removed with Backspace or Delete like a character.
- *
- * Alpha: React Aria marks TokenField as alpha, and its API has changed in a minor release (1.21.0
- * replaced the value's `caretPosition` with `selectedRange`). Until React Aria marks it stable, the
- * component and the value an app builds alike may change with any React Aria minor version that
- * Patina's peer range allows. It has no validation and no form value of its own yet, so the wrapper
- * takes no `errorMessage`.
+ * A text field whose value contains tokens, such as mentions or tags.
  */
 export const TokenField = <V extends TokenFieldValue = TokenFieldValue>({
   label,

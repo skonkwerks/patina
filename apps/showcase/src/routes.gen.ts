@@ -23,6 +23,7 @@ import { Route as ComponentsBarchartRouteImport } from './routes/components/barc
 import { Route as ComponentsBoardRouteImport } from './routes/components/board';
 import { Route as ComponentsBubblechartRouteImport } from './routes/components/bubblechart';
 import { Route as ComponentsButtonRouteImport } from './routes/components/button';
+import { Route as ComponentsCalendarRouteImport } from './routes/components/calendar';
 import { Route as ComponentsCarouselRouteImport } from './routes/components/carousel';
 import { Route as ComponentsCartesianchartRouteImport } from './routes/components/cartesianchart';
 import { Route as ComponentsCheckboxRouteImport } from './routes/components/checkbox';
@@ -36,10 +37,14 @@ import { Route as ComponentsComboboxRouteImport } from './routes/components/comb
 import { Route as ComponentsCommandpaletteRouteImport } from './routes/components/commandpalette';
 import { Route as ComponentsCountRouteImport } from './routes/components/count';
 import { Route as ComponentsDashboardRouteImport } from './routes/components/dashboard';
+import { Route as ComponentsDatefieldRouteImport } from './routes/components/datefield';
+import { Route as ComponentsDatepickerRouteImport } from './routes/components/datepicker';
+import { Route as ComponentsDaterangepickerRouteImport } from './routes/components/daterangepicker';
 import { Route as ComponentsDatesRouteImport } from './routes/components/dates';
 import { Route as ComponentsDropzoneRouteImport } from './routes/components/dropzone';
 import { Route as ComponentsEmptystateRouteImport } from './routes/components/emptystate';
 import { Route as ComponentsFilepickerRouteImport } from './routes/components/filepicker';
+import { Route as ComponentsFormRouteImport } from './routes/components/form';
 import { Route as ComponentsFormsRouteImport } from './routes/components/forms';
 import { Route as ComponentsGaugeRouteImport } from './routes/components/gauge';
 import { Route as ComponentsGridlistrowRouteImport } from './routes/components/gridlistrow';
@@ -63,6 +68,7 @@ import { Route as ComponentsMenuRouteImport } from './routes/components/menu';
 import { Route as ComponentsMultiselectRouteImport } from './routes/components/multiselect';
 import { Route as ComponentsNavigationRouteImport } from './routes/components/navigation';
 import { Route as ComponentsNavigationtreeRouteImport } from './routes/components/navigationtree';
+import { Route as ComponentsNumberfieldRouteImport } from './routes/components/numberfield';
 import { Route as ComponentsOverlaysRouteImport } from './routes/components/overlays';
 import { Route as ComponentsPageRouteImport } from './routes/components/page';
 import { Route as ComponentsPaginationRouteImport } from './routes/components/pagination';
@@ -72,8 +78,10 @@ import { Route as ComponentsPiechartRouteImport } from './routes/components/piec
 import { Route as ComponentsPipelineRouteImport } from './routes/components/pipeline';
 import { Route as ComponentsPropertylistRouteImport } from './routes/components/propertylist';
 import { Route as ComponentsRadiogroupRouteImport } from './routes/components/radiogroup';
+import { Route as ComponentsRangecalendarRouteImport } from './routes/components/rangecalendar';
 import { Route as ComponentsScatterchartRouteImport } from './routes/components/scatterchart';
 import { Route as ComponentsScrollareaRouteImport } from './routes/components/scrollarea';
+import { Route as ComponentsSearchfieldRouteImport } from './routes/components/searchfield';
 import { Route as ComponentsSegmentedbarRouteImport } from './routes/components/segmentedbar';
 import { Route as ComponentsSelectRouteImport } from './routes/components/select';
 import { Route as ComponentsSelectiontrayRouteImport } from './routes/components/selectiontray';
@@ -91,15 +99,19 @@ import { Route as ComponentsStepperRouteImport } from './routes/components/stepp
 import { Route as ComponentsSwitchRouteImport } from './routes/components/switch';
 import { Route as ComponentsTaggroupRouteImport } from './routes/components/taggroup';
 import { Route as ComponentsTextRouteImport } from './routes/components/text';
+import { Route as ComponentsTextareaRouteImport } from './routes/components/textarea';
 import { Route as ComponentsTextdropareaRouteImport } from './routes/components/textdroparea';
+import { Route as ComponentsTextfieldRouteImport } from './routes/components/textfield';
 import { Route as ComponentsTextfilterRouteImport } from './routes/components/textfilter';
 import { Route as ComponentsThememodeRouteImport } from './routes/components/thememode';
 import { Route as ComponentsThemepickerRouteImport } from './routes/components/themepicker';
+import { Route as ComponentsTimefieldRouteImport } from './routes/components/timefield';
 import { Route as ComponentsTimelinechartRouteImport } from './routes/components/timelinechart';
 import { Route as ComponentsTimerangeRouteImport } from './routes/components/timerange';
 import { Route as ComponentsTimerangepickerRouteImport } from './routes/components/timerangepicker';
 import { Route as ComponentsToggleRouteImport } from './routes/components/toggle';
 import { Route as ComponentsTogglegroupRouteImport } from './routes/components/togglegroup';
+import { Route as ComponentsTokenfieldRouteImport } from './routes/components/tokenfield';
 import { Route as ComponentsToolbarRouteImport } from './routes/components/toolbar';
 import { Route as ComponentsUsecollectionRouteImport } from './routes/components/usecollection';
 import { Route as ComponentsZoomablepictureRouteImport } from './routes/components/zoomablepicture';
@@ -185,6 +197,11 @@ const ComponentsButtonRoute = ComponentsButtonRouteImport.update({
   path: '/components/button',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsCalendarRoute = ComponentsCalendarRouteImport.update({
+  id: '/components/calendar',
+  path: '/components/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsCarouselRoute = ComponentsCarouselRouteImport.update({
   id: '/components/carousel',
   path: '/components/carousel',
@@ -253,6 +270,22 @@ const ComponentsDashboardRoute = ComponentsDashboardRouteImport.update({
   path: '/components/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsDatefieldRoute = ComponentsDatefieldRouteImport.update({
+  id: '/components/datefield',
+  path: '/components/datefield',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsDatepickerRoute = ComponentsDatepickerRouteImport.update({
+  id: '/components/datepicker',
+  path: '/components/datepicker',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsDaterangepickerRoute =
+  ComponentsDaterangepickerRouteImport.update({
+    id: '/components/daterangepicker',
+    path: '/components/daterangepicker',
+    getParentRoute: () => rootRouteImport,
+  } as any);
 const ComponentsDatesRoute = ComponentsDatesRouteImport.update({
   id: '/components/dates',
   path: '/components/dates',
@@ -271,6 +304,11 @@ const ComponentsEmptystateRoute = ComponentsEmptystateRouteImport.update({
 const ComponentsFilepickerRoute = ComponentsFilepickerRouteImport.update({
   id: '/components/filepicker',
   path: '/components/filepicker',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsFormRoute = ComponentsFormRouteImport.update({
+  id: '/components/form',
+  path: '/components/form',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsFormsRoute = ComponentsFormsRouteImport.update({
@@ -390,6 +428,11 @@ const ComponentsNavigationtreeRoute =
     path: '/components/navigationtree',
     getParentRoute: () => rootRouteImport,
   } as any);
+const ComponentsNumberfieldRoute = ComponentsNumberfieldRouteImport.update({
+  id: '/components/numberfield',
+  path: '/components/numberfield',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsOverlaysRoute = ComponentsOverlaysRouteImport.update({
   id: '/components/overlays',
   path: '/components/overlays',
@@ -435,6 +478,11 @@ const ComponentsRadiogroupRoute = ComponentsRadiogroupRouteImport.update({
   path: '/components/radiogroup',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsRangecalendarRoute = ComponentsRangecalendarRouteImport.update({
+  id: '/components/rangecalendar',
+  path: '/components/rangecalendar',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsScatterchartRoute = ComponentsScatterchartRouteImport.update({
   id: '/components/scatterchart',
   path: '/components/scatterchart',
@@ -443,6 +491,11 @@ const ComponentsScatterchartRoute = ComponentsScatterchartRouteImport.update({
 const ComponentsScrollareaRoute = ComponentsScrollareaRouteImport.update({
   id: '/components/scrollarea',
   path: '/components/scrollarea',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsSearchfieldRoute = ComponentsSearchfieldRouteImport.update({
+  id: '/components/searchfield',
+  path: '/components/searchfield',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsSegmentedbarRoute = ComponentsSegmentedbarRouteImport.update({
@@ -530,9 +583,19 @@ const ComponentsTextRoute = ComponentsTextRouteImport.update({
   path: '/components/text',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsTextareaRoute = ComponentsTextareaRouteImport.update({
+  id: '/components/textarea',
+  path: '/components/textarea',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsTextdropareaRoute = ComponentsTextdropareaRouteImport.update({
   id: '/components/textdroparea',
   path: '/components/textdroparea',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsTextfieldRoute = ComponentsTextfieldRouteImport.update({
+  id: '/components/textfield',
+  path: '/components/textfield',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsTextfilterRoute = ComponentsTextfilterRouteImport.update({
@@ -548,6 +611,11 @@ const ComponentsThememodeRoute = ComponentsThememodeRouteImport.update({
 const ComponentsThemepickerRoute = ComponentsThemepickerRouteImport.update({
   id: '/components/themepicker',
   path: '/components/themepicker',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsTimefieldRoute = ComponentsTimefieldRouteImport.update({
+  id: '/components/timefield',
+  path: '/components/timefield',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsTimelinechartRoute = ComponentsTimelinechartRouteImport.update({
@@ -574,6 +642,11 @@ const ComponentsToggleRoute = ComponentsToggleRouteImport.update({
 const ComponentsTogglegroupRoute = ComponentsTogglegroupRouteImport.update({
   id: '/components/togglegroup',
   path: '/components/togglegroup',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsTokenfieldRoute = ComponentsTokenfieldRouteImport.update({
+  id: '/components/tokenfield',
+  path: '/components/tokenfield',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsToolbarRoute = ComponentsToolbarRouteImport.update({
@@ -658,6 +731,7 @@ export interface FileRoutesByFullPath {
   '/components/board': typeof ComponentsBoardRoute;
   '/components/bubblechart': typeof ComponentsBubblechartRoute;
   '/components/button': typeof ComponentsButtonRoute;
+  '/components/calendar': typeof ComponentsCalendarRoute;
   '/components/carousel': typeof ComponentsCarouselRoute;
   '/components/cartesianchart': typeof ComponentsCartesianchartRoute;
   '/components/checkbox': typeof ComponentsCheckboxRoute;
@@ -671,10 +745,14 @@ export interface FileRoutesByFullPath {
   '/components/commandpalette': typeof ComponentsCommandpaletteRoute;
   '/components/count': typeof ComponentsCountRoute;
   '/components/dashboard': typeof ComponentsDashboardRoute;
+  '/components/datefield': typeof ComponentsDatefieldRoute;
+  '/components/datepicker': typeof ComponentsDatepickerRoute;
+  '/components/daterangepicker': typeof ComponentsDaterangepickerRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/dropzone': typeof ComponentsDropzoneRoute;
   '/components/emptystate': typeof ComponentsEmptystateRoute;
   '/components/filepicker': typeof ComponentsFilepickerRoute;
+  '/components/form': typeof ComponentsFormRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/gridlistrow': typeof ComponentsGridlistrowRoute;
@@ -698,6 +776,7 @@ export interface FileRoutesByFullPath {
   '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/navigationtree': typeof ComponentsNavigationtreeRoute;
+  '/components/numberfield': typeof ComponentsNumberfieldRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
   '/components/page': typeof ComponentsPageRoute;
   '/components/pagination': typeof ComponentsPaginationRoute;
@@ -707,8 +786,10 @@ export interface FileRoutesByFullPath {
   '/components/pipeline': typeof ComponentsPipelineRoute;
   '/components/propertylist': typeof ComponentsPropertylistRoute;
   '/components/radiogroup': typeof ComponentsRadiogroupRoute;
+  '/components/rangecalendar': typeof ComponentsRangecalendarRoute;
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/scrollarea': typeof ComponentsScrollareaRoute;
+  '/components/searchfield': typeof ComponentsSearchfieldRoute;
   '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
   '/components/select': typeof ComponentsSelectRoute;
   '/components/selectiontray': typeof ComponentsSelectiontrayRoute;
@@ -726,15 +807,19 @@ export interface FileRoutesByFullPath {
   '/components/switch': typeof ComponentsSwitchRoute;
   '/components/taggroup': typeof ComponentsTaggroupRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/textarea': typeof ComponentsTextareaRoute;
   '/components/textdroparea': typeof ComponentsTextdropareaRoute;
+  '/components/textfield': typeof ComponentsTextfieldRoute;
   '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/thememode': typeof ComponentsThememodeRoute;
   '/components/themepicker': typeof ComponentsThemepickerRoute;
+  '/components/timefield': typeof ComponentsTimefieldRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/components/timerangepicker': typeof ComponentsTimerangepickerRoute;
   '/components/toggle': typeof ComponentsToggleRoute;
   '/components/togglegroup': typeof ComponentsTogglegroupRoute;
+  '/components/tokenfield': typeof ComponentsTokenfieldRoute;
   '/components/toolbar': typeof ComponentsToolbarRoute;
   '/components/usecollection': typeof ComponentsUsecollectionRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
@@ -764,6 +849,7 @@ export interface FileRoutesByTo {
   '/components/board': typeof ComponentsBoardRoute;
   '/components/bubblechart': typeof ComponentsBubblechartRoute;
   '/components/button': typeof ComponentsButtonRoute;
+  '/components/calendar': typeof ComponentsCalendarRoute;
   '/components/carousel': typeof ComponentsCarouselRoute;
   '/components/cartesianchart': typeof ComponentsCartesianchartRoute;
   '/components/checkbox': typeof ComponentsCheckboxRoute;
@@ -777,10 +863,14 @@ export interface FileRoutesByTo {
   '/components/commandpalette': typeof ComponentsCommandpaletteRoute;
   '/components/count': typeof ComponentsCountRoute;
   '/components/dashboard': typeof ComponentsDashboardRoute;
+  '/components/datefield': typeof ComponentsDatefieldRoute;
+  '/components/datepicker': typeof ComponentsDatepickerRoute;
+  '/components/daterangepicker': typeof ComponentsDaterangepickerRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/dropzone': typeof ComponentsDropzoneRoute;
   '/components/emptystate': typeof ComponentsEmptystateRoute;
   '/components/filepicker': typeof ComponentsFilepickerRoute;
+  '/components/form': typeof ComponentsFormRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/gridlistrow': typeof ComponentsGridlistrowRoute;
@@ -804,6 +894,7 @@ export interface FileRoutesByTo {
   '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/navigationtree': typeof ComponentsNavigationtreeRoute;
+  '/components/numberfield': typeof ComponentsNumberfieldRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
   '/components/page': typeof ComponentsPageRoute;
   '/components/pagination': typeof ComponentsPaginationRoute;
@@ -813,8 +904,10 @@ export interface FileRoutesByTo {
   '/components/pipeline': typeof ComponentsPipelineRoute;
   '/components/propertylist': typeof ComponentsPropertylistRoute;
   '/components/radiogroup': typeof ComponentsRadiogroupRoute;
+  '/components/rangecalendar': typeof ComponentsRangecalendarRoute;
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/scrollarea': typeof ComponentsScrollareaRoute;
+  '/components/searchfield': typeof ComponentsSearchfieldRoute;
   '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
   '/components/select': typeof ComponentsSelectRoute;
   '/components/selectiontray': typeof ComponentsSelectiontrayRoute;
@@ -832,15 +925,19 @@ export interface FileRoutesByTo {
   '/components/switch': typeof ComponentsSwitchRoute;
   '/components/taggroup': typeof ComponentsTaggroupRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/textarea': typeof ComponentsTextareaRoute;
   '/components/textdroparea': typeof ComponentsTextdropareaRoute;
+  '/components/textfield': typeof ComponentsTextfieldRoute;
   '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/thememode': typeof ComponentsThememodeRoute;
   '/components/themepicker': typeof ComponentsThemepickerRoute;
+  '/components/timefield': typeof ComponentsTimefieldRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/components/timerangepicker': typeof ComponentsTimerangepickerRoute;
   '/components/toggle': typeof ComponentsToggleRoute;
   '/components/togglegroup': typeof ComponentsTogglegroupRoute;
+  '/components/tokenfield': typeof ComponentsTokenfieldRoute;
   '/components/toolbar': typeof ComponentsToolbarRoute;
   '/components/usecollection': typeof ComponentsUsecollectionRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
@@ -871,6 +968,7 @@ export interface FileRoutesById {
   '/components/board': typeof ComponentsBoardRoute;
   '/components/bubblechart': typeof ComponentsBubblechartRoute;
   '/components/button': typeof ComponentsButtonRoute;
+  '/components/calendar': typeof ComponentsCalendarRoute;
   '/components/carousel': typeof ComponentsCarouselRoute;
   '/components/cartesianchart': typeof ComponentsCartesianchartRoute;
   '/components/checkbox': typeof ComponentsCheckboxRoute;
@@ -884,10 +982,14 @@ export interface FileRoutesById {
   '/components/commandpalette': typeof ComponentsCommandpaletteRoute;
   '/components/count': typeof ComponentsCountRoute;
   '/components/dashboard': typeof ComponentsDashboardRoute;
+  '/components/datefield': typeof ComponentsDatefieldRoute;
+  '/components/datepicker': typeof ComponentsDatepickerRoute;
+  '/components/daterangepicker': typeof ComponentsDaterangepickerRoute;
   '/components/dates': typeof ComponentsDatesRoute;
   '/components/dropzone': typeof ComponentsDropzoneRoute;
   '/components/emptystate': typeof ComponentsEmptystateRoute;
   '/components/filepicker': typeof ComponentsFilepickerRoute;
+  '/components/form': typeof ComponentsFormRoute;
   '/components/forms': typeof ComponentsFormsRoute;
   '/components/gauge': typeof ComponentsGaugeRoute;
   '/components/gridlistrow': typeof ComponentsGridlistrowRoute;
@@ -911,6 +1013,7 @@ export interface FileRoutesById {
   '/components/multiselect': typeof ComponentsMultiselectRoute;
   '/components/navigation': typeof ComponentsNavigationRoute;
   '/components/navigationtree': typeof ComponentsNavigationtreeRoute;
+  '/components/numberfield': typeof ComponentsNumberfieldRoute;
   '/components/overlays': typeof ComponentsOverlaysRoute;
   '/components/page': typeof ComponentsPageRoute;
   '/components/pagination': typeof ComponentsPaginationRoute;
@@ -920,8 +1023,10 @@ export interface FileRoutesById {
   '/components/pipeline': typeof ComponentsPipelineRoute;
   '/components/propertylist': typeof ComponentsPropertylistRoute;
   '/components/radiogroup': typeof ComponentsRadiogroupRoute;
+  '/components/rangecalendar': typeof ComponentsRangecalendarRoute;
   '/components/scatterchart': typeof ComponentsScatterchartRoute;
   '/components/scrollarea': typeof ComponentsScrollareaRoute;
+  '/components/searchfield': typeof ComponentsSearchfieldRoute;
   '/components/segmentedbar': typeof ComponentsSegmentedbarRoute;
   '/components/select': typeof ComponentsSelectRoute;
   '/components/selectiontray': typeof ComponentsSelectiontrayRoute;
@@ -939,15 +1044,19 @@ export interface FileRoutesById {
   '/components/switch': typeof ComponentsSwitchRoute;
   '/components/taggroup': typeof ComponentsTaggroupRoute;
   '/components/text': typeof ComponentsTextRoute;
+  '/components/textarea': typeof ComponentsTextareaRoute;
   '/components/textdroparea': typeof ComponentsTextdropareaRoute;
+  '/components/textfield': typeof ComponentsTextfieldRoute;
   '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/thememode': typeof ComponentsThememodeRoute;
   '/components/themepicker': typeof ComponentsThemepickerRoute;
+  '/components/timefield': typeof ComponentsTimefieldRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
   '/components/timerangepicker': typeof ComponentsTimerangepickerRoute;
   '/components/toggle': typeof ComponentsToggleRoute;
   '/components/togglegroup': typeof ComponentsTogglegroupRoute;
+  '/components/tokenfield': typeof ComponentsTokenfieldRoute;
   '/components/toolbar': typeof ComponentsToolbarRoute;
   '/components/usecollection': typeof ComponentsUsecollectionRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
@@ -979,6 +1088,7 @@ export interface FileRouteTypes {
     | '/components/board'
     | '/components/bubblechart'
     | '/components/button'
+    | '/components/calendar'
     | '/components/carousel'
     | '/components/cartesianchart'
     | '/components/checkbox'
@@ -992,10 +1102,14 @@ export interface FileRouteTypes {
     | '/components/commandpalette'
     | '/components/count'
     | '/components/dashboard'
+    | '/components/datefield'
+    | '/components/datepicker'
+    | '/components/daterangepicker'
     | '/components/dates'
     | '/components/dropzone'
     | '/components/emptystate'
     | '/components/filepicker'
+    | '/components/form'
     | '/components/forms'
     | '/components/gauge'
     | '/components/gridlistrow'
@@ -1019,6 +1133,7 @@ export interface FileRouteTypes {
     | '/components/multiselect'
     | '/components/navigation'
     | '/components/navigationtree'
+    | '/components/numberfield'
     | '/components/overlays'
     | '/components/page'
     | '/components/pagination'
@@ -1028,8 +1143,10 @@ export interface FileRouteTypes {
     | '/components/pipeline'
     | '/components/propertylist'
     | '/components/radiogroup'
+    | '/components/rangecalendar'
     | '/components/scatterchart'
     | '/components/scrollarea'
+    | '/components/searchfield'
     | '/components/segmentedbar'
     | '/components/select'
     | '/components/selectiontray'
@@ -1047,15 +1164,19 @@ export interface FileRouteTypes {
     | '/components/switch'
     | '/components/taggroup'
     | '/components/text'
+    | '/components/textarea'
     | '/components/textdroparea'
+    | '/components/textfield'
     | '/components/textfilter'
     | '/components/thememode'
     | '/components/themepicker'
+    | '/components/timefield'
     | '/components/timelinechart'
     | '/components/timerange'
     | '/components/timerangepicker'
     | '/components/toggle'
     | '/components/togglegroup'
+    | '/components/tokenfield'
     | '/components/toolbar'
     | '/components/usecollection'
     | '/components/zoomablepicture'
@@ -1085,6 +1206,7 @@ export interface FileRouteTypes {
     | '/components/board'
     | '/components/bubblechart'
     | '/components/button'
+    | '/components/calendar'
     | '/components/carousel'
     | '/components/cartesianchart'
     | '/components/checkbox'
@@ -1098,10 +1220,14 @@ export interface FileRouteTypes {
     | '/components/commandpalette'
     | '/components/count'
     | '/components/dashboard'
+    | '/components/datefield'
+    | '/components/datepicker'
+    | '/components/daterangepicker'
     | '/components/dates'
     | '/components/dropzone'
     | '/components/emptystate'
     | '/components/filepicker'
+    | '/components/form'
     | '/components/forms'
     | '/components/gauge'
     | '/components/gridlistrow'
@@ -1125,6 +1251,7 @@ export interface FileRouteTypes {
     | '/components/multiselect'
     | '/components/navigation'
     | '/components/navigationtree'
+    | '/components/numberfield'
     | '/components/overlays'
     | '/components/page'
     | '/components/pagination'
@@ -1134,8 +1261,10 @@ export interface FileRouteTypes {
     | '/components/pipeline'
     | '/components/propertylist'
     | '/components/radiogroup'
+    | '/components/rangecalendar'
     | '/components/scatterchart'
     | '/components/scrollarea'
+    | '/components/searchfield'
     | '/components/segmentedbar'
     | '/components/select'
     | '/components/selectiontray'
@@ -1153,15 +1282,19 @@ export interface FileRouteTypes {
     | '/components/switch'
     | '/components/taggroup'
     | '/components/text'
+    | '/components/textarea'
     | '/components/textdroparea'
+    | '/components/textfield'
     | '/components/textfilter'
     | '/components/thememode'
     | '/components/themepicker'
+    | '/components/timefield'
     | '/components/timelinechart'
     | '/components/timerange'
     | '/components/timerangepicker'
     | '/components/toggle'
     | '/components/togglegroup'
+    | '/components/tokenfield'
     | '/components/toolbar'
     | '/components/usecollection'
     | '/components/zoomablepicture'
@@ -1191,6 +1324,7 @@ export interface FileRouteTypes {
     | '/components/board'
     | '/components/bubblechart'
     | '/components/button'
+    | '/components/calendar'
     | '/components/carousel'
     | '/components/cartesianchart'
     | '/components/checkbox'
@@ -1204,10 +1338,14 @@ export interface FileRouteTypes {
     | '/components/commandpalette'
     | '/components/count'
     | '/components/dashboard'
+    | '/components/datefield'
+    | '/components/datepicker'
+    | '/components/daterangepicker'
     | '/components/dates'
     | '/components/dropzone'
     | '/components/emptystate'
     | '/components/filepicker'
+    | '/components/form'
     | '/components/forms'
     | '/components/gauge'
     | '/components/gridlistrow'
@@ -1231,6 +1369,7 @@ export interface FileRouteTypes {
     | '/components/multiselect'
     | '/components/navigation'
     | '/components/navigationtree'
+    | '/components/numberfield'
     | '/components/overlays'
     | '/components/page'
     | '/components/pagination'
@@ -1240,8 +1379,10 @@ export interface FileRouteTypes {
     | '/components/pipeline'
     | '/components/propertylist'
     | '/components/radiogroup'
+    | '/components/rangecalendar'
     | '/components/scatterchart'
     | '/components/scrollarea'
+    | '/components/searchfield'
     | '/components/segmentedbar'
     | '/components/select'
     | '/components/selectiontray'
@@ -1259,15 +1400,19 @@ export interface FileRouteTypes {
     | '/components/switch'
     | '/components/taggroup'
     | '/components/text'
+    | '/components/textarea'
     | '/components/textdroparea'
+    | '/components/textfield'
     | '/components/textfilter'
     | '/components/thememode'
     | '/components/themepicker'
+    | '/components/timefield'
     | '/components/timelinechart'
     | '/components/timerange'
     | '/components/timerangepicker'
     | '/components/toggle'
     | '/components/togglegroup'
+    | '/components/tokenfield'
     | '/components/toolbar'
     | '/components/usecollection'
     | '/components/zoomablepicture'
@@ -1298,6 +1443,7 @@ export interface RootRouteChildren {
   ComponentsBoardRoute: typeof ComponentsBoardRoute;
   ComponentsBubblechartRoute: typeof ComponentsBubblechartRoute;
   ComponentsButtonRoute: typeof ComponentsButtonRoute;
+  ComponentsCalendarRoute: typeof ComponentsCalendarRoute;
   ComponentsCarouselRoute: typeof ComponentsCarouselRoute;
   ComponentsCartesianchartRoute: typeof ComponentsCartesianchartRoute;
   ComponentsCheckboxRoute: typeof ComponentsCheckboxRoute;
@@ -1311,10 +1457,14 @@ export interface RootRouteChildren {
   ComponentsCommandpaletteRoute: typeof ComponentsCommandpaletteRoute;
   ComponentsCountRoute: typeof ComponentsCountRoute;
   ComponentsDashboardRoute: typeof ComponentsDashboardRoute;
+  ComponentsDatefieldRoute: typeof ComponentsDatefieldRoute;
+  ComponentsDatepickerRoute: typeof ComponentsDatepickerRoute;
+  ComponentsDaterangepickerRoute: typeof ComponentsDaterangepickerRoute;
   ComponentsDatesRoute: typeof ComponentsDatesRoute;
   ComponentsDropzoneRoute: typeof ComponentsDropzoneRoute;
   ComponentsEmptystateRoute: typeof ComponentsEmptystateRoute;
   ComponentsFilepickerRoute: typeof ComponentsFilepickerRoute;
+  ComponentsFormRoute: typeof ComponentsFormRoute;
   ComponentsFormsRoute: typeof ComponentsFormsRoute;
   ComponentsGaugeRoute: typeof ComponentsGaugeRoute;
   ComponentsGridlistrowRoute: typeof ComponentsGridlistrowRoute;
@@ -1338,6 +1488,7 @@ export interface RootRouteChildren {
   ComponentsMultiselectRoute: typeof ComponentsMultiselectRoute;
   ComponentsNavigationRoute: typeof ComponentsNavigationRoute;
   ComponentsNavigationtreeRoute: typeof ComponentsNavigationtreeRoute;
+  ComponentsNumberfieldRoute: typeof ComponentsNumberfieldRoute;
   ComponentsOverlaysRoute: typeof ComponentsOverlaysRoute;
   ComponentsPageRoute: typeof ComponentsPageRoute;
   ComponentsPaginationRoute: typeof ComponentsPaginationRoute;
@@ -1347,8 +1498,10 @@ export interface RootRouteChildren {
   ComponentsPipelineRoute: typeof ComponentsPipelineRoute;
   ComponentsPropertylistRoute: typeof ComponentsPropertylistRoute;
   ComponentsRadiogroupRoute: typeof ComponentsRadiogroupRoute;
+  ComponentsRangecalendarRoute: typeof ComponentsRangecalendarRoute;
   ComponentsScatterchartRoute: typeof ComponentsScatterchartRoute;
   ComponentsScrollareaRoute: typeof ComponentsScrollareaRoute;
+  ComponentsSearchfieldRoute: typeof ComponentsSearchfieldRoute;
   ComponentsSegmentedbarRoute: typeof ComponentsSegmentedbarRoute;
   ComponentsSelectRoute: typeof ComponentsSelectRoute;
   ComponentsSelectiontrayRoute: typeof ComponentsSelectiontrayRoute;
@@ -1366,15 +1519,19 @@ export interface RootRouteChildren {
   ComponentsSwitchRoute: typeof ComponentsSwitchRoute;
   ComponentsTaggroupRoute: typeof ComponentsTaggroupRoute;
   ComponentsTextRoute: typeof ComponentsTextRoute;
+  ComponentsTextareaRoute: typeof ComponentsTextareaRoute;
   ComponentsTextdropareaRoute: typeof ComponentsTextdropareaRoute;
+  ComponentsTextfieldRoute: typeof ComponentsTextfieldRoute;
   ComponentsTextfilterRoute: typeof ComponentsTextfilterRoute;
   ComponentsThememodeRoute: typeof ComponentsThememodeRoute;
   ComponentsThemepickerRoute: typeof ComponentsThemepickerRoute;
+  ComponentsTimefieldRoute: typeof ComponentsTimefieldRoute;
   ComponentsTimelinechartRoute: typeof ComponentsTimelinechartRoute;
   ComponentsTimerangeRoute: typeof ComponentsTimerangeRoute;
   ComponentsTimerangepickerRoute: typeof ComponentsTimerangepickerRoute;
   ComponentsToggleRoute: typeof ComponentsToggleRoute;
   ComponentsTogglegroupRoute: typeof ComponentsTogglegroupRoute;
+  ComponentsTokenfieldRoute: typeof ComponentsTokenfieldRoute;
   ComponentsToolbarRoute: typeof ComponentsToolbarRoute;
   ComponentsUsecollectionRoute: typeof ComponentsUsecollectionRoute;
   ComponentsZoomablepictureRoute: typeof ComponentsZoomablepictureRoute;
@@ -1491,6 +1648,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsButtonRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/calendar': {
+      id: '/components/calendar';
+      path: '/components/calendar';
+      fullPath: '/components/calendar';
+      preLoaderRoute: typeof ComponentsCalendarRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/carousel': {
       id: '/components/carousel';
       path: '/components/carousel';
@@ -1582,6 +1746,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsDashboardRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/datefield': {
+      id: '/components/datefield';
+      path: '/components/datefield';
+      fullPath: '/components/datefield';
+      preLoaderRoute: typeof ComponentsDatefieldRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/datepicker': {
+      id: '/components/datepicker';
+      path: '/components/datepicker';
+      fullPath: '/components/datepicker';
+      preLoaderRoute: typeof ComponentsDatepickerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/daterangepicker': {
+      id: '/components/daterangepicker';
+      path: '/components/daterangepicker';
+      fullPath: '/components/daterangepicker';
+      preLoaderRoute: typeof ComponentsDaterangepickerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/dates': {
       id: '/components/dates';
       path: '/components/dates';
@@ -1608,6 +1793,13 @@ declare module '@tanstack/react-router' {
       path: '/components/filepicker';
       fullPath: '/components/filepicker';
       preLoaderRoute: typeof ComponentsFilepickerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/form': {
+      id: '/components/form';
+      path: '/components/form';
+      fullPath: '/components/form';
+      preLoaderRoute: typeof ComponentsFormRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/forms': {
@@ -1771,6 +1963,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsNavigationtreeRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/numberfield': {
+      id: '/components/numberfield';
+      path: '/components/numberfield';
+      fullPath: '/components/numberfield';
+      preLoaderRoute: typeof ComponentsNumberfieldRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/overlays': {
       id: '/components/overlays';
       path: '/components/overlays';
@@ -1834,6 +2033,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsRadiogroupRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/rangecalendar': {
+      id: '/components/rangecalendar';
+      path: '/components/rangecalendar';
+      fullPath: '/components/rangecalendar';
+      preLoaderRoute: typeof ComponentsRangecalendarRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/scatterchart': {
       id: '/components/scatterchart';
       path: '/components/scatterchart';
@@ -1846,6 +2052,13 @@ declare module '@tanstack/react-router' {
       path: '/components/scrollarea';
       fullPath: '/components/scrollarea';
       preLoaderRoute: typeof ComponentsScrollareaRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/searchfield': {
+      id: '/components/searchfield';
+      path: '/components/searchfield';
+      fullPath: '/components/searchfield';
+      preLoaderRoute: typeof ComponentsSearchfieldRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/segmentedbar': {
@@ -1967,11 +2180,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsTextRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/textarea': {
+      id: '/components/textarea';
+      path: '/components/textarea';
+      fullPath: '/components/textarea';
+      preLoaderRoute: typeof ComponentsTextareaRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/textdroparea': {
       id: '/components/textdroparea';
       path: '/components/textdroparea';
       fullPath: '/components/textdroparea';
       preLoaderRoute: typeof ComponentsTextdropareaRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/textfield': {
+      id: '/components/textfield';
+      path: '/components/textfield';
+      fullPath: '/components/textfield';
+      preLoaderRoute: typeof ComponentsTextfieldRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/textfilter': {
@@ -1993,6 +2220,13 @@ declare module '@tanstack/react-router' {
       path: '/components/themepicker';
       fullPath: '/components/themepicker';
       preLoaderRoute: typeof ComponentsThemepickerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/timefield': {
+      id: '/components/timefield';
+      path: '/components/timefield';
+      fullPath: '/components/timefield';
+      preLoaderRoute: typeof ComponentsTimefieldRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/timelinechart': {
@@ -2028,6 +2262,13 @@ declare module '@tanstack/react-router' {
       path: '/components/togglegroup';
       fullPath: '/components/togglegroup';
       preLoaderRoute: typeof ComponentsTogglegroupRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/tokenfield': {
+      id: '/components/tokenfield';
+      path: '/components/tokenfield';
+      fullPath: '/components/tokenfield';
+      preLoaderRoute: typeof ComponentsTokenfieldRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/toolbar': {
@@ -2138,6 +2379,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsBoardRoute: ComponentsBoardRoute,
   ComponentsBubblechartRoute: ComponentsBubblechartRoute,
   ComponentsButtonRoute: ComponentsButtonRoute,
+  ComponentsCalendarRoute: ComponentsCalendarRoute,
   ComponentsCarouselRoute: ComponentsCarouselRoute,
   ComponentsCartesianchartRoute: ComponentsCartesianchartRoute,
   ComponentsCheckboxRoute: ComponentsCheckboxRoute,
@@ -2151,10 +2393,14 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsCommandpaletteRoute: ComponentsCommandpaletteRoute,
   ComponentsCountRoute: ComponentsCountRoute,
   ComponentsDashboardRoute: ComponentsDashboardRoute,
+  ComponentsDatefieldRoute: ComponentsDatefieldRoute,
+  ComponentsDatepickerRoute: ComponentsDatepickerRoute,
+  ComponentsDaterangepickerRoute: ComponentsDaterangepickerRoute,
   ComponentsDatesRoute: ComponentsDatesRoute,
   ComponentsDropzoneRoute: ComponentsDropzoneRoute,
   ComponentsEmptystateRoute: ComponentsEmptystateRoute,
   ComponentsFilepickerRoute: ComponentsFilepickerRoute,
+  ComponentsFormRoute: ComponentsFormRoute,
   ComponentsFormsRoute: ComponentsFormsRoute,
   ComponentsGaugeRoute: ComponentsGaugeRoute,
   ComponentsGridlistrowRoute: ComponentsGridlistrowRoute,
@@ -2178,6 +2424,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsMultiselectRoute: ComponentsMultiselectRoute,
   ComponentsNavigationRoute: ComponentsNavigationRoute,
   ComponentsNavigationtreeRoute: ComponentsNavigationtreeRoute,
+  ComponentsNumberfieldRoute: ComponentsNumberfieldRoute,
   ComponentsOverlaysRoute: ComponentsOverlaysRoute,
   ComponentsPageRoute: ComponentsPageRoute,
   ComponentsPaginationRoute: ComponentsPaginationRoute,
@@ -2187,8 +2434,10 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsPipelineRoute: ComponentsPipelineRoute,
   ComponentsPropertylistRoute: ComponentsPropertylistRoute,
   ComponentsRadiogroupRoute: ComponentsRadiogroupRoute,
+  ComponentsRangecalendarRoute: ComponentsRangecalendarRoute,
   ComponentsScatterchartRoute: ComponentsScatterchartRoute,
   ComponentsScrollareaRoute: ComponentsScrollareaRoute,
+  ComponentsSearchfieldRoute: ComponentsSearchfieldRoute,
   ComponentsSegmentedbarRoute: ComponentsSegmentedbarRoute,
   ComponentsSelectRoute: ComponentsSelectRoute,
   ComponentsSelectiontrayRoute: ComponentsSelectiontrayRoute,
@@ -2206,15 +2455,19 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsSwitchRoute: ComponentsSwitchRoute,
   ComponentsTaggroupRoute: ComponentsTaggroupRoute,
   ComponentsTextRoute: ComponentsTextRoute,
+  ComponentsTextareaRoute: ComponentsTextareaRoute,
   ComponentsTextdropareaRoute: ComponentsTextdropareaRoute,
+  ComponentsTextfieldRoute: ComponentsTextfieldRoute,
   ComponentsTextfilterRoute: ComponentsTextfilterRoute,
   ComponentsThememodeRoute: ComponentsThememodeRoute,
   ComponentsThemepickerRoute: ComponentsThemepickerRoute,
+  ComponentsTimefieldRoute: ComponentsTimefieldRoute,
   ComponentsTimelinechartRoute: ComponentsTimelinechartRoute,
   ComponentsTimerangeRoute: ComponentsTimerangeRoute,
   ComponentsTimerangepickerRoute: ComponentsTimerangepickerRoute,
   ComponentsToggleRoute: ComponentsToggleRoute,
   ComponentsTogglegroupRoute: ComponentsTogglegroupRoute,
+  ComponentsTokenfieldRoute: ComponentsTokenfieldRoute,
   ComponentsToolbarRoute: ComponentsToolbarRoute,
   ComponentsUsecollectionRoute: ComponentsUsecollectionRoute,
   ComponentsZoomablepictureRoute: ComponentsZoomablepictureRoute,

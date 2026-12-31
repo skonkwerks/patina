@@ -43,20 +43,16 @@ export const numberFieldGroupStyles = tv({
 export type NumberFieldProps = Omit<AriaNumberFieldProps, 'className'> &
   FieldHeaderProps &
   ValidationDependenciesProps & {
-    /**
-     * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
-     * without one shows a value: its faint edge alone does not mark where an empty box stands.
-     */
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** The error to show under the field; also marks the field invalid. */
+    /** The error displayed under the field. Setting it marks the field as invalid. */
     errorMessage?: string;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A numeric input with native parsing, bounds, and accessible step controls, under the shared
- * field header, with its error under it.
+ * A field for entering a number, with buttons to increase and decrease it.
  */
 export const NumberField = ({
   label,

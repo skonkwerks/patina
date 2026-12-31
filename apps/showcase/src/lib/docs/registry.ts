@@ -9,6 +9,7 @@ import { barChartDoc } from './barchart.js';
 import { boardDoc } from './board.js';
 import { bubbleChartDoc } from './bubblechart.js';
 import { buttonDoc } from './button.js';
+import { calendarDoc } from './calendar.js';
 import { carouselDoc } from './carousel.js';
 import { cartesianChartDoc } from './cartesianchart.js';
 import { checkboxDoc } from './checkbox.js';
@@ -18,9 +19,13 @@ import { columnChartDoc } from './columnchart.js';
 import { comboBoxDoc } from './combobox.js';
 import { commandPaletteDoc } from './commandpalette.js';
 import { countDoc } from './count.js';
+import { dateFieldDoc } from './datefield.js';
+import { datePickerDoc } from './datepicker.js';
+import { dateRangePickerDoc } from './daterangepicker.js';
 import { dropZoneDoc } from './dropzone.js';
 import { emptyStateDoc } from './emptystate.js';
 import { filePickerDoc } from './filepicker.js';
+import { formDoc } from './form.js';
 import { gaugeDoc } from './gauge.js';
 import { gridListRowDoc } from './gridlistrow.js';
 import { headerDoc } from './header.js';
@@ -41,6 +46,7 @@ import { mediaViewerDoc } from './mediaviewer.js';
 import { menuDoc } from './menu.js';
 import { multiSelectDoc } from './multiselect.js';
 import { navigationTreeDoc } from './navigationtree.js';
+import { numberFieldDoc } from './numberfield.js';
 import { pageDoc } from './page.js';
 import { paginationDoc } from './pagination.js';
 import { panScrollDoc } from './panscroll.js';
@@ -48,8 +54,10 @@ import { pieChartDoc } from './piechart.js';
 import { pipelineDoc } from './pipeline.js';
 import { propertyListDoc } from './propertylist.js';
 import { radioGroupDoc } from './radiogroup.js';
+import { rangeCalendarDoc } from './rangecalendar.js';
 import { scatterChartDoc } from './scatterchart.js';
 import { scrollAreaDoc } from './scrollarea.js';
+import { searchFieldDoc } from './searchfield.js';
 import { segmentedBarDoc } from './segmentedbar.js';
 import { selectDoc } from './select.js';
 import { selectionTrayDoc } from './selectiontray.js';
@@ -65,14 +73,18 @@ import { stateDetailsDoc } from './statedetails.js';
 import { stepperDoc } from './stepper.js';
 import { switchDoc } from './switch.js';
 import { tagGroupDoc } from './taggroup.js';
+import { textAreaDoc } from './textarea.js';
 import { textDropAreaDoc } from './textdroparea.js';
+import { textFieldDoc } from './textfield.js';
 import { textFilterDoc } from './textfilter.js';
 import { themeModeDoc } from './thememode.js';
 import { themePickerDoc } from './themepicker.js';
+import { timeFieldDoc } from './timefield.js';
 import { timelineChartDoc } from './timelinechart.js';
 import { timeRangePickerDoc } from './timerangepicker.js';
 import { toggleDoc } from './toggle.js';
 import { toggleGroupDoc } from './togglegroup.js';
+import { tokenFieldDoc } from './tokenfield.js';
 import { toolbarDoc } from './toolbar.js';
 import type { ComponentDoc } from './types.js';
 import { useCollectionDoc } from './usecollection.js';
@@ -158,6 +170,18 @@ export const componentDocs: readonly ComponentDoc[] = [
   listBoxDoc,
   tagGroupDoc,
   sliderDoc,
+  textFieldDoc,
+  textAreaDoc,
+  numberFieldDoc,
+  searchFieldDoc,
+  dateFieldDoc,
+  timeFieldDoc,
+  datePickerDoc,
+  dateRangePickerDoc,
+  calendarDoc,
+  rangeCalendarDoc,
+  formDoc,
+  tokenFieldDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

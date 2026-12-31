@@ -45,18 +45,13 @@ export type FieldPendingProps =
   | { isPending?: false; pendingText?: undefined }
   | {
       /**
-       * While the choices are still being read, a spinner and `pendingText` stand at the end of the
-       * label row.
+       * Whether the options are loading. A progress indicator and `pendingText` are displayed after
+       * the label.
        */
       isPending: boolean;
       /**
-       * What to say while pending, such as "Loading regions". The words take the room the label
-       * leaves at the end of the label row, cut with an ellipsis when that is too little; the
-       * spinner always shows, and stands alone when a label that wraps leaves no room (the owner's
-       * accepted behavior for a narrow field). The words describe the control while pending, in
-       * every case. A field given it keeps the spinner's square and its spacing (about 26px) at
-       * the end of its label row, pending or not, so its label wraps the same and its control does
-       * not move when its choices start or finish being read.
+       * The text displayed while `isPending` is `true`, such as "Loading regions". Required with
+       * `isPending`.
        */
       pendingText: string;
     };

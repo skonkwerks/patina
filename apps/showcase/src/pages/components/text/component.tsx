@@ -19,6 +19,7 @@ const TextPage = () => (
     <Example
       title='Text fields'
       description='A description, an optional field, and an error'
+      docs='textfield'
     >
       <div className={field}>
         <TextField
@@ -60,6 +61,7 @@ const TextPage = () => (
       title='Numbers'
       description='Whole numbers and an amount of money'
       hint='The arrow keys step the value up and down.'
+      docs='numberfield'
     >
       <div className={field}>
         <NumberField label='Seats' defaultValue={5} minValue={1} />
@@ -78,10 +80,15 @@ const TextPage = () => (
       title='Search'
       description='A search field'
       hint='Enter searches, and Escape clears the text.'
+      docs='searchfield'
     >
       <Search />
     </Example>
-    <Example title='Tokens' description='Tags typed into a field'>
+    <Example
+      title='Tokens'
+      docs='tokenfield'
+      description='Tags typed into a field'
+    >
       <div className='w-96'>
         <TokenField
           label='Tags'

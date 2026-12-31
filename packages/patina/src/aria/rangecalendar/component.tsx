@@ -131,18 +131,14 @@ export type RangeCalendarProps<T extends DateValue> = Omit<
   AriaRangeCalendarProps<T>,
   'className' | 'children' | 'render'
 > & {
-  /** The error to show under the calendar; also marks the chosen range invalid. */
+  /** The error displayed under the calendar. Setting it marks the selection as invalid. */
   errorMessage?: string;
-  /** Layout only: the calendar's place in its parent. */
+  /** Additional class names for layout, such as margins. */
   className?: string;
 };
 
 /**
- * A month of days to choose a range from: the first press (or Enter) starts the range, the second
- * ends it, and the keyboard moves between them as in `Calendar`. A range cannot hold an
- * unavailable day unless `allowsNonContiguousRanges` is set. React Aria names the calendar from the
- * months it shows; an `aria-label` says what the range is for. The value is a `{ start, end }` of
- * `@internationalized/date` objects the calendar only passes through.
+ * A calendar for selecting a range of dates.
  */
 export const RangeCalendar = <T extends DateValue>({
   errorMessage,

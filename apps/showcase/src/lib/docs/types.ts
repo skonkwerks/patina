@@ -81,7 +81,19 @@ export type ComponentSlug =
   | 'combobox'
   | 'listbox'
   | 'taggroup'
-  | 'slider';
+  | 'slider'
+  | 'textfield'
+  | 'textarea'
+  | 'numberfield'
+  | 'searchfield'
+  | 'datefield'
+  | 'timefield'
+  | 'datepicker'
+  | 'daterangepicker'
+  | 'calendar'
+  | 'rangecalendar'
+  | 'form'
+  | 'tokenfield';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

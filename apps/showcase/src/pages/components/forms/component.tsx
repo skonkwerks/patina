@@ -9,6 +9,7 @@ const FormsPage = () => (
       title='A form'
       description='A new account'
       hint='Fill in Name, Email and API key to save, and check the first box to see a save fail.'
+      docs='form'
     >
       <AccountExample />
     </Example>

@@ -46,23 +46,21 @@ export type SearchFieldProps = Omit<
   'className' | 'onSubmit'
 > &
   FieldHeaderProps & {
-    /** What Enter does; by default nothing, so a search inside a form never submits the form. */
-    onSubmit?: (value: string) => void;
     /**
-     * The visible label; a field in a toolbar may carry `aria-label` instead. A read-only field
-     * without one shows a value: its faint edge alone does not mark where an empty box stands.
+     * Called with the text when the user presses `Enter`. `Enter` does not submit a surrounding
+     * form.
      */
+    onSubmit?: (value: string) => void;
+    /** The visible label. Set `aria-label` when there is none. */
     label?: string;
-    /** Placeholder text, such as an example value. It does not replace a label. */
+    /** Placeholder text, such as an example value. It does not replace the label. */
     placeholder?: string;
-    /** Layout only: the field's place and width in its parent. */
+    /** Additional class names for layout, such as a width. */
     className?: string;
   };
 
 /**
- * A search box under the shared field header: a magnifying glass at the start, the text, and a
- * clear control once there is text. Escape clears it, as React Aria's search field does. The box
- * is React Aria's `Group`, so it shows the focus ring while the keyboard focus is inside it.
+ * A text field for a search, with a button that clears it.
  */
 export const SearchField = ({
   label,
