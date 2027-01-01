@@ -117,7 +117,7 @@ export const pageGuide = (
       entries
         .map(
           (entry) =>
-            `- ${nameList(namesOf(entry))}: in "${entry.section ?? ''}". Also called ${entry.aliases.join(', ')}. Reference: ${referenceLink(entry.name)}.`,
+            `- ${nameList(namesOf(entry))}${entry.section === undefined ? '' : `: in "${entry.section}"`}. Also called ${entry.aliases.join(', ')}. Reference: ${referenceLink(entry.name)}.`,
         )
         .join('\n'),
       ...examples.flatMap(({ title, description, hint, body }) => [

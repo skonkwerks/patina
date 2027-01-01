@@ -27,6 +27,7 @@ const CarouselWithButtons = () => {
             key={photo.id}
             size='sm'
             variant={photo.id === state.current?.id ? 'solid' : 'outline'}
+            aria-current={photo.id === state.current?.id}
             onPress={() => state.turnTo(photo.id)}
           >
             {photo.title}

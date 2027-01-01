@@ -94,7 +94,17 @@ export const SidePanelProvider = ({ children }: SidePanelProviderProps) => {
       latest.current.isOpen && latest.current.token === token;
     return {
       toggle: (opening, closes) => {
-        send({ type: 'TOGGLE', payload: { ...opening, closes } });
+        const action: SidePanelAction = {
+          type: 'TOGGLE',
+          payload: { ...opening, closes },
+        };
+        // The control may be anywhere, the panel's own content included, so a closing gives the
+        // focus back as any other does.
+        if (latest.current.isOpen && latest.current.token === closes) {
+          closing(action);
+        } else {
+          send(action);
+        }
         return isShown(opening);
       },
       open: (opening) => {
@@ -112,7 +122,20 @@ export const SidePanelProvider = ({ children }: SidePanelProviderProps) => {
         send({ type: 'HOLD', payload: hold });
         return () => send({ type: 'RELEASE', payload: { key: hold.key } });
       },
-      unregister: (id) => send({ type: 'UNREGISTER', payload: { id } }),
+      unregister: (id) => {
+        const { isOpen, activeId, trigger } = latest.current;
+        // Asked before the content leaves with its opener. The focus is given after, once it is
+        // known whether the control that opened the panel left too.
+        const isFocusLost =
+          isOpen &&
+          activeId === id &&
+          document.activeElement !== document.body &&
+          !isFocusOnPage(document.getElementById(panelId));
+        send({ type: 'UNREGISTER', payload: { id } });
+        if (isFocusLost) {
+          send({ type: 'OWE_FOCUS', payload: { target: trigger } });
+        }
+      },
       focusGiven: () => send({ type: 'FOCUS_GIVEN' }),
       setContentTarget,
     };

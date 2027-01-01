@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { I18nProvider } from 'react-aria-components';
-import { expect, waitFor, within } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
 import { TextField } from '../../aria/textfield/index.js';
@@ -1389,5 +1389,47 @@ export const ShowsAnAddedSlide: Story = {
       canvas.getByRole('button', { name: 'Add a picture' }),
     );
     await expect(await canvas.findByText('Shown: picture-4')).toBeVisible();
+  },
+};
+
+/** A carousel turned from an effect, as a page does for a picture named in its address. */
+const turnedByAddress = fn();
+const AddressedCarousel = () => {
+  const [items] = useState(() => pictures(5));
+  const state = useCarouselState({ items });
+  const { turnTo, turnBy } = state;
+  useEffect(() => {
+    turnedByAddress();
+    turnTo('picture-3');
+  }, [turnTo]);
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <p>Shown: {String(state.current?.id)}</p>
+      <Button
+        onPress={() => {
+          turnTo('picture-1');
+          turnBy(1);
+        }}
+      >
+        First, then next
+      </Button>
+    </div>
+  );
+};
+
+/** An effect may name `turnTo`, and turns asked for in one handler follow one another. */
+export const TurnsFromAnEffect: Story = {
+  render: () => <AddressedCarousel />,
+  beforeEach: () => {
+    turnedByAddress.mockClear();
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(await canvas.findByText('Shown: picture-3')).toBeVisible();
+    // Once, or twice in Strict Mode; not again for each turn.
+    await expect(turnedByAddress.mock.calls.length).toBeLessThanOrEqual(2);
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'First, then next' }),
+    );
+    await expect(canvas.getByText('Shown: picture-2')).toBeVisible();
   },
 };

@@ -45,14 +45,14 @@ const CustomerList = () => {
     { id: 'c1', name: 'Contoso' },
     { id: 'c2', name: 'Fabrikam' },
   ]);
-  const panel = useSidePanel<Customer>();
+  const panel = useSidePanel<string>();
   const save = (id: string, name: string) => {
     setCustomers((current) =>
       current.map((customer) => (customer.id === id ? { id, name } : customer)),
     );
     panel.close();
   };
-  const edited = panel.surface;
+  const edited = customers.find(({ id }) => id === panel.surface);
   return (
     <>
       <ul className='flex flex-col gap-2 text-sm'>
@@ -62,10 +62,10 @@ const CustomerList = () => {
             <Button
               size='sm'
               aria-label={`Edit ${customer.name}`}
-              aria-expanded={edited?.id === customer.id}
+              aria-expanded={panel.surface === customer.id}
               aria-controls={panel.panelId}
               onPress={(event) =>
-                panel.open(customer, {
+                panel.toggle(customer.id, {
                   title: `Edit ${customer.name}`,
                   trigger: event.target,
                 })
@@ -77,7 +77,7 @@ const CustomerList = () => {
         ))}
       </ul>
       {panel.render(
-        edited === null ? null : (
+        edited && (
           <CustomerForm
             key={edited.id}
             customer={edited}

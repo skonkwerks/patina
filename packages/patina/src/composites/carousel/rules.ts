@@ -61,7 +61,12 @@ export const askedPlace = (
   id: Key,
 ): Place => {
   const index = ids.indexOf(id);
-  return index >= 0 ? placeAt(ids, index) : { ...place, awaited: id };
+  if (index < 0) {
+    return place.awaited === id ? place : { ...place, awaited: id };
+  }
+  return place.id === id && place.awaited === undefined
+    ? place
+    : placeAt(ids, index);
 };
 
 /**

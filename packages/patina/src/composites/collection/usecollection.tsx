@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   type Key,
   type SortDescriptor,
@@ -110,7 +110,9 @@ export type UseCollectionPaginationProps = {
 /**
  * Filters, sorts and paginates rows in the browser, for a table whose data is loaded in full.
  * Spread the returned properties on `Table`, `TextFilter` and `Pagination`. The search ignores
- * case and accents. A new search or sort returns to the first page. The hook does not manage
+ * case and accents. A new search or sort returns to the first page. The page is kept when `items`
+ * changes, including while it is empty. To start again with other data, set a `key` on the calling
+ * component. The returned functions are the same on every render. The hook does not manage
  * selection.
  */
 export const useCollection = <T extends object>(
@@ -124,11 +126,21 @@ export const useCollection = <T extends object>(
   const [sort, setSort] = useState(sorting?.defaultSortDescriptor);
   const [page, setPage] = useState(1);
 
-  const search = (text: string) => {
-    setFilterText(text);
-    setPage(1);
-  };
-  const clearSearch = () => search('');
+  const search = useCallback(
+    (text: string) => {
+      setFilterText(text);
+      setPage(1);
+    },
+    [setPage],
+  );
+  const changeSort = useCallback(
+    (next: SortDescriptor) => {
+      setSort(next);
+      setPage(1);
+    },
+    [setPage],
+  );
+  const clearSearch = useCallback(() => search(''), [search]);
   const matched = matchRows(items, filterText, filtering?.fields, contains);
   const sorted = sortRows(
     matched,
@@ -170,10 +182,7 @@ export const useCollection = <T extends object>(
     tableProps: {
       emptyState: items.length === 0 ? emptyState : noMatchState,
       sortDescriptor: sort,
-      onSortChange: (next) => {
-        setSort(next);
-        setPage(1);
-      },
+      onSortChange: changeSort,
     },
     filterProps: {
       value: filterText,

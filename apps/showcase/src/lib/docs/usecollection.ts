@@ -25,12 +25,12 @@ export const useCollectionDoc: ComponentDoc = {
   examples: [
     {
       title: 'Basic',
-      text: 'Pass the rows and an `emptyState`. Spread `tableProps`, `filterProps` and `paginationProps` on the corresponding components.',
+      text: 'Pass the rows and an `emptyState`. The page is kept when the rows change. Set a `key` on the component to start again with other data. Spread `tableProps`, `filterProps` and `paginationProps` on the corresponding components.',
       file: 'basic',
     },
     {
       title: 'Initial sort and custom comparison',
-      text: 'Columns sort by the field with the same `id`. `compare` replaces this comparison, such as to sort by a computed value.',
+      text: 'Columns sort by the field with the same `id`. `compare` replaces this comparison, such as to sort the total by quantity and price.',
       file: 'sorting',
     },
     {

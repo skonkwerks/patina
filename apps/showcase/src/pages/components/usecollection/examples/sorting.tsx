@@ -9,12 +9,16 @@ import {
 } from '@skonkwerks/patina';
 
 const orders = [
-  { id: 'A-1041', customer: 'Northwind', total: 120 },
-  { id: 'A-1042', customer: 'Contoso', total: 86 },
-  { id: 'A-1043', customer: 'Fabrikam', total: 240 },
-  { id: 'A-1044', customer: 'Adventure Works', total: 64 },
-  { id: 'A-1045', customer: 'Litware', total: 310 },
+  { id: 'A-1041', customer: 'Northwind', quantity: 4, price: 30 },
+  { id: 'A-1042', customer: 'Contoso', quantity: 2, price: 43 },
+  { id: 'A-1043', customer: 'Fabrikam', quantity: 8, price: 30 },
+  { id: 'A-1044', customer: 'Adventure Works', quantity: 1, price: 64 },
+  { id: 'A-1045', customer: 'Litware', quantity: 5, price: 62 },
 ];
+
+type Order = (typeof orders)[number];
+
+const totalOf = ({ quantity, price }: Order) => quantity * price;
 
 const SortedOrders = () => {
   const collection = useCollection(orders, {
@@ -23,7 +27,7 @@ const SortedOrders = () => {
       defaultSortDescriptor: { column: 'total', direction: 'descending' },
       compare: (a, b, column) =>
         column === 'total'
-          ? a.total - b.total
+          ? totalOf(a) - totalOf(b)
           : a.customer.localeCompare(b.customer),
     },
   });
@@ -45,7 +49,7 @@ const SortedOrders = () => {
           <Row id={order.id}>
             <Cell>{order.id}</Cell>
             <Cell>{order.customer}</Cell>
-            <Cell align='end'>{order.total}</Cell>
+            <Cell align='end'>{totalOf(order)}</Cell>
           </Row>
         )}
       </TableBody>

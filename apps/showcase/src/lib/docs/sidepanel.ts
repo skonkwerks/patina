@@ -27,8 +27,13 @@ export const useSidePanelDoc: ComponentDoc = {
     },
     {
       title: 'Editing an item',
-      text: 'The page calls `useSidePanel`. The value passed to `open` identifies the item, and is the `key` of the form, so each item has its own form state. The form calls `useSidePanelHold`, because it knows when a save is pending, so the panel cannot be closed or replaced until then. `close` closes the panel after the save.',
+      text: 'The page calls `useSidePanel`. The value passed to `toggle` identifies the item, and is the `key` of the form, so each item has its own form state. The form calls `useSidePanelHold`, because it knows when a save is pending, so the panel cannot be closed or replaced until then. `close` closes the panel after the save. `toggle` opens another item, or closes the panel when it displays the same one.',
       file: 'edit',
+    },
+    {
+      title: 'Items deleted elsewhere',
+      text: '`useCloseSidePanelWhenGone` closes the panel when the displayed item is no longer in the data. Set its second argument only when the data is loaded, otherwise the panel closes during loading.',
+      file: 'gone',
     },
   ],
   interactions: [
@@ -45,7 +50,7 @@ export const useSidePanelDoc: ComponentDoc = {
   ],
   accessibility: [
     'The panel is a complementary landmark named by its title. It is not modal.',
-    'Focus moves to the close button when the panel opens, and returns to `trigger` when it closes.',
+    'Focus moves to the close button when the panel opens, and returns to `trigger` when it closes. If `trigger` was removed, focus moves to the page heading. When other content replaces the displayed content, focus does not move.',
     'Set `aria-expanded` and `aria-controls` on the button that opens the panel. With a button for each item, compare `surface` with the item for `aria-expanded`.',
     'Use `useSidePanelHold` while the content has a pending operation. Without it, the user can close the panel or open other content before the result is displayed.',
   ],

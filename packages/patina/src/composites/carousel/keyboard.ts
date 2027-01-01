@@ -6,10 +6,11 @@ import { arrowStep } from './rules.js';
 import type { CarouselItem, CarouselState } from './state.js';
 
 /**
- * Returns an `onKeyDown` handler that changes the slide with the left and right arrow keys, for an
+ * Returns an object with an `onKeyDown` handler that changes the slide with the left and right arrow keys, for an
  * element that contains a carousel. `Carousel` and `MediaViewer` already include it. Key presses
  * with a modifier, and those handled by a control, such as a text field, a slider or a video
- * player, are ignored. In right-to-left locales, the direction is reversed.
+ * player, are ignored, as are all key presses while `isPending` is `true`. In right-to-left locales,
+ * the direction is reversed.
  */
 export const useCarouselKeyboard = <T extends CarouselItem>(
   state: Pick<CarouselState<T>, 'turnBy'>,

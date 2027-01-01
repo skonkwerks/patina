@@ -1,4 +1,13 @@
-import { type ReactNode, use, useEffect, useId, useRef, useState } from 'react';
+import {
+  type ReactNode,
+  use,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { createPortal } from 'react-dom';
 
 import type { PanelOpening } from './action.js';
@@ -29,8 +38,8 @@ export type SidePanelOpening = Readonly<{
 export type SidePanelClosing<Surface = unknown> = Readonly<{
   /**
    * The value of the content to close, as passed to `open` or `toggle`. The panel stays open when
-   * it displays another value by then, such as after a request that did not hold the panel.
-   * Defaults to the displayed content.
+   * it displays another value by then, such as after a request that did not hold the panel, and when
+   * the value is `undefined`. Omit the property to close the displayed content.
    */
   surface?: Surface;
   /**
@@ -79,7 +88,8 @@ export type UseSidePanelResult<Surface> = Readonly<{
 /**
  * Displays content in the side panel of `AppShell`. The panel displays one content at a time. The
  * content remains part of the calling component, with its state and context. The panel closes when
- * the calling component is unmounted. `Surface` is the type of the value that identifies the
+ * the calling component is unmounted. `open`, `toggle` and `close` are the same functions on every
+ * render, so an effect can depend on them. `Surface` is the type of the value that identifies the
  * content, such as the item being edited, or `true` for a single content.
  */
 export const useSidePanel = <
@@ -100,49 +110,57 @@ export const useSidePanel = <
   const latest = useRef<Opening<Surface> | null>(null);
   const isShowing = isOpen && activeId === id;
 
-  useEffect(() => () => unregister(id), [unregister, id]);
+  // In the layout phase, while the content still holds the focus it is about to lose.
+  useLayoutEffect(() => () => unregister(id), [unregister, id]);
 
-  const ask = (
-    show: (opening: PanelOpening) => boolean,
-    surface: Surface,
-    { title, trigger }: SidePanelOpening,
-  ) => {
-    openings.current += 1;
-    const opening = { token: `${id}:${String(openings.current)}`, surface };
-    if (show({ id, token: opening.token, title, trigger })) {
-      latest.current = opening;
-      setShown(opening);
-    }
-  };
-  const tokenOf = (surface: Surface | undefined) =>
-    latest.current !== null && Object.is(latest.current.surface, surface)
-      ? latest.current.token
-      : null;
+  // Made once, since they read only the refs and the panel's own actions: an effect may name one.
+  const controls = useMemo(() => {
+    const ask = (
+      show: (opening: PanelOpening) => boolean,
+      surface: Surface,
+      { title, trigger }: SidePanelOpening,
+    ) => {
+      openings.current += 1;
+      const opening = { token: `${id}:${String(openings.current)}`, surface };
+      if (show({ id, token: opening.token, title, trigger })) {
+        latest.current = opening;
+        setShown(opening);
+      }
+    };
+    const tokenOf = (surface: Surface | undefined) =>
+      latest.current !== null && Object.is(latest.current.surface, surface)
+        ? latest.current.token
+        : null;
+    return {
+      open: (surface: Surface, showing: SidePanelOpening) =>
+        ask(actions.open, surface, showing),
+      toggle: (surface: Surface, showing: SidePanelOpening) =>
+        ask(
+          (opening) => actions.toggle(opening, tokenOf(surface)),
+          surface,
+          showing,
+        ),
+      close: (closing: SidePanelClosing<Surface> = {}) => {
+        const { isOpenerRemoved = false } = closing;
+        // Asked of the key, not the value: an item that turned out to be undefined closes nothing.
+        if (!('surface' in closing)) {
+          actions.end(id, isOpenerRemoved);
+          return;
+        }
+        const ended = tokenOf(closing.surface);
+        if (ended !== null) {
+          actions.end(id, isOpenerRemoved, ended);
+        }
+      },
+    };
+  }, [actions, id]);
 
   return {
+    ...controls,
     surface: isShowing && shown?.token === token ? shown.surface : null,
     isShowing,
     panelId,
     openerId: id,
-    open: (surface, showing) => ask(actions.open, surface, showing),
-    toggle: (surface, showing) =>
-      ask(
-        (opening) => actions.toggle(opening, tokenOf(surface)),
-        surface,
-        showing,
-      ),
-    close: (closing = {}) => {
-      const { isOpenerRemoved = false } = closing;
-      // Asked of the key, not the value: an item that turned out to be undefined closes nothing.
-      if (!('surface' in closing)) {
-        actions.end(id, isOpenerRemoved);
-        return;
-      }
-      const ended = tokenOf(closing.surface);
-      if (ended !== null) {
-        actions.end(id, isOpenerRemoved, ended);
-      }
-    },
     render: (content) =>
       isShowing && target
         ? createPortal(
@@ -159,7 +177,8 @@ export const useSidePanel = <
  * Keeps the panel open while `isPending` is `true`, such as while a form is submitted. The user
  * cannot close the panel, and other content cannot replace it. The content can close it with
  * `close`. Call it in the component that is rendered in the panel. The panel stays open until all
- * holds of the displayed content end.
+ * holds of the displayed content end. Content that is replaced while it is pending needs a `key`, so
+ * that its hold does not apply to the next content.
  */
 export const useSidePanelHold = (isPending: boolean) => {
   const key = useId();

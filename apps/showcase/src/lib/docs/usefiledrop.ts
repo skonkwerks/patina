@@ -20,7 +20,7 @@ export const useFileDropDoc: ComponentDoc = {
   examples: [
     {
       title: 'Basic',
-      text: 'Pass the returned value to the `fileDrop` property. `onDropError` receives the reason when a drop contains no usable file.',
+      text: 'Pass the returned value to the `fileDrop` property. `onDropError` receives the reason when a drop contains no usable file: `no-files` for text or links, `too-many` for several files without `allowsMultiple`, or `read-failed`.',
       file: 'basic',
     },
   ],

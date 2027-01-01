@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useRef, useState } from 'react';
-import { expect, waitFor, within } from 'storybook/test';
+import { useEffect, useRef, useState } from 'react';
+import { expect, fn, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
 import { Switch } from '../../aria/switch/index.js';
+import { Header } from '../../header/index.js';
 import { AppShell } from '../appshell/index.js';
 import { useSidePanel, useSidePanelHold } from './index.js';
 
@@ -154,5 +155,120 @@ export const ClosesOnlyTheItemNamed: Story = {
     await canvas.findByRole('complementary', { name: 'Contoso' });
     await userEvent.click(answer);
     await waitFor(() => expect(canvas.queryByRole('complementary')).toBeNull());
+  },
+};
+
+/** An invoice whose own row opens it, and whose content removes the row, or closes by the toggle. */
+const Invoice = ({
+  name,
+  onRemove,
+}: {
+  name: string;
+  onRemove: () => void;
+}) => {
+  const panel = useSidePanel<true>();
+  return (
+    <li>
+      <Button
+        onPress={({ target }) =>
+          panel.toggle(true, { title: name, trigger: target })
+        }
+      >
+        {name}
+      </Button>
+      {panel.render(
+        <div className='flex flex-col gap-2'>
+          <Button onPress={onRemove}>Remove</Button>
+          <Button
+            onPress={({ target }) =>
+              panel.toggle(true, { title: name, trigger: target })
+            }
+          >
+            Done
+          </Button>
+        </div>,
+      )}
+    </li>
+  );
+};
+
+const Invoices = () => {
+  const [names, setNames] = useState(['Invoice 1', 'Invoice 2']);
+  return (
+    <>
+      <Header title='Invoices' />
+      <ul>
+        {names.map((name) => (
+          <Invoice
+            key={name}
+            name={name}
+            onRemove={() =>
+              setNames((current) => current.filter((each) => each !== name))
+            }
+          />
+        ))}
+      </ul>
+    </>
+  );
+};
+
+/** The panel's own content toggles it closed: the focus goes to the control that opened it. */
+export const TogglesClosedFromItsContent: Story = {
+  render: () => (
+    <AppShell sidebar={<nav aria-label='Places' />} panelCloseLabel='Close'>
+      <Invoices />
+    </AppShell>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const invoice = canvas.getByRole('button', { name: 'Invoice 1' });
+    await userEvent.click(invoice);
+    await userEvent.click(await canvas.findByRole('button', { name: 'Done' }));
+    await waitFor(() => expect(canvas.queryByRole('complementary')).toBeNull());
+    await expect(invoice).toHaveFocus();
+  },
+};
+
+/** The opener leaves the page with the focus in its content: the focus goes to the page's heading. */
+export const OpenerLeaves: Story = {
+  render: TogglesClosedFromItsContent.render,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Invoice 1' }));
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Remove' }),
+    );
+    await waitFor(() => expect(canvas.queryByRole('complementary')).toBeNull());
+    await waitFor(() =>
+      expect(canvas.getByRole('heading', { name: 'Invoices' })).toHaveFocus(),
+    );
+  },
+};
+
+/** Opens its content from an effect, as a page does for an item named in its address. */
+const openedByAddress = fn();
+const OpenedByAddress = () => {
+  const { open, render } = useSidePanel<string>();
+  useEffect(() => {
+    openedByAddress();
+    open('Contoso', { title: 'Contoso', trigger: null });
+  }, [open]);
+  return render(<p>Details of Contoso</p>);
+};
+
+/** An effect may name `open`, which is the same function on every render. */
+export const OpensFromAnEffect: Story = {
+  render: () => (
+    <AppShell sidebar={<nav aria-label='Places' />} panelCloseLabel='Close'>
+      <OpenedByAddress />
+    </AppShell>
+  ),
+  beforeEach: () => {
+    openedByAddress.mockClear();
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole('complementary', { name: 'Contoso' }),
+    ).toHaveTextContent('Details of Contoso');
+    // Once, or twice in Strict Mode; not again for each opening.
+    await expect(openedByAddress.mock.calls.length).toBeLessThanOrEqual(2);
   },
 };
