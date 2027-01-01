@@ -7,7 +7,10 @@ import { seedProjects } from './projects.js';
 export type PageHead = Readonly<{
   title: string;
   description: string;
-  /** Whether search engines may list it: not an example's own window, nor an address without a page. */
+  /**
+   * Whether search engines may list it: not an example's own window, a made-up project of the sample
+   * app, nor an address without a page.
+   */
   isListed: boolean;
 }>;
 
@@ -56,7 +59,10 @@ const heads: ReadonlyMap<string, PageHead> = new Map([
   ],
   ...seedProjects.map((project): [string, PageHead] => [
     `/tracker/projects/${project.id}`,
-    listed(`${project.name} (sample app)`, project.summary),
+    {
+      ...listed(`${project.name} (sample app)`, project.summary),
+      isListed: false,
+    },
   ]),
   ...galleryGroups.map((group): [string, PageHead] => [
     group.href,

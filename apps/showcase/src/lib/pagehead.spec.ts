@@ -84,10 +84,12 @@ describe('pageDocument', () => {
 });
 
 describe('sitemap', () => {
-  it('lists the pages, and not the windows of single examples', () => {
+  it('lists the pages, and not single examples or made-up projects', () => {
     expect(sitemap()).toContain(
       '<loc>https://reactpatina.com/components/piechart</loc>',
     );
     expect(sitemap()).not.toContain('/examples/');
+    expect(sitemap()).toContain('/tracker/projects</loc>');
+    expect(sitemap()).not.toContain('/tracker/projects/');
   });
 });

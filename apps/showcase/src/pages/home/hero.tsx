@@ -1,6 +1,7 @@
 import {
   IconBrandGithub,
   IconLayoutGrid,
+  IconPackage,
   IconRocket,
 } from '@tabler/icons-react';
 
@@ -52,13 +53,16 @@ const C = () => (
           <IconLayoutGrid aria-hidden className={icon} />
           Browse components
         </LinkButton>
-        <LinkButton
-          href='https://github.com/skonkwerks/patina'
-          variant='ghost'
-          size='lg'
-        >
+        <LinkButton href='https://github.com/skonkwerks/patina' size='lg'>
           <IconBrandGithub aria-hidden className={icon} />
           GitHub
+        </LinkButton>
+        <LinkButton
+          href='https://www.npmjs.com/package/@skonkwerks/patina'
+          size='lg'
+        >
+          <IconPackage aria-hidden className={icon} />
+          npm
         </LinkButton>
       </div>
       <InstallCommand />
