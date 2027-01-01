@@ -4,7 +4,7 @@ export const separatorDoc: ComponentDoc = {
   name: 'Separator',
   slug: 'separator',
   title: 'Separator',
-  group: '/components/navigation',
+  group: '/components/layout',
   source: 'aria/separator',
   summary: 'A line between two groups of content.',
   uses: [

@@ -4,7 +4,7 @@ export const scrollAreaDoc: ComponentDoc = {
   name: 'ScrollArea',
   slug: 'scrollarea',
   title: 'Scroll area',
-  group: '/components/navigation',
+  group: '/components/layout',
   source: 'scrollbars',
   summary: 'A small vertically scrolling area with a thin scrollbar.',
   uses: [

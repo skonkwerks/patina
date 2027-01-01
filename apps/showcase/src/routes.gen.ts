@@ -72,6 +72,7 @@ import { Route as ComponentsInfobuttonRouteImport } from './routes/components/in
 import { Route as ComponentsInlinemetadataRouteImport } from './routes/components/inlinemetadata';
 import { Route as ComponentsInlineseparatorRouteImport } from './routes/components/inlineseparator';
 import { Route as ComponentsLanechartRouteImport } from './routes/components/lanechart';
+import { Route as ComponentsLayoutRouteImport } from './routes/components/layout';
 import { Route as ComponentsLinechartRouteImport } from './routes/components/linechart';
 import { Route as ComponentsLinkRouteImport } from './routes/components/link';
 import { Route as ComponentsLinkbuttonRouteImport } from './routes/components/linkbutton';
@@ -479,6 +480,11 @@ const ComponentsInlineseparatorRoute =
 const ComponentsLanechartRoute = ComponentsLanechartRouteImport.update({
   id: '/components/lanechart',
   path: '/components/lanechart',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsLayoutRoute = ComponentsLayoutRouteImport.update({
+  id: '/components/layout',
+  path: '/components/layout',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsLinechartRoute = ComponentsLinechartRouteImport.update({
@@ -976,6 +982,7 @@ export interface FileRoutesByFullPath {
   '/components/inlinemetadata': typeof ComponentsInlinemetadataRoute;
   '/components/inlineseparator': typeof ComponentsInlineseparatorRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
+  '/components/layout': typeof ComponentsLayoutRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/link': typeof ComponentsLinkRoute;
   '/components/linkbutton': typeof ComponentsLinkbuttonRoute;
@@ -1126,6 +1133,7 @@ export interface FileRoutesByTo {
   '/components/inlinemetadata': typeof ComponentsInlinemetadataRoute;
   '/components/inlineseparator': typeof ComponentsInlineseparatorRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
+  '/components/layout': typeof ComponentsLayoutRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/link': typeof ComponentsLinkRoute;
   '/components/linkbutton': typeof ComponentsLinkbuttonRoute;
@@ -1277,6 +1285,7 @@ export interface FileRoutesById {
   '/components/inlinemetadata': typeof ComponentsInlinemetadataRoute;
   '/components/inlineseparator': typeof ComponentsInlineseparatorRoute;
   '/components/lanechart': typeof ComponentsLanechartRoute;
+  '/components/layout': typeof ComponentsLayoutRoute;
   '/components/linechart': typeof ComponentsLinechartRoute;
   '/components/link': typeof ComponentsLinkRoute;
   '/components/linkbutton': typeof ComponentsLinkbuttonRoute;
@@ -1429,6 +1438,7 @@ export interface FileRouteTypes {
     | '/components/inlinemetadata'
     | '/components/inlineseparator'
     | '/components/lanechart'
+    | '/components/layout'
     | '/components/linechart'
     | '/components/link'
     | '/components/linkbutton'
@@ -1579,6 +1589,7 @@ export interface FileRouteTypes {
     | '/components/inlinemetadata'
     | '/components/inlineseparator'
     | '/components/lanechart'
+    | '/components/layout'
     | '/components/linechart'
     | '/components/link'
     | '/components/linkbutton'
@@ -1729,6 +1740,7 @@ export interface FileRouteTypes {
     | '/components/inlinemetadata'
     | '/components/inlineseparator'
     | '/components/lanechart'
+    | '/components/layout'
     | '/components/linechart'
     | '/components/link'
     | '/components/linkbutton'
@@ -1880,6 +1892,7 @@ export interface RootRouteChildren {
   ComponentsInlinemetadataRoute: typeof ComponentsInlinemetadataRoute;
   ComponentsInlineseparatorRoute: typeof ComponentsInlineseparatorRoute;
   ComponentsLanechartRoute: typeof ComponentsLanechartRoute;
+  ComponentsLayoutRoute: typeof ComponentsLayoutRoute;
   ComponentsLinechartRoute: typeof ComponentsLinechartRoute;
   ComponentsLinkRoute: typeof ComponentsLinkRoute;
   ComponentsLinkbuttonRoute: typeof ComponentsLinkbuttonRoute;
@@ -2409,6 +2422,13 @@ declare module '@tanstack/react-router' {
       path: '/components/lanechart';
       fullPath: '/components/lanechart';
       preLoaderRoute: typeof ComponentsLanechartRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/layout': {
+      id: '/components/layout';
+      path: '/components/layout';
+      fullPath: '/components/layout';
+      preLoaderRoute: typeof ComponentsLayoutRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/linechart': {
@@ -3072,6 +3092,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsInlinemetadataRoute: ComponentsInlinemetadataRoute,
   ComponentsInlineseparatorRoute: ComponentsInlineseparatorRoute,
   ComponentsLanechartRoute: ComponentsLanechartRoute,
+  ComponentsLayoutRoute: ComponentsLayoutRoute,
   ComponentsLinechartRoute: ComponentsLinechartRoute,
   ComponentsLinkRoute: ComponentsLinkRoute,
   ComponentsLinkbuttonRoute: ComponentsLinkbuttonRoute,

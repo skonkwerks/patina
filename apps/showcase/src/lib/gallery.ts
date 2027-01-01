@@ -50,6 +50,11 @@ export const galleryGroups = [
     description: 'Tables, grid lists, trees, pagination and property lists',
   },
   {
+    href: '/components/layout',
+    title: 'Layout',
+    description: 'The app shell, pages, heroes, scroll areas and separators',
+  },
+  {
     href: '/components/navigation',
     title: 'Navigation',
     description:

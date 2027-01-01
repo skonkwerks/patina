@@ -4,7 +4,7 @@ export const inlineSeparatorDoc: ComponentDoc = {
   name: 'InlineSeparator',
   slug: 'inlineseparator',
   title: 'Inline separator',
-  group: '/components/navigation',
+  group: '/components/layout',
   source: 'inlineseparator',
   summary: 'A mark between items on one line.',
   uses: ['Values or controls on one line are divided visually.'],

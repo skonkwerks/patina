@@ -6,8 +6,6 @@ import {
   DisclosureGroup,
   DisclosureHeader,
   DisclosurePanel,
-  InlineSeparator,
-  Separator,
   Tab,
   TabList,
   TabPanel,
@@ -18,10 +16,8 @@ import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
 import ActivityHeader from './activityheader.js';
 import GalleryNavigation from './gallerynavigation.js';
-import HeroBanner from './herobanner.js';
 import IconTabs from './icontabs.js';
 import Palette from './palette.js';
-import YearRail from './yearrail.js';
 
 const NavigationPage = () => (
   <GalleryPage group='/components/navigation'>
@@ -135,66 +131,12 @@ const NavigationPage = () => (
       <GalleryNavigation />
     </Example>
     <Example
-      title='Separators'
-      description='Lines between parts, and marks between items on one line'
-      docs='separator'
-    >
-      <div className='flex w-full max-w-md flex-col gap-3 text-sm'>
-        <p>The project&apos;s files, shared with the team.</p>
-        <Separator />
-        <p>Its settings, which only its owners change.</p>
-        <div className='flex h-6 items-center gap-3'>
-          <span>Files</span>
-          <Separator orientation='vertical' />
-          <span>Members</span>
-          <Separator orientation='vertical' />
-          <span>Settings</span>
-        </div>
-        <p>
-          harbor.jpg
-          <InlineSeparator className='mx-2' />
-          October 1, 2026
-        </p>
-        <p>
-          harbor.jpg
-          <InlineSeparator mark='dot' className='mx-2' />
-          October 1, 2026
-          <InlineSeparator mark='dot' className='mx-2' />
-          4.2 MB
-        </p>
-        <p>
-          Projects
-          <InlineSeparator mark='slash' className='mx-2' />
-          Harbor
-          <InlineSeparator mark='dash' className='mx-2' />
-          Archive
-        </p>
-      </div>
-    </Example>
-    <Example
       title='Command palette'
       description='Commands to search and run'
       hint='Press Commands, type a few letters, and press Enter to run the command.'
       docs='commandpalette'
     >
       <Palette />
-    </Example>
-    <Example
-      isOnCanvas
-      title='Hero'
-      description="The section that opens a product's page"
-      hint='Switch the color theme or the mode at the foot of the sidebar: the artwork beside the copy takes its colors. In a narrow window it steps aside.'
-      docs='hero'
-    >
-      <HeroBanner />
-    </Example>
-    <Example
-      title='Scroll area'
-      description='A rail of years beside a timeline'
-      hint='Move the pointer over the years, or scroll them: a thin scrollbar shows, and hides again.'
-      docs='scrollarea'
-    >
-      <YearRail />
     </Example>
   </GalleryPage>
 );

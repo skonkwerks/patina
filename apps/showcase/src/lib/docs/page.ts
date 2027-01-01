@@ -4,7 +4,7 @@ export const pageDoc: ComponentDoc = {
   name: 'Page',
   slug: 'page',
   title: 'Page',
-  group: '/components/navigation',
+  group: '/components/layout',
   source: 'page',
   summary:
     'The layout of a page in an application shell: breadcrumbs, a header and the content.',

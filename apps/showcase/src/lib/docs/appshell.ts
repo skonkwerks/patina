@@ -4,7 +4,7 @@ export const appShellDoc: ComponentDoc = {
   name: 'AppShell',
   slug: 'appshell',
   title: 'App shell',
-  group: '/components/navigation',
+  group: '/components/layout',
   source: 'composites/appshell',
   summary:
     'The layout of an application: sidebar, page, side panel, tray and notifications.',

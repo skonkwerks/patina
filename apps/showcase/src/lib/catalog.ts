@@ -531,7 +531,7 @@ export const catalog: readonly CatalogEntry[] = [
       'splash',
       'masthead',
     ],
-    page: '/components/navigation',
+    page: '/components/layout',
     section: 'Hero',
   },
   {
@@ -543,19 +543,19 @@ export const catalog: readonly CatalogEntry[] = [
       'scroll view',
       'scroller',
     ],
-    page: '/components/navigation',
+    page: '/components/layout',
     section: 'Scroll area',
   },
   {
     name: 'Separator',
     aliases: ['divider', 'horizontal rule', 'hr', 'rule'],
-    page: '/components/navigation',
+    page: '/components/layout',
     section: 'Separators',
   },
   {
     name: 'InlineSeparator',
     aliases: ['dot separator', 'middot', 'pipe', 'bullet separator', 'slash'],
-    page: '/components/navigation',
+    page: '/components/layout',
     section: 'Separators',
   },
   {
@@ -826,7 +826,8 @@ export const catalog: readonly CatalogEntry[] = [
   {
     name: 'AppShell',
     aliases: ['layout', 'app layout', 'shell', 'scaffold', 'frame'],
-    page: '/tracker',
+    page: '/components/layout',
+    section: 'App shell',
   },
   {
     name: 'Sidebar',
@@ -837,7 +838,8 @@ export const catalog: readonly CatalogEntry[] = [
   {
     name: 'Page',
     aliases: ['page layout', 'page container', 'content area'],
-    page: '/tracker',
+    page: '/components/layout',
+    section: 'Page',
   },
   {
     name: 'ThemeMode',

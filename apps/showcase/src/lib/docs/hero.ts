@@ -4,7 +4,7 @@ export const heroDoc: ComponentDoc = {
   name: 'Hero',
   slug: 'hero',
   title: 'Hero',
-  group: '/components/navigation',
+  group: '/components/layout',
   source: 'hero',
   summary:
     'The introduction at the top of a landing page, with a heading, a description and links.',
