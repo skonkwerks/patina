@@ -13,6 +13,8 @@ export type StorageKey =
   | 'patina.theme.name'
   /** Whether the sidebar is the collapsed rail, as JSON. */
   | 'patina.sidebar.collapsed'
+  /** How the list of every component is arranged, as JSON: `name` or `group`. */
+  | 'patina.components.arrangement'
   /** The dashboard page's sample board, as the visitor arranged it, as JSON. */
   | 'patina.sample.board'
   /** The clock chosen in the sample time range picker: `local` or `UTC`. */
