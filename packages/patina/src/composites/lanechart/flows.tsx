@@ -1,3 +1,5 @@
+'use client';
+
 import { DIMMED } from '../cartesianchart/marks.js';
 import type { LaneGeometry } from './geometry.js';
 import type { LaneMarksProps } from './marks.js';

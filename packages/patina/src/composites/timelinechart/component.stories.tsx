@@ -937,3 +937,30 @@ export const ContrastInEveryTheme: Story = {
     }
   },
 };
+
+/** Without `now`, a span with no end reaches the time at which the chart is first rendered. */
+export const OpenUntilNow: Story = {
+  args: {
+    now: undefined,
+    series: [
+      {
+        type: 'span',
+        name: 'Import',
+        data: [
+          {
+            id: 'import',
+            name: 'Import',
+            start: Date.UTC(2026, 0, 1),
+            end: null,
+          },
+        ],
+      },
+    ],
+  },
+  play: async ({ canvas }) => {
+    const plot = await plotOf(canvas);
+    await waitFor(() =>
+      expect(plot.querySelector('[data-row=import]')).not.toBeNull(),
+    );
+  },
+};

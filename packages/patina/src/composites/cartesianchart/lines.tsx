@@ -1,3 +1,5 @@
+'use client';
+
 import { dashArray } from '../../internal/chart/dash.js';
 import { isolatedPoints, linePath } from '../../internal/chart/paths.js';
 import {

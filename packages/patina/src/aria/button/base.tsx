@@ -1,3 +1,5 @@
+'use client';
+
 import type { Ref } from 'react';
 import {
   Button as AriaButton,

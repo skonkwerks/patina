@@ -1,3 +1,5 @@
+'use client';
+
 import { IconGripVertical, IconPlus } from '@tabler/icons-react';
 import { useRef } from 'react';
 import { useDrag, useFocusManager } from 'react-aria';

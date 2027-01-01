@@ -1,3 +1,5 @@
+'use client';
+
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useLocale } from 'react-aria-components';

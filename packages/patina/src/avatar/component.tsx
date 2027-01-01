@@ -1,3 +1,5 @@
+'use client';
+
 import { IconUser } from '@tabler/icons-react';
 import { use, useState } from 'react';
 import { useLocale } from 'react-aria-components';

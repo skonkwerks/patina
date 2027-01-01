@@ -68,7 +68,7 @@ export const timelineChartDoc: ComponentDoc = {
     },
     {
       title: 'Sizing and scrolling',
-      text: '`rowHeight` sets the height of each row. With `maxChartHeight` or `isFullHeight`, additional rows scroll below the axis. `chartMinWidth` enables horizontal scrolling in narrower containers.',
+      text: '`rowHeight` sets the height of each row. With `maxChartHeight` or `isFullHeight`, additional rows scroll below the axis. `chartMinWidth` enables horizontal scrolling in narrower containers. `initialWidth` is for server rendering (SSR) only: the server cannot measure the container, so the plot is empty in its HTML unless a width is given. A plot rendered on the server also needs `now`.',
       file: 'size',
     },
   ],
@@ -215,6 +215,7 @@ export const timelineChartDoc: ComponentDoc = {
           'isFullHeight',
           'chartMinHeight',
           'chartMinWidth',
+          'initialWidth',
           'layer',
           'className',
         ],

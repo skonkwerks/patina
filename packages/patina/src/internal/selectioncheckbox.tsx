@@ -1,3 +1,5 @@
+'use client';
+
 import { Checkbox } from 'react-aria-components';
 
 import { CheckMark } from './checkmark.js';

@@ -1,3 +1,5 @@
+'use client';
+
 import { IconCheck, IconInfoCircle } from '@tabler/icons-react';
 
 import type { ToastTone } from './queue.js';

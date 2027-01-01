@@ -1,3 +1,5 @@
+'use client';
+
 import { useMemo, useState } from 'react';
 
 import type { CartesianChartProps, CartesianChartZoomRange } from './types.js';

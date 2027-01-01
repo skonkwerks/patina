@@ -1,3 +1,5 @@
+'use client';
+
 import { type FocusEvent, useLayoutEffect, useRef } from 'react';
 
 import { focusPageHeading } from '../../header/index.js';

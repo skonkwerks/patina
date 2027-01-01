@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffectEvent, useId, useLayoutEffect, useRef } from 'react';
 
 import { Button } from '../../aria/button/index.js';

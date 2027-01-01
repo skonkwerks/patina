@@ -1,3 +1,4 @@
+import { withPlainSpaces } from '../../internal/datetext.js';
 import { DATE_ONLY, readInstant } from './dates.js';
 import type {
   AbsoluteTimeRange,
@@ -57,5 +58,5 @@ export const absoluteText = (
           timeZoneName: 'short',
         },
   );
-  return format.formatRange(start, end);
+  return withPlainSpaces(format.formatRange(start, end));
 };

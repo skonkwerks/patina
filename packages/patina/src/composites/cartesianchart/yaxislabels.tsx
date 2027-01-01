@@ -1,3 +1,5 @@
+'use client';
+
 import type { AxisLabelsProps } from './axislabels.js';
 
 /**

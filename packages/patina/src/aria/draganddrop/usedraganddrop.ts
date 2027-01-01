@@ -1,3 +1,5 @@
+'use client';
+
 import { useDragAndDrop as useAriaDragAndDrop } from 'react-aria-components';
 
 /**

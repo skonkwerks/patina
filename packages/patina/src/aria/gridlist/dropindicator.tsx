@@ -1,3 +1,5 @@
+'use client';
+
 import {
   DropIndicator as AriaDropIndicator,
   type DropTarget,

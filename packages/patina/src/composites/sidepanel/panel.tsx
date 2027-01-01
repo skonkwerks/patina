@@ -1,3 +1,5 @@
+'use client';
+
 import { IconX } from '@tabler/icons-react';
 import { use, useCallback, useId } from 'react';
 

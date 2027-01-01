@@ -1,3 +1,5 @@
+'use client';
+
 import { createContext } from 'react';
 
 import type { AvatarRadius } from './outline.js';

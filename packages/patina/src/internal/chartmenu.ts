@@ -1,3 +1,5 @@
+'use client';
+
 import { createContext } from 'react';
 
 /** Where a chart's controls go when what holds the chart keeps a menu for them. */

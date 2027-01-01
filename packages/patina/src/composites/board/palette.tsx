@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, useRef } from 'react';
 import { FocusScope, useFocusRing } from 'react-aria';
 

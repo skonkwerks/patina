@@ -1,3 +1,5 @@
+'use client';
+
 import { memo } from 'react';
 import { GridList, GridListItem } from 'react-aria-components';
 

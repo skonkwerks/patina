@@ -1,3 +1,5 @@
+'use client';
+
 import { type KeyboardEvent, useId, useState } from 'react';
 import { mergeProps, useFocusRing, useHover } from 'react-aria';
 import { Focusable, useLocale } from 'react-aria-components';

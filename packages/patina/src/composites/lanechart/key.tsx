@@ -1,3 +1,5 @@
+'use client';
+
 import { dashArray } from '../../internal/chart/dash.js';
 import { symbolPath, symbolTurn } from '../cartesianchart/symbols.js';
 import { isQuiet, type LaneSeriesModel } from './model.js';

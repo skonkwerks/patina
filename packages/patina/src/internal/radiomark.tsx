@@ -1,3 +1,5 @@
+'use client';
+
 import { radioMarkStyles } from './markstyles.js';
 
 type RadioMarkProps = {

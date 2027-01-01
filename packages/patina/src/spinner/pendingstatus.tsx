@@ -1,3 +1,5 @@
+'use client';
+
 import { Spinner } from './component.js';
 import { pendingStatusStyles } from './styles.js';
 

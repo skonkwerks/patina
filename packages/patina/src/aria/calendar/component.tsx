@@ -1,3 +1,5 @@
+'use client';
+
 import { use } from 'react';
 import {
   Calendar as AriaCalendar,
@@ -9,6 +11,7 @@ import {
 // React Aria exports the selection mode's type from the calendar's own entry point alone.
 import type { CalendarSelectionMode } from 'react-aria-components/Calendar';
 
+import { useHydrationKey } from '../../internal/hydration.js';
 import { CalendarLayerContext } from './context.js';
 import { CalendarMonth } from './month.js';
 import { renderCalendarRoot } from './root.js';
@@ -36,9 +39,11 @@ export const Calendar = <
   ...rest
 }: CalendarProps<T, M>) => {
   const layer = use(CalendarLayerContext);
+  const hydrationKey = useHydrationKey();
   const monthCount = rest.visibleDuration?.months ?? 1;
   return (
     <AriaCalendar
+      key={hydrationKey}
       {...rest}
       // Set only for a caller's error, so a date picker's own invalid state still reaches it.
       isInvalid={errorMessage === undefined ? rest.isInvalid : true}

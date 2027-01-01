@@ -1,3 +1,5 @@
+'use client';
+
 import { IconX } from '@tabler/icons-react';
 import { type ReactNode, useId, useMemo, useState } from 'react';
 import { Dialog as AriaDialog, type PopoverProps } from 'react-aria-components';

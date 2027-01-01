@@ -1,9 +1,13 @@
+'use client';
+
 import {
   DateInput as AriaDateInput,
   type DateInputProps as AriaDateInputProps,
   DateSegment,
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
+
+import { withPlainSpaces } from '../../internal/datetext.js';
 
 /**
  * One segment of a date or time (the month, the hour, a separator). A segment holding the focus is
@@ -51,7 +55,9 @@ export const DateInput = (props: DateInputProps) => (
       <DateSegment
         segment={segment}
         className={(renderProps) => dateSegmentStyles(renderProps)}
-      />
+      >
+        {({ text }) => withPlainSpaces(text)}
+      </DateSegment>
     )}
   </AriaDateInput>
 );

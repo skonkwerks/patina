@@ -1,3 +1,5 @@
+'use client';
+
 import { animate, type MotionValue, spring } from 'motion/react';
 import { useRef } from 'react';
 

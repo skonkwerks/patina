@@ -575,6 +575,50 @@ A word that depends on a number is a function of it, so your app words it as its
 
 The date components (`DateField`, `TimeField`, `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`) take and give `@internationalized/date` values, which they only pass through. An app that passes them a value builds it with `@internationalized/date` (`parseDate`, `today`) and installs that package itself, as React Aria's documentation says. `TimeRangePicker` is the exception: its value is plain data, a relative range (`{ type: 'relative', amount: 7, unit: 'day' }`) or an absolute one with ISO strings (`{ type: 'absolute', startDate, endDate }`), and Patina's own `@internationalized/date` reads and writes it.
 
+## Server rendering
+
+Patina renders on a server and hydrates in the browser, in the Next.js App Router and in any other framework that renders React to HTML. Each component is a client component (`'use client'`), so a server component can import and render it without a file of its own:
+
+```tsx
+// app/orders/page.tsx, a server component
+import { Alert, LinkButton } from '@skonkwerks/patina';
+
+export default function OrdersPage() {
+  return (
+    <>
+      <Alert tone='warning' title='Two orders are late' />
+      <LinkButton href='/orders/late'>Review</LinkButton>
+    </>
+  );
+}
+```
+
+- **Functions as props.** React does not pass a function from a server component to a client component, so a component that takes an event handler, a formatter or a render function belongs in a file marked `'use client'`.
+- **Calling from the server.** `parseBoardLayout`, `addToBoard`, `removeFromBoard`, `timeRangeBounds`, `themeInUse`, `BUILT_IN_THEMES` and `buttonStyles` work in a server component. Hooks, `showToast` and most other style functions belong to the browser, so call them from a file marked `'use client'`.
+- **Language.** The server renders in `en-US` unless an `I18nProvider` gives the `locale`. Give it the request's language to avoid a change of language after hydration.
+- **Time zone.** The server does not know the visitor's time zone. `TimeRangePicker` shows local times in UTC until the page is hydrated. `Calendar` and `RangeCalendar` mark the server's today, then the browser's; when the two differ, React logs a hydration warning in development.
+- **Charts.** See [`initialWidth`](#a-chart-in-the-servers-html) below.
+
+### A chart in the server's HTML
+
+`initialWidth` is for server rendering only. An app rendered in the browser alone does not need it.
+
+A chart is drawn to the width of its container, which the browser measures. A server has no screen to measure, so by default the plot is empty in the server's HTML: its height is kept and its legend is there, and the plot is drawn once the page is hydrated. To have the plot in the HTML, for a chart at the top of a public page or for a reader without JavaScript, give `CartesianChart`, `PieChart`, `LaneChart` or `TimelineChart` the width to draw at:
+
+```tsx
+<PieChart
+  aria-label='Orders by channel'
+  initialWidth={640}
+  series={orders}
+  emptyState='No orders this week'
+/>
+```
+
+- **It is an estimate.** Use the width the chart most often has. When the container has another width, the chart is drawn again at that width once the browser measures it; its height does not change.
+- **Time zone.** A `datetime` axis with `timeZone: 'local'` is drawn in the browser only, since the server does not know the visitor's time zone. An axis in UTC, the default, is drawn on both.
+- **The current time.** `TimelineChart` is drawn on the server only when `now` is set, so that the server and the browser draw the same moment.
+- **Pie labels.** The labels beside the slices are placed once the browser measures them. The legend names every segment in the HTML.
+
 ## A strict Content Security Policy
 
 At run time React Aria adds style elements of its own to the page, which a policy that allows only the app's own stylesheets (`style-src 'self'`) refuses:

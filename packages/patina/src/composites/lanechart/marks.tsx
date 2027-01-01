@@ -1,3 +1,5 @@
+'use client';
+
 import { dashArray } from '../../internal/chart/dash.js';
 import { DIMMED, LINE_WIDTH } from '../cartesianchart/marks.js';
 import { symbolPath, symbolTurn } from '../cartesianchart/symbols.js';

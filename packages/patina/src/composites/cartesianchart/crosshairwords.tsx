@@ -1,3 +1,5 @@
+'use client';
+
 import { createPortal } from 'react-dom';
 
 import type { Messages } from '../../internal/messages.js';

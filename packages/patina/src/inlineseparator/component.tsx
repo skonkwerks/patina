@@ -1,3 +1,5 @@
+'use client';
+
 import type { VariantProps } from 'tailwind-variants';
 
 import type { Layer } from '../internal/layer.js';

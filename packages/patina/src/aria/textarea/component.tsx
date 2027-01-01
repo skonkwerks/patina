@@ -1,3 +1,5 @@
+'use client';
+
 import { TextAreaBase, type TextAreaFieldProps } from './base.js';
 
 export { textAreaInputStyles } from './base.js';

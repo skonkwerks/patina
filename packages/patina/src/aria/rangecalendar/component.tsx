@@ -1,3 +1,5 @@
+'use client';
+
 import { use } from 'react';
 import {
   CalendarCell,
@@ -10,6 +12,7 @@ import { tv } from 'tailwind-variants';
 
 import { DISABLED } from '../../internal/disabled.js';
 import { focusRing } from '../../internal/focus.js';
+import { useHydrationKey } from '../../internal/hydration.js';
 import { CalendarLayerContext } from '../calendar/context.js';
 import { CalendarMonth } from '../calendar/month.js';
 import { renderCalendarRoot } from '../calendar/root.js';
@@ -146,9 +149,11 @@ export const RangeCalendar = <T extends DateValue>({
   ...rest
 }: RangeCalendarProps<T>) => {
   const layer = use(CalendarLayerContext);
+  const hydrationKey = useHydrationKey();
   const monthCount = rest.visibleDuration?.months ?? 1;
   return (
     <AriaRangeCalendar
+      key={hydrationKey}
       {...rest}
       // Set only for a caller's error, so a date range picker's own invalid state still reaches it.
       isInvalid={errorMessage === undefined ? rest.isInvalid : true}

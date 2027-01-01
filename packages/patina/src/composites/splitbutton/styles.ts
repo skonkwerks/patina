@@ -1,3 +1,5 @@
+'use client';
+
 import { tv } from 'tailwind-variants';
 
 import { buttonStyles } from '../../aria/button/index.js';

@@ -1,3 +1,5 @@
+'use client';
+
 import { IconSettings } from '@tabler/icons-react';
 
 import { IconButton } from '../../aria/iconbutton/index.js';

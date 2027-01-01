@@ -296,6 +296,15 @@ export type TimelineChartProps = Readonly<{
    */
   chartMinWidth?: number;
   /**
+   * Only for server rendering (SSR): the width in pixels at which the server draws the plot. A server
+   * has no screen, so it cannot measure the container; without this property the plot is empty in
+   * the server's HTML and is drawn once the page is hydrated. Set it to the width the chart most
+   * often has. The chart takes its container's width as soon as the browser measures it. An app
+   * rendered in the browser alone does not need it. The server draws the plot only if `now` is
+   * set and the axis is in UTC, since it knows neither the browser's clock nor its time zone.
+   */
+  initialWidth?: number;
+  /**
    * Error content, such as a `LoadFailure`. It replaces the plot when there is no data, and is
    * rendered above the plot when previously loaded data is available. Falsy values are ignored.
    */

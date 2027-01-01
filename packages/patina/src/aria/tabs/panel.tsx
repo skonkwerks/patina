@@ -1,3 +1,5 @@
+'use client';
+
 import {
   TabPanel as AriaTabPanel,
   type TabPanelProps as AriaTabPanelProps,

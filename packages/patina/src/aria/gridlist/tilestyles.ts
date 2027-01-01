@@ -1,3 +1,5 @@
+'use client';
+
 import { tv } from 'tailwind-variants';
 
 import { itemStateStyles } from '../../internal/itemstate.js';

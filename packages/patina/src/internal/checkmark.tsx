@@ -1,3 +1,5 @@
+'use client';
+
 import { IconCheck, IconMinus } from '@tabler/icons-react';
 
 import { checkMarkStyles } from './markstyles.js';

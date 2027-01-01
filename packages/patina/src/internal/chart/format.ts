@@ -1,3 +1,4 @@
+import { withPlainSpaces } from '../datetext.js';
 import type { TimeZone } from './scale.js';
 
 const MINUTE = 60 * 1000;
@@ -109,7 +110,9 @@ export const timeTickFormat = (
       return seconds.format(value);
     }
     if (step < DAY) {
-      return starts.day ? days.format(value) : minutes.format(value);
+      return starts.day
+        ? days.format(value)
+        : withPlainSpaces(minutes.format(value));
     }
     if (step < 28 * DAY) {
       return starts.year ? years.format(value) : days.format(value);
@@ -141,7 +144,7 @@ export const timeValueFormat = (
     ...(daysOnly ? {} : { hour: 'numeric', minute: '2-digit' }),
     ...(!daysOnly && timeZone === 'UTC' ? { timeZoneName: 'short' } : {}),
   });
-  return (value: number) => format.format(value);
+  return (value: number) => withPlainSpaces(format.format(value));
 };
 
 /** A time in full to the second, or the millisecond: "Dec 28, 2026, 2:05:09 PM UTC". */
@@ -161,7 +164,7 @@ export const timeToSecondFormat = (
     ...(hasMilliseconds ? { fractionalSecondDigits: 3 as const } : {}),
     ...(timeZone === 'UTC' ? { timeZoneName: 'short' as const } : {}),
   });
-  return (value: number) => format.format(value);
+  return (value: number) => withPlainSpaces(format.format(value));
 };
 
 /**
@@ -200,7 +203,7 @@ export const durationFormat = (locale: string) => {
       unit: name,
       unitDisplay: 'short',
     });
-    return (value: number) => format.format(value);
+    return (value: number) => withPlainSpaces(format.format(value));
   };
   const [hours, minutes, seconds] = [
     unit('hour'),

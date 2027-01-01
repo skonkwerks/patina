@@ -1,3 +1,5 @@
+'use client';
+
 import { IconColorSwatch } from '@tabler/icons-react';
 import { useId } from 'react';
 

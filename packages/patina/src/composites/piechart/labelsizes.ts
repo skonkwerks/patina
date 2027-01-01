@@ -1,3 +1,5 @@
+'use client';
+
 import { useCallback, useState } from 'react';
 
 type Sizes = ReadonlyMap<string, Readonly<{ width: number; height: number }>>;

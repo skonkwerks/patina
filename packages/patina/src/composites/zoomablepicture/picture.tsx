@@ -1,3 +1,5 @@
+'use client';
+
 import { use, useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { FrameContext, useFrameControls } from '../../internal/framecontext.js';

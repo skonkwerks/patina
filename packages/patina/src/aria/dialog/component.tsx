@@ -1,3 +1,5 @@
+'use client';
+
 import { IconX } from '@tabler/icons-react';
 import { type ReactNode, use, useEffect, useRef, useState } from 'react';
 import {

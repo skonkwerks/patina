@@ -1,3 +1,5 @@
+'use client';
+
 import { IconCheck, IconChevronRight } from '@tabler/icons-react';
 import { type ReactNode, use } from 'react';
 import {

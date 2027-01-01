@@ -1,3 +1,5 @@
+'use client';
+
 import { ColorThumb as AriaColorThumb } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 

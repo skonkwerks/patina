@@ -1,3 +1,5 @@
+'use client';
+
 import { dashArray } from '../../internal/chart/dash.js';
 import { LINE_WIDTH } from './marks.js';
 import type { SeriesModel } from './model.js';

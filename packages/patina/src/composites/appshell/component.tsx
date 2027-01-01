@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 
 import { SidePanelProvider } from '../sidepanel/index.js';

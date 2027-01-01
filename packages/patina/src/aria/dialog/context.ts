@@ -1,3 +1,5 @@
+'use client';
+
 import { createContext, use } from 'react';
 
 /** Whether the open dialog may be dismissed; `DialogModal` provides it, the close control and `DialogCancel` read it. */

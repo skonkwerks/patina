@@ -1,3 +1,5 @@
+'use client';
+
 import { type RefObject, useCallback, useEffect, useState } from 'react';
 
 /** The stretch of the plot in view, in pixels from its left. */

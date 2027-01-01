@@ -1,3 +1,5 @@
+'use client';
+
 import type { StatusTone } from '../internal/statustone.js';
 import { chipLabelStyles, chipStyles } from './styles.js';
 

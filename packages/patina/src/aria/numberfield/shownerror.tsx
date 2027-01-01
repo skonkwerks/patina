@@ -1,3 +1,5 @@
+'use client';
+
 import { use, useEffect, useRef } from 'react';
 import {
   type NumberFieldProps,

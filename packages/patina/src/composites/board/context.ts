@@ -1,3 +1,5 @@
+'use client';
+
 import { createContext, type RefObject, use } from 'react';
 
 import type { ArrangeKind, Direction } from './places.js';

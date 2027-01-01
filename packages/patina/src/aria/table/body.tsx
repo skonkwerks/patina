@@ -1,3 +1,5 @@
+'use client';
+
 import { isValidElement, use } from 'react';
 import {
   TableBody as AriaTableBody,

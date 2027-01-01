@@ -1,3 +1,5 @@
+'use client';
+
 import type { LanesAt, LaneWriter } from './at.js';
 import type { LaneGeometry } from './geometry.js';
 import { LaneSeriesKey } from './key.js';

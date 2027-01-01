@@ -1,6 +1,7 @@
 import path from 'node:path';
 
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+import tailwindcss from '@tailwindcss/vite';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
@@ -9,6 +10,7 @@ import {
   STORY_THEME_NAMES,
   type StoryTheme,
 } from './.storybook/themes.js';
+import { BROWSER_ZONE, renderStories } from './hydration/command.js';
 
 /**
  * One run of every story in a theme: Storybook's Vitest addon renders each story in headless
@@ -44,6 +46,31 @@ const storyRun = (theme: StoryTheme) => ({
 });
 
 /**
+ * One run of every story as an app rendered on a server meets it: rendered to HTML in Node, then
+ * hydrated in Chromium, in another time zone and another language, where React must find what it
+ * renders itself (`hydration/`).
+ */
+const hydrationRun = {
+  extends: true as const,
+  plugins: [tailwindcss()],
+  test: {
+    name: 'hydration',
+    include: ['hydration/**/*.spec.tsx'],
+    browser: {
+      enabled: true,
+      headless: true,
+      provider: playwright({
+        contextOptions: { locale: 'de-DE', timezoneId: BROWSER_ZONE },
+      }),
+      commands: { renderStories },
+      // What fails here is text, which a picture does not show.
+      screenshotFailures: false,
+      instances: [{ browser: 'chromium' as const }],
+    },
+  },
+};
+
+/**
  * What the components import, prepared before the first story runs. Left to find them itself, Vite
  * now and then finds one only once stories are running, and then reloads the pages under them, which
  * fails the run. `>` names a dependency of the package's own, which this app cannot resolve by
@@ -64,6 +91,6 @@ const COMPONENT_DEPENDENCIES = [
 export default defineConfig({
   optimizeDeps: { include: COMPONENT_DEPENDENCIES },
   test: {
-    projects: STORY_THEME_NAMES.map(storyRun),
+    projects: [...STORY_THEME_NAMES.map(storyRun), hydrationRun],
   },
 });

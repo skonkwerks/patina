@@ -1,3 +1,5 @@
+'use client';
+
 import { DIMMED } from '../cartesianchart/marks.js';
 import { barOf, barPaths } from './bars.js';
 import type { TimelineGeometry } from './geometry.js';

@@ -1,3 +1,5 @@
+'use client';
+
 import type { LabelPlace, Ring, Slice } from './geometry.js';
 import type { pieChartStyles } from './styles.js';
 

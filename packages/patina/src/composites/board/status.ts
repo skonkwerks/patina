@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 
 /** What a live region says. Each time has its own `key`. */

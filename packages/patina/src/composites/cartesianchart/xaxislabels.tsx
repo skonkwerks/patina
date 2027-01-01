@@ -1,3 +1,5 @@
+'use client';
+
 import type { AxisLabelsProps } from './axislabels.js';
 
 /** How near an end of the axis, in pixels, a label is set against that end instead of centered. */

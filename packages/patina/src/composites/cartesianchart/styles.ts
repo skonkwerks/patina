@@ -1,3 +1,5 @@
+'use client';
+
 import { tv } from 'tailwind-variants';
 
 import { popoverStyles } from '../../aria/popover/component.js';

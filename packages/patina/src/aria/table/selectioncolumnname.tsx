@@ -1,3 +1,5 @@
+'use client';
+
 import { CheckboxContext, useSlottedContext } from 'react-aria-components';
 
 /**

@@ -1,3 +1,5 @@
+'use client';
+
 import { IconChartDonut } from '@tabler/icons-react';
 import {
   use,
@@ -73,6 +75,7 @@ export const PieChart = ({
   isFullHeight = false,
   chartMinHeight = 80,
   chartMinWidth,
+  initialWidth,
   isPending = false,
   pendingText,
   error,
@@ -134,7 +137,10 @@ export const PieChart = ({
     words,
   };
 
-  const [plotRef, size] = usePlotSize();
+  const [plotRef, size] = usePlotSize({
+    initialWidth,
+    minWidth: chartMinWidth,
+  });
   const width = Math.floor(size.width);
   const height = isFullHeight
     ? Math.max(chartMinHeight, Math.floor(size.height))

@@ -1,3 +1,5 @@
+'use client';
+
 import { IconDeviceDesktop, IconMoon, IconSun } from '@tabler/icons-react';
 import { useId } from 'react';
 

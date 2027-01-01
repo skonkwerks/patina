@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, type Ref, useRef } from 'react';
 import {
   FieldError,

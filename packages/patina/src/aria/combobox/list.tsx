@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, type Ref, use } from 'react';
 import { ComboBoxStateContext, ListBox } from 'react-aria-components';
 

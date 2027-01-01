@@ -1917,3 +1917,12 @@ export const ASeriesNamedX: Story = {
     );
   },
 };
+
+/** The axis in the reader's own time zone: its ticks are at their hours and days. */
+export const LocalTime: Story = {
+  args: { xAxis: { type: 'datetime', timeZone: 'local', title: 'Time' } },
+  play: async ({ canvas }) => {
+    const plot = await canvas.findByRole('application');
+    await waitFor(() => expect(plot.querySelector('path')).not.toBeNull());
+  },
+};

@@ -64,7 +64,7 @@ export const cartesianChartDoc: ComponentDoc = {
     },
     {
       title: 'Sizing and horizontal scrolling',
-      text: '`chartHeight` sets a fixed plot height, and `isFullHeight` fills the container instead. `chartMinWidth` enables horizontal scrolling in containers narrower than the given width; the vertical axis stays in view.',
+      text: '`chartHeight` sets a fixed plot height, and `isFullHeight` fills the container instead. `chartMinWidth` enables horizontal scrolling in containers narrower than the given width; the vertical axis stays in view. `initialWidth` is for server rendering (SSR) only: the server cannot measure the container, so the plot is empty in its HTML unless a width is given.',
       file: 'size',
     },
   ],
@@ -190,6 +190,7 @@ export const cartesianChartDoc: ComponentDoc = {
           'isFullHeight',
           'chartMinHeight',
           'chartMinWidth',
+          'initialWidth',
           'layer',
           'className',
         ],

@@ -1,3 +1,5 @@
+'use client';
+
 import { type RefObject, useEffect, useRef } from 'react';
 
 /** What every field whose shown error follows its value takes for a `validate` that reads more. */

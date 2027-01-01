@@ -1,3 +1,5 @@
+'use client';
+
 import { type MouseEvent, useEffect, useRef } from 'react';
 import { mergeProps, useFocusVisible, useHover, useMove } from 'react-aria';
 

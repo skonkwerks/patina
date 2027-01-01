@@ -1,3 +1,5 @@
+'use client';
+
 import { IconSlash } from '@tabler/icons-react';
 import {
   ListBox,

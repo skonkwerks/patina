@@ -1,5 +1,8 @@
+'use client';
+
 import { IconCalendarEvent, IconX } from '@tabler/icons-react';
 import { useId, useRef, useState } from 'react';
+import { useIsSSR } from 'react-aria';
 import {
   Button as AriaButton,
   Dialog as AriaDialog,
@@ -105,6 +108,9 @@ export const TimeRangePicker = ({
   const words = useMessages().timeRange;
   const [ownZone, setOwnZone] = useState<TimeZone>('local');
   const zone = timeZone ?? ownZone;
+  // The server cannot know the person's zone, so it writes their local times in UTC, and says so.
+  const isServer = useIsSSR();
+  const shownZone = isServer && zone === 'local' ? 'UTC' : zone;
   const hasZoneChoice =
     timeZone === undefined ||
     (onTimeZoneChange !== undefined &&
@@ -129,7 +135,7 @@ export const TimeRangePicker = ({
       ? undefined
       : value.type === 'relative'
         ? relativeText(value, locale, words.lastText)
-        : absoluteText(value, locale, zoneNamed(zone), words.rangeText);
+        : absoluteText(value, locale, zoneNamed(shownZone), words.rangeText);
   const { descriptionId, 'aria-describedby': describedBy } = useDescriptionId(
     description,
     hasError ? errorId : undefined,

@@ -1,3 +1,5 @@
+'use client';
+
 import type { DialogCloseOptions } from '../../aria/dialog/index.js';
 import { Confirmation } from './confirmation.js';
 import type { Question } from './question.js';

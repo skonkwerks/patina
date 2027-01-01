@@ -1,3 +1,5 @@
+'use client';
+
 import { IconDotsVertical } from '@tabler/icons-react';
 import { type ReactNode, useRef } from 'react';
 import type { Key } from 'react-aria-components';

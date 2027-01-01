@@ -1,3 +1,5 @@
+'use client';
+
 import type { Ref } from 'react';
 import {
   FileTrigger as AriaFileTrigger,

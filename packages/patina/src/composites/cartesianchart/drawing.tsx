@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, useRef, useState } from 'react';
 
 import { PlotArea, type PlotAreaProps } from './plotarea.js';

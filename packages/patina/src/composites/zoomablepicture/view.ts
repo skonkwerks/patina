@@ -1,3 +1,5 @@
+'use client';
+
 import { useLayoutEffect, useReducer, useRef, useState } from 'react';
 
 import type { ZoomablePictureView } from './component.js';

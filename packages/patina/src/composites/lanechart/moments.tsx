@@ -1,3 +1,5 @@
+'use client';
+
 import type { Messages } from '../../internal/messages.js';
 import { useLabelSizes } from '../piechart/labelsizes.js';
 import type { LaneGeometry } from './geometry.js';

@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Collection,
   Column as AriaColumn,

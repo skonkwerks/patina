@@ -72,7 +72,7 @@ export const pieChartDoc: ComponentDoc = {
     },
     {
       title: 'Sizing',
-      text: '`chartHeight` sets a fixed plot height. `isFullHeight` fills the container instead, such as a card or `BoardItem`. `chartMinWidth` enables horizontal scrolling in containers narrower than the given width.',
+      text: '`chartHeight` sets a fixed plot height. `isFullHeight` fills the container instead, such as a card or `BoardItem`. `chartMinWidth` enables horizontal scrolling in containers narrower than the given width. `initialWidth` is for server rendering (SSR) only: the server cannot measure the container, so the plot is empty in its HTML unless a width is given.',
       file: 'size',
     },
   ],
@@ -179,6 +179,7 @@ export const pieChartDoc: ComponentDoc = {
           'isFullHeight',
           'chartMinHeight',
           'chartMinWidth',
+          'initialWidth',
           'layer',
           'className',
         ],

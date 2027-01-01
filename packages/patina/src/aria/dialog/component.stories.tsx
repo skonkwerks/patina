@@ -92,6 +92,7 @@ const TurningPhone = ({ children }: { children: ReactNode }) => {
       return () => turnable.listeners.delete(listener);
     },
     () => turnable.isUpright,
+    () => turnable.isUpright,
   );
   return (
     <PhoneLayoutContext value={{ isEnabled: true, isPhone: isUpright }}>

@@ -1,3 +1,5 @@
+'use client';
+
 import { DOT_RADIUS } from './geometry.js';
 
 /**

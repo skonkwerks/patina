@@ -1,3 +1,5 @@
+'use client';
+
 import { IconChartLine } from '@tabler/icons-react';
 import {
   use,
@@ -73,6 +75,7 @@ export const CartesianChart = ({
   isFullHeight = false,
   chartMinHeight = 80,
   chartMinWidth,
+  initialWidth,
   verticalAxisTitlePlacement = 'top',
   hasBaselineEmphasis = false,
   isPending = false,
@@ -119,7 +122,11 @@ export const CartesianChart = ({
   }
   const [isTableShown, setIsTableShown] = useState(false);
 
-  const [plotRef, size] = usePlotSize();
+  const [plotRef, size] = usePlotSize({
+    initialWidth,
+    minWidth: chartMinWidth,
+    isBrowserOnly: xAxis?.timeZone === 'local',
+  });
   const width = Math.floor(size.width);
   const zoom = useZoom({ isZoomable, zoomRange, onZoomRangeChange });
   const height = isFullHeight

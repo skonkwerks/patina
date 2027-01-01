@@ -1,3 +1,5 @@
+'use client';
+
 import type { CarouselItem } from './state.js';
 import { carouselDotsStyles } from './styles.js';
 

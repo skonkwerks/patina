@@ -1,3 +1,5 @@
+'use client';
+
 import { type CSSProperties, type ReactNode, useMemo, useRef } from 'react';
 
 import { BoardCellContext } from './context.js';

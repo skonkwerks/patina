@@ -1,3 +1,5 @@
+'use client';
+
 import {
   GridListLoadMoreItem,
   type GridListLoadMoreItemProps,

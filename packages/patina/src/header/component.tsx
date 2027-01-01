@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, use } from 'react';
 
 import { Count } from '../count/index.js';

@@ -1,3 +1,5 @@
+'use client';
+
 import { IconZoomIn } from '@tabler/icons-react';
 
 import { Button } from '../../aria/button/component.js';

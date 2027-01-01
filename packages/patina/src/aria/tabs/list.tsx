@@ -1,3 +1,5 @@
+'use client';
+
 import {
   TabList as AriaTabList,
   type TabListProps as AriaTabListProps,

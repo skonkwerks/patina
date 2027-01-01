@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, use, useMemo } from 'react';
 import {
   I18nProvider as AriaI18nProvider,

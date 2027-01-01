@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, type Ref, use, useId } from 'react';
 import type { ToggleButtonProps as AriaToggleButtonProps } from 'react-aria-components';
 

@@ -1,3 +1,5 @@
+'use client';
+
 import type { Messages } from '../../internal/messages.js';
 import type { SeriesModel } from './model.js';
 import { SeriesFilter } from './seriesfilter.js';

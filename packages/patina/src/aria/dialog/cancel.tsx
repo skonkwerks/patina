@@ -1,3 +1,5 @@
+'use client';
+
 import { use } from 'react';
 
 import { Button, type ButtonProps } from '../button/index.js';

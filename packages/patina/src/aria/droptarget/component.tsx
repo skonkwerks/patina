@@ -1,3 +1,5 @@
+'use client';
+
 import {
   DropZone,
   type DropZoneProps as AriaDropZoneProps,

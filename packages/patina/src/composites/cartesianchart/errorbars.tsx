@@ -1,3 +1,5 @@
+'use client';
+
 import { columnPlace } from '../../internal/chart/paths.js';
 import type { MarksProps } from './marks.js';
 import type { cartesianChartStyles } from './styles.js';

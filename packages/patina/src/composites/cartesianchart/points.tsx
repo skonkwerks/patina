@@ -1,3 +1,5 @@
+'use client';
+
 import { INVERT } from './geometry.js';
 import { type MarksProps, RING_WIDTH } from './marks.js';
 import type { SeriesModel } from './model.js';

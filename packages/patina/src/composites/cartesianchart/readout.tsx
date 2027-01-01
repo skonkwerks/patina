@@ -1,3 +1,5 @@
+'use client';
+
 import type { cartesianChartStyles } from './styles.js';
 import type { CartesianChartTooltip } from './types.js';
 import {

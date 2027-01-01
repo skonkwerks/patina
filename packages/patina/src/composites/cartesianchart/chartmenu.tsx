@@ -1,3 +1,5 @@
+'use client';
+
 import { MenuSection } from 'react-aria-components';
 import { createPortal } from 'react-dom';
 

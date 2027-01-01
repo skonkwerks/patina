@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Breadcrumb as AriaBreadcrumb,
   type BreadcrumbProps as AriaBreadcrumbProps,

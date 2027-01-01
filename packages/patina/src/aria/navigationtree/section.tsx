@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import { NavigationTreeSection as AriaNavigationTreeSection } from 'react-aria-components';
 import { tv } from 'tailwind-variants';

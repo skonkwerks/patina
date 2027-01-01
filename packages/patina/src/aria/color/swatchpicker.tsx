@@ -1,3 +1,5 @@
+'use client';
+
 import {
   ColorSwatchPicker as AriaColorSwatchPicker,
   type ColorSwatchPickerProps as AriaColorSwatchPickerProps,

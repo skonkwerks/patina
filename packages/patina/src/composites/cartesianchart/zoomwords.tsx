@@ -1,3 +1,5 @@
+'use client';
+
 import type { Messages } from '../../internal/messages.js';
 import type { ChartFormatters } from './formatters.js';
 import type { ZoomEvent } from './zoom.js';

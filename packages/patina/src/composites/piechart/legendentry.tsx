@@ -1,3 +1,5 @@
+'use client';
+
 import type { SegmentModel } from './model.js';
 import { SegmentMark } from './segmentmark.js';
 import type { pieChartStyles } from './styles.js';

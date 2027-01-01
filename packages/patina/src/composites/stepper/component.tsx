@@ -1,3 +1,5 @@
+'use client';
+
 import { ButtonBase } from '../../aria/button/base.js';
 import { stepperStyles, stepStyles } from './styles.js';
 

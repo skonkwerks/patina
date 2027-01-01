@@ -1,3 +1,5 @@
+'use client';
+
 import { type DropItem, isFileDropItem } from 'react-aria-components';
 
 /** Why a drop gave no files: none in it (text, a link), several where one is taken, or unreadable. */

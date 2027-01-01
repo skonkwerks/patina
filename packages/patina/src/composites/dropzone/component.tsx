@@ -1,3 +1,5 @@
+'use client';
+
 import { IconDownload } from '@tabler/icons-react';
 import type { Ref } from 'react';
 import { DropZone as AriaDropZone, Text } from 'react-aria-components';

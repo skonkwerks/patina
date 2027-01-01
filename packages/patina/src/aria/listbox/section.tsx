@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactElement, type ReactNode, use } from 'react';
 import {
   Collection,

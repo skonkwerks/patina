@@ -1,3 +1,5 @@
+'use client';
+
 import type { Ref } from 'react';
 
 import { Button, type ButtonProps } from '../../aria/button/index.js';

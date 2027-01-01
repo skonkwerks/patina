@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, use, useState } from 'react';
 import {
   ToggleButton as AriaToggleButton,

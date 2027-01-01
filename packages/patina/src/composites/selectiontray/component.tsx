@@ -1,3 +1,5 @@
+'use client';
+
 import { IconChevronUp, IconPhoto, IconX } from '@tabler/icons-react';
 import { type ReactNode, useId } from 'react';
 import {

@@ -1,3 +1,5 @@
+'use client';
+
 import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 import { useRef } from 'react';
 import {

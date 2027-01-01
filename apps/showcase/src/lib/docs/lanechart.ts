@@ -62,7 +62,7 @@ export const laneChartDoc: ComponentDoc = {
     },
     {
       title: 'Sizing and horizontal scrolling',
-      text: '`laneHeight` sets the height of each lane. `chartHeight` or `isFullHeight` divides a given height among the lanes instead. `chartMinWidth` enables horizontal scrolling in narrower containers; the lane names stay in view.',
+      text: '`laneHeight` sets the height of each lane. `chartHeight` or `isFullHeight` divides a given height among the lanes instead. `chartMinWidth` enables horizontal scrolling in narrower containers; the lane names stay in view. `initialWidth` is for server rendering (SSR) only: the server cannot measure the container, so the plot is empty in its HTML unless a width is given.',
       file: 'size',
     },
   ],
@@ -185,6 +185,7 @@ export const laneChartDoc: ComponentDoc = {
           'isFullHeight',
           'chartMinHeight',
           'chartMinWidth',
+          'initialWidth',
           'layer',
           'className',
         ],

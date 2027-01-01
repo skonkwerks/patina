@@ -1,3 +1,5 @@
+'use client';
+
 import { toCalendarDateTime, toZoned } from '@internationalized/date';
 import { useState } from 'react';
 

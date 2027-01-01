@@ -1,3 +1,5 @@
+'use client';
+
 import { type RefObject, useEffect, useState } from 'react';
 
 /** The board's width in pixels, which decides how many columns it has; unknown until measured. */

@@ -1,3 +1,5 @@
+'use client';
+
 import { IconMenu2 } from '@tabler/icons-react';
 import { type ReactNode, use, useState } from 'react';
 import {

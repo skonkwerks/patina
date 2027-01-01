@@ -1,3 +1,5 @@
+'use client';
+
 import { dashArray } from '../../internal/chart/dash.js';
 import { type ChartGeometry, INVERT } from './geometry.js';
 import type { SeriesModel } from './model.js';

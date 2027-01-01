@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, useRef } from 'react';
 
 import { FrameSlideContext } from '../../internal/framecontext.js';

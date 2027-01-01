@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, use } from 'react';
 import { useLocale } from 'react-aria-components';
 

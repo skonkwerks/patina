@@ -1,3 +1,5 @@
+'use client';
+
 import { PendingStatus } from '../../spinner/index.js';
 import { LoadFailure, type LoadFailureProps } from './failure.js';
 

@@ -1,3 +1,5 @@
+'use client';
+
 import { DialogModal } from '../../aria/dialog/index.js';
 import type { CarouselItem, CarouselPending } from '../carousel/index.js';
 import type { MediaViewerContentProps } from './component.js';

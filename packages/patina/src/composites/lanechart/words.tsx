@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, useId } from 'react';
 
 import { SubItems } from '../cartesianchart/subitems.js';

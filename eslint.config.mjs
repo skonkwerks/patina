@@ -344,6 +344,7 @@ export default tseslint.config([
   ...workspace('packages/patina'),
   ...workspace('apps/storybook', [
     'apps/storybook/.storybook/*.{ts,tsx}',
+    'apps/storybook/hydration/*.{ts,tsx}',
     'apps/storybook/vitest.config.ts',
   ]),
   ...workspace('apps/showcase'),

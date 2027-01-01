@@ -1,3 +1,5 @@
+'use client';
+
 import { createContext } from 'react';
 
 /** The layer a calendar stands on, which decides its text and hover colors. */

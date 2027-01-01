@@ -1,3 +1,5 @@
+'use client';
+
 import { zoneAt } from '../../internal/chart/zones.js';
 import { type ChartGeometry, INVERT } from './geometry.js';
 import { DIMMED, DOT_RADIUS, RING_WIDTH } from './marks.js';

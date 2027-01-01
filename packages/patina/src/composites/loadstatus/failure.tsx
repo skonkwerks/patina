@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '../../aria/button/index.js';
 import { Alert } from '../alert/index.js';
 

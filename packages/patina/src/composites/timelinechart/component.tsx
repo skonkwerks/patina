@@ -1,3 +1,5 @@
+'use client';
+
 import { IconTimeline } from '@tabler/icons-react';
 import {
   use,
@@ -78,6 +80,7 @@ export const TimelineChart = ({
   isFullHeight = false,
   chartMinHeight = 80,
   chartMinWidth,
+  initialWidth,
   isPending = false,
   pendingText,
   error,
@@ -113,7 +116,11 @@ export const TimelineChart = ({
   }
   const [isTableShown, setIsTableShown] = useState(false);
 
-  const [plotRef, size] = usePlotSize();
+  const [plotRef, size] = usePlotSize({
+    initialWidth,
+    minWidth: chartMinWidth,
+    isBrowserOnly: now === undefined || xAxis?.timeZone === 'local',
+  });
   const width = Math.floor(size.width);
   const zoom = useZoom({ isZoomable, zoomRange, onZoomRangeChange, rangeKey });
   const { geometry, writer, formatTick, isRightToLeft } = useTimelineLayout({

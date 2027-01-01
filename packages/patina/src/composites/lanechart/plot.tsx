@@ -1,3 +1,5 @@
+'use client';
+
 import { memo, useId } from 'react';
 
 import { Flows } from './flows.js';

@@ -50,6 +50,8 @@ The site also publishes a guide for coding agents: [`/llms.txt`](https://llmstxt
 
 Each component family keeps its stories next to it (`*.stories.tsx`). A few pieces are shown in the stories of the component they serve: `RowTile` in `GridListRow`'s, the side panel in `AppShell`'s, and drag and drop in `GridList`'s. `pnpm storybook` opens Storybook at http://localhost:6006, with a light and dark switch in the toolbar. The Accessibility panel shows each story's axe check.
 
+The story tests also run every story as an app rendered on a server meets it (`apps/storybook/hydration/`): rendered to HTML in Node, then hydrated in Chromium in another time zone and language, where any difference fails the test. A module with a component, a hook or a context starts with `'use client'`, and no other does; `apps/showcase/src/lib/useclient.spec.ts` holds the package to it. Run these alone with `pnpm exec vitest run --project hydration` in `apps/storybook`.
+
 The showcase's gallery shows each component in a section of one of its pages, and the site's search finds it there: a new component gets an entry in `apps/showcase/src/lib/catalog.ts` (its name, the other names people know it by, its page and section), becomes a part of one, or takes a place in that file's `notInGallery` until it has an example of its own. The catalog's spec fails until it has one or the other.
 
 ## Testing a component

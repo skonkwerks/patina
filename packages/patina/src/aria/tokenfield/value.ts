@@ -1,3 +1,5 @@
+'use client';
+
 import { TokenFieldValue } from 'react-aria-components';
 
 /**

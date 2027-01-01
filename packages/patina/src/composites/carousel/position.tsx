@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 
 import Dots from './dots.js';

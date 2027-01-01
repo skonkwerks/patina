@@ -1,3 +1,5 @@
+'use client';
+
 import { countStyles } from './styles.js';
 
 export type CountProps = {

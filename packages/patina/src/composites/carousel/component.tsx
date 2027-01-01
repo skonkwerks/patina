@@ -1,3 +1,5 @@
+'use client';
+
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { type ReactNode, useEffectEvent, useLayoutEffect, useRef } from 'react';
 

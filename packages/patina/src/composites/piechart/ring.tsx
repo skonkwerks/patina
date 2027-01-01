@@ -1,3 +1,5 @@
+'use client';
+
 import { arc } from 'd3-shape';
 
 import { DIMMED } from '../cartesianchart/marks.js';

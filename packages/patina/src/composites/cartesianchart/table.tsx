@@ -1,3 +1,5 @@
+'use client';
+
 import { TableBody } from '../../aria/table/body.js';
 import { Cell } from '../../aria/table/cell.js';
 import { Column } from '../../aria/table/column.js';

@@ -1,3 +1,5 @@
+'use client';
+
 import { IconChartHistogram } from '@tabler/icons-react';
 import {
   use,
@@ -76,6 +78,7 @@ export const LaneChart = ({
   isFullHeight = false,
   chartMinHeight = 80,
   chartMinWidth,
+  initialWidth,
   isPending = false,
   pendingText,
   error,
@@ -113,7 +116,11 @@ export const LaneChart = ({
   }
   const [isTableShown, setIsTableShown] = useState(false);
 
-  const [plotRef, size] = usePlotSize();
+  const [plotRef, size] = usePlotSize({
+    initialWidth,
+    minWidth: chartMinWidth,
+    isBrowserOnly: xAxis?.timeZone === 'local',
+  });
   const width = Math.floor(size.width);
   const zoom = useZoom({ isZoomable, zoomRange, onZoomRangeChange });
   const laneCount =

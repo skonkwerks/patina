@@ -1,3 +1,5 @@
+'use client';
+
 import type { ChartGeometry } from './geometry.js';
 import type { cartesianChartStyles } from './styles.js';
 

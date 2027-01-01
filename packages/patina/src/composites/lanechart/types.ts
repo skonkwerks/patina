@@ -398,6 +398,15 @@ export type LaneChartProps = Readonly<{
    */
   chartMinWidth?: number;
   /**
+   * Only for server rendering (SSR): the width in pixels at which the server draws the plot. A server
+   * has no screen, so it cannot measure the container; without this property the plot is empty in
+   * the server's HTML and is drawn once the page is hydrated. Set it to the width the chart most
+   * often has. The chart takes its container's width as soon as the browser measures it. An app
+   * rendered in the browser alone does not need it. A `datetime` axis in the `local` time zone
+   * is not drawn on the server, which does not know the visitor's time zone.
+   */
+  initialWidth?: number;
+  /**
    * Error content, such as a `LoadFailure`. It replaces the plot when there is no data, and is
    * rendered above the plot when previously loaded data is available. Falsy values are ignored.
    */

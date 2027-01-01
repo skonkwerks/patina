@@ -1,3 +1,5 @@
+'use client';
+
 import type { Messages } from '../../internal/messages.js';
 import type { LegendItem } from '../cartesianchart/legend.js';
 import { LaneSeriesKey } from './key.js';

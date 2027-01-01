@@ -1,3 +1,5 @@
+'use client';
+
 import { type DragAndDropHooks, useDragAndDrop } from 'react-aria-components';
 
 import {

@@ -1,3 +1,5 @@
+'use client';
+
 import { dashArray } from '../../internal/chart/dash.js';
 import { symbolPath, symbolTurn } from '../cartesianchart/symbols.js';
 import { THRESHOLD_WIDTH } from '../cartesianchart/thresholds.js';

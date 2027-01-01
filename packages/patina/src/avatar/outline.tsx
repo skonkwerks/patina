@@ -1,3 +1,5 @@
+'use client';
+
 import { SQUARE_CORNER } from './geometry.js';
 
 /**

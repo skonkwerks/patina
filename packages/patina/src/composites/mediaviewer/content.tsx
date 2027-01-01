@@ -1,3 +1,5 @@
+'use client';
+
 import { IconArrowsMaximize, IconArrowsMinimize } from '@tabler/icons-react';
 import { useState } from 'react';
 

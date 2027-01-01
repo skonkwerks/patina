@@ -1,3 +1,5 @@
+'use client';
+
 import { IconInfoCircle } from '@tabler/icons-react';
 
 import {

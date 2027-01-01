@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, type Ref, useMemo, useState } from 'react';
 import { mergeRefs } from 'react-aria';
 

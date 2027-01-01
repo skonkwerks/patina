@@ -1,3 +1,5 @@
+'use client';
+
 import { IconStar, IconStarFilled } from '@tabler/icons-react';
 import { mergeProps, useHover, usePress } from 'react-aria';
 
