@@ -1,5 +1,59 @@
 # @skonkwerks/patina
 
+## 0.1.7
+
+### Patch Changes
+
+- 8a9b51e: The property, type and message descriptions of every component, which editors show, are rewritten as a precise API reference: defaults, units, what is ignored when, and controlled behavior. The nested options and results of `useCollection` have exported types of their own, such as `UseCollectionSorting`, and `useSidePanel` has an exported result type, `UseSidePanelResult`.
+- a5338ad: A `Chip`'s words reach 4.5:1 in every built-in theme and mode, on a selected or hovered row too. A status chip's soft background is now opaque, as the neutral chip's is, so the row under it no longer shows through, with a faint edge of its hue, and the status colors that fell short are slightly darker in the light modes and lighter in the dark ones (Cobalt, Nord, Patina, Primer and Rosé Pine), with the destructive color beside them. The token contract asks the same of a theme of your own: `info`, `success`, `warning` and `error` at 4.5:1 on 15% of their tint over the surface, and `destructive` on 10% of its own.
+- a82fbb9: `CartesianChart` displays only the data within `xAxis.min` and `xAxis.max`. Data beyond a set bound was drawn over the axis labels; it is now left out of the plot, tooltip, table and y-axis scale, and a line that crosses a bound is cut there. A bound that would cut a column in half is extended so that the column is displayed whole, except on a `logarithmic` axis.
+- aaf5c4c: `ZoomablePictureGroup` is a frame around `ZoomablePicture`s that stand side by side and share a view, outside a carousel: it draws one set of zoom controls for them all, with their `actions` once.
+
+  `Toggle` and `IconToggle` take `disabledReason`, as `Button` does: the toggle is disabled, stays focusable and as it is, and says why on hover and focus. `IconToggle` takes `hasTooltip`, which shows its name as its tooltip. A toggle given either carries its own tooltip, so no `TooltipTrigger` goes around it; one around a toggle given neither works as before.
+
+- b1982be: A `Dialog`'s title and description break inside a word too long for their room, such as a file's name in a narrow window, instead of running under the header's controls.
+
+  `ActionMenu` takes `size='sm'`, for a place beside other small controls, such as a dialog's `headerActions`; `md` stays the default.
+
+- 5d2bebf: `LaneChart` is a swimlane chart: a few levels on one time axis, a lane for each, such as the number of bikes at each depot, drawn as steps on one scale, the amounts that moved from one lane to another, and stretches of time and moments marked on a lane or across them all. A person chooses a time, the `cursor`, by a press, a key or a row of its table: each lane's name then shows its value at it, and the app can show more of that time beside the chart (`onCursorChange`). It zooms, has a legend of toggles, a pinned tooltip, a table view, a filter row, a `BoardItem`'s menu and the same states as `CartesianChart`, whose interface it matches wherever the two have the same part. Its own words are `Messages`' `laneChart`.
+- e6791a1: `ZoomablePicture`s that share a view can be lined up: one with a `viewKey` is moved on its own by a drag or an arrow key with Shift held, or by any pan while `isMovedAlone`. The pictures then pan and zoom together with the distance kept, at every scale. The view holds it (`ZoomablePictureView`'s `offsets`, by `viewKey`), so fitting the pictures puts them back in line, and an app that makes a view of its own keeps the `offsets` it was given.
+- 53896d1: `ZoomablePicture` takes `actions`: the app's own controls, one or several, at the end of its zoom controls' bar, after a pipe that is drawn only when there are some. In a `Carousel` or a `MediaViewer` they stand still with the zoom controls through a turn and keep the focus when the next slide gives the same ones; when it does not, the carousel takes the focus. In a room too narrow for one row, the bar wraps instead of being cut off.
+
+  The keys and presses in something opened from a slide or a picture, such as a menu, no longer turn the `Carousel` or zoom or pan the `ZoomablePicture` around it.
+
+- 92c6f19: The hooks an application uses behave as their names say:
+
+  - `useSidePanelHold`: each call holds the panel by itself, so one write's end no longer lifts another's hold. A hold keeps the content it was started from, if content that is replaced has a `key`, and a hold from outside the panel's content no longer stops a closed panel from opening.
+  - `useSidePanel`: `toggle` compares the `surface`, so the button of another item shows that item instead of closing the panel. Content with its own state, such as a form, needs a `key` from the `surface`, as with `open`. `close` takes effect when it is called from the handler that opened the panel, and takes a `surface` to close only that item's content. `open`, `toggle` and `close` are the same functions on every render, so an effect can depend on them. Focus returns when `toggle` closes the panel from its own content, and when the component that opened the panel is removed.
+    `isHeld` says whether a hold keeps the panel open, to disable the buttons that open it.
+  - `useCollection`: the page is kept while the rows are briefly empty, such as while they are loaded again. `clearSearch` no longer moves focus; the button in the empty state still does. `filtering.noMatchState` also takes a function that receives `clearSearch`, for a custom button. The returned functions are the same on every render. A `pageSize` below `1` throws a `RangeError`.
+  - `useCarouselState`: `turnTo` a slide that is not in the set yet, such as one added in the same event handler, displays it when it arrives. `turnBy` and `turnTo` are the same functions on every render.
+  - `useFileDrop`: its options have a type, `UseFileDropOptions`.
+
+  `useSidePanelState`, its type `SidePanelState`, and `useIsDismissDisabled` are no longer exported. They had no use outside the package.
+
+  `useCarouselKeyboard` takes its second argument as options: write `useCarouselKeyboard(state, { isPending })` in place of `useCarouselKeyboard(state, isPending)`.
+
+- 83a5bf2: The muted text of a selected row, such as in a `Table`, a `GridList` or a `Tree`, reaches 4.5:1 in every built-in theme: Cobalt's and Rosé Pine's light modes have a slightly darker muted gray. The token contract now asks this of a theme of your own too: `surface-foreground` and `surface-foreground-muted` at 4.5:1 on `primary` at 10% and 12% over the surface.
+- 5b387d0: `SelectionTray` shows what a person has picked for one action, such as products to compare: a bar with a title, how many there are of the most there can be, the action, a control that folds it, and one that closes it and tells the app to clear what was picked (`onClose`); under them a card for each item, with its picture, name and remove control, and the places still empty. The app always renders it, and it shows while it has items. Its words are `Messages`' `selectionTray`.
+
+  `AppShell` takes `tray`, which stands under every page and takes its room from it, above the tab bar on a phone. It sets `--tray-offset` on the document's root element, and `ToastRegion` stands above it.
+
+- 05d1004: Patina supports server rendering, including React Server Components and the Next.js App Router:
+
+  - Every module with a component, a hook or a context is marked `'use client'`, so a server component imports from `@skonkwerks/patina` directly.
+  - Dates and times are written with ordinary spaces everywhere, so a time field's text is the same on the server and in the browser.
+  - `Calendar` and `RangeCalendar` mark the browser's today after hydration when the server is on another day.
+  - `TimeRangePicker` shows a local range in UTC in the server's HTML, and in the browser's time zone once the page is hydrated.
+  - `CartesianChart`, `PieChart`, `LaneChart` and `TimelineChart` take `initialWidth`, for server rendering only: the width at which the server draws the plot, which it cannot measure. Without it, the plot is drawn once the page is hydrated, as before. An app rendered in the browser alone does not need it.
+
+- 4cb03be: `InlineSeparator` is a mark between items on one line, in text or between controls: a pipe (the default, a thin line a little shorter than the text), a dot, a dash or a slash (`mark`), at the text's own size, in the muted color of its layer (`layer`), hidden from assistive technology. It brings no space of its own, so the row's gap, or its `className` in a line of text, sets the space around it. `InlineMetadata` draws its pipe with it, so its pipe is now that shorter, thinner line; its styles no longer have a `separator` slot.
+
+  `Tab` takes `tooltip`, the full name of a tab that shows only an icon: its tooltip on hover and keyboard focus, and its accessible name. It takes `end`, a sign at its end: `content`, something small such as a warning icon or a count, and `label`, what that says in words, read after the tab's name and shown after it in the tooltip. `TabList` takes `size='sm'`, with less space in and between its tabs, for a row of icons in a narrow column.
+
+- a82fbb9: Horizontal axes of `CartesianChart`, `LaneChart` and `TimelineChart` stay readable on narrow screens. A `tickInterval` that would put labels on top of each other is raised to a multiple that fits, category names included; a short time axis that had a single tick, such as one month of days, has at least two; and a tick on its own is labeled with its day or time instead of its year.
+- 5d2bebf: `TimelineChart` is a timeline chart, as a Gantt chart is: it shows things that started and ended, a row for each, on one time axis, such as the runs of a job or deliveries: a bar for when each ran, how long it took at its end, steps within it, how it ended, and a target it should have met. An open row runs to `now`, and events and thresholds stand on a row of their own over the others. A press pins a row's tooltip, or with `selectionMode='single'` selects the row, for a page that shows its details beside the chart; the rows' names are then a list. It zooms, has a legend of toggles, a table view, a filter row, a `BoardItem`'s menu and the same states as `CartesianChart`, and another `rangeKey` ends a zoom. More rows than `maxChartHeight` holds scroll under the axis. Its own words are `Messages`' `timelineChart`.
+
 ## 0.1.6
 
 ### Patch Changes
