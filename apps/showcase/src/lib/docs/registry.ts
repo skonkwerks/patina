@@ -111,7 +111,11 @@ import { toolbarDoc } from './toolbar.js';
 import { tooltipDoc } from './tooltip.js';
 import { treeDoc } from './tree.js';
 import type { ComponentDoc } from './types.js';
+import { useCarouselStateDoc } from './usecarouselstate.js';
 import { useCollectionDoc } from './usecollection.js';
+import { useDragAndDropDoc } from './usedraganddrop.js';
+import { useFileDropDoc } from './usefiledrop.js';
+import { useSidebarDoc } from './usesidebar.js';
 import { zoomablePictureDoc } from './zoomablepicture.js';
 
 /** The components that have a page of their own, each after the page it is part of. */
@@ -230,6 +234,10 @@ export const componentDocs: readonly ComponentDoc[] = [
   colorFieldDoc,
   colorSwatchDoc,
   colorSwatchPickerDoc,
+  useCarouselStateDoc,
+  useFileDropDoc,
+  useSidebarDoc,
+  useDragAndDropDoc,
 ];
 
 /** The pages about one way each to use a component, such as a chart of one type. */

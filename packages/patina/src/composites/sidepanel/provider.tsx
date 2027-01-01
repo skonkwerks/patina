@@ -3,12 +3,12 @@ import {
   useEffect,
   useId,
   useMemo,
-  useReducer,
+  useRef,
   useState,
 } from 'react';
 
 import { focusPageHeading } from '../../header/index.js';
-import type { SidePanelAction } from './action.js';
+import type { PanelOpening, SidePanelAction } from './action.js';
 import {
   type SidePanelActions,
   SidePanelActionsContext,
@@ -55,70 +55,79 @@ export type SidePanelProviderProps = {
  * around the pages and the `SidePanel`.
  */
 export const SidePanelProvider = ({ children }: SidePanelProviderProps) => {
-  const [state, dispatch] = useReducer(sidePanelReducer, initialPanelState);
+  const [state, setState] = useState(initialPanelState);
   const panelId = useId();
   const [contentTarget, setContentTarget] = useState<HTMLElement | null>(null);
+  // The state after every action so far, ahead of the render that shows it: an action taken later
+  // in the same handler, or after an `await` in it, is decided on what the panel shows by then, not
+  // on what it showed when the handler was made. Read and written by actions only, never in render.
+  const latest = useRef(initialPanelState);
 
-  // The actions an effect names, which need no answer, are made once, so such an effect does not
-  // run again whenever the panel changes.
-  const stable = useMemo(
-    () =>
-      ({
-        hold: (isHeld: boolean) =>
-          dispatch({ type: 'HOLD', payload: { isHeld } }),
-        unregister: (id: string) =>
-          dispatch({ type: 'UNREGISTER', payload: { id } }),
-        setContentTarget,
-      }) satisfies Pick<
-        SidePanelActions,
-        'hold' | 'unregister' | 'setContentTarget'
-      >,
-    [],
-  );
-
-  // A closing gives the focus back in the same call, while the panel's content still holds it, so
-  // it never falls to the document; unless the person is elsewhere on the page. Whether a closing
-  // takes effect is the reducer's answer, asked of the state this render holds; the reducer answers
-  // again, the same way, when React applies the action. While a modal opened from the content is
-  // open, React Aria keeps the page inert and nothing on it takes the focus: the closing then owes
-  // the focus, and gives it once the modal has left with the content (below).
-  const closing = (action: SidePanelAction, isOpenerRemoved = false) => {
-    if (sidePanelReducer(state, action) === state) {
-      return;
-    }
-    const panel = document.getElementById(panelId);
-    const target = isOpenerRemoved ? null : state.trigger;
-    if (!isFocusOnPage(panel)) {
-      giveFocus(target);
-      if (!isFocusOnPage(panel)) {
-        dispatch({ type: 'OWE_FOCUS', payload: { target } });
+  // Made once: an action reads nothing of a render, so an effect may name one and not run again.
+  const actions = useMemo((): SidePanelActions => {
+    const send = (action: SidePanelAction) => {
+      latest.current = sidePanelReducer(latest.current, action);
+      setState(latest.current);
+    };
+    const isRefused = (action: SidePanelAction) =>
+      sidePanelReducer(latest.current, action) === latest.current;
+    // A closing gives the focus back in the same call, while the panel's content still holds it, so
+    // it never falls to the document; unless the person is elsewhere on the page. While a modal
+    // opened from the content is open, React Aria keeps the page inert and nothing on it takes the
+    // focus: the closing then owes the focus, and gives it once the modal has left with the content
+    // (below).
+    const closing = (action: SidePanelAction, isOpenerRemoved = false) => {
+      if (isRefused(action)) {
+        return;
       }
-    }
-    dispatch(action);
-  };
+      const panel = document.getElementById(panelId);
+      const target = isOpenerRemoved ? null : latest.current.trigger;
+      if (!isFocusOnPage(panel)) {
+        giveFocus(target);
+        if (!isFocusOnPage(panel)) {
+          send({ type: 'OWE_FOCUS', payload: { target } });
+        }
+      }
+      send(action);
+    };
+    const isShown = ({ token }: PanelOpening) =>
+      latest.current.isOpen && latest.current.token === token;
+    return {
+      toggle: (opening, closes) => {
+        send({ type: 'TOGGLE', payload: { ...opening, closes } });
+        return isShown(opening);
+      },
+      open: (opening) => {
+        send({ type: 'OPEN', payload: opening });
+        return isShown(opening);
+      },
+      close: () => closing({ type: 'CLOSE' }),
+      end: (id, isOpenerRemoved, token) =>
+        closing(
+          { type: 'END', payload: { id, token, isOpenerRemoved } },
+          isOpenerRemoved,
+        ),
+      subjectGone: (id) => closing({ type: 'SUBJECT_GONE', payload: { id } }),
+      hold: (hold) => {
+        send({ type: 'HOLD', payload: hold });
+        return () => send({ type: 'RELEASE', payload: { key: hold.key } });
+      },
+      unregister: (id) => send({ type: 'UNREGISTER', payload: { id } }),
+      focusGiven: () => send({ type: 'FOCUS_GIVEN' }),
+      setContentTarget,
+    };
+  }, [panelId]);
 
   // React Aria lets go of the page once the modal's own effects are cleaned up, which happens
   // before this effect runs in the commit that removed the modal.
   const { focusOwed } = state;
+  const { focusGiven } = actions;
   useEffect(() => {
     if (focusOwed !== null) {
       giveFocus(focusOwed.target);
-      dispatch({ type: 'FOCUS_GIVEN' });
+      focusGiven();
     }
-  }, [focusOwed]);
-
-  const actions: SidePanelActions = {
-    ...stable,
-    toggle: (opening) => dispatch({ type: 'TOGGLE', payload: opening }),
-    open: (opening) => dispatch({ type: 'OPEN', payload: opening }),
-    close: () => closing({ type: 'CLOSE' }),
-    end: (id, isOpenerRemoved) =>
-      closing(
-        { type: 'END', payload: { id, isOpenerRemoved } },
-        isOpenerRemoved,
-      ),
-    subjectGone: (id) => closing({ type: 'SUBJECT_GONE', payload: { id } }),
-  };
+  }, [focusOwed, focusGiven]);
 
   return (
     <SidePanelIdContext value={panelId}>

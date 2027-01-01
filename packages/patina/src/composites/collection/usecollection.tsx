@@ -17,11 +17,19 @@ export type UseCollectionFiltering<T extends object> = {
   /** The fields to search. Defaults to all fields with a string or number value. */
   fields?: readonly (keyof T)[];
   /**
-   * The empty state displayed when no row matches. For a custom button that calls `clearSearch`,
-   * set `emptyState` on `Table` instead. Defaults to the `collection` messages with a button that
-   * clears the search.
+   * The empty state displayed when no row matches. A function receives `clearSearch` for a custom
+   * button; it also moves focus to the page heading, because the button is removed when rows are
+   * displayed again. Defaults to the `collection` messages with a button that clears the search.
    */
-  noMatchState?: TableEmptyState;
+  noMatchState?:
+    | TableEmptyState
+    | ((actions: UseCollectionNoMatchActions) => TableEmptyState);
+};
+
+/** The actions passed to a `noMatchState` function. */
+export type UseCollectionNoMatchActions = {
+  /** Clears the search and moves focus to the page heading. */
+  clearSearch: () => void;
 };
 
 /** The sorting of `useCollection`. */
@@ -37,7 +45,7 @@ export type UseCollectionSorting<T extends object> = {
 
 /** The pagination of `useCollection`. */
 export type UseCollectionPagination = {
-  /** The number of rows per page. */
+  /** The number of rows per page, `1` or more. */
   pageSize: number;
 };
 
@@ -65,10 +73,7 @@ export type UseCollectionResult<T extends object> = {
   filterProps: UseCollectionFilterProps;
   /** The properties for `Pagination`. Add an `aria-label`. */
   paginationProps: UseCollectionPaginationProps;
-  /**
-   * Clears the search and moves focus to the page heading, because the button that calls it is
-   * removed with the empty state.
-   */
+  /** Clears the search and returns to the first page. Focus does not move. */
   clearSearch: () => void;
 };
 
@@ -123,10 +128,7 @@ export const useCollection = <T extends object>(
     setFilterText(text);
     setPage(1);
   };
-  const clearSearch = () => {
-    search('');
-    focusPageHeading();
-  };
+  const clearSearch = () => search('');
   const matched = matchRows(items, filterText, filtering?.fields, contains);
   const sorted = sortRows(
     matched,
@@ -138,16 +140,29 @@ export const useCollection = <T extends object>(
       ? { pageCount: 1, page: 1, rows: sorted }
       : pageRows(sorted, pagination.pageSize, page);
   // A page past the last becomes the last, held as the page asked for (React allows state that
-  // follows from a render), so the table stays on it when the rows grow again.
-  if (shown.page !== page) {
+  // follows from a render), so the table stays on it when the rows grow again. No rows at all, as
+  // while they are read again, say nothing of the page, so the one asked for is kept for them.
+  if (items.length > 0 && shown.page !== page) {
     setPage(shown.page);
   }
 
-  const noMatchState: TableEmptyState = filtering?.noMatchState ?? {
-    title: words.noMatchTitle,
-    description: words.noMatchDescription,
-    actions: <Button onPress={clearSearch}>{words.clearSearchLabel}</Button>,
+  // The button that clears the search leaves with the no-match state, so the focus goes to the
+  // page's heading, which stays.
+  const clearFromNoMatch = () => {
+    clearSearch();
+    focusPageHeading();
   };
+  const given = filtering?.noMatchState;
+  const noMatchState: TableEmptyState =
+    typeof given === 'function'
+      ? given({ clearSearch: clearFromNoMatch })
+      : (given ?? {
+          title: words.noMatchTitle,
+          description: words.noMatchDescription,
+          actions: (
+            <Button onPress={clearFromNoMatch}>{words.clearSearchLabel}</Button>
+          ),
+        });
 
   return {
     items: shown.rows,

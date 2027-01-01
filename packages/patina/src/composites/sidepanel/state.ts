@@ -1,6 +1,13 @@
 /**
+ * A pending write that keeps the panel open, by the `useSidePanelHold` call that reports it, so one
+ * write's end never lifts another's hold. `token` is the opening it was started from, and the hold
+ * keeps only that one; null for a call outside the panel's content, which keeps whatever is shown.
+ */
+export type PanelHold = Readonly<{ key: string; token: string | null }>;
+
+/**
  * What the side panel shows, who opened it, and where the focus goes when it closes: the family's
- * own state. An app reads the part it may rely on through `useSidePanelState`.
+ * own state.
  */
 export type PanelState = Readonly<{
   /** The id of the opener (a `useSidePanel` caller) whose content the panel shows. */
@@ -15,12 +22,8 @@ export type PanelState = Readonly<{
    */
   trigger: EventTarget | null;
   isOpen: boolean;
-  /**
-   * Whether a write started from the panel's content is pending. While it is, nothing but that
-   * content closes the panel or replaces what it shows, so the write's outcome lands where it was
-   * started. What a hold refuses is decided in `sidePanelReducer` alone.
-   */
-  isHeld: boolean;
+  /** The pending writes; `isPanelHeld` says whether one of them keeps what is shown. */
+  holds: readonly PanelHold[];
   /**
    * Where the focus is still to go after a closing that could not give it at once, because a modal
    * opened from the panel's content made the page inert until it leaves: to `target`, or to the
@@ -35,6 +38,14 @@ export const initialPanelState: PanelState = {
   title: null,
   trigger: null,
   isOpen: false,
-  isHeld: false,
+  holds: [],
   focusOwed: null,
 };
+
+/**
+ * Whether a write started from what the panel shows is pending. While it is, nothing but that
+ * content closes the panel or replaces what it shows, so the write's outcome lands where it was
+ * started. What a hold refuses is decided in `sidePanelReducer` alone.
+ */
+export const isPanelHeld = ({ isOpen, token, holds }: PanelState): boolean =>
+  isOpen && holds.some((hold) => hold.token === null || hold.token === token);

@@ -23,7 +23,7 @@ const ComponentsPage = () => {
     <Page
       breadcrumbs={<Trail crumbs={[{ label: 'Components' }]} />}
       title='Components'
-      description='Examples and API reference for every component'
+      description='Examples and API reference for every component and hook'
       actions={
         <ToggleGroup
           aria-label='Arrange components'

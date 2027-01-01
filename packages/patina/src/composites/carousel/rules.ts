@@ -31,15 +31,14 @@ export const indicatorKind = (count: number): IndicatorKind => {
 };
 
 /**
- * Where a carousel is: the slide it shows, by identity, and the place that slide had. The place is
- * what is left when the slide itself leaves the set. Before the slide it opens on has been in the
- * set, the place names that slide and is awaited (`isAwaited`): the carousel shows the slide at
- * its place, the first, meanwhile, and goes to the awaited slide when it arrives.
+ * Where a carousel is: the slide it shows, by identity, and the place that slide had, which is what
+ * is left when the slide itself leaves the set. `awaited` is a slide asked for that the set does not
+ * hold yet: the carousel stays where it is meanwhile, and goes to that one when it arrives.
  */
 export type Place = Readonly<{
   id: Key | undefined;
   index: number;
-  isAwaited: boolean;
+  awaited?: Key;
 }>;
 
 /** An index inside a set of `count` slides; 0 for an empty set. */
@@ -49,7 +48,20 @@ export const clampIndex = (index: number, count: number): number =>
 /** The place of the slide at `index`, kept inside the set: one the carousel is on, not awaited. */
 export const placeAt = (ids: readonly Key[], index: number): Place => {
   const clamped = clampIndex(index, ids.length);
-  return { id: ids[clamped], index: clamped, isAwaited: false };
+  return { id: ids[clamped], index: clamped };
+};
+
+/**
+ * The place of the slide with `id`, asked for by the app; or, when the set does not hold it yet,
+ * such as one added in the same handler, the place the carousel is at, with that slide awaited.
+ */
+export const askedPlace = (
+  ids: readonly Key[],
+  place: Place,
+  id: Key,
+): Place => {
+  const index = ids.indexOf(id);
+  return index >= 0 ? placeAt(ids, index) : { ...place, awaited: id };
 };
 
 /**
@@ -61,13 +73,8 @@ export const openingPlace = (
   ids: readonly Key[],
   id: Key | undefined,
 ): Place => {
-  if (id === undefined) {
-    return placeAt(ids, 0);
-  }
-  const index = ids.indexOf(id);
-  return index >= 0
-    ? { id, index, isAwaited: false }
-    : { id, index: 0, isAwaited: true };
+  const first = placeAt(ids, 0);
+  return id === undefined ? first : askedPlace(ids, first, id);
 };
 
 /**
@@ -82,21 +89,21 @@ export const currentIndex = (ids: readonly Key[], place: Place): number => {
 
 /**
  * The place after the set changed under the carousel, or the same place when nothing is to change:
- * the place of its slide where it stands now; an awaited slide that has arrived, which is no
- * longer awaited; an awaited slide still to come, kept; or, when the slide it was on has left, the
- * slide now at its place, which the carousel follows from there. An empty set changes nothing.
+ * an awaited slide that has arrived; the place of its slide where it stands now; or, when the slide
+ * it was on has left, the slide now at its place, which the carousel follows from there. A slide
+ * still to come stays awaited. An empty set changes nothing.
  */
 export const followedPlace = (ids: readonly Key[], place: Place): Place => {
-  const found = place.id === undefined ? -1 : ids.indexOf(place.id);
-  if (found >= 0) {
-    return found === place.index && !place.isAwaited
-      ? place
-      : { id: place.id, index: found, isAwaited: false };
+  const { id, index, awaited } = place;
+  const arrived = awaited === undefined ? -1 : ids.indexOf(awaited);
+  if (arrived >= 0) {
+    return placeAt(ids, arrived);
   }
-  if (place.isAwaited || ids.length === 0) {
+  const found = id === undefined ? -1 : ids.indexOf(id);
+  if (found === index || (found < 0 && ids.length === 0)) {
     return place;
   }
-  return placeAt(ids, place.index);
+  return { ...place, ...placeAt(ids, found < 0 ? index : found) };
 };
 
 /**

@@ -114,4 +114,9 @@ describe('pageRows', () => {
   it('gives no pages, and page 1 empty, for no rows', () => {
     expect(pageRows([], 10, 4)).toEqual({ pageCount: 0, page: 1, rows: [] });
   });
+
+  it('refuses a page of no rows', () => {
+    expect(() => pageRows(many, 0, 1)).toThrow(RangeError);
+    expect(() => pageRows([], Number.NaN, 1)).toThrow(RangeError);
+  });
 });

@@ -186,18 +186,6 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'A table with search, sorting, pages and preferences',
   },
   {
-    name: 'useCollection',
-    aliases: [
-      'table search',
-      'client side sorting',
-      'collection hook',
-      'filter and sort',
-      'data grid',
-    ],
-    page: '/components/collections',
-    section: 'A table with search, sorting, pages and preferences',
-  },
-  {
     name: 'Pagination',
     aliases: ['pager', 'paging', 'page numbers', 'pages'],
     page: '/components/collections',
@@ -519,12 +507,6 @@ export const catalog: readonly CatalogEntry[] = [
   {
     name: 'Header',
     aliases: ['page header', 'section header', 'heading', 'title bar'],
-    page: '/components/navigation',
-    section: 'Section header',
-  },
-  {
-    name: 'useSidePanel',
-    aliases: ['side panel', 'drawer', 'help panel', 'split panel', 'inspector'],
     page: '/components/navigation',
     section: 'Section header',
   },
@@ -866,6 +848,54 @@ export const catalog: readonly CatalogEntry[] = [
     name: 'ThemePicker',
     aliases: ['color theme', 'theme switcher', 'palette', 'skin'],
     page: '/tracker',
+  },
+  // Hooks
+  {
+    name: 'useCollection',
+    aliases: [
+      'table search',
+      'client side sorting',
+      'collection hook',
+      'filter and sort',
+      'data grid',
+    ],
+    page: '/components/hooks',
+    section: 'Table data',
+  },
+  {
+    name: 'useSidePanel',
+    parts: ['useSidePanelHold', 'useCloseSidePanelWhenGone'],
+    aliases: ['side panel', 'drawer', 'help panel', 'split panel', 'inspector'],
+    page: '/components/hooks',
+    section: 'Side panel',
+  },
+  {
+    name: 'useCarouselState',
+    parts: ['useCarouselKeyboard'],
+    aliases: ['carousel state', 'current slide', 'slideshow state'],
+    page: '/components/hooks',
+    section: 'Carousel state',
+  },
+  {
+    name: 'useFileDrop',
+    aliases: [
+      'drop files on a list',
+      'file drag and drop',
+      'upload by dropping',
+    ],
+    page: '/components/hooks',
+    section: 'Dropped files',
+  },
+  {
+    name: 'useDragAndDrop',
+    aliases: ['dnd', 'sortable', 'reorder', 'drag to reorder', 'drag and drop'],
+    page: '/components/hooks',
+    section: 'Reordering',
+  },
+  {
+    name: 'useSidebar',
+    aliases: ['sidebar state', 'collapsed sidebar'],
+    page: '/components/hooks',
   },
 ];
 

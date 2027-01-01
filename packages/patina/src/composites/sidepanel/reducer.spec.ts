@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { PanelOpening, SidePanelAction } from './action.js';
 import { sidePanelReducer } from './reducer.js';
-import { initialPanelState, type PanelState } from './state.js';
+import { initialPanelState, isPanelHeld, type PanelState } from './state.js';
 
 // Stand-ins for the controls that opened the panel: the reducer holds them as data and never reads
 // them, so any event target will do where the spec has no DOM.
@@ -24,47 +24,57 @@ const opened = (id: string, token: string, trigger?: EventTarget) =>
     payload: opening(id, token, trigger),
   });
 
-const held = (state: PanelState) =>
-  apply(state, { type: 'HOLD', payload: { isHeld: true } });
+/** The state with a write of its own content pending. */
+const held = (state: PanelState, key = 'save') =>
+  apply(state, { type: 'HOLD', payload: { key, token: state.token } });
 
-const end = (id: string): SidePanelAction => ({
+const end = (id: string, token?: string): SidePanelAction => ({
   type: 'END',
-  payload: { id, isOpenerRemoved: false },
+  payload: { id, token, isOpenerRemoved: false },
 });
+
+const toggle = (
+  payload: PanelOpening,
+  closes: string | null = null,
+): SidePanelAction => ({ type: 'TOGGLE', payload: { ...payload, closes } });
 
 describe('sidePanelReducer', () => {
   it('opens an opener’s content with its token and trigger, and the same control closes it', () => {
-    const shown = apply(initialPanelState, {
-      type: 'TOGGLE',
-      payload: opening('help', 'h1', helpControl),
-    });
+    const shown = apply(
+      initialPanelState,
+      toggle(opening('help', 'h1', helpControl)),
+    );
     expect(shown).toEqual({
       activeId: 'help',
       token: 'h1',
       title: 'Title h1',
       trigger: helpControl,
       isOpen: true,
-      isHeld: false,
+      holds: [],
       focusOwed: null,
     });
+    expect(apply(shown, toggle(opening('help', 'h2'), 'h1'))).toEqual({
+      ...shown,
+      isOpen: false,
+    });
+  });
+
+  it('shows another subject of the same opener when its control toggles', () => {
     expect(
-      apply(shown, { type: 'TOGGLE', payload: opening('help', 'h2') }),
-    ).toEqual({ ...shown, isOpen: false });
+      apply(opened('edit', 'alpha'), toggle(opening('edit', 'beta'))),
+    ).toMatchObject({ token: 'beta', isOpen: true });
   });
 
   it('replaces what it shows when another opener opens, without closing', () => {
     expect(
-      apply(opened('help', 'h1', helpControl), {
-        type: 'TOGGLE',
-        payload: opening('edit', 'e1'),
-      }),
+      apply(opened('help', 'h1', helpControl), toggle(opening('edit', 'e1'))),
     ).toEqual({
       activeId: 'edit',
       token: 'e1',
       title: 'Title e1',
       trigger: editControl,
       isOpen: true,
-      isHeld: false,
+      holds: [],
       focusOwed: null,
     });
   });
@@ -88,7 +98,7 @@ describe('sidePanelReducer', () => {
     const state = held(opened('edit', 'e1'));
     for (const action of [
       { type: 'OPEN', payload: opening('help', 'h1') },
-      { type: 'TOGGLE', payload: opening('edit', 'e2') },
+      toggle(opening('edit', 'e2'), 'e1'),
       { type: 'CLOSE' },
       { type: 'SUBJECT_GONE', payload: { id: 'edit' } },
     ] satisfies SidePanelAction[]) {
@@ -96,13 +106,20 @@ describe('sidePanelReducer', () => {
     }
   });
 
-  it('lets the shown content end it while held, and the hold ends with it', () => {
-    expect(apply(held(opened('edit', 'e1')), end('edit'))).toEqual({
-      ...opened('edit', 'e1'),
-      isOpen: false,
-      isHeld: false,
-      focusOwed: null,
-    });
+  it('lets the shown content end it while held, and its hold keeps nothing after', () => {
+    const ended = apply(held(opened('edit', 'e1')), end('edit'));
+    expect(ended.isOpen).toBe(false);
+    expect(isPanelHeld(ended)).toBe(false);
+    // Before the content has left and released its hold, another opening is taken and can close.
+    const next = apply(ended, { type: 'OPEN', payload: opening('help', 'h1') });
+    expect(next.token).toBe('h1');
+    expect(apply(next, { type: 'CLOSE' }).isOpen).toBe(false);
+  });
+
+  it('ends only the opening named, not a later one of the same opener', () => {
+    const later = opened('edit', 'e2');
+    expect(apply(later, end('edit', 'e1'))).toBe(later);
+    expect(apply(later, end('edit', 'e2')).isOpen).toBe(false);
   });
 
   it('closes the same way whether or not the write removed the opener', () => {
@@ -126,10 +143,25 @@ describe('sidePanelReducer', () => {
     ).toBe(false);
   });
 
-  it('records a hold, and refuses a hold it already has', () => {
-    const state = held(opened('edit', 'e1'));
-    expect(state.isHeld).toBe(true);
-    expect(held(state)).toBe(state);
+  it('is held until every hold of what it shows has ended', () => {
+    const both = held(held(opened('edit', 'e1'), 'save'), 'upload');
+    const one = apply(both, { type: 'RELEASE', payload: { key: 'upload' } });
+    expect(isPanelHeld(one)).toBe(true);
+    expect(
+      isPanelHeld(apply(one, { type: 'RELEASE', payload: { key: 'save' } })),
+    ).toBe(false);
+  });
+
+  it('is held from outside its content only while it is open', () => {
+    const outside: SidePanelAction = {
+      type: 'HOLD',
+      payload: { key: 'page', token: null },
+    };
+    const closed = apply(initialPanelState, outside);
+    expect(isPanelHeld(closed)).toBe(false);
+    const shown = apply(closed, { type: 'OPEN', payload: opening('a', 'a1') });
+    expect(shown.token).toBe('a1');
+    expect(isPanelHeld(shown)).toBe(true);
   });
 
   it('closes when the shown opener leaves, and ignores any other leaving', () => {

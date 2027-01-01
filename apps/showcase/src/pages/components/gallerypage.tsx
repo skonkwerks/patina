@@ -38,7 +38,7 @@ export const GalleryPage = ({
         <section className='flex flex-col gap-3'>
           <Header
             variant='section'
-            title='Components'
+            title={group === '/components/hooks' ? 'Hooks' : 'Components'}
             description='Examples and API reference for each'
           />
           <ComponentLinks

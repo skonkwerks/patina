@@ -64,6 +64,7 @@ import { Route as ComponentsGridlistrowRouteImport } from './routes/components/g
 import { Route as ComponentsGridlisttileRouteImport } from './routes/components/gridlisttile';
 import { Route as ComponentsHeaderRouteImport } from './routes/components/header';
 import { Route as ComponentsHeroRouteImport } from './routes/components/hero';
+import { Route as ComponentsHooksRouteImport } from './routes/components/hooks';
 import { Route as ComponentsIconbuttonRouteImport } from './routes/components/iconbutton';
 import { Route as ComponentsIconmarkRouteImport } from './routes/components/iconmark';
 import { Route as ComponentsImageoverlayRouteImport } from './routes/components/imageoverlay';
@@ -137,7 +138,11 @@ import { Route as ComponentsTokenfieldRouteImport } from './routes/components/to
 import { Route as ComponentsToolbarRouteImport } from './routes/components/toolbar';
 import { Route as ComponentsTooltipRouteImport } from './routes/components/tooltip';
 import { Route as ComponentsTreeRouteImport } from './routes/components/tree';
+import { Route as ComponentsUsecarouselstateRouteImport } from './routes/components/usecarouselstate';
 import { Route as ComponentsUsecollectionRouteImport } from './routes/components/usecollection';
+import { Route as ComponentsUsedraganddropRouteImport } from './routes/components/usedraganddrop';
+import { Route as ComponentsUsefiledropRouteImport } from './routes/components/usefiledrop';
+import { Route as ComponentsUsesidebarRouteImport } from './routes/components/usesidebar';
 import { Route as ComponentsZoomablepictureRouteImport } from './routes/components/zoomablepicture';
 import { Route as TrackerIndexRouteImport } from './routes/tracker/index';
 import { Route as TrackerSettingsRouteImport } from './routes/tracker/settings';
@@ -429,6 +434,11 @@ const ComponentsHeaderRoute = ComponentsHeaderRouteImport.update({
 const ComponentsHeroRoute = ComponentsHeroRouteImport.update({
   id: '/components/hero',
   path: '/components/hero',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsHooksRoute = ComponentsHooksRouteImport.update({
+  id: '/components/hooks',
+  path: '/components/hooks',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsIconbuttonRoute = ComponentsIconbuttonRouteImport.update({
@@ -800,9 +810,31 @@ const ComponentsTreeRoute = ComponentsTreeRouteImport.update({
   path: '/components/tree',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsUsecarouselstateRoute =
+  ComponentsUsecarouselstateRouteImport.update({
+    id: '/components/usecarouselstate',
+    path: '/components/usecarouselstate',
+    getParentRoute: () => rootRouteImport,
+  } as any);
 const ComponentsUsecollectionRoute = ComponentsUsecollectionRouteImport.update({
   id: '/components/usecollection',
   path: '/components/usecollection',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsUsedraganddropRoute =
+  ComponentsUsedraganddropRouteImport.update({
+    id: '/components/usedraganddrop',
+    path: '/components/usedraganddrop',
+    getParentRoute: () => rootRouteImport,
+  } as any);
+const ComponentsUsefiledropRoute = ComponentsUsefiledropRouteImport.update({
+  id: '/components/usefiledrop',
+  path: '/components/usefiledrop',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsUsesidebarRoute = ComponentsUsesidebarRouteImport.update({
+  id: '/components/usesidebar',
+  path: '/components/usesidebar',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsZoomablepictureRoute =
@@ -918,6 +950,7 @@ export interface FileRoutesByFullPath {
   '/components/gridlisttile': typeof ComponentsGridlisttileRoute;
   '/components/header': typeof ComponentsHeaderRoute;
   '/components/hero': typeof ComponentsHeroRoute;
+  '/components/hooks': typeof ComponentsHooksRoute;
   '/components/iconbutton': typeof ComponentsIconbuttonRoute;
   '/components/iconmark': typeof ComponentsIconmarkRoute;
   '/components/imageoverlay': typeof ComponentsImageoverlayRoute;
@@ -991,7 +1024,11 @@ export interface FileRoutesByFullPath {
   '/components/toolbar': typeof ComponentsToolbarRoute;
   '/components/tooltip': typeof ComponentsTooltipRoute;
   '/components/tree': typeof ComponentsTreeRoute;
+  '/components/usecarouselstate': typeof ComponentsUsecarouselstateRoute;
   '/components/usecollection': typeof ComponentsUsecollectionRoute;
+  '/components/usedraganddrop': typeof ComponentsUsedraganddropRoute;
+  '/components/usefiledrop': typeof ComponentsUsefiledropRoute;
+  '/components/usesidebar': typeof ComponentsUsesidebarRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
@@ -1060,6 +1097,7 @@ export interface FileRoutesByTo {
   '/components/gridlisttile': typeof ComponentsGridlisttileRoute;
   '/components/header': typeof ComponentsHeaderRoute;
   '/components/hero': typeof ComponentsHeroRoute;
+  '/components/hooks': typeof ComponentsHooksRoute;
   '/components/iconbutton': typeof ComponentsIconbuttonRoute;
   '/components/iconmark': typeof ComponentsIconmarkRoute;
   '/components/imageoverlay': typeof ComponentsImageoverlayRoute;
@@ -1133,7 +1171,11 @@ export interface FileRoutesByTo {
   '/components/toolbar': typeof ComponentsToolbarRoute;
   '/components/tooltip': typeof ComponentsTooltipRoute;
   '/components/tree': typeof ComponentsTreeRoute;
+  '/components/usecarouselstate': typeof ComponentsUsecarouselstateRoute;
   '/components/usecollection': typeof ComponentsUsecollectionRoute;
+  '/components/usedraganddrop': typeof ComponentsUsedraganddropRoute;
+  '/components/usefiledrop': typeof ComponentsUsefiledropRoute;
+  '/components/usesidebar': typeof ComponentsUsesidebarRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components': typeof ComponentsIndexRoute;
@@ -1203,6 +1245,7 @@ export interface FileRoutesById {
   '/components/gridlisttile': typeof ComponentsGridlisttileRoute;
   '/components/header': typeof ComponentsHeaderRoute;
   '/components/hero': typeof ComponentsHeroRoute;
+  '/components/hooks': typeof ComponentsHooksRoute;
   '/components/iconbutton': typeof ComponentsIconbuttonRoute;
   '/components/iconmark': typeof ComponentsIconmarkRoute;
   '/components/imageoverlay': typeof ComponentsImageoverlayRoute;
@@ -1276,7 +1319,11 @@ export interface FileRoutesById {
   '/components/toolbar': typeof ComponentsToolbarRoute;
   '/components/tooltip': typeof ComponentsTooltipRoute;
   '/components/tree': typeof ComponentsTreeRoute;
+  '/components/usecarouselstate': typeof ComponentsUsecarouselstateRoute;
   '/components/usecollection': typeof ComponentsUsecollectionRoute;
+  '/components/usedraganddrop': typeof ComponentsUsedraganddropRoute;
+  '/components/usefiledrop': typeof ComponentsUsefiledropRoute;
+  '/components/usesidebar': typeof ComponentsUsesidebarRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
@@ -1347,6 +1394,7 @@ export interface FileRouteTypes {
     | '/components/gridlisttile'
     | '/components/header'
     | '/components/hero'
+    | '/components/hooks'
     | '/components/iconbutton'
     | '/components/iconmark'
     | '/components/imageoverlay'
@@ -1420,7 +1468,11 @@ export interface FileRouteTypes {
     | '/components/toolbar'
     | '/components/tooltip'
     | '/components/tree'
+    | '/components/usecarouselstate'
     | '/components/usecollection'
+    | '/components/usedraganddrop'
+    | '/components/usefiledrop'
+    | '/components/usesidebar'
     | '/components/zoomablepicture'
     | '/tracker/settings'
     | '/components/'
@@ -1489,6 +1541,7 @@ export interface FileRouteTypes {
     | '/components/gridlisttile'
     | '/components/header'
     | '/components/hero'
+    | '/components/hooks'
     | '/components/iconbutton'
     | '/components/iconmark'
     | '/components/imageoverlay'
@@ -1562,7 +1615,11 @@ export interface FileRouteTypes {
     | '/components/toolbar'
     | '/components/tooltip'
     | '/components/tree'
+    | '/components/usecarouselstate'
     | '/components/usecollection'
+    | '/components/usedraganddrop'
+    | '/components/usefiledrop'
+    | '/components/usesidebar'
     | '/components/zoomablepicture'
     | '/tracker/settings'
     | '/components'
@@ -1631,6 +1688,7 @@ export interface FileRouteTypes {
     | '/components/gridlisttile'
     | '/components/header'
     | '/components/hero'
+    | '/components/hooks'
     | '/components/iconbutton'
     | '/components/iconmark'
     | '/components/imageoverlay'
@@ -1704,7 +1762,11 @@ export interface FileRouteTypes {
     | '/components/toolbar'
     | '/components/tooltip'
     | '/components/tree'
+    | '/components/usecarouselstate'
     | '/components/usecollection'
+    | '/components/usedraganddrop'
+    | '/components/usefiledrop'
+    | '/components/usesidebar'
     | '/components/zoomablepicture'
     | '/tracker/settings'
     | '/components/'
@@ -1774,6 +1836,7 @@ export interface RootRouteChildren {
   ComponentsGridlisttileRoute: typeof ComponentsGridlisttileRoute;
   ComponentsHeaderRoute: typeof ComponentsHeaderRoute;
   ComponentsHeroRoute: typeof ComponentsHeroRoute;
+  ComponentsHooksRoute: typeof ComponentsHooksRoute;
   ComponentsIconbuttonRoute: typeof ComponentsIconbuttonRoute;
   ComponentsIconmarkRoute: typeof ComponentsIconmarkRoute;
   ComponentsImageoverlayRoute: typeof ComponentsImageoverlayRoute;
@@ -1847,7 +1910,11 @@ export interface RootRouteChildren {
   ComponentsToolbarRoute: typeof ComponentsToolbarRoute;
   ComponentsTooltipRoute: typeof ComponentsTooltipRoute;
   ComponentsTreeRoute: typeof ComponentsTreeRoute;
+  ComponentsUsecarouselstateRoute: typeof ComponentsUsecarouselstateRoute;
   ComponentsUsecollectionRoute: typeof ComponentsUsecollectionRoute;
+  ComponentsUsedraganddropRoute: typeof ComponentsUsedraganddropRoute;
+  ComponentsUsefiledropRoute: typeof ComponentsUsefiledropRoute;
+  ComponentsUsesidebarRoute: typeof ComponentsUsesidebarRoute;
   ComponentsZoomablepictureRoute: typeof ComponentsZoomablepictureRoute;
   TrackerSettingsRoute: typeof TrackerSettingsRoute;
   ComponentsIndexRoute: typeof ComponentsIndexRoute;
@@ -2247,6 +2314,13 @@ declare module '@tanstack/react-router' {
       path: '/components/hero';
       fullPath: '/components/hero';
       preLoaderRoute: typeof ComponentsHeroRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/hooks': {
+      id: '/components/hooks';
+      path: '/components/hooks';
+      fullPath: '/components/hooks';
+      preLoaderRoute: typeof ComponentsHooksRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/iconbutton': {
@@ -2760,11 +2834,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsTreeRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/usecarouselstate': {
+      id: '/components/usecarouselstate';
+      path: '/components/usecarouselstate';
+      fullPath: '/components/usecarouselstate';
+      preLoaderRoute: typeof ComponentsUsecarouselstateRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/usecollection': {
       id: '/components/usecollection';
       path: '/components/usecollection';
       fullPath: '/components/usecollection';
       preLoaderRoute: typeof ComponentsUsecollectionRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/usedraganddrop': {
+      id: '/components/usedraganddrop';
+      path: '/components/usedraganddrop';
+      fullPath: '/components/usedraganddrop';
+      preLoaderRoute: typeof ComponentsUsedraganddropRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/usefiledrop': {
+      id: '/components/usefiledrop';
+      path: '/components/usefiledrop';
+      fullPath: '/components/usefiledrop';
+      preLoaderRoute: typeof ComponentsUsefiledropRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/usesidebar': {
+      id: '/components/usesidebar';
+      path: '/components/usesidebar';
+      fullPath: '/components/usesidebar';
+      preLoaderRoute: typeof ComponentsUsesidebarRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/zoomablepicture': {
@@ -2902,6 +3004,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsGridlisttileRoute: ComponentsGridlisttileRoute,
   ComponentsHeaderRoute: ComponentsHeaderRoute,
   ComponentsHeroRoute: ComponentsHeroRoute,
+  ComponentsHooksRoute: ComponentsHooksRoute,
   ComponentsIconbuttonRoute: ComponentsIconbuttonRoute,
   ComponentsIconmarkRoute: ComponentsIconmarkRoute,
   ComponentsImageoverlayRoute: ComponentsImageoverlayRoute,
@@ -2975,7 +3078,11 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsToolbarRoute: ComponentsToolbarRoute,
   ComponentsTooltipRoute: ComponentsTooltipRoute,
   ComponentsTreeRoute: ComponentsTreeRoute,
+  ComponentsUsecarouselstateRoute: ComponentsUsecarouselstateRoute,
   ComponentsUsecollectionRoute: ComponentsUsecollectionRoute,
+  ComponentsUsedraganddropRoute: ComponentsUsedraganddropRoute,
+  ComponentsUsefiledropRoute: ComponentsUsefiledropRoute,
+  ComponentsUsesidebarRoute: ComponentsUsesidebarRoute,
   ComponentsZoomablepictureRoute: ComponentsZoomablepictureRoute,
   TrackerSettingsRoute: TrackerSettingsRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,

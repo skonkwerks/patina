@@ -5,10 +5,11 @@ import { IconButton } from '../../aria/iconbutton/index.js';
 import { ScrollBars } from '../../scrollbars/bars.js';
 import {
   SidePanelTargetContext,
+  usePanelState,
   useSidePanelActions,
   useSidePanelId,
-  useSidePanelState,
 } from './context.js';
+import { isPanelHeld } from './state.js';
 import { sidePanelStyles } from './styles.js';
 
 /** The custom property that says how much room the side panel takes at the right edge. */
@@ -25,7 +26,8 @@ export type SidePanelProps = {
  * as the CSS variable `--side-panel-offset`.
  */
 export const SidePanel = ({ closeLabel }: SidePanelProps) => {
-  const { isOpen, title, isHeld } = useSidePanelState();
+  const state = usePanelState();
+  const { isOpen, title } = state;
   const { close, setContentTarget } = useSidePanelActions();
   const body = use(SidePanelTargetContext);
   const panelId = useSidePanelId();
@@ -116,7 +118,7 @@ export const SidePanel = ({ closeLabel }: SidePanelProps) => {
               radius='full'
               aria-label={closeLabel}
               // While a write started from the panel is pending, nothing closes it.
-              isDisabled={isHeld}
+              isDisabled={isPanelHeld(state)}
               onPress={close}
             >
               <IconX aria-hidden className={styles.closeIcon()} />

@@ -4,6 +4,7 @@ import {
   IconCalendarTime,
   IconChartBar,
   IconClick,
+  IconCode,
   IconColorSwatch,
   IconForms,
   IconHome,
@@ -58,6 +59,7 @@ const galleryIcons: Record<(typeof galleryGroups)[number]['href'], ReactNode> =
     '/components/dashboard': <IconChartBar aria-hidden />,
     '/components/people': <IconUsers aria-hidden />,
     '/components/media': <IconPhoto aria-hidden />,
+    '/components/hooks': <IconCode aria-hidden />,
   };
 
 /** The site's sidebar: the sample app's pages, then the gallery's, with the theme mode at its foot. */

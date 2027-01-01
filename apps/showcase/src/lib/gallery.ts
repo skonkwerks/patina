@@ -76,6 +76,12 @@ export const galleryGroups = [
     description:
       'Media viewers, strips, carousels, pictures compared, a tray of what was picked, drop zones and file pickers',
   },
+  {
+    href: '/components/hooks',
+    title: 'Hooks',
+    description:
+      'Table data, the side panel, carousel state, dropped files and reordering',
+  },
 ] as const;
 
 /** The address of one gallery page. */

@@ -1,6 +1,11 @@
 import { useState } from 'react';
 
-import { Button, TextField, useSidePanel } from '@skonkwerks/patina';
+import {
+  Button,
+  TextField,
+  useSidePanel,
+  useSidePanelHold,
+} from '@skonkwerks/patina';
 
 type Customer = { id: string; name: string };
 
@@ -12,10 +17,22 @@ const CustomerForm = ({
   onSave: (name: string) => void;
 }) => {
   const [name, setName] = useState(customer.name);
+  const [isSaving, setIsSaving] = useState(false);
+  useSidePanelHold(isSaving);
+  const save = () => {
+    setIsSaving(true);
+    // An application sends the request here.
+    setTimeout(() => onSave(name), 1000);
+  };
   return (
     <div className='flex flex-col items-start gap-4'>
       <TextField label='Name' value={name} onChange={setName} />
-      <Button tone='primary' variant='solid' onPress={() => onSave(name)}>
+      <Button
+        tone='primary'
+        variant='solid'
+        isPending={isSaving}
+        onPress={save}
+      >
         Save
       </Button>
     </div>

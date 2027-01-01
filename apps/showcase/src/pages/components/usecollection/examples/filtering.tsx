@@ -21,24 +21,18 @@ const orders = [
 const SearchedOrders = () => {
   const collection = useCollection(orders, {
     emptyState: { title: 'No orders' },
-    filtering: { fields: ['customer'] },
+    filtering: {
+      fields: ['customer'],
+      noMatchState: ({ clearSearch }) => ({
+        title: 'No customer found',
+        actions: <Button onPress={clearSearch}>Show all orders</Button>,
+      }),
+    },
   });
   return (
     <Table
       aria-label='Orders'
       {...collection.tableProps}
-      emptyState={
-        collection.matchCount === 0
-          ? {
-              title: 'No customer found',
-              actions: (
-                <Button onPress={collection.clearSearch}>
-                  Show all orders
-                </Button>
-              ),
-            }
-          : collection.tableProps.emptyState
-      }
       filter={<TextFilter label='Find orders' {...collection.filterProps} />}
     >
       <TableHeader>

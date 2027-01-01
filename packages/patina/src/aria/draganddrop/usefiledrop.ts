@@ -5,32 +5,37 @@ import {
   readDroppedFiles,
 } from '../../internal/droppedfiles.js';
 
-/**
- * A collection's file drop, from `useFileDrop`, given to a collection such as `GridList` as `fileDrop`.
- * The collection draws the frame of a list that takes files while the drop is enabled.
- */
+/** The options of `useFileDrop`. */
+export type UseFileDropOptions = Readonly<{
+  /** Whether dropping is disabled. Defaults to `false`. */
+  isDisabled?: boolean;
+  /** Whether several files can be dropped at once. Defaults to `true`. */
+  allowsMultiple?: boolean;
+  /** Called with the dropped files. */
+  onFiles: (files: File[]) => void;
+  /** Called when a drop contains no usable file, with the reason. */
+  onDropError: (reason: DropFailureReason) => void;
+}>;
+
+/** The value returned by `useFileDrop`, for the `fileDrop` property of a collection. */
 export type FileDrop = Readonly<{
+  /** The drag and drop hooks of React Aria. Used by the collection. */
   hooks: DragAndDropHooks;
+  /** Whether dropping is disabled. */
   isDisabled: boolean;
 }>;
 
 /**
- * Makes a collection a target for files dropped on it as a whole. Files reach `onFiles`; a drop that
- * gave none is reported through `onDropError`, as `DropZone` does. Disabled, the drop refuses files,
- * and the collection keeps the same hooks: React Aria's collection calls them as React hooks, so a
- * collection whose hooks come and go between renders breaks the rules of hooks and throws.
+ * Accepts files dropped anywhere on a collection, such as `GridList` or `MediaStrip`. Pass the
+ * returned value to its `fileDrop` property. To disable dropping, set `isDisabled` instead of
+ * removing `fileDrop`. Files cannot be dropped with the keyboard, so also provide a `FilePicker`.
  */
 export const useFileDrop = ({
   isDisabled = false,
   allowsMultiple = true,
   onFiles,
   onDropError,
-}: Readonly<{
-  isDisabled?: boolean;
-  allowsMultiple?: boolean;
-  onFiles: (files: File[]) => void;
-  onDropError: (reason: DropFailureReason) => void;
-}>): FileDrop => ({
+}: UseFileDropOptions): FileDrop => ({
   hooks: useDragAndDrop({
     isDisabled,
     getDropOperation: () => 'copy',

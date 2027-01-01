@@ -117,7 +117,11 @@ export type ComponentSlug =
   | 'colorslider'
   | 'colorfield'
   | 'colorswatch'
-  | 'colorswatchpicker';
+  | 'colorswatchpicker'
+  | 'usecarouselstate'
+  | 'usefiledrop'
+  | 'usesidebar'
+  | 'usedraganddrop';
 
 /**
  * A component's page as data, which the site draws and `/components/<page>.md` writes for coding

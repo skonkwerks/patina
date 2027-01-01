@@ -2,10 +2,10 @@ import { useState } from 'react';
 import type { Key } from 'react-aria-components';
 
 import {
+  askedPlace,
   currentIndex,
   followedPlace,
   openingPlace,
-  placeAt,
   turnedPlace,
 } from './rules.js';
 
@@ -25,7 +25,10 @@ export type CarouselState<T extends CarouselItem> = Readonly<{
   current: T | undefined;
   /** Moves to the previous (`-1`) or next (`1`) slide. No effect past the first or last slide. */
   turnBy: (step: -1 | 1) => void;
-  /** Moves to the slide with the given `id`. No effect when it does not exist. */
+  /**
+   * Moves to the slide with the given `id`. If the slide is not in the set yet, such as one added in
+   * the same event handler, it is displayed when it arrives, unless the slide is changed before.
+   */
   turnTo: (id: Key) => void;
 }>;
 
@@ -64,11 +67,6 @@ export const useCarouselState = <T extends CarouselItem>({
     index,
     current: items[index],
     turnBy: (step) => setPlace((at) => turnedPlace(ids, at, step)),
-    turnTo: (id) => {
-      const found = ids.indexOf(id);
-      if (found >= 0) {
-        setPlace(placeAt(ids, found));
-      }
-    },
+    turnTo: (id) => setPlace((at) => askedPlace(ids, at, id)),
   };
 };

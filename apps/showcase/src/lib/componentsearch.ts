@@ -100,8 +100,9 @@ const byName = new Map(entries.map((entry) => [entry.name, entry]));
 const alphabetical = [...entries].sort((a, b) => a.name.localeCompare(b.name));
 
 /**
- * The components a search finds, the best match first, and first of all the one the search names
- * exactly ("date picker" is `DatePicker`); every component, by name, while nothing is typed.
+ * The components a search finds, the best match first, and before the rest the one the search names
+ * exactly ("date picker" is `DatePicker`), then those whose names start with it ("carou" is
+ * `Carousel` before `useCarouselState`); every component, by name, while nothing is typed.
  */
 export const searchComponents = (query: string): readonly CatalogEntry[] => {
   if (query.trim() === '') {
@@ -119,10 +120,15 @@ export const searchComponents = (query: string): readonly CatalogEntry[] => {
           },
     )
     .flatMap((result) => byName.get(String(result.id)) ?? []);
-  return [
-    ...found.filter((entry) => compact(entry.name) === named),
-    ...found.filter((entry) => compact(entry.name) !== named),
-  ];
+  const closeness = ({ name }: CatalogEntry) => {
+    const text = compact(name);
+    if (text === named) {
+      return 0;
+    }
+    return text.startsWith(named) ? 1 : 2;
+  };
+  // The sort keeps the index's order among those as close.
+  return [...found].sort((a, b) => closeness(a) - closeness(b));
 };
 
 /** The component whose name is `name`, as the search gives it back, if there is one. */

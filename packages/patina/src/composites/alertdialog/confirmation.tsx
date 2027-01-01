@@ -1,7 +1,8 @@
 import { Text } from 'react-aria-components';
 
 import { Button } from '../../aria/button/index.js';
-import { DialogCancel, useIsDismissDisabled } from '../../aria/dialog/index.js';
+import { useIsDismissDisabled } from '../../aria/dialog/context.js';
+import { DialogCancel } from '../../aria/dialog/index.js';
 import InPlace from './inplace.js';
 import type { Question } from './question.js';
 import { confirmationStyles } from './styles.js';

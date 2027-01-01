@@ -1352,3 +1352,42 @@ export const DragFromATextField: Story = {
     await expect(status).toHaveTextContent('1 of 3');
   },
 };
+
+/** A carousel whose page adds a picture and shows it in the same handler, as an upload does. */
+const AddingCarousel = () => {
+  const [items, setItems] = useState(() => pictures(3));
+  const state = useCarouselState({ items });
+  return (
+    <div className='flex flex-col items-start gap-3'>
+      <Carousel
+        {...carouselText}
+        state={state}
+        aria-label='Pictures'
+        shape={{ width: 4, height: 3 }}
+        renderSlide={(picture) => <PictureSlide picture={picture} />}
+        className='w-full max-w-xl'
+      />
+      <Button
+        onPress={() => {
+          setItems(pictures(4));
+          state.turnTo('picture-4');
+        }}
+      >
+        Add a picture
+      </Button>
+      <p>Shown: {String(state.current?.id)}</p>
+    </div>
+  );
+};
+
+/** `turnTo` a slide added in the same handler shows it once it is in the set. */
+export const ShowsAnAddedSlide: Story = {
+  render: () => <AddingCarousel />,
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByText('Shown: picture-1')).toBeVisible();
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Add a picture' }),
+    );
+    await expect(await canvas.findByText('Shown: picture-4')).toBeVisible();
+  },
+};

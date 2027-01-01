@@ -4,7 +4,7 @@ export const useCollectionDoc: ComponentDoc = {
   name: 'useCollection',
   slug: 'usecollection',
   title: 'useCollection',
-  group: '/components/collections',
+  group: '/components/hooks',
   source: 'composites/collection',
   summary:
     'A hook that filters, sorts and paginates the rows of a table in the browser.',
@@ -35,20 +35,21 @@ export const useCollectionDoc: ComponentDoc = {
     },
     {
       title: 'Searched fields and no matches',
-      text: '`fields` limits the search. To replace the message for a search without matches, set `emptyState` on `Table` when `matchCount` is `0`, with a button that calls `clearSearch`. Use `noMatchState` for a message without a button.',
+      text: '`fields` limits the search. `noMatchState` replaces the message for a search without matches. Its function receives `clearSearch` for a button.',
       file: 'filtering',
     },
   ],
   interactions: [],
   accessibility: [
     '`TextFilter` announces the number of matches after the user stops typing.',
-    '`clearSearch` moves focus to the page heading, because the button that calls it is removed when rows are displayed again.',
+    'The button in the empty state moves focus to the page heading, because it is removed when rows are displayed again. So does the `clearSearch` passed to `noMatchState`. The returned `clearSearch` does not move focus.',
     'When rows can be selected, do not apply an action to rows that the search hides.',
   ],
   properties: { main: [], groups: [] },
   types: [
     'UseCollectionOptions',
     'UseCollectionFiltering',
+    'UseCollectionNoMatchActions',
     'UseCollectionSorting',
     'UseCollectionPagination',
     'UseCollectionResult',

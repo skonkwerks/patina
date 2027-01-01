@@ -1,7 +1,14 @@
+import { IconBook } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 
-import { Header, LinkButton } from '@skonkwerks/patina';
+import {
+  Header,
+  LinkButton,
+  Tooltip,
+  TooltipTrigger,
+} from '@skonkwerks/patina';
 
+import { componentDocs } from '../../lib/docs/registry.js';
 import type { ComponentSlug } from '../../lib/docs/types.js';
 import { sectionId } from '../../lib/gallery.js';
 
@@ -33,25 +40,37 @@ export const Example = ({
   docs?: ComponentSlug;
   isOnCanvas?: boolean;
   children: ReactNode;
-}) => (
-  <section id={sectionId(title)} className='flex scroll-mt-6 flex-col gap-3'>
-    <Header
-      variant='section'
-      title={title}
-      description={description}
-      actions={
-        docs !== undefined && (
-          <LinkButton size='sm' href={`/components/${docs}`}>
-            Full documentation
-          </LinkButton>
-        )
-      }
-    />
-    {hint !== undefined && (
-      <p className='text-canvas-foreground-muted text-sm'>{hint}</p>
-    )}
-    <div className={`${FRAME} ${isOnCanvas ? ON_CANVAS : ON_SURFACE}`}>
-      {children}
-    </div>
-  </section>
-);
+}) => {
+  const documentation = `${componentDocs.find(({ slug }) => slug === docs)?.title ?? ''} documentation`;
+  return (
+    <section id={sectionId(title)} className='flex scroll-mt-6 flex-col gap-3'>
+      <Header
+        variant='section'
+        title={title}
+        description={description}
+        actions={
+          docs !== undefined && (
+            <TooltipTrigger>
+              <LinkButton
+                size='sm'
+                variant='ghost'
+                aria-label={documentation}
+                href={`/components/${docs}`}
+                className='w-7 px-0'
+              >
+                <IconBook aria-hidden className='size-4' />
+              </LinkButton>
+              <Tooltip>{documentation}</Tooltip>
+            </TooltipTrigger>
+          )
+        }
+      />
+      {hint !== undefined && (
+        <p className='text-canvas-foreground-muted text-sm'>{hint}</p>
+      )}
+      <div className={`${FRAME} ${isOnCanvas ? ON_CANVAS : ON_SURFACE}`}>
+        {children}
+      </div>
+    </section>
+  );
+};

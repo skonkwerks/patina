@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   arrowStep,
+  askedPlace,
   clampIndex,
   currentIndex,
   dragBounds,
@@ -64,7 +65,6 @@ describe('clampIndex', () => {
 const on = (id: string | number | undefined, index: number) => ({
   id,
   index,
-  isAwaited: false,
 });
 
 describe('placeAt', () => {
@@ -84,12 +84,12 @@ describe('openingPlace', () => {
 
   it('awaits a slide the set does not hold yet, empty or not, on the first meanwhile', () => {
     expect(openingPlace([], 'c')).toEqual({
-      id: 'c',
+      id: undefined,
       index: 0,
-      isAwaited: true,
+      awaited: 'c',
     });
     const place = openingPlace(['a', 'b'], 'z');
-    expect(place).toEqual({ id: 'z', index: 0, isAwaited: true });
+    expect(place).toEqual({ id: 'a', index: 0, awaited: 'z' });
     expect(currentIndex(['a', 'b'], place)).toBe(0);
   });
 });
@@ -137,6 +137,28 @@ describe('followedPlace', () => {
     expect(followedPlace(['a', 'b', 'c', 'd', 'e', 'f'], opening)).toEqual(
       on('e', 4),
     );
+  });
+});
+
+describe('askedPlace', () => {
+  it('is the place of the slide asked for', () => {
+    expect(askedPlace(['a', 'b', 'c'], on('a', 0), 'c')).toEqual(on('c', 2));
+  });
+
+  it('awaits a slide added in the same handler, and goes to it in the next set', () => {
+    const asked = askedPlace(['a', 'b'], on('b', 1), 'new');
+    expect(currentIndex(['a', 'b'], asked)).toBe(1);
+    expect(followedPlace(['a', 'b', 'new'], asked)).toEqual(on('new', 2));
+  });
+
+  it('stays on its slide while one that may never come is awaited', () => {
+    const asked = askedPlace(['a', 'b'], on('b', 1), 'gone');
+    expect(followedPlace(['a', 'b'], asked)).toBe(asked);
+    expect(followedPlace(['x', 'a', 'b'], asked)).toEqual({
+      id: 'b',
+      index: 2,
+      awaited: 'gone',
+    });
   });
 });
 

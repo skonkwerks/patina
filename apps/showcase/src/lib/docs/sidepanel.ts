@@ -3,8 +3,8 @@ import type { ComponentDoc } from './types.js';
 export const useSidePanelDoc: ComponentDoc = {
   name: 'useSidePanel',
   slug: 'sidepanel',
-  title: 'Side panel',
-  group: '/components/navigation',
+  title: 'useSidePanel',
+  group: '/components/hooks',
   source: 'composites/sidepanel',
   summary:
     'A hook that displays content beside the page, in the side panel of `AppShell`.',
@@ -27,7 +27,7 @@ export const useSidePanelDoc: ComponentDoc = {
     },
     {
       title: 'Editing an item',
-      text: 'The value passed to `open` identifies the item. `close` closes the panel after the form is saved.',
+      text: 'The page calls `useSidePanel`. The value passed to `open` identifies the item, and is the `key` of the form, so each item has its own form state. The form calls `useSidePanelHold`, because it knows when a save is pending, so the panel cannot be closed or replaced until then. `close` closes the panel after the save.',
       file: 'edit',
     },
   ],
@@ -46,21 +46,12 @@ export const useSidePanelDoc: ComponentDoc = {
   accessibility: [
     'The panel is a complementary landmark named by its title. It is not modal.',
     'Focus moves to the close button when the panel opens, and returns to `trigger` when it closes.',
-    'Set `aria-expanded` and `aria-controls` on the button that opens the panel.',
+    'Set `aria-expanded` and `aria-controls` on the button that opens the panel. With a button for each item, compare `surface` with the item for `aria-expanded`.',
+    'Use `useSidePanelHold` while the content has a pending operation. Without it, the user can close the panel or open other content before the result is displayed.',
   ],
   properties: { main: [], groups: [] },
-  functions: [
-    'useSidePanel',
-    'useSidePanelHold',
-    'useCloseSidePanelWhenGone',
-    'useSidePanelState',
-  ],
-  types: [
-    'UseSidePanelResult',
-    'SidePanelOpening',
-    'SidePanelClosing',
-    'SidePanelState',
-  ],
+  functions: ['useSidePanel', 'useSidePanelHold', 'useCloseSidePanelWhenGone'],
+  types: ['UseSidePanelResult', 'SidePanelOpening', 'SidePanelClosing'],
   parts: [
     {
       name: 'SidePanel',

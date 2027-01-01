@@ -114,6 +114,9 @@ export const pageRows = <T>(
   pageSize: number,
   page: number,
 ): RowsPage<T> => {
+  if (!(pageSize >= 1)) {
+    throw new RangeError(`pageSize must be 1 or more, not ${pageSize}`);
+  }
   const pageCount = Math.ceil(items.length / pageSize);
   const shown = Math.max(1, Math.min(page, pageCount));
   return {

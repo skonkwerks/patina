@@ -233,6 +233,7 @@ const ChangingInvoices = () => {
           Delete the last 8 invoices
         </Button>
         <Button onPress={() => setItems(invoices)}>Undo</Button>
+        <Button onPress={() => setItems([])}>Start reading again</Button>
       </div>
       <InvoiceTable items={items} />
     </div>
@@ -265,5 +266,93 @@ export const RowsChange: Story = {
     await expect(shownIds(table)).toBe(
       '1011 1012 1013 1014 1015 1016 1017 1018 1019 1020',
     );
+  },
+};
+
+/**
+ * The rows are gone while they are read again: the table keeps the page it was on and shows it once
+ * they arrive, rather than going back to the first.
+ */
+export const KeepsThePageWhileRead: Story = {
+  render: () => <ChangingInvoices />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Page 3' }));
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Start reading again' }),
+    );
+    await expect(canvas.getByText('No invoices yet')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Undo' }));
+    await expect(
+      canvas.getByRole('button', { name: 'Page 3' }),
+    ).toHaveAttribute('aria-current', 'page');
+  },
+};
+
+/** A table with its own button that clears the search, and its own words for no match. */
+const ClearedInvoices = () => {
+  const { tableProps, filterProps, items, clearSearch } = useCollection(
+    invoices,
+    {
+      emptyState: { title: 'No invoices yet' },
+      filtering: {
+        noMatchState: (actions) => ({
+          title: 'No such customer',
+          actions: (
+            <Button onPress={actions.clearSearch}>Show all invoices</Button>
+          ),
+        }),
+      },
+    },
+  );
+  return (
+    <div className='flex flex-col gap-4'>
+      <Header title='Billing' />
+      <Button className='self-start' onPress={clearSearch}>
+        Reset
+      </Button>
+      <Table
+        aria-label='Invoices'
+        {...tableProps}
+        filter={<TextFilter label='Find invoices' {...filterProps} />}
+      >
+        <TableHeader>
+          <Column id='id' isRowHeader>
+            Number
+          </Column>
+        </TableHeader>
+        <TableBody items={items}>
+          {(invoice) => (
+            <Row id={invoice.id}>
+              <Cell>{invoice.id}</Cell>
+            </Row>
+          )}
+        </TableBody>
+      </Table>
+    </div>
+  );
+};
+
+/**
+ * A button that stays on the page clears the search and keeps the focus. One in the no-match state
+ * leaves with it, so the focus goes to the page's heading.
+ */
+export const ClearsFromItsOwnButtons: Story = {
+  render: () => <ClearedInvoices />,
+  play: async ({ canvas, userEvent }) => {
+    const box = canvas.getByRole('searchbox', { name: 'Find invoices' });
+    await userEvent.type(box, 'Globex');
+    const reset = canvas.getByRole('button', { name: 'Reset' });
+    await userEvent.click(reset);
+    await expect(box).toHaveValue('');
+    await expect(reset).toHaveFocus();
+
+    await userEvent.type(box, 'Globex');
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Show all invoices' }),
+    );
+    await expect(box).toHaveValue('');
+    await expect(
+      canvas.getByRole('heading', { name: 'Billing' }),
+    ).toHaveFocus();
   },
 };
