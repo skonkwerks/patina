@@ -152,6 +152,7 @@ import { Route as ExamplesPageBasicRouteImport } from './routes/examples/page/ba
 import { Route as ExamplesPageWelcomeRouteImport } from './routes/examples/page/welcome';
 import { Route as ExamplesSidebarBasicRouteImport } from './routes/examples/sidebar/basic';
 import { Route as ExamplesSidebarFooterRouteImport } from './routes/examples/sidebar/footer';
+import { Route as ExamplesUsesidebarBasicRouteImport } from './routes/examples/usesidebar/basic';
 import { Route as TrackerProjectsIndexRouteImport } from './routes/tracker/projects/index';
 import { Route as TrackerProjectsProjectIdRouteImport } from './routes/tracker/projects/$projectId';
 
@@ -883,6 +884,11 @@ const ExamplesSidebarFooterRoute = ExamplesSidebarFooterRouteImport.update({
   path: '/examples/sidebar/footer',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ExamplesUsesidebarBasicRoute = ExamplesUsesidebarBasicRouteImport.update({
+  id: '/examples/usesidebar/basic',
+  path: '/examples/usesidebar/basic',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const TrackerProjectsIndexRoute = TrackerProjectsIndexRouteImport.update({
   id: '/tracker/projects/',
   path: '/tracker/projects/',
@@ -1039,6 +1045,7 @@ export interface FileRoutesByFullPath {
   '/examples/page/welcome': typeof ExamplesPageWelcomeRoute;
   '/examples/sidebar/basic': typeof ExamplesSidebarBasicRoute;
   '/examples/sidebar/footer': typeof ExamplesSidebarFooterRoute;
+  '/examples/usesidebar/basic': typeof ExamplesUsesidebarBasicRoute;
   '/tracker/projects/$projectId': typeof TrackerProjectsProjectIdRoute;
   '/tracker/projects/': typeof TrackerProjectsIndexRoute;
 }
@@ -1186,6 +1193,7 @@ export interface FileRoutesByTo {
   '/examples/page/welcome': typeof ExamplesPageWelcomeRoute;
   '/examples/sidebar/basic': typeof ExamplesSidebarBasicRoute;
   '/examples/sidebar/footer': typeof ExamplesSidebarFooterRoute;
+  '/examples/usesidebar/basic': typeof ExamplesUsesidebarBasicRoute;
   '/tracker/projects/$projectId': typeof TrackerProjectsProjectIdRoute;
   '/tracker/projects': typeof TrackerProjectsIndexRoute;
 }
@@ -1334,6 +1342,7 @@ export interface FileRoutesById {
   '/examples/page/welcome': typeof ExamplesPageWelcomeRoute;
   '/examples/sidebar/basic': typeof ExamplesSidebarBasicRoute;
   '/examples/sidebar/footer': typeof ExamplesSidebarFooterRoute;
+  '/examples/usesidebar/basic': typeof ExamplesUsesidebarBasicRoute;
   '/tracker/projects/$projectId': typeof TrackerProjectsProjectIdRoute;
   '/tracker/projects/': typeof TrackerProjectsIndexRoute;
 }
@@ -1483,6 +1492,7 @@ export interface FileRouteTypes {
     | '/examples/page/welcome'
     | '/examples/sidebar/basic'
     | '/examples/sidebar/footer'
+    | '/examples/usesidebar/basic'
     | '/tracker/projects/$projectId'
     | '/tracker/projects/';
   fileRoutesByTo: FileRoutesByTo;
@@ -1630,6 +1640,7 @@ export interface FileRouteTypes {
     | '/examples/page/welcome'
     | '/examples/sidebar/basic'
     | '/examples/sidebar/footer'
+    | '/examples/usesidebar/basic'
     | '/tracker/projects/$projectId'
     | '/tracker/projects';
   id:
@@ -1777,6 +1788,7 @@ export interface FileRouteTypes {
     | '/examples/page/welcome'
     | '/examples/sidebar/basic'
     | '/examples/sidebar/footer'
+    | '/examples/usesidebar/basic'
     | '/tracker/projects/$projectId'
     | '/tracker/projects/';
   fileRoutesById: FileRoutesById;
@@ -1925,6 +1937,7 @@ export interface RootRouteChildren {
   ExamplesPageWelcomeRoute: typeof ExamplesPageWelcomeRoute;
   ExamplesSidebarBasicRoute: typeof ExamplesSidebarBasicRoute;
   ExamplesSidebarFooterRoute: typeof ExamplesSidebarFooterRoute;
+  ExamplesUsesidebarBasicRoute: typeof ExamplesUsesidebarBasicRoute;
   TrackerProjectsProjectIdRoute: typeof TrackerProjectsProjectIdRoute;
   TrackerProjectsIndexRoute: typeof TrackerProjectsIndexRoute;
 }
@@ -2932,6 +2945,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamplesSidebarFooterRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/examples/usesidebar/basic': {
+      id: '/examples/usesidebar/basic';
+      path: '/examples/usesidebar/basic';
+      fullPath: '/examples/usesidebar/basic';
+      preLoaderRoute: typeof ExamplesUsesidebarBasicRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/tracker/projects/': {
       id: '/tracker/projects/';
       path: '/tracker/projects';
@@ -3093,6 +3113,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExamplesPageWelcomeRoute: ExamplesPageWelcomeRoute,
   ExamplesSidebarBasicRoute: ExamplesSidebarBasicRoute,
   ExamplesSidebarFooterRoute: ExamplesSidebarFooterRoute,
+  ExamplesUsesidebarBasicRoute: ExamplesUsesidebarBasicRoute,
   TrackerProjectsProjectIdRoute: TrackerProjectsProjectIdRoute,
   TrackerProjectsIndexRoute: TrackerProjectsIndexRoute,
 };

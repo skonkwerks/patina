@@ -31,6 +31,8 @@ export const useThemeMode = () => {
   const prefersDark = useSyncExternalStore(
     subscribeToSystem,
     systemPrefersDark,
+    // In the build there is no system to ask; the page's own class is set before the first paint.
+    () => false,
   );
   useLayoutEffect(() => {
     const isDark = isDarkMode(mode, prefersDark);
