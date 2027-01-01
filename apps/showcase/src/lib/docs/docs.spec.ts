@@ -193,6 +193,17 @@ describe('a property read from the source', () => {
   });
 });
 
+describe('a type with parameters', () => {
+  it('is a choice of its forms, past the defaults of its parameters', () => {
+    const { types } = componentApi(source, 'PropertyFilter');
+    expect(
+      types.find(({ name }) => name === 'PropertyFilterProperty')?.definition,
+    ).toBe(
+      'PropertyFilterTextProperty<K> | PropertyFilterNumberProperty<K> | PropertyFilterEnumProperty<K>',
+    );
+  });
+});
+
 describe('a documentation text', () => {
   it('has its code and its links apart from its words', () => {
     expect(inlineParts('Use `a` or [this](https://a.test/b).')).toEqual([

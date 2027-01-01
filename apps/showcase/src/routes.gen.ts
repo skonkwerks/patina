@@ -96,6 +96,7 @@ import { Route as ComponentsPiechartRouteImport } from './routes/components/piec
 import { Route as ComponentsPipelineRouteImport } from './routes/components/pipeline';
 import { Route as ComponentsPopoverRouteImport } from './routes/components/popover';
 import { Route as ComponentsProgressbarRouteImport } from './routes/components/progressbar';
+import { Route as ComponentsPropertyfilterRouteImport } from './routes/components/propertyfilter';
 import { Route as ComponentsPropertylistRouteImport } from './routes/components/propertylist';
 import { Route as ComponentsRadiogroupRouteImport } from './routes/components/radiogroup';
 import { Route as ComponentsRangecalendarRouteImport } from './routes/components/rangecalendar';
@@ -604,6 +605,12 @@ const ComponentsProgressbarRoute = ComponentsProgressbarRouteImport.update({
   path: '/components/progressbar',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsPropertyfilterRoute =
+  ComponentsPropertyfilterRouteImport.update({
+    id: '/components/propertyfilter',
+    path: '/components/propertyfilter',
+    getParentRoute: () => rootRouteImport,
+  } as any);
 const ComponentsPropertylistRoute = ComponentsPropertylistRouteImport.update({
   id: '/components/propertylist',
   path: '/components/propertylist',
@@ -1012,6 +1019,7 @@ export interface FileRoutesByFullPath {
   '/components/pipeline': typeof ComponentsPipelineRoute;
   '/components/popover': typeof ComponentsPopoverRoute;
   '/components/progressbar': typeof ComponentsProgressbarRoute;
+  '/components/propertyfilter': typeof ComponentsPropertyfilterRoute;
   '/components/propertylist': typeof ComponentsPropertylistRoute;
   '/components/radiogroup': typeof ComponentsRadiogroupRoute;
   '/components/rangecalendar': typeof ComponentsRangecalendarRoute;
@@ -1164,6 +1172,7 @@ export interface FileRoutesByTo {
   '/components/pipeline': typeof ComponentsPipelineRoute;
   '/components/popover': typeof ComponentsPopoverRoute;
   '/components/progressbar': typeof ComponentsProgressbarRoute;
+  '/components/propertyfilter': typeof ComponentsPropertyfilterRoute;
   '/components/propertylist': typeof ComponentsPropertylistRoute;
   '/components/radiogroup': typeof ComponentsRadiogroupRoute;
   '/components/rangecalendar': typeof ComponentsRangecalendarRoute;
@@ -1317,6 +1326,7 @@ export interface FileRoutesById {
   '/components/pipeline': typeof ComponentsPipelineRoute;
   '/components/popover': typeof ComponentsPopoverRoute;
   '/components/progressbar': typeof ComponentsProgressbarRoute;
+  '/components/propertyfilter': typeof ComponentsPropertyfilterRoute;
   '/components/propertylist': typeof ComponentsPropertylistRoute;
   '/components/radiogroup': typeof ComponentsRadiogroupRoute;
   '/components/rangecalendar': typeof ComponentsRangecalendarRoute;
@@ -1471,6 +1481,7 @@ export interface FileRouteTypes {
     | '/components/pipeline'
     | '/components/popover'
     | '/components/progressbar'
+    | '/components/propertyfilter'
     | '/components/propertylist'
     | '/components/radiogroup'
     | '/components/rangecalendar'
@@ -1623,6 +1634,7 @@ export interface FileRouteTypes {
     | '/components/pipeline'
     | '/components/popover'
     | '/components/progressbar'
+    | '/components/propertyfilter'
     | '/components/propertylist'
     | '/components/radiogroup'
     | '/components/rangecalendar'
@@ -1775,6 +1787,7 @@ export interface FileRouteTypes {
     | '/components/pipeline'
     | '/components/popover'
     | '/components/progressbar'
+    | '/components/propertyfilter'
     | '/components/propertylist'
     | '/components/radiogroup'
     | '/components/rangecalendar'
@@ -1928,6 +1941,7 @@ export interface RootRouteChildren {
   ComponentsPipelineRoute: typeof ComponentsPipelineRoute;
   ComponentsPopoverRoute: typeof ComponentsPopoverRoute;
   ComponentsProgressbarRoute: typeof ComponentsProgressbarRoute;
+  ComponentsPropertyfilterRoute: typeof ComponentsPropertyfilterRoute;
   ComponentsPropertylistRoute: typeof ComponentsPropertylistRoute;
   ComponentsRadiogroupRoute: typeof ComponentsRadiogroupRoute;
   ComponentsRangecalendarRoute: typeof ComponentsRangecalendarRoute;
@@ -2605,6 +2619,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsProgressbarRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/propertyfilter': {
+      id: '/components/propertyfilter';
+      path: '/components/propertyfilter';
+      fullPath: '/components/propertyfilter';
+      preLoaderRoute: typeof ComponentsPropertyfilterRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/propertylist': {
       id: '/components/propertylist';
       path: '/components/propertylist';
@@ -3136,6 +3157,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsPipelineRoute: ComponentsPipelineRoute,
   ComponentsPopoverRoute: ComponentsPopoverRoute,
   ComponentsProgressbarRoute: ComponentsProgressbarRoute,
+  ComponentsPropertyfilterRoute: ComponentsPropertyfilterRoute,
   ComponentsPropertylistRoute: ComponentsPropertylistRoute,
   ComponentsRadiogroupRoute: ComponentsRadiogroupRoute,
   ComponentsRangecalendarRoute: ComponentsRangecalendarRoute,

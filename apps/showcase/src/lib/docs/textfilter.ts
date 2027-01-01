@@ -13,6 +13,10 @@ export const textFilterDoc: ComponentDoc = {
     { need: 'A search outside a collection', use: '`SearchField`' },
     { need: 'A search across the application', use: '`CommandPalette`' },
     {
+      need: 'Filters on the properties of the rows',
+      use: '`PropertyFilter`',
+    },
+    {
       need: 'Filtering by predefined values',
       use: '`Select` or `MultiSelect`',
     },

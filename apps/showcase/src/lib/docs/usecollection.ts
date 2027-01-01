@@ -15,7 +15,7 @@ export const useCollectionDoc: ComponentDoc = {
   alternatives: [
     {
       need: 'Rows loaded in pages from a server',
-      use: '`Table` with `TextFilter`, controlled by the application',
+      use: '`Table` with `TextFilter` or `PropertyFilter`, controlled by the application',
     },
     {
       need: 'A short list without search or sorting',
@@ -38,10 +38,15 @@ export const useCollectionDoc: ComponentDoc = {
       text: '`fields` limits the search. `noMatchState` replaces the message for a search without matches. Its function receives `clearSearch` for a button.',
       file: 'filtering',
     },
+    {
+      title: 'Filters on properties',
+      text: '`propertyFiltering` takes the properties of the rows and returns `propertyFilterProps` for `PropertyFilter`. A search and a property filter apply together.',
+      file: 'properties',
+    },
   ],
   interactions: [],
   accessibility: [
-    '`TextFilter` announces the number of matches after the user stops typing.',
+    '`TextFilter` and `PropertyFilter` announce the number of matches after the user stops typing.',
     'The button in the empty state moves focus to the page heading, because it is removed when rows are displayed again. So does the `clearSearch` passed to `noMatchState`. The returned `clearSearch` does not move focus.',
     'When rows can be selected, do not apply an action to rows that the search hides.',
   ],
@@ -49,12 +54,14 @@ export const useCollectionDoc: ComponentDoc = {
   types: [
     'UseCollectionOptions',
     'UseCollectionFiltering',
+    'UseCollectionPropertyFiltering',
     'UseCollectionNoMatchActions',
     'UseCollectionSorting',
     'UseCollectionPagination',
     'UseCollectionResult',
     'UseCollectionTableProps',
     'UseCollectionFilterProps',
+    'UseCollectionPropertyFilterProps',
     'UseCollectionPaginationProps',
   ],
   functions: ['useCollection'],

@@ -70,6 +70,7 @@ export * from './composites/mediaviewer/index.js';
 export * from './composites/multiselect/index.js';
 export * from './composites/pagination/index.js';
 export * from './composites/piechart/index.js';
+export * from './composites/propertyfilter/index.js';
 export * from './composites/selectiontray/index.js';
 export * from './composites/sidebar/index.js';
 export * from './composites/sidepanel/index.js';

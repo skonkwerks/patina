@@ -12,6 +12,12 @@ import { Button } from '../../aria/button/index.js';
 import type { TableEmptyState } from '../../aria/table/index.js';
 import { focusPageHeading } from '../../header/index.js';
 import { useMessages } from '../../internal/messages.js';
+import { matchQuery } from '../propertyfilter/match.js';
+import { EMPTY_PROPERTY_FILTER_QUERY } from '../propertyfilter/query.js';
+import type {
+  PropertyFilterProperty,
+  PropertyFilterQuery,
+} from '../propertyfilter/types.js';
 import { compareByField, matchRows, pageRows, sortRows } from './rows.js';
 
 /** The search of `useCollection`. */
@@ -19,9 +25,10 @@ export type UseCollectionFiltering<T extends object> = {
   /** The fields to search. Defaults to all fields with a string or number value. */
   fields?: readonly (keyof T)[];
   /**
-   * The empty state displayed when no row matches. A function receives `clearSearch` for a custom
-   * button; it also moves focus to the page heading, because the button is removed when rows are
-   * displayed again. Defaults to the `collection` messages with a button that clears the search.
+   * The empty state displayed when no row matches the search or the property filter. A function
+   * receives `clearSearch` for a custom button; it also moves focus to the page heading, because the
+   * button is removed when rows are displayed again. Defaults to the `collection` messages with a
+   * button that clears both.
    */
   noMatchState?:
     | TableEmptyState
@@ -30,8 +37,24 @@ export type UseCollectionFiltering<T extends object> = {
 
 /** The actions passed to a `noMatchState` function. */
 export type UseCollectionNoMatchActions = {
-  /** Clears the search and moves focus to the page heading. */
+  /** Clears the search and the property filter, and moves focus to the page heading. */
   clearSearch: () => void;
+};
+
+/** The property filter of `useCollection`. */
+export type UseCollectionPropertyFiltering<T extends object> = {
+  /**
+   * The properties by which the user can filter. The `key` of each is the name of a field of the
+   * rows. A field of a `date` property is an ISO 8601 date, a `Date` or a timestamp, compared by its
+   * day in the local time zone. A field can be an array, of which one value must match.
+   */
+  properties: readonly PropertyFilterProperty<keyof T & string>[];
+  /** The initial filters. Defaults to none. */
+  defaultQuery?: PropertyFilterQuery;
+  /** The current filters, to control them, for example from the address of the page. */
+  query?: PropertyFilterQuery;
+  /** Called when the filters change. */
+  onQueryChange?: (query: PropertyFilterQuery) => void;
 };
 
 /** The sorting of `useCollection`. */
@@ -57,6 +80,8 @@ export type UseCollectionOptions<T extends object> = {
   emptyState: TableEmptyState;
   /** Configures the search. */
   filtering?: UseCollectionFiltering<T>;
+  /** Enables filtering by properties. */
+  propertyFiltering?: UseCollectionPropertyFiltering<T>;
   /** Configures the sorting. */
   sorting?: UseCollectionSorting<T>;
   /** Enables pagination. Without it, all rows are on one page. */
@@ -67,15 +92,17 @@ export type UseCollectionOptions<T extends object> = {
 export type UseCollectionResult<T extends object> = {
   /** The rows of the current page, filtered and sorted. */
   items: T[];
-  /** The number of rows that match the search, on all pages. */
+  /** The number of rows that match the search and the property filter, on all pages. */
   matchCount: number;
   /** The properties for `Table`. */
   tableProps: UseCollectionTableProps;
   /** The properties for `TextFilter`. Add a `label`. */
   filterProps: UseCollectionFilterProps;
+  /** The properties for `PropertyFilter`. Add a `label`. */
+  propertyFilterProps: UseCollectionPropertyFilterProps;
   /** The properties for `Pagination`. Add an `aria-label`. */
   paginationProps: UseCollectionPaginationProps;
-  /** Clears the search and returns to the first page. Focus does not move. */
+  /** Clears the search and the property filter, and returns to the first page. Focus does not move. */
   clearSearch: () => void;
 };
 
@@ -99,6 +126,18 @@ export type UseCollectionFilterProps = {
   countText: string;
 };
 
+/** The properties that `useCollection` returns for `PropertyFilter`. */
+export type UseCollectionPropertyFilterProps = {
+  /** The properties from the options. */
+  properties: readonly PropertyFilterProperty[];
+  /** The current filters. */
+  query: PropertyFilterQuery;
+  /** Changes the filters and returns to the first page. */
+  onChange: (query: PropertyFilterQuery) => void;
+  /** The number of matches as text, such as "3 matches". */
+  countText: string;
+};
+
 /** The properties that `useCollection` returns for `Pagination`. */
 export type UseCollectionPaginationProps = {
   /** The current page, starting at `1`. */
@@ -109,22 +148,36 @@ export type UseCollectionPaginationProps = {
   onChange: (page: number) => void;
 };
 
+const NO_PROPERTIES: readonly PropertyFilterProperty[] = [];
+
 /**
  * Filters, sorts and paginates rows in the browser, for a table whose data is loaded in full.
- * Spread the returned properties on `Table`, `TextFilter` and `Pagination`. The search ignores
- * case and accents. A new search or sort returns to the first page. The page is kept when `items`
+ * Spread the returned properties on `Table`, `TextFilter` or `PropertyFilter`, and `Pagination`. The
+ * search ignores case and accents. A new search, filter or sort returns to the first page. The page is kept when `items`
  * changes, including while it is empty. To start again with other data, set a `key` on the calling
- * component. The returned functions are the same on every render. The hook does not manage
- * selection.
+ * component. The returned functions are the same on every render, except that those of the property
+ * filter change with `onQueryChange`, and `clearSearch` also when the filters are added or cleared.
+ * The hook does not manage selection.
  */
 export const useCollection = <T extends object>(
   items: readonly T[],
-  { emptyState, filtering, sorting, pagination }: UseCollectionOptions<T>,
+  {
+    emptyState,
+    filtering,
+    propertyFiltering,
+    sorting,
+    pagination,
+  }: UseCollectionOptions<T>,
 ): UseCollectionResult<T> => {
   const words = useMessages().collection;
-  const { contains } = useFilter({ sensitivity: 'base' });
+  const comparison = useFilter({ sensitivity: 'base' });
   const collator = new Intl.Collator(useLocale().locale, { numeric: true });
   const [filterText, setFilterText] = useState('');
+  const [ownQuery, setOwnQuery] = useState(
+    propertyFiltering?.defaultQuery ?? EMPTY_PROPERTY_FILTER_QUERY,
+  );
+  const query = propertyFiltering?.query ?? ownQuery;
+  const properties = propertyFiltering?.properties ?? NO_PROPERTIES;
   const [sort, setSort] = useState(sorting?.defaultSortDescriptor);
   const [page, setPage] = useState(1);
 
@@ -142,8 +195,28 @@ export const useCollection = <T extends object>(
     },
     [setPage],
   );
-  const clearSearch = useCallback(() => search(''), [search]);
-  const matched = matchRows(items, filterText, filtering?.fields, contains);
+  const onQueryChange = propertyFiltering?.onQueryChange;
+  const changeQuery = useCallback(
+    (next: PropertyFilterQuery) => {
+      setOwnQuery(next);
+      setPage(1);
+      onQueryChange?.(next);
+    },
+    [onQueryChange, setPage],
+  );
+  const hasFilters = query.tokens.length > 0;
+  const clearSearch = useCallback(() => {
+    search('');
+    if (hasFilters) {
+      changeQuery(EMPTY_PROPERTY_FILTER_QUERY);
+    }
+  }, [search, changeQuery, hasFilters]);
+  const matched = matchRows(
+    matchQuery(items, query, properties, comparison),
+    filterText,
+    filtering?.fields,
+    comparison.contains,
+  );
   const sorted = sortRows(
     matched,
     sort,
@@ -172,9 +245,13 @@ export const useCollection = <T extends object>(
       ? given({ clearSearch: clearFromNoMatch })
       : (given ?? {
           title: words.noMatchTitle,
-          description: words.noMatchDescription,
+          description: hasFilters
+            ? words.noFilterMatchDescription
+            : words.noMatchDescription,
           actions: (
-            <Button onPress={clearFromNoMatch}>{words.clearSearchLabel}</Button>
+            <Button onPress={clearFromNoMatch}>
+              {hasFilters ? words.clearFiltersLabel : words.clearSearchLabel}
+            </Button>
           ),
         });
 
@@ -189,6 +266,12 @@ export const useCollection = <T extends object>(
     filterProps: {
       value: filterText,
       onChange: search,
+      countText: words.countText(matched.length),
+    },
+    propertyFilterProps: {
+      properties,
+      query,
+      onChange: changeQuery,
       countText: words.countText(matched.length),
     },
     paginationProps: {

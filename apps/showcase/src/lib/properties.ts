@@ -137,6 +137,9 @@ const merged = (forms: readonly Property[]): Property[] => {
     : [{ ...written, isRequired: forms.every((form) => form.isRequired) }];
 };
 
+/** A type's name and parameters, whose defaults have a `=` of their own, up to what it stands for. */
+const TYPE_HEAD = /^(?:export )?type \w+(?:<(.*?)>)?\s*=\s*/s;
+
 /** `Omit` or `Pick` of a type, and the names it leaves out or takes. */
 const SOME_OF = /\b(Omit|Pick)<\s*(\w+)(?:<[^<>]*>)?,([^<>]*)>/g;
 
@@ -146,8 +149,7 @@ export const propertiesOf = (api: PackageApi, name: string): Property[] => {
   if (declaration === undefined) {
     return [];
   }
-  const [head = '', parameters = ''] =
-    /^(?:export )?type \w+(?:<(.*?)>)?\s*=\s*/s.exec(declaration.text) ?? [];
+  const [head = '', parameters = ''] = TYPE_HEAD.exec(declaration.text) ?? [];
   // A parameter's name can be another type's too, which it is not.
   const own = new Set(
     [...parameters.matchAll(/(\w+) extends/g)].map(([, each]) => each),
@@ -215,7 +217,7 @@ const formText = (form: string) => {
 /** A type as its page describes it: what it is a choice of, and the properties of its own. */
 const describedType = (api: PackageApi, name: string): PropertyType => {
   const { comment = '', text = '' } = typeOf(api, name) ?? {};
-  const forms = formsOf(text.replace(/^.*?=\s*/s, ''));
+  const forms = formsOf(text.replace(TYPE_HEAD, ''));
   const own = forms.flatMap((form) => bracesOf(form).bodies.flatMap(membersIn));
   return {
     name,

@@ -70,6 +70,7 @@ import { pieChartDoc } from './piechart.js';
 import { pipelineDoc } from './pipeline.js';
 import { popoverDoc } from './popover.js';
 import { progressBarDoc } from './progressbar.js';
+import { propertyFilterDoc } from './propertyfilter.js';
 import { propertyListDoc } from './propertylist.js';
 import { radioGroupDoc } from './radiogroup.js';
 import { rangeCalendarDoc } from './rangecalendar.js';
@@ -146,6 +147,7 @@ export const componentDocs: readonly ComponentDoc[] = [
   useCollectionDoc,
   paginationDoc,
   textFilterDoc,
+  propertyFilterDoc,
   collectionPreferencesDoc,
   multiSelectDoc,
   headerDoc,

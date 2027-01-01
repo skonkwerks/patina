@@ -29,6 +29,7 @@ export type ComponentSlug =
   | 'usecollection'
   | 'pagination'
   | 'textfilter'
+  | 'propertyfilter'
   | 'collectionpreferences'
   | 'multiselect'
   | 'header'

@@ -13,12 +13,13 @@ import {
   Page,
   Pagination,
   ProgressBar,
+  PropertyFilter,
+  type PropertyFilterProperty,
   Row,
   showToast,
   Table,
   TableBody,
   TableHeader,
-  TextFilter,
   useCloseSidePanelWhenGone,
   useCollection,
   useSidePanel,
@@ -29,7 +30,11 @@ import {
   useProjectsDispatch,
 } from '../../../hooks/projects/hook.js';
 import { Trail } from '../../../layout/trail.js';
-import type { ProjectDraft } from '../../../lib/projects.js';
+import {
+  type Project,
+  type ProjectDraft,
+  projectStatuses,
+} from '../../../lib/projects.js';
 import { StatusChip } from '../statuschip.js';
 import DeleteProject from './deleteproject.js';
 import { ProjectForm } from './projectform.js';
@@ -47,12 +52,16 @@ const blankProject: ProjectDraft = {
   summary: '',
 };
 
+const statusOptions = Object.entries(projectStatuses).map(
+  ([value, { label }]) => ({ value, label }),
+);
+
 /** A made-up id for a new project: its name in lowercase letters and digits, and a short suffix. */
 const newProjectId = (name: string) =>
   `${name.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'project'}${crypto.randomUUID().slice(0, 6)}`;
 
 /**
- * The tracker's projects in a table: search, sort, pages and preferences, a new project's form and
+ * The tracker's projects in a table: filters, sort, pages and preferences, a new project's form and
  * a project's edit form in the side panel, and each row's Delete.
  */
 const ProjectsPage = () => {
@@ -76,23 +85,42 @@ const ProjectsPage = () => {
     panel,
     shown?.kind === 'edit' && editing === undefined,
   );
+  const budgetFormat = new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  });
+  const properties: readonly PropertyFilterProperty<keyof Project>[] = [
+    { key: 'name', label: 'Name', type: 'text' },
+    { key: 'lead', label: 'Lead', type: 'text' },
+    { key: 'status', label: 'Status', type: 'enum', options: statusOptions },
+    { key: 'due', label: 'Due', type: 'date' },
+    {
+      key: 'progress',
+      label: 'Progress',
+      type: 'number',
+      formatValue: (value) => `${String(value)}%`,
+    },
+    {
+      key: 'budget',
+      label: 'Budget',
+      type: 'number',
+      formatValue: (value) => budgetFormat.format(value),
+    },
+    { key: 'summary', label: 'Summary', type: 'text' },
+  ];
   const collection = useCollection(projects, {
     emptyState: {
       title: 'No projects',
       description: 'Projects you add appear here.',
     },
-    filtering: { fields: ['name', 'lead', 'summary'] },
+    propertyFiltering: { properties },
     sorting: {
       defaultSortDescriptor: { column: 'due', direction: 'ascending' },
     },
     pagination: { pageSize: preferences.pageSize ?? 10 },
   });
   const dueFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
-  const budgetFormat = new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  });
 
   const save = (draft: ProjectDraft) => {
     if (shown?.kind === 'edit') {
@@ -144,10 +172,10 @@ const ProjectsPage = () => {
         isCompact={preferences.isCompact}
         allowsWrapping={preferences.allowsWrapping}
         filter={
-          <TextFilter
-            label='Find projects'
-            placeholder='Name, lead or summary'
-            {...collection.filterProps}
+          <PropertyFilter
+            label='Filter projects'
+            placeholder='Name, status or due date'
+            {...collection.propertyFilterProps}
           />
         }
         pagination={

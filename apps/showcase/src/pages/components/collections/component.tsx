@@ -8,6 +8,7 @@ import {
 
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import FilteredOrders from '../propertyfilter/examples/basic.js';
 import FilesList from './fileslist.js';
 import { money } from './format.js';
 import MembersTable from './memberstable.js';
@@ -25,6 +26,14 @@ const CollectionsPage = () => (
       docs='usecollection'
     >
       <OrdersTable />
+    </Example>
+    <Example
+      title='A table with a property filter'
+      description='Orders filtered by customer, status, date and total'
+      hint='Type "Total > 100" and press Enter, or choose a property from the suggestions.'
+      docs='propertyfilter'
+    >
+      <FilteredOrders />
     </Example>
     <Example
       title='Selection'

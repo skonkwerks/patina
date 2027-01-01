@@ -166,7 +166,11 @@ export type Messages = {
     noMatchDescription: string;
     /** The label of the button that clears the search: "Clear search". */
     clearSearchLabel: string;
-    /** The number of rows that match the search. */
+    /** The description displayed when no row matches the property filter: "Nothing matches the filters.". */
+    noFilterMatchDescription: string;
+    /** The label of the button that removes the filters and clears the search: "Clear filters". */
+    clearFiltersLabel: string;
+    /** The number of rows that match the search and the filters. */
     countText: (count: number) => string;
   };
   /** `CollectionPreferences`: its gear, and the form it opens in the side panel. */
@@ -301,6 +305,93 @@ export type Messages = {
     totalLabel: string;
     /** The label of the total row while any segment is hidden: "Total shown". */
     totalShownLabel: string;
+  };
+  /** `PropertyFilter`: its suggestions, its filters, and their editor. */
+  propertyFilter: {
+    /** The suggestion to filter by the entered text. */
+    typedText: (text: string) => string;
+    /** The title of the properties in the suggestions: "Properties". */
+    propertiesLabel: string;
+    /** The title of the operators in the suggestions: "Operators". */
+    operatorsLabel: string;
+    /** The title of the values in the suggestions: "Values". */
+    valuesLabel: string;
+    /** The suggestion that opens the editor to choose a date: "Choose a date". */
+    chooseDateLabel: string;
+    /** The suggestion that opens the editor to choose several values: "Choose several values". */
+    chooseValuesLabel: string;
+    /** The text displayed when no value matches the entered text: "No values match". */
+    noMatchText: string;
+    /** The text displayed while the value of a number property is missing or not a number: "Enter a number". */
+    numberText: string;
+    /** The description of `=`: "Equals". */
+    equalsText: string;
+    /** The description of `!=`: "Does not equal". */
+    notEqualsText: string;
+    /** The description of `:`: "Contains". */
+    containsText: string;
+    /** The description of `!:`: "Does not contain". */
+    notContainsText: string;
+    /** The description of `^`: "Starts with". */
+    startsWithText: string;
+    /** The description of `!^`: "Does not start with". */
+    notStartsWithText: string;
+    /** The description of `<` for numbers: "Less than". */
+    lessText: string;
+    /** The description of `<=` for numbers: "Less than or equal to". */
+    lessOrEqualText: string;
+    /** The description of `>` for numbers: "Greater than". */
+    greaterText: string;
+    /** The description of `>=` for numbers: "Greater than or equal to". */
+    greaterOrEqualText: string;
+    /** The description of `<` for dates: "Before". */
+    beforeText: string;
+    /** The description of `<=` for dates: "On or before". */
+    onOrBeforeText: string;
+    /** The description of `>` for dates: "After". */
+    afterText: string;
+    /** The description of `>=` for dates: "On or after". */
+    onOrAfterText: string;
+    /** The accessible name of the button that clears the entered text: "Clear text". */
+    clearTextLabel: string;
+    /** The accessible name of the list of filters: "Filters". */
+    filtersLabel: string;
+    /** The description of the list of filters for assistive technology: "Press Enter to edit a filter, or Delete to remove it.". */
+    editText: string;
+    /** The accessible name of the selection between all and any filters: "Rows to display". */
+    operationLabel: string;
+    /** The option to display rows that match every filter: "Match all". */
+    allLabel: string;
+    /** The option to display rows that match at least one filter: "Match any". */
+    anyLabel: string;
+    /** The label of the button that removes all filters: "Clear filters". */
+    clearFiltersLabel: string;
+    /** The title of the editor for a new filter: "Add filter". */
+    addTitle: string;
+    /** The title of the editor for an existing filter: "Edit filter". */
+    editTitle: string;
+    /** The accessible name of the close button of the editor: "Close". */
+    closeLabel: string;
+    /** The label of the property field in the editor: "Property". */
+    propertyLabel: string;
+    /** The option of the property field for a filter on all properties: "All properties". */
+    allPropertiesLabel: string;
+    /** The label of the operator field in the editor: "Operator". */
+    operatorLabel: string;
+    /** The label of the value field in the editor: "Value". */
+    valueLabel: string;
+    /** The text of the value field when no value is selected: "No values selected". */
+    noValueText: string;
+    /** The accessible name of the search field for values: "Search values". */
+    searchValuesLabel: string;
+    /** The label of the button that clears the selected values: "Clear values". */
+    clearValuesLabel: string;
+    /** The label of the cancel button: "Cancel". */
+    cancelLabel: string;
+    /** The label of the apply button: "Apply". */
+    applyLabel: string;
+    /** The explanation on the apply button when the value is missing: "Enter a value". */
+    noValueReason: string;
   };
   /** `Stat`. */
   stat: {
@@ -523,6 +614,8 @@ export const englishMessages: Messages = {
     noMatchTitle: 'No matches',
     noMatchDescription: 'Nothing matches the search.',
     clearSearchLabel: 'Clear search',
+    noFilterMatchDescription: 'Nothing matches the filters.',
+    clearFiltersLabel: 'Clear filters',
     countText: (count) =>
       count === 1
         ? '1 match'
@@ -598,6 +691,50 @@ export const englishMessages: Messages = {
     percentageColumnLabel: 'Percentage',
     totalLabel: 'Total',
     totalShownLabel: 'Total shown',
+  },
+  propertyFilter: {
+    typedText: (text) => `Use: “${text}”`,
+    propertiesLabel: 'Properties',
+    operatorsLabel: 'Operators',
+    valuesLabel: 'Values',
+    chooseDateLabel: 'Choose a date',
+    chooseValuesLabel: 'Choose several values',
+    noMatchText: 'No values match',
+    numberText: 'Enter a number',
+    equalsText: 'Equals',
+    notEqualsText: 'Does not equal',
+    containsText: 'Contains',
+    notContainsText: 'Does not contain',
+    startsWithText: 'Starts with',
+    notStartsWithText: 'Does not start with',
+    lessText: 'Less than',
+    lessOrEqualText: 'Less than or equal to',
+    greaterText: 'Greater than',
+    greaterOrEqualText: 'Greater than or equal to',
+    beforeText: 'Before',
+    onOrBeforeText: 'On or before',
+    afterText: 'After',
+    onOrAfterText: 'On or after',
+    clearTextLabel: 'Clear text',
+    filtersLabel: 'Filters',
+    editText: 'Press Enter to edit a filter, or Delete to remove it.',
+    operationLabel: 'Rows to display',
+    allLabel: 'Match all',
+    anyLabel: 'Match any',
+    clearFiltersLabel: 'Clear filters',
+    addTitle: 'Add filter',
+    editTitle: 'Edit filter',
+    closeLabel: 'Close',
+    propertyLabel: 'Property',
+    allPropertiesLabel: 'All properties',
+    operatorLabel: 'Operator',
+    valueLabel: 'Value',
+    noValueText: 'No values selected',
+    searchValuesLabel: 'Search values',
+    clearValuesLabel: 'Clear values',
+    cancelLabel: 'Cancel',
+    applyLabel: 'Apply',
+    noValueReason: 'Enter a value',
   },
   stat: {
     emptyText: 'No data',
@@ -712,6 +849,7 @@ export const overrideMessages = (
   menu: overrideGroup(base.menu, given?.menu),
   pagination: overrideGroup(base.pagination, given?.pagination),
   pieChart: overrideGroup(base.pieChart, given?.pieChart),
+  propertyFilter: overrideGroup(base.propertyFilter, given?.propertyFilter),
   stat: overrideGroup(base.stat, given?.stat),
   themeMode: overrideGroup(base.themeMode, given?.themeMode),
   timelineChart: overrideGroup(base.timelineChart, given?.timelineChart),

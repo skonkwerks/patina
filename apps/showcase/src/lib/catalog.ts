@@ -198,6 +198,18 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'A table with search, sorting, pages and preferences',
   },
   {
+    name: 'PropertyFilter',
+    aliases: [
+      'filter builder',
+      'query builder',
+      'advanced filter',
+      'faceted search',
+      'table filter',
+    ],
+    page: '/components/collections',
+    section: 'A table with a property filter',
+  },
+  {
     name: 'CollectionPreferences',
     aliases: ['table settings', 'column settings', 'page size', 'preferences'],
     page: '/components/collections',
