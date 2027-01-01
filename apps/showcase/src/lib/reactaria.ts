@@ -76,3 +76,18 @@ export const builtOn = (name: string) => {
     ? undefined
     : `Built on React Aria's [${page}](${REACT_ARIA}/${page}.md).`;
 };
+
+/**
+ * The address of React Aria's own page about what a component's page describes, or nothing for one
+ * that is all Patina's: the page its `inherited` text links to, or the one of the component it is
+ * built on.
+ */
+export const reactAriaAddress = ({
+  name,
+  inherited = '',
+}: Readonly<{ name: string; inherited?: string }>) => {
+  const [, linked] =
+    /https:\/\/react-aria\.adobe\.com\/([^)]+)/.exec(inherited) ?? [];
+  const page = linked ?? REACT_ARIA_PAGES[name];
+  return page === undefined ? undefined : (`${REACT_ARIA}/${page}` as const);
+};

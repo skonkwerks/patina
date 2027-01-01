@@ -1,13 +1,13 @@
 import {
   IconBrandGithub,
   IconLayoutGrid,
-  IconPackage,
   IconRocket,
 } from '@tabler/icons-react';
 
 import { Hero, heroStyles, Link, LinkButton } from '@skonkwerks/patina';
 
 import { HeroArtwork } from '../../components/brand/heroartwork.js';
+import { NpmMark } from '../../components/brand/npmmark.js';
 import InstallCommand from './installcommand.js';
 
 const icon = 'size-5';
@@ -61,7 +61,7 @@ const C = () => (
           href='https://www.npmjs.com/package/@skonkwerks/patina'
           size='lg'
         >
-          <IconPackage aria-hidden className={icon} />
+          <NpmMark className='size-4' />
           npm
         </LinkButton>
       </div>

@@ -4,6 +4,7 @@ import { Button, Link } from '@skonkwerks/patina';
 
 import { useCopy } from '../../../hooks/copy.js';
 import type { ComponentDoc } from '../../../lib/docs/types.js';
+import { reactAriaAddress } from '../../../lib/reactaria.js';
 
 /** The page's Markdown, as the site serves it. It throws where the host answers with the app instead. */
 const readMarkdown = async (address: string) => {
@@ -15,9 +16,13 @@ const readMarkdown = async (address: string) => {
   return response.text();
 };
 
-/** What else there is of the page: its Markdown, to copy for a language model or to open, and the source. */
+/**
+ * What else there is of the page: its Markdown, to copy for a language model or to open, the source,
+ * and React Aria's own page for a component built on one of its.
+ */
 export const PageLinks = ({ doc }: { doc: ComponentDoc }) => {
   const address = `/components/${doc.slug}.md` as const;
+  const reactAria = reactAriaAddress(doc);
   const { hasFailed, copy } = useCopy(
     () => readMarkdown(address),
     'Page copied as Markdown',
@@ -38,6 +43,11 @@ export const PageLinks = ({ doc }: { doc: ComponentDoc }) => {
         >
           View source
         </Link>
+        {reactAria !== undefined && (
+          <Link href={reactAria} target='_blank'>
+            React Aria documentation
+          </Link>
+        )}
       </div>
       {hasFailed && (
         <p role='alert' className='text-error'>
