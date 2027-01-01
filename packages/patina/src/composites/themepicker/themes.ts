@@ -9,17 +9,18 @@ export type ThemeOption<T extends string = string> = Readonly<{
 }>;
 
 /**
- * The themes included in Patina. Import the CSS file of each theme that is used, such as
+ * The themes included in Patina, in alphabetical order. Import the CSS file of each theme that is used, such as
  * `themes/nord.css`. To add a custom theme, append its `id` and `name`.
  */
 export const BUILT_IN_THEMES = [
-  { id: 'patina', name: 'Patina' },
   { id: 'catppuccin', name: 'Catppuccin' },
-  { id: 'nord', name: 'Nord' },
-  { id: 'rosepine', name: 'Rosé Pine' },
-  { id: 'primer', name: 'Primer' },
   { id: 'cobalt', name: 'Cobalt' },
+  { id: 'dracula', name: 'Dracula' },
   { id: 'flexoki', name: 'Flexoki' },
+  { id: 'nord', name: 'Nord' },
+  { id: 'patina', name: 'Patina' },
+  { id: 'primer', name: 'Primer' },
+  { id: 'rosepine', name: 'Rosé Pine' },
 ] as const satisfies readonly ThemeOption[];
 
 /**

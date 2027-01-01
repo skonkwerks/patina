@@ -33,6 +33,7 @@
       'primer',
       'cobalt',
       'flexoki',
+      'dracula',
     ].indexOf(theme) !== -1
   ) {
     document.documentElement.dataset.patinaTheme = theme;

@@ -36,6 +36,7 @@
     "./themes/all.css": "./themes/all.css",
     "./themes/catppuccin.css": "./themes/catppuccin.css",
     "./themes/cobalt.css": "./themes/cobalt.css",
+    "./themes/dracula.css": "./themes/dracula.css",
     "./themes/flexoki.css": "./themes/flexoki.css",
     "./themes/nord.css": "./themes/nord.css",
     "./themes/patina.css": "./themes/patina.css",

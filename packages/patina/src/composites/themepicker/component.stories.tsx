@@ -42,7 +42,7 @@ export const BuiltInThemes: Story = {
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body);
     const button = canvas.getByRole('button', { name: 'Color theme' });
-    await expect(button).toHaveAccessibleDescription('Patina');
+    await expect(button).toHaveAccessibleDescription('Catppuccin');
     await userEvent.click(button);
     const items = await page.findAllByRole('menuitemradio');
     await expect(items.map((item) => item.textContent)).toEqual(
@@ -52,7 +52,7 @@ export const BuiltInThemes: Story = {
       page.getByRole('menu').querySelector('[data-patina-theme]'),
     ).toBeNull();
     await expect(
-      page.getByRole('menuitemradio', { name: 'Patina' }),
+      page.getByRole('menuitemradio', { name: 'Catppuccin' }),
     ).toBeChecked();
     await userEvent.click(page.getByRole('menuitemradio', { name: 'Nord' }));
     await waitFor(async () => {
