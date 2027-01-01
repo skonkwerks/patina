@@ -27,7 +27,7 @@ export const themeSwatchDoc: ComponentDoc = {
     },
     {
       title: 'Theme selector for a page',
-      text: 'A custom selector of `GridListTile`s, such as for a settings page. This example does not change the page.',
+      text: 'A custom selector of `GridListTile`s, such as for a settings page. It reads and sets `data-patina-theme` on the `html` element, so it changes the theme of this site.',
       file: 'selector',
     },
   ],

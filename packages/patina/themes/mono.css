@@ -1,0 +1,140 @@
+/*
+ * Mono: black on white in the light mode, and white on near-black in the dark, with no accent: the
+ * primary color is the text's own, and color is left to what it says, such as an error or a chart's
+ * series. The values are Tailwind CSS's own palette, which the comments name.
+ *
+ * The token contract (`@skonkwerks/patina/patina.css`) mapped to colors: each token's light value
+ * as `--patina-light-*` and its dark one as `--patina-dark-*`, which `theme.css` takes as the
+ * tokens' values by the mode. A page takes the theme with `data-patina-theme='mono'` on <html>,
+ * and its dark mode with the `dark` class; a part of the page takes another theme by its own
+ * attribute, and the dark mode by the class, at any depth: the nearest of each decides. Every text
+ * color reaches 4.5:1 on its fill, the control edge and the focus ring 3:1, and the chart palette
+ * keeps its neighbors apart for every reader, as the contract asks; Patina's Themes story checks
+ * them. A theme of an app's own: copy this file, give the theme its own name, and change the
+ * colors.
+ */
+[data-patina-theme='mono'] {
+  /* The light mode. */
+  --patina-light-canvas: #fafafa; /* neutral-50 */
+  --patina-light-canvas-foreground: #0a0a0a; /* neutral-950 */
+  --patina-light-canvas-foreground-muted: #525252; /* neutral-600 */
+  --patina-light-canvas-border: #e5e5e5; /* neutral-200 */
+  --patina-light-surface: #ffffff; /* white */
+  --patina-light-surface-foreground: #0a0a0a; /* neutral-950 */
+  --patina-light-surface-foreground-muted: #525252; /* neutral-600 */
+  --patina-light-surface-border: #e5e5e5; /* neutral-200 */
+  --patina-light-surface-hover: #f5f5f5; /* neutral-100 */
+  --patina-light-overlay: #ffffff; /* white */
+  --patina-light-overlay-foreground: #0a0a0a; /* neutral-950 */
+  --patina-light-overlay-foreground-muted: #525252; /* neutral-600 */
+  --patina-light-overlay-border: #e5e5e5; /* neutral-200 */
+  --patina-light-overlay-hover: #f5f5f5; /* neutral-100 */
+  --patina-light-input: #ffffff; /* white */
+  --patina-light-input-foreground: #0a0a0a; /* neutral-950 */
+  --patina-light-input-placeholder: #525252; /* neutral-600 */
+  --patina-light-input-border: #d4d4d4; /* neutral-300 */
+  --patina-light-input-readonly: #fafafa; /* neutral-50 */
+  --patina-light-input-readonly-foreground: #0a0a0a; /* neutral-950 */
+  --patina-light-control-border: #737373; /* neutral-500 */
+  --patina-light-primary: #171717; /* neutral-900 */
+  --patina-light-primary-foreground: #ffffff; /* white */
+  --patina-light-primary-hover: #404040; /* neutral-700 */
+  --patina-light-neutral: #e5e5e5; /* neutral-200 */
+  --patina-light-neutral-foreground: #0a0a0a; /* neutral-950 */
+  --patina-light-neutral-hover: #d4d4d4; /* neutral-300 */
+  --patina-light-destructive: #b91c1c; /* red-700 */
+  --patina-light-destructive-foreground: #ffffff; /* white */
+  --patina-light-destructive-hover: #991b1b; /* red-800 */
+  --patina-light-destructive-tint: #ef4444; /* red-500 */
+  --patina-light-info: #1d4ed8; /* blue-700 */
+  --patina-light-info-foreground: #ffffff; /* white */
+  --patina-light-info-tint: #3b82f6; /* blue-500 */
+  --patina-light-success: #166534; /* green-800 */
+  --patina-light-success-foreground: #ffffff; /* white */
+  --patina-light-success-tint: #22c55e; /* green-500 */
+  --patina-light-warning: #92400e; /* amber-800 */
+  --patina-light-warning-foreground: #ffffff; /* white */
+  --patina-light-warning-tint: #f59e0b; /* amber-500 */
+  --patina-light-error: #b91c1c; /* red-700 */
+  --patina-light-error-foreground: #ffffff; /* white */
+  --patina-light-error-tint: #ef4444; /* red-500 */
+  --patina-light-focus-ring: #0a0a0a; /* neutral-950 */
+  --patina-light-scrim: rgb(0 0 0 / 0.45);
+  /* The chart palette: the default one of theme.css, as black and white name no hues. */
+  --patina-light-chart-1: #257de0; /* blue */
+  --patina-light-chart-2: #f47230; /* orange */
+  --patina-light-chart-3: #00b894; /* aqua */
+  --patina-light-chart-4: #f2a600; /* yellow */
+  --patina-light-chart-5: #ee7fac; /* magenta */
+  --patina-light-chart-6: #008a17; /* green */
+  --patina-light-chart-7: #6a4ce2; /* violet */
+  --patina-light-chart-8: #ec4647; /* red */
+
+  /* The dark mode. */
+  --patina-dark-canvas: #0a0a0a; /* neutral-950 */
+  --patina-dark-canvas-foreground: #fafafa; /* neutral-50 */
+  --patina-dark-canvas-foreground-muted: #a3a3a3; /* neutral-400 */
+  --patina-dark-canvas-border: #262626; /* neutral-800 */
+  --patina-dark-surface: #171717; /* neutral-900 */
+  --patina-dark-surface-foreground: #fafafa; /* neutral-50 */
+  --patina-dark-surface-foreground-muted: #a3a3a3; /* neutral-400 */
+  --patina-dark-surface-border: #262626; /* neutral-800 */
+  --patina-dark-surface-hover: #262626; /* neutral-800 */
+  --patina-dark-overlay: #262626; /* neutral-800 */
+  --patina-dark-overlay-foreground: #fafafa; /* neutral-50 */
+  --patina-dark-overlay-foreground-muted: #d4d4d4; /* neutral-300 */
+  --patina-dark-overlay-border: #404040; /* neutral-700 */
+  --patina-dark-overlay-hover: #404040; /* neutral-700 */
+  --patina-dark-input: #0a0a0a; /* neutral-950 */
+  --patina-dark-input-foreground: #fafafa; /* neutral-50 */
+  --patina-dark-input-placeholder: #a3a3a3; /* neutral-400 */
+  --patina-dark-input-border: #404040; /* neutral-700 */
+  --patina-dark-input-readonly: #171717; /* neutral-900 */
+  --patina-dark-input-readonly-foreground: #fafafa; /* neutral-50 */
+  --patina-dark-control-border: #a3a3a3; /* neutral-400 */
+  --patina-dark-primary: #fafafa; /* neutral-50 */
+  --patina-dark-primary-foreground: #0a0a0a; /* neutral-950 */
+  --patina-dark-primary-hover: #d4d4d4; /* neutral-300 */
+  --patina-dark-neutral: #262626; /* neutral-800 */
+  --patina-dark-neutral-foreground: #fafafa; /* neutral-50 */
+  --patina-dark-neutral-hover: #404040; /* neutral-700 */
+  --patina-dark-destructive: #f87171; /* red-400 */
+  --patina-dark-destructive-foreground: #0a0a0a; /* neutral-950 */
+  --patina-dark-destructive-hover: #fca5a5; /* red-300 */
+  --patina-dark-destructive-tint: #f87171; /* red-400 */
+  --patina-dark-info: #60a5fa; /* blue-400 */
+  --patina-dark-info-foreground: #0a0a0a; /* neutral-950 */
+  --patina-dark-info-tint: #60a5fa; /* blue-400 */
+  --patina-dark-success: #4ade80; /* green-400 */
+  --patina-dark-success-foreground: #0a0a0a; /* neutral-950 */
+  --patina-dark-success-tint: #4ade80; /* green-400 */
+  --patina-dark-warning: #fbbf24; /* amber-400 */
+  --patina-dark-warning-foreground: #0a0a0a; /* neutral-950 */
+  --patina-dark-warning-tint: #fbbf24; /* amber-400 */
+  --patina-dark-error: #f87171; /* red-400 */
+  --patina-dark-error-foreground: #0a0a0a; /* neutral-950 */
+  --patina-dark-error-tint: #f87171; /* red-400 */
+  --patina-dark-focus-ring: #fafafa; /* neutral-50 */
+  --patina-dark-scrim: rgb(0 0 0 / 0.65);
+  /* The chart palette: the default one of theme.css, as black and white name no hues. */
+  --patina-dark-chart-1: #338ced; /* blue */
+  --patina-dark-chart-2: #e76624; /* orange */
+  --patina-dark-chart-3: #00a888; /* aqua */
+  --patina-dark-chart-4: #d28e05; /* yellow */
+  --patina-dark-chart-5: #e24d8b; /* magenta */
+  --patina-dark-chart-6: #0aac23; /* green */
+  --patina-dark-chart-7: #9887ef; /* violet */
+  --patina-dark-chart-8: #eb6263; /* red */
+
+  /* The colors that define the theme, which `ThemeSwatch` shows in this order: black, white and grays. */
+  --patina-swatch-1: var(--patina-clr-primary);
+  --patina-swatch-2: var(--patina-clr-canvas);
+  --patina-swatch-3: var(--patina-clr-canvas-foreground-muted);
+  --patina-swatch-4: var(--patina-clr-neutral-hover);
+  --patina-swatch-5: var(--patina-clr-neutral);
+  --patina-swatch-6: var(--patina-clr-chart-1);
+  --patina-swatch-7: var(--patina-clr-chart-2);
+  --patina-swatch-8: var(--patina-clr-chart-3);
+  --patina-swatch-9: var(--patina-clr-chart-5);
+  --patina-swatch-10: var(--patina-clr-chart-8);
+}

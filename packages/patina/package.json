@@ -38,6 +38,7 @@
     "./themes/cobalt.css": "./themes/cobalt.css",
     "./themes/dracula.css": "./themes/dracula.css",
     "./themes/flexoki.css": "./themes/flexoki.css",
+    "./themes/mono.css": "./themes/mono.css",
     "./themes/nord.css": "./themes/nord.css",
     "./themes/patina.css": "./themes/patina.css",
     "./themes/primer.css": "./themes/primer.css",

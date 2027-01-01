@@ -17,6 +17,7 @@ export const BUILT_IN_THEMES = [
   { id: 'cobalt', name: 'Cobalt' },
   { id: 'dracula', name: 'Dracula' },
   { id: 'flexoki', name: 'Flexoki' },
+  { id: 'mono', name: 'Mono' },
   { id: 'nord', name: 'Nord' },
   { id: 'patina', name: 'Patina' },
   { id: 'primer', name: 'Primer' },

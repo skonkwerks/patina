@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import {
   BUILT_IN_THEMES,
@@ -7,8 +7,25 @@ import {
   ThemeSwatch,
 } from '@skonkwerks/patina';
 
+const DEFAULT_THEME = 'patina';
+
+// The theme of the page is the attribute itself, so every selector on the page agrees.
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributeFilter: ['data-patina-theme'],
+  });
+  return () => observer.disconnect();
+};
+const currentTheme = () =>
+  document.documentElement.dataset.patinaTheme ?? DEFAULT_THEME;
+
 const ThemeSelector = () => {
-  const [theme, setTheme] = useState('patina');
+  const theme = useSyncExternalStore(
+    subscribe,
+    currentTheme,
+    () => DEFAULT_THEME,
+  );
   return (
     <GridList
       aria-label='Color theme'
@@ -24,7 +41,7 @@ const ThemeSelector = () => {
           ({ id }) => keys !== 'all' && keys.has(id),
         );
         if (chosen !== undefined) {
-          setTheme(chosen.id);
+          document.documentElement.dataset.patinaTheme = chosen.id;
         }
       }}
     >

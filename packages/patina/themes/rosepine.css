@@ -1,7 +1,7 @@
 /*
  * Rosé Pine, by mvllow (MIT, https://rosepinetheme.com): Dawn for the light mode, Moon for the
  * dark. Iris is the primary color. Some colors are moved toward the text color to reach the
- * contract's contrast.
+ * contract's contrast, and Dawn's text is darker than its own, which is the muted text here.
  *
  * The token contract (`@skonkwerks/patina/patina.css`) mapped to colors: each token's light value
  * as `--patina-light-*` and its dark one as `--patina-dark-*`, which `theme.css` takes as the
@@ -16,31 +16,31 @@
 [data-patina-theme='rosepine'] {
   /* The light mode. */
   --patina-light-canvas: #faf4ed; /* base */
-  --patina-light-canvas-foreground: #575279; /* text */
-  --patina-light-canvas-foreground-muted: #6a6587; /* adjusted for contrast */
+  --patina-light-canvas-foreground: #3b3656; /* text, darkened for contrast */
+  --patina-light-canvas-foreground-muted: #575279; /* text */
   --patina-light-canvas-border: #dfdad9; /* highlight med */
   --patina-light-surface: #fffaf3; /* surface */
-  --patina-light-surface-foreground: #575279; /* text */
-  --patina-light-surface-foreground-muted: #6a6587; /* adjusted for contrast */
+  --patina-light-surface-foreground: #3b3656; /* text, darkened for contrast */
+  --patina-light-surface-foreground-muted: #575279; /* text */
   --patina-light-surface-border: #dfdad9; /* highlight med */
   --patina-light-surface-hover: #f4ede8; /* highlight low */
   --patina-light-overlay: #fffaf3; /* surface */
-  --patina-light-overlay-foreground: #575279; /* text */
-  --patina-light-overlay-foreground-muted: #6a6587; /* adjusted for contrast */
+  --patina-light-overlay-foreground: #3b3656; /* text, darkened for contrast */
+  --patina-light-overlay-foreground-muted: #575279; /* text */
   --patina-light-overlay-border: #cecacd; /* highlight high */
   --patina-light-overlay-hover: #f4ede8; /* highlight low */
   --patina-light-input: #fffaf3; /* surface */
-  --patina-light-input-foreground: #575279; /* text */
-  --patina-light-input-placeholder: #6a6587; /* adjusted for contrast */
+  --patina-light-input-foreground: #3b3656; /* text, darkened for contrast */
+  --patina-light-input-placeholder: #575279; /* text */
   --patina-light-input-border: #cecacd; /* highlight high */
   --patina-light-input-readonly: #f2e9e1; /* overlay */
-  --patina-light-input-readonly-foreground: #575279; /* text */
+  --patina-light-input-readonly-foreground: #3b3656; /* text, darkened for contrast */
   --patina-light-control-border: #797593; /* subtle */
   --patina-light-primary: #766893; /* adjusted for contrast */
   --patina-light-primary-foreground: #fffaf3; /* surface */
   --patina-light-primary-hover: #6e628c; /* adjusted for contrast */
   --patina-light-neutral: #dfdad9; /* highlight med */
-  --patina-light-neutral-foreground: #575279; /* text */
+  --patina-light-neutral-foreground: #3b3656; /* text, darkened for contrast */
   --patina-light-neutral-hover: #d5d0d2; /* adjusted for contrast */
   --patina-light-destructive: #8c5673; /* adjusted for contrast */
   --patina-light-destructive-foreground: #fffaf3; /* surface */

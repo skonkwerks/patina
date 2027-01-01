@@ -1,22 +1,28 @@
 import {
   IconAppWindow,
+  IconArrowsSort,
   IconCalendar,
   IconCalendarTime,
   IconChartBar,
   IconClick,
   IconCode,
   IconColorSwatch,
+  IconFileUpload,
   IconForms,
   IconHome,
   IconInfoCircle,
   IconLayoutDashboard,
   IconLayoutNavbar,
+  IconLayoutSidebar,
+  IconLayoutSidebarRight,
   IconListDetails,
   IconPhoto,
   IconSelect,
   IconSettings,
+  IconSlideshow,
   IconStack2,
   IconTable,
+  IconTableOptions,
   IconTextSize,
   IconUsers,
 } from '@tabler/icons-react';
@@ -42,25 +48,65 @@ import { componentDocs } from '../lib/docs/registry.js';
 import { galleryGroups } from '../lib/gallery.js';
 import { isBoolean } from '../lib/preference.js';
 
-/** Each gallery page's icon, by its address. */
-const galleryIcons: Record<(typeof galleryGroups)[number]['href'], ReactNode> =
+const HOOKS = '/components/hooks';
+
+/** The gallery's pages of components. The hooks have a group of their own in the sidebar. */
+const componentGroups = galleryGroups.filter((group) => group.href !== HOOKS);
+
+/** The hooks that have a page, by name. Those used with one of them are on its page. */
+const hooks = [
   {
-    '/components/actions': <IconClick aria-hidden />,
-    '/components/text': <IconTextSize aria-hidden />,
-    '/components/choices': <IconSelect aria-hidden />,
-    '/components/dates': <IconCalendar aria-hidden />,
-    '/components/timerange': <IconCalendarTime aria-hidden />,
-    '/components/colors': <IconColorSwatch aria-hidden />,
-    '/components/forms': <IconForms aria-hidden />,
-    '/components/collections': <IconTable aria-hidden />,
-    '/components/navigation': <IconLayoutNavbar aria-hidden />,
-    '/components/overlays': <IconAppWindow aria-hidden />,
-    '/components/status': <IconInfoCircle aria-hidden />,
-    '/components/dashboard': <IconChartBar aria-hidden />,
-    '/components/people': <IconUsers aria-hidden />,
-    '/components/media': <IconPhoto aria-hidden />,
-    '/components/hooks': <IconCode aria-hidden />,
-  };
+    slug: 'usecarouselstate',
+    name: 'useCarouselState',
+    icon: <IconSlideshow aria-hidden />,
+  },
+  {
+    slug: 'usecollection',
+    name: 'useCollection',
+    icon: <IconTableOptions aria-hidden />,
+  },
+  {
+    slug: 'usedraganddrop',
+    name: 'useDragAndDrop',
+    icon: <IconArrowsSort aria-hidden />,
+  },
+  {
+    slug: 'usefiledrop',
+    name: 'useFileDrop',
+    icon: <IconFileUpload aria-hidden />,
+  },
+  {
+    slug: 'usesidebar',
+    name: 'useSidebar',
+    icon: <IconLayoutSidebar aria-hidden />,
+  },
+  {
+    slug: 'sidepanel',
+    name: 'useSidePanel',
+    icon: <IconLayoutSidebarRight aria-hidden />,
+  },
+] as const;
+
+/** Each gallery page's icon, by its address. */
+const galleryIcons: Record<
+  (typeof componentGroups)[number]['href'],
+  ReactNode
+> = {
+  '/components/actions': <IconClick aria-hidden />,
+  '/components/text': <IconTextSize aria-hidden />,
+  '/components/choices': <IconSelect aria-hidden />,
+  '/components/dates': <IconCalendar aria-hidden />,
+  '/components/timerange': <IconCalendarTime aria-hidden />,
+  '/components/colors': <IconColorSwatch aria-hidden />,
+  '/components/forms': <IconForms aria-hidden />,
+  '/components/collections': <IconTable aria-hidden />,
+  '/components/navigation': <IconLayoutNavbar aria-hidden />,
+  '/components/overlays': <IconAppWindow aria-hidden />,
+  '/components/status': <IconInfoCircle aria-hidden />,
+  '/components/dashboard': <IconChartBar aria-hidden />,
+  '/components/people': <IconUsers aria-hidden />,
+  '/components/media': <IconPhoto aria-hidden />,
+};
 
 /** The site's sidebar: the sample app's pages, then the gallery's, with the theme mode at its foot. */
 export const Navigation = () => {
@@ -161,7 +207,7 @@ export const Navigation = () => {
           isTab
           tabLabel='Components'
         />
-        {galleryGroups.map((group) => (
+        {componentGroups.map((group) => (
           <SidebarItem
             key={group.href}
             href={group.href}
@@ -172,6 +218,21 @@ export const Navigation = () => {
                 doc.group === group.href &&
                 pathname === `/components/${doc.slug}`,
             )}
+          />
+        ))}
+      </SidebarGroup>
+      <SidebarGroup id='hooks' title='Hooks'>
+        <SidebarItem
+          href={HOOKS}
+          icon={<IconCode aria-hidden />}
+          label='All hooks'
+        />
+        {hooks.map(({ slug, name, icon }) => (
+          <SidebarItem
+            key={slug}
+            href={`/components/${slug}`}
+            icon={icon}
+            label={name}
           />
         ))}
       </SidebarGroup>

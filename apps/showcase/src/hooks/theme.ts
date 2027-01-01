@@ -1,4 +1,9 @@
-import { useLayoutEffect, useState, useSyncExternalStore } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 import {
   BUILT_IN_THEMES,
@@ -46,22 +51,41 @@ export const useThemeMode = () => {
   return { mode, changeMode };
 };
 
+const subscribeToTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributeFilter: ['data-patina-theme'],
+  });
+  return () => observer.disconnect();
+};
+const themeOfPage = () =>
+  themeInUse(
+    BUILT_IN_THEMES,
+    document.documentElement.dataset.patinaTheme ?? null,
+    DEFAULT_THEME,
+  );
+
 /**
- * The color theme the visitor chose among Patina's built-in ones, remembered in this browser, and
- * applied as `data-patina-theme` on `<html>`, which the themes' colors take effect under. It is the
- * default until the visitor chooses, and again if their theme is no longer offered (Patina's
- * `themeInUse`).
- * `public/thememode.js` sets the attribute before the first paint; this keeps it right afterwards.
+ * The color theme of the page, among Patina's built-in ones: `data-patina-theme` on `<html>`, which
+ * the themes' colors take effect under, and the default for a theme that is not offered (Patina's
+ * `themeInUse`). The attribute is the one place it is held, so a theme chosen elsewhere on the page,
+ * as in the theme swatch's example, is chosen here too. The choice is remembered in this browser, and
+ * `public/thememode.js` sets the attribute from it before the first paint.
  */
 export const useThemeName = () => {
-  const [chosen, setChosen] = useState(() => readStorage('patina.theme.name'));
-  const theme = themeInUse(BUILT_IN_THEMES, chosen, DEFAULT_THEME);
-  useLayoutEffect(() => {
-    document.documentElement.dataset.patinaTheme = theme;
+  const theme = useSyncExternalStore<ReturnType<typeof themeOfPage>>(
+    subscribeToTheme,
+    themeOfPage,
+    () => DEFAULT_THEME,
+  );
+  useEffect(() => {
+    // Until the visitor chooses, nothing is stored, so they follow the default if it changes.
+    if (theme !== (readStorage('patina.theme.name') ?? DEFAULT_THEME)) {
+      writeStorage('patina.theme.name', theme);
+    }
   }, [theme]);
   const changeTheme = (next: string) => {
-    setChosen(next);
-    writeStorage('patina.theme.name', next);
+    document.documentElement.dataset.patinaTheme = next;
   };
   return { theme, changeTheme };
 };

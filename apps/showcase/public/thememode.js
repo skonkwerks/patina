@@ -34,6 +34,7 @@
       'cobalt',
       'flexoki',
       'dracula',
+      'mono',
     ].indexOf(theme) !== -1
   ) {
     document.documentElement.dataset.patinaTheme = theme;
