@@ -1,4 +1,4 @@
-# Patina
+# React Patina
 
 **React Aria, refined.** Beautifully crafted React components built on the power of [React Aria](https://react-spectrum.adobe.com/react-aria/) and styled with [Tailwind CSS](https://tailwindcss.com). Accessible by design, thoughtfully styled, and effortlessly yours.
 
