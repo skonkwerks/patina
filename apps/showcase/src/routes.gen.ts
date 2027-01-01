@@ -127,6 +127,7 @@ import { Route as ComponentsTextfieldRouteImport } from './routes/components/tex
 import { Route as ComponentsTextfilterRouteImport } from './routes/components/textfilter';
 import { Route as ComponentsThememodeRouteImport } from './routes/components/thememode';
 import { Route as ComponentsThemepickerRouteImport } from './routes/components/themepicker';
+import { Route as ComponentsThemeswatchRouteImport } from './routes/components/themeswatch';
 import { Route as ComponentsTimefieldRouteImport } from './routes/components/timefield';
 import { Route as ComponentsTimelinechartRouteImport } from './routes/components/timelinechart';
 import { Route as ComponentsTimerangeRouteImport } from './routes/components/timerange';
@@ -755,6 +756,11 @@ const ComponentsThemepickerRoute = ComponentsThemepickerRouteImport.update({
   path: '/components/themepicker',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsThemeswatchRoute = ComponentsThemeswatchRouteImport.update({
+  id: '/components/themeswatch',
+  path: '/components/themeswatch',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsTimefieldRoute = ComponentsTimefieldRouteImport.update({
   id: '/components/timefield',
   path: '/components/timefield',
@@ -1019,6 +1025,7 @@ export interface FileRoutesByFullPath {
   '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/thememode': typeof ComponentsThememodeRoute;
   '/components/themepicker': typeof ComponentsThemepickerRoute;
+  '/components/themeswatch': typeof ComponentsThemeswatchRoute;
   '/components/timefield': typeof ComponentsTimefieldRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
@@ -1167,6 +1174,7 @@ export interface FileRoutesByTo {
   '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/thememode': typeof ComponentsThememodeRoute;
   '/components/themepicker': typeof ComponentsThemepickerRoute;
+  '/components/themeswatch': typeof ComponentsThemeswatchRoute;
   '/components/timefield': typeof ComponentsTimefieldRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
@@ -1316,6 +1324,7 @@ export interface FileRoutesById {
   '/components/textfilter': typeof ComponentsTextfilterRoute;
   '/components/thememode': typeof ComponentsThememodeRoute;
   '/components/themepicker': typeof ComponentsThemepickerRoute;
+  '/components/themeswatch': typeof ComponentsThemeswatchRoute;
   '/components/timefield': typeof ComponentsTimefieldRoute;
   '/components/timelinechart': typeof ComponentsTimelinechartRoute;
   '/components/timerange': typeof ComponentsTimerangeRoute;
@@ -1466,6 +1475,7 @@ export interface FileRouteTypes {
     | '/components/textfilter'
     | '/components/thememode'
     | '/components/themepicker'
+    | '/components/themeswatch'
     | '/components/timefield'
     | '/components/timelinechart'
     | '/components/timerange'
@@ -1614,6 +1624,7 @@ export interface FileRouteTypes {
     | '/components/textfilter'
     | '/components/thememode'
     | '/components/themepicker'
+    | '/components/themeswatch'
     | '/components/timefield'
     | '/components/timelinechart'
     | '/components/timerange'
@@ -1762,6 +1773,7 @@ export interface FileRouteTypes {
     | '/components/textfilter'
     | '/components/thememode'
     | '/components/themepicker'
+    | '/components/themeswatch'
     | '/components/timefield'
     | '/components/timelinechart'
     | '/components/timerange'
@@ -1911,6 +1923,7 @@ export interface RootRouteChildren {
   ComponentsTextfilterRoute: typeof ComponentsTextfilterRoute;
   ComponentsThememodeRoute: typeof ComponentsThememodeRoute;
   ComponentsThemepickerRoute: typeof ComponentsThemepickerRoute;
+  ComponentsThemeswatchRoute: typeof ComponentsThemeswatchRoute;
   ComponentsTimefieldRoute: typeof ComponentsTimefieldRoute;
   ComponentsTimelinechartRoute: typeof ComponentsTimelinechartRoute;
   ComponentsTimerangeRoute: typeof ComponentsTimerangeRoute;
@@ -2770,6 +2783,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsThemepickerRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/themeswatch': {
+      id: '/components/themeswatch';
+      path: '/components/themeswatch';
+      fullPath: '/components/themeswatch';
+      preLoaderRoute: typeof ComponentsThemeswatchRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/timefield': {
       id: '/components/timefield';
       path: '/components/timefield';
@@ -3087,6 +3107,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsTextfilterRoute: ComponentsTextfilterRoute,
   ComponentsThememodeRoute: ComponentsThememodeRoute,
   ComponentsThemepickerRoute: ComponentsThemepickerRoute,
+  ComponentsThemeswatchRoute: ComponentsThemeswatchRoute,
   ComponentsTimefieldRoute: ComponentsTimefieldRoute,
   ComponentsTimelinechartRoute: ComponentsTimelinechartRoute,
   ComponentsTimerangeRoute: ComponentsTimerangeRoute,

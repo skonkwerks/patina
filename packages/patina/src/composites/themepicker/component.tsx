@@ -5,6 +5,7 @@ import { useId } from 'react';
 
 import { IconButton } from '../../aria/iconbutton/index.js';
 import { Menu, MenuItem, MenuTrigger } from '../../aria/menu/index.js';
+import { ThemeSwatch } from '../../themeswatch/index.js';
 import { useSidebar } from '../sidebar/index.js';
 import { themePickerStyles } from './styles.js';
 import type { ThemeOption } from './themes.js';
@@ -21,6 +22,13 @@ export type ThemePickerProps<T extends string> = {
   theme: NoInfer<T>;
   /** Called with the `id` of the selected theme. */
   onThemeChange: (theme: T) => void;
+  /**
+   * Whether each theme in the menu displays a `ThemeSwatch` after its name. Requires the CSS file of
+   * every theme in `themes`. Defaults to `false`.
+   */
+  hasSwatches?: boolean;
+  /** The number of colors in each swatch, from `1` to `10`. Defaults to `5`. */
+  colorCount?: number;
   /** Additional class names for layout, such as margins. */
   className?: string;
 };
@@ -33,6 +41,8 @@ export const ThemePicker = <T extends string>({
   themes,
   theme,
   onThemeChange,
+  hasSwatches = false,
+  colorCount,
   className,
 }: ThemePickerProps<T>) => {
   const { isCollapsed } = useSidebar();
@@ -66,8 +76,15 @@ export const ThemePicker = <T extends string>({
           }}
         >
           {themes.map((option) => (
-            <MenuItem key={option.id} id={option.id}>
+            <MenuItem key={option.id} id={option.id} textValue={option.name}>
               {option.name}
+              {hasSwatches && (
+                <ThemeSwatch
+                  theme={option.id}
+                  colorCount={colorCount}
+                  className={styles.swatch()}
+                />
+              )}
             </MenuItem>
           ))}
         </Menu>

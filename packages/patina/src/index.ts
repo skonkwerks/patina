@@ -102,3 +102,4 @@ export * from './segmentedbar/index.js';
 export * from './sparkline/index.js';
 export * from './spinner/index.js';
 export * from './stat/index.js';
+export * from './themeswatch/index.js';

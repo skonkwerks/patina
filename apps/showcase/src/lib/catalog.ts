@@ -849,6 +849,11 @@ export const catalog: readonly CatalogEntry[] = [
     aliases: ['color theme', 'theme switcher', 'palette', 'skin'],
     page: '/tracker',
   },
+  {
+    name: 'ThemeSwatch',
+    aliases: ['theme preview', 'theme colors', 'theme selector'],
+    page: '/tracker',
+  },
   // Hooks
   {
     name: 'useCollection',

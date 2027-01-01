@@ -62,6 +62,7 @@ export type ComponentSlug =
   | 'hero'
   | 'page'
   | 'themepicker'
+  | 'themeswatch'
   | 'thememode'
   | 'spinner'
   | 'scrollarea'

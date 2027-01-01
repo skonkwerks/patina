@@ -112,6 +112,7 @@ export const Navigation = () => {
             themes={BUILT_IN_THEMES}
             theme={theme}
             onThemeChange={changeTheme}
+            hasSwatches
           />
           <ThemeMode
             aria-label='Light or dark'

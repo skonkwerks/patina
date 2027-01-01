@@ -226,6 +226,32 @@
   --patina-clr-scrim: var(--patina-dark-scrim);
 }
 
+/*
+ * A theme inside another that gives no chart palette takes the default one above, not the palette
+ * of the theme around it, which it would inherit. In the first layer and with no specificity, so a
+ * theme's own values win wherever they are written.
+ */
+@layer theme {
+  :where([data-patina-theme]) {
+    --patina-light-chart-1: initial;
+    --patina-light-chart-2: initial;
+    --patina-light-chart-3: initial;
+    --patina-light-chart-4: initial;
+    --patina-light-chart-5: initial;
+    --patina-light-chart-6: initial;
+    --patina-light-chart-7: initial;
+    --patina-light-chart-8: initial;
+    --patina-dark-chart-1: initial;
+    --patina-dark-chart-2: initial;
+    --patina-dark-chart-3: initial;
+    --patina-dark-chart-4: initial;
+    --patina-dark-chart-5: initial;
+    --patina-dark-chart-6: initial;
+    --patina-dark-chart-7: initial;
+    --patina-dark-chart-8: initial;
+  }
+}
+
 @layer base {
   :root {
     /* The system's own sans-serif stack, named once: the theme's text font, and the fallback an

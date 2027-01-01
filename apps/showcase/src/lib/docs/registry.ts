@@ -100,6 +100,7 @@ import { textFieldDoc } from './textfield.js';
 import { textFilterDoc } from './textfilter.js';
 import { themeModeDoc } from './thememode.js';
 import { themePickerDoc } from './themepicker.js';
+import { themeSwatchDoc } from './themeswatch.js';
 import { timeFieldDoc } from './timefield.js';
 import { timelineChartDoc } from './timelinechart.js';
 import { timeRangePickerDoc } from './timerangepicker.js';
@@ -178,6 +179,7 @@ export const componentDocs: readonly ComponentDoc[] = [
   heroDoc,
   pageDoc,
   themePickerDoc,
+  themeSwatchDoc,
   themeModeDoc,
   spinnerDoc,
   scrollAreaDoc,

@@ -2,13 +2,21 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, waitFor, within } from 'storybook/test';
 
-import { BUILT_IN_THEMES, type ThemeOption, ThemePicker } from './index.js';
+import {
+  BUILT_IN_THEMES,
+  ThemePicker,
+  type ThemePickerProps,
+} from './index.js';
 
 /** A picker over `themes`, holding the theme in use in state, which starts at the first. */
-const Picker = ({ themes }: { themes: readonly ThemeOption[] }) => {
+const Picker = ({
+  themes,
+  ...rest
+}: Pick<ThemePickerProps<string>, 'themes' | 'hasSwatches' | 'colorCount'>) => {
   const [theme, setTheme] = useState(themes[0]?.id ?? '');
   return (
     <ThemePicker
+      {...rest}
       aria-label='Color theme'
       themes={themes}
       theme={theme}
@@ -41,12 +49,37 @@ export const BuiltInThemes: Story = {
       BUILT_IN_THEMES.map((theme) => theme.name),
     );
     await expect(
+      page.getByRole('menu').querySelector('[data-patina-theme]'),
+    ).toBeNull();
+    await expect(
       page.getByRole('menuitemradio', { name: 'Patina' }),
     ).toBeChecked();
     await userEvent.click(page.getByRole('menuitemradio', { name: 'Nord' }));
     await waitFor(async () => {
       await expect(button).toHaveAccessibleDescription('Nord');
     });
+  },
+};
+
+/** Each theme's colors after its name, lined up at the menu's end. An item is still named by its name. */
+export const WithSwatches: Story = {
+  args: { hasSwatches: true, colorCount: 4 },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Color theme' }));
+    await page.findByRole('menuitemradio', { name: 'Nord' });
+    const strips = [
+      ...page.getByRole('menu').querySelectorAll('[data-patina-theme]'),
+    ];
+    await expect(
+      strips.map((strip) => strip.getAttribute('data-patina-theme')),
+    ).toEqual(BUILT_IN_THEMES.map((theme) => theme.id));
+    await expect(strips.map((strip) => strip.children.length)).toEqual(
+      BUILT_IN_THEMES.map(() => 4),
+    );
+    await expect(
+      new Set(strips.map((strip) => strip.getBoundingClientRect().right)).size,
+    ).toBe(1);
   },
 };
 

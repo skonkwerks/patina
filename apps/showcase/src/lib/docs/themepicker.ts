@@ -11,12 +11,18 @@ export const themePickerDoc: ComponentDoc = {
   alternatives: [
     { need: 'Light and dark modes', use: '`ThemeMode`' },
     { need: 'A theme setting in a form', use: '`Select`' },
+    { need: 'A custom theme selector', use: '`ThemeSwatch`' },
   ],
   examples: [
     {
       title: 'Basic',
       text: 'The application stores the theme and sets it as `data-patina-theme` on the `html` element. This example does not change the page.',
       file: 'basic',
+    },
+    {
+      title: 'Swatches',
+      text: '`hasSwatches` displays the colors of each theme after its name, and `colorCount` sets their number. The CSS file of every theme must be imported, such as with `themes/all.css`.',
+      file: 'swatches',
     },
   ],
   interactions: [
@@ -40,7 +46,14 @@ export const themePickerDoc: ComponentDoc = {
   ],
   properties: {
     main: ['aria-label', 'themes', 'theme', 'onThemeChange'],
-    groups: [{ title: 'Layout', names: ['className'] }],
+    groups: [
+      {
+        title: 'Swatches',
+        isOpen: true,
+        names: ['hasSwatches', 'colorCount'],
+      },
+      { title: 'Layout', names: ['className'] },
+    ],
   },
   functions: ['themeInUse'],
   types: ['ThemeOption'],
