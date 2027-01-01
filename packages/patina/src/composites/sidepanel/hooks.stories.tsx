@@ -58,6 +58,7 @@ const Customers = () => {
         Save Contoso
       </Button>
       <Button onPress={() => answer.current?.()}>Answer the save</Button>
+      <p>{panel.isHeld ? 'Held' : 'Free'}</p>
       <Button onPress={() => panel.close({ surface: undefined })}>
         Answer for no item
       </Button>
@@ -119,11 +120,13 @@ export const HeldByEachWrite: Story = {
     await userEvent.click(uploading);
     await userEvent.click(uploading);
     await expect(close).toBeDisabled();
+    await expect(canvas.getByText('Held')).toBeVisible();
     // Another item's button is refused, and what is shown stays.
     await userEvent.click(canvas.getByRole('button', { name: 'Fabrikam' }));
     await expect(panel).toHaveTextContent('Details of Contoso');
     await userEvent.click(saving);
     await expect(close).toBeEnabled();
+    await expect(canvas.getByText('Free')).toBeVisible();
   },
 };
 

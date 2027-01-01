@@ -27,7 +27,7 @@ export const useSidePanelDoc: ComponentDoc = {
     },
     {
       title: 'Editing an item',
-      text: 'The page calls `useSidePanel`. The value passed to `toggle` identifies the item, and is the `key` of the form, so each item has its own form state. The form calls `useSidePanelHold`, because it knows when a save is pending, so the panel cannot be closed or replaced until then. `close` closes the panel after the save. `toggle` opens another item, or closes the panel when it displays the same one.',
+      text: 'The page calls `useSidePanel`. The value passed to `toggle` identifies the item, and is the `key` of the form, so each item has its own form state. The form calls `useSidePanelHold`, because it knows when a save is pending, so the panel cannot be closed or replaced until then. `isHeld` disables the other buttons meanwhile. `close` closes the panel after the save. `toggle` opens another item, or closes the panel when it displays the same one.',
       file: 'edit',
     },
     {

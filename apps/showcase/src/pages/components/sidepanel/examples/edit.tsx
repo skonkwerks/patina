@@ -64,6 +64,9 @@ const CustomerList = () => {
               aria-label={`Edit ${customer.name}`}
               aria-expanded={panel.surface === customer.id}
               aria-controls={panel.panelId}
+              disabledReason={
+                panel.isHeld ? 'Wait until the customer is saved' : undefined
+              }
               onPress={(event) =>
                 panel.toggle(customer.id, {
                   title: `Edit ${customer.name}`,

@@ -61,7 +61,9 @@ export const MediaViewer = <T extends CarouselItem>({
   ...carousel
 }: MediaViewerProps<T>) => {
   const { current } = carousel.state;
-  const keyboard = useCarouselKeyboard(carousel.state, carousel.isPending);
+  const keyboard = useCarouselKeyboard(carousel.state, {
+    isPending: carousel.isPending,
+  });
   const styles = mediaViewerStyles({ detailsPlacement });
   const [area, setArea] = useState<HTMLDivElement | null>(null);
   const details = renderDetails && (

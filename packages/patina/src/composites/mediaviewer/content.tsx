@@ -43,7 +43,9 @@ const C = <T extends CarouselItem>({
   fullScreenLabel,
   ...viewer
 }: ContentProps<T>) => {
-  const keyboard = useCarouselKeyboard(state, viewer.isPending);
+  const keyboard = useCarouselKeyboard(state, {
+    isPending: viewer.isPending,
+  });
   const [isFullScreen, setIsFullScreen] = useState(false);
   const styles = mediaViewerDialogStyles();
   return (

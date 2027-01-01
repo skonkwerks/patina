@@ -31,7 +31,7 @@ export const useCarouselStateDoc: ComponentDoc = {
     },
     {
       title: 'Arrow keys in a custom component',
-      text: '`useCarouselKeyboard` returns an object with an `onKeyDown` handler. Set its second argument to `true` during a pending operation to ignore the keys. `Carousel` and `MediaViewer` already include it.',
+      text: '`useCarouselKeyboard` returns an object with an `onKeyDown` handler. Set the `isPending` option to ignore the keys during a pending operation. `Carousel` and `MediaViewer` already include it.',
       file: 'keyboard',
     },
   ],
@@ -41,6 +41,11 @@ export const useCarouselStateDoc: ComponentDoc = {
     'The arrow keys are reversed in right-to-left locales.',
   ],
   properties: { main: [], groups: [] },
-  types: ['CarouselItem', 'CarouselState', 'CarouselStateOptions'],
+  types: [
+    'CarouselItem',
+    'CarouselState',
+    'CarouselStateOptions',
+    'CarouselKeyboardOptions',
+  ],
   functions: ['useCarouselState', 'useCarouselKeyboard'],
 };

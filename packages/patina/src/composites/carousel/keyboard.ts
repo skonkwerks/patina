@@ -5,6 +5,12 @@ import { isFromWithin, keyTargetOf } from '../../internal/keytarget.js';
 import { arrowStep } from './rules.js';
 import type { CarouselItem, CarouselState } from './state.js';
 
+/** The options of `useCarouselKeyboard`. */
+export type CarouselKeyboardOptions = Readonly<{
+  /** Whether an operation is pending, during which all key presses are ignored. Defaults to `false`. */
+  isPending?: boolean;
+}>;
+
 /**
  * Returns an object with an `onKeyDown` handler that changes the slide with the left and right arrow keys, for an
  * element that contains a carousel. `Carousel` and `MediaViewer` already include it. Key presses
@@ -14,7 +20,7 @@ import type { CarouselItem, CarouselState } from './state.js';
  */
 export const useCarouselKeyboard = <T extends CarouselItem>(
   state: Pick<CarouselState<T>, 'turnBy'>,
-  isPending = false,
+  { isPending = false }: CarouselKeyboardOptions = {},
 ) => {
   const { direction } = useLocale();
   return {

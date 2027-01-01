@@ -140,7 +140,7 @@ export const Carousel = <T extends CarouselItem>({
   const count = items.length;
   const kind = indicator === undefined ? 'none' : indicatorKind(count);
   const isEmpty = count === 0;
-  const keyboard = useCarouselKeyboard(state, isPending);
+  const keyboard = useCarouselKeyboard(state, { isPending });
   const styles = carouselStyles();
 
   // After a change that can take away what holds the focus: the slide shown, the scrubber, or

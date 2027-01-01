@@ -61,6 +61,11 @@ export type UseSidePanelResult<Surface> = Readonly<{
    * With a button for each item, compare `surface` with the item instead.
    */
   isShowing: boolean;
+  /**
+   * Whether `useSidePanelHold` keeps the panel open, whichever content it displays. `open` and
+   * `toggle` have no effect then. Use it to disable the buttons that open the panel.
+   */
+  isHeld: boolean;
   /** The `id` of the panel, for `aria-controls` of the button. */
   panelId: string;
   /** The identifier of this hook instance, for `useCloseSidePanelWhenGone`. */
@@ -96,7 +101,8 @@ export const useSidePanel = <
   Surface extends NonNullable<unknown>,
 >(): UseSidePanelResult<Surface> => {
   const id = useId();
-  const { activeId, token, isOpen } = usePanelState();
+  const state = usePanelState();
+  const { activeId, token, isOpen } = state;
   const actions = useSidePanelActions();
   const { unregister } = actions;
   const panelId = useSidePanelId();
@@ -159,6 +165,7 @@ export const useSidePanel = <
     ...controls,
     surface: isShowing && shown?.token === token ? shown.surface : null,
     isShowing,
+    isHeld: isPanelHeld(state),
     panelId,
     openerId: id,
     render: (content) =>

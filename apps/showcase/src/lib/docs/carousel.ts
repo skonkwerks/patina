@@ -120,6 +120,7 @@ export const carouselDoc: ComponentDoc = {
     'CarouselSlideState',
     'CarouselIndicator',
     'CarouselStateOptions',
+    'CarouselKeyboardOptions',
   ],
   functions: ['useCarouselState', 'useCarouselKeyboard'],
 };
