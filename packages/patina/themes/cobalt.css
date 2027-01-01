@@ -128,4 +128,16 @@
   --patina-dark-chart-6: #3bb360; /* added */
   --patina-dark-chart-7: #818cf8; /* chart-4 */
   --patina-dark-chart-8: #ef4444; /* destructive */
+
+  /* The colors that define the theme, which `ThemeSwatch` shows in this order: its blue at two depths, slate or near-black, then indigo. */
+  --patina-swatch-1: var(--patina-clr-primary);
+  --patina-swatch-2: var(--patina-clr-canvas);
+  --patina-swatch-3: var(--patina-clr-canvas-foreground);
+  --patina-swatch-4: var(--patina-clr-primary-hover);
+  --patina-swatch-5: var(--patina-clr-chart-7);
+  --patina-swatch-6: var(--patina-clr-chart-6);
+  --patina-swatch-7: var(--patina-clr-chart-4);
+  --patina-swatch-8: var(--patina-clr-chart-5);
+  --patina-swatch-9: var(--patina-clr-chart-3);
+  --patina-swatch-10: var(--patina-clr-chart-8);
 }

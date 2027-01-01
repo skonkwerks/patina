@@ -157,7 +157,7 @@ const ColorTheme = () => {
 };
 ```
 
-`hasSwatches` shows each theme's colors after its name in the menu, `colorCount` of them. For a selector of your own, `ThemeSwatch` draws the same strip by itself: give it a `theme`, and it fills what holds it, from a menu item to a card on a settings page. It reads the colors from the theme's stylesheet, so a theme of your own needs nothing more.
+`hasSwatches` shows each theme's colors after its name in the menu, `colorCount` of them. For a selector of your own, `ThemeSwatch` draws the same strip by itself: give it a `theme`, and it fills what holds it, from a menu item to a card on a settings page. The colors come from the theme's stylesheet, which names the ones that define it, in order, as `--patina-swatch-1` to `--patina-swatch-10`: `--patina-swatch-1: var(--patina-clr-primary)`, for example, which follows the mode. A theme of your own can name some, all or none; a place it leaves out takes a default, from the primary color, the canvas and its text, then the chart colors.
 
 The theme takes effect once the app has rendered. To show a remembered theme from the first paint, set `data-patina-theme` from your storage in a small script file that the page's `<head>` loads: a file, not an inline script, so a Content Security Policy can forbid inline scripts.
 

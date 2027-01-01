@@ -125,4 +125,16 @@
   --patina-dark-chart-6: #3fb950; /* success */
   --patina-dark-chart-7: #ab7df8; /* done */
   --patina-dark-chart-8: #f85149; /* danger */
+
+  /* The colors that define the theme, which `ThemeSwatch` shows in this order: its blue on white or black, then the green and the purple of its states. */
+  --patina-swatch-1: var(--patina-clr-primary);
+  --patina-swatch-2: var(--patina-clr-canvas);
+  --patina-swatch-3: var(--patina-clr-canvas-foreground);
+  --patina-swatch-4: var(--patina-clr-success-tint);
+  --patina-swatch-5: var(--patina-clr-chart-7);
+  --patina-swatch-6: var(--patina-clr-chart-2);
+  --patina-swatch-7: var(--patina-clr-chart-5);
+  --patina-swatch-8: var(--patina-clr-chart-3);
+  --patina-swatch-9: var(--patina-clr-chart-4);
+  --patina-swatch-10: var(--patina-clr-chart-8);
 }

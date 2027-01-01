@@ -126,4 +126,16 @@
   --patina-dark-chart-6: #70a664; /* a green, which Rosé Pine lacks */
   --patina-dark-chart-7: #af84de; /* iris, moved for the chart checks */
   --patina-dark-chart-8: #f2407f; /* love, moved for the chart checks */
+
+  /* The colors that define the theme, which `ThemeSwatch` shows in this order: iris, then rose, gold, and pine or foam. */
+  --patina-swatch-1: var(--patina-clr-primary);
+  --patina-swatch-2: var(--patina-clr-canvas);
+  --patina-swatch-3: var(--patina-clr-chart-2);
+  --patina-swatch-4: var(--patina-clr-chart-4);
+  --patina-swatch-5: var(--patina-clr-info-tint);
+  --patina-swatch-6: var(--patina-clr-canvas-foreground);
+  --patina-swatch-7: var(--patina-clr-error-tint);
+  --patina-swatch-8: var(--patina-clr-chart-3);
+  --patina-swatch-9: var(--patina-clr-chart-6);
+  --patina-swatch-10: var(--patina-clr-chart-5);
 }

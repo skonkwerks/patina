@@ -126,4 +126,16 @@
   --patina-dark-chart-6: #7dac4d; /* nord14, moved for the chart checks */
   --patina-dark-chart-7: #9e7cf1; /* a violet, which Nord lacks */
   --patina-dark-chart-8: #bf616a; /* nord11 */
+
+  /* The colors that define the theme, which `ThemeSwatch` shows in this order: the blues of Frost, on Snow Storm or Polar Night. */
+  --patina-swatch-1: var(--patina-clr-primary);
+  --patina-swatch-2: var(--patina-clr-canvas);
+  --patina-swatch-3: var(--patina-clr-chart-3);
+  --patina-swatch-4: var(--patina-clr-canvas-foreground);
+  --patina-swatch-5: var(--patina-clr-info-tint);
+  --patina-swatch-6: var(--patina-clr-success-tint);
+  --patina-swatch-7: var(--patina-clr-warning-tint);
+  --patina-swatch-8: var(--patina-clr-chart-5);
+  --patina-swatch-9: var(--patina-clr-chart-4);
+  --patina-swatch-10: var(--patina-clr-chart-8);
 }

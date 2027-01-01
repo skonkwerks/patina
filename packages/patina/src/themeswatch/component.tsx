@@ -2,21 +2,18 @@
 
 import { themeSwatchStyles } from './styles.js';
 
-/**
- * The tokens a swatch draws, the ones that tell themes apart first: the accent, the page and its
- * text, then the chart palette's hues. Its blue is left out, as it is the accent in most themes.
- */
+/** The colors a theme shows, in its own order: its `--patina-swatch-*`, or the defaults in theme.css. */
 const COLORS = [
-  'bg-primary',
-  'bg-canvas',
-  'bg-canvas-foreground',
-  'bg-chart-5',
-  'bg-chart-6',
-  'bg-chart-4',
-  'bg-chart-7',
-  'bg-chart-3',
-  'bg-chart-2',
-  'bg-chart-8',
+  'bg-(--patina-clr-swatch-1)',
+  'bg-(--patina-clr-swatch-2)',
+  'bg-(--patina-clr-swatch-3)',
+  'bg-(--patina-clr-swatch-4)',
+  'bg-(--patina-clr-swatch-5)',
+  'bg-(--patina-clr-swatch-6)',
+  'bg-(--patina-clr-swatch-7)',
+  'bg-(--patina-clr-swatch-8)',
+  'bg-(--patina-clr-swatch-9)',
+  'bg-(--patina-clr-swatch-10)',
 ] as const;
 
 export type ThemeSwatchProps = {
@@ -26,8 +23,8 @@ export type ThemeSwatchProps = {
    */
   theme: string;
   /**
-   * The number of colors, from `1` to `10`: the primary color, the canvas and its text, then the
-   * chart colors. Defaults to `5`.
+   * The number of colors, from `1` to `10`, in the order the theme defines with `--patina-swatch-1`
+   * to `--patina-swatch-10`. Defaults to `5`.
    */
   colorCount?: number;
   /** Additional class names for layout and size, such as `h-4 w-20`. */

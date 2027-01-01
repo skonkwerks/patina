@@ -155,6 +155,22 @@
   --patina-clr-chart-6: var(--patina-light-chart-6, #008a17); /* green */
   --patina-clr-chart-7: var(--patina-light-chart-7, #6a4ce2); /* violet */
   --patina-clr-chart-8: var(--patina-light-chart-8, #ec4647); /* red */
+  /* The colors `ThemeSwatch` shows, in order, for a theme that names none as `--patina-swatch-*`: the
+     accent, the page and its text, then the chart palette, without its blue, the accent of many
+     themes. They follow the mode, as the tokens they name do. */
+  --patina-clr-swatch-1: var(--patina-swatch-1, var(--patina-clr-primary));
+  --patina-clr-swatch-2: var(--patina-swatch-2, var(--patina-clr-canvas));
+  --patina-clr-swatch-3: var(
+    --patina-swatch-3,
+    var(--patina-clr-canvas-foreground)
+  );
+  --patina-clr-swatch-4: var(--patina-swatch-4, var(--patina-clr-chart-5));
+  --patina-clr-swatch-5: var(--patina-swatch-5, var(--patina-clr-chart-6));
+  --patina-clr-swatch-6: var(--patina-swatch-6, var(--patina-clr-chart-4));
+  --patina-clr-swatch-7: var(--patina-swatch-7, var(--patina-clr-chart-7));
+  --patina-clr-swatch-8: var(--patina-swatch-8, var(--patina-clr-chart-3));
+  --patina-clr-swatch-9: var(--patina-swatch-9, var(--patina-clr-chart-2));
+  --patina-clr-swatch-10: var(--patina-swatch-10, var(--patina-clr-chart-8));
   --patina-clr-focus-ring: var(--patina-light-focus-ring);
   --patina-clr-scrim: var(--patina-light-scrim);
 }
@@ -227,7 +243,7 @@
 }
 
 /*
- * A theme inside another that gives no chart palette takes the default one above, not the palette
+ * A theme inside another that gives no chart palette or swatch takes the default one above, not that
  * of the theme around it, which it would inherit. In the first layer and with no specificity, so a
  * theme's own values win wherever they are written.
  */
@@ -249,6 +265,16 @@
     --patina-dark-chart-6: initial;
     --patina-dark-chart-7: initial;
     --patina-dark-chart-8: initial;
+    --patina-swatch-1: initial;
+    --patina-swatch-2: initial;
+    --patina-swatch-3: initial;
+    --patina-swatch-4: initial;
+    --patina-swatch-5: initial;
+    --patina-swatch-6: initial;
+    --patina-swatch-7: initial;
+    --patina-swatch-8: initial;
+    --patina-swatch-9: initial;
+    --patina-swatch-10: initial;
   }
 }
 

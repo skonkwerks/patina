@@ -19,7 +19,10 @@ const colorsOf = (strip: Element | null | undefined) =>
     (color) => getComputedStyle(color).backgroundColor,
   );
 
-/** Each built-in theme beside its name, in the page's own mode, whatever theme the page has. */
+/**
+ * Each built-in theme beside its name, in the page's own mode, whatever theme the page has. Each names
+ * the colors that define it, so no two strips are alike.
+ */
 export const BuiltInThemes: Story = {
   render: (args) => (
     <ul className='bg-surface text-surface-foreground flex w-72 flex-col gap-3 p-4 text-sm'>
@@ -75,10 +78,10 @@ export const EachMode: Story = {
 };
 
 /**
- * A theme that gives no chart palette shows the default one, which it has on a page of its own, and
- * not the palette of the theme around it.
+ * A theme that gives no chart palette and names no colors for its swatch shows the defaults, which it
+ * has on a page of its own, and not those of the theme around it.
  */
-export const WithoutChartColors: Story = {
+export const WithoutItsOwnColors: Story = {
   tags: ['both-modes'],
   render: () => (
     <div data-patina-theme='nord' className='flex w-60 flex-col gap-3'>
@@ -101,6 +104,26 @@ export const WithoutChartColors: Story = {
       'rgb(226, 77, 139)',
       'rgb(10, 172, 35)',
     ]);
+  },
+};
+
+/** A theme that names some of its colors shows those first, and the defaults in the places after. */
+export const NamedColors: Story = {
+  render: () => (
+    <div className='w-60'>
+      <style>{`[data-patina-theme='acme'] {
+        --patina-swatch-1: rgb(1 2 3);
+        --patina-swatch-2: rgb(4 5 6);
+        --patina-light-canvas-foreground: rgb(7 8 9);
+        --patina-dark-canvas-foreground: rgb(7 8 9);
+      }`}</style>
+      <ThemeSwatch theme='acme' colorCount={3} className='h-5' />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(
+      colorsOf(canvasElement.querySelector('[data-patina-theme=acme]')),
+    ).toEqual(['rgb(1, 2, 3)', 'rgb(4, 5, 6)', 'rgb(7, 8, 9)']);
   },
 };
 

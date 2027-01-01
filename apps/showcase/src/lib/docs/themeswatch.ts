@@ -22,7 +22,7 @@ export const themeSwatchDoc: ComponentDoc = {
     },
     {
       title: 'Number of colors',
-      text: '`colorCount` is from `1` to `10`. The order is the primary color, the canvas, the text of the canvas, then the chart colors.',
+      text: '`colorCount` is from `1` to `10`. Each theme defines its colors and their order with `--patina-swatch-1` to `--patina-swatch-10` in its CSS file. A color that is not defined has a default: the primary color, the canvas, the text of the canvas, then the chart colors.',
       file: 'colorcount',
     },
     {
