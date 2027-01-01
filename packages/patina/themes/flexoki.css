@@ -1,0 +1,142 @@
+/*
+ * Flexoki, by Steph Ango (MIT, https://stephango.com/flexoki): inks on warm paper in the light mode,
+ * and on warm black in the dark. Its cyan is the primary color. Every color is a step of its scales,
+ * which the comments name.
+ *
+ * The token contract (`@skonkwerks/patina/patina.css`) mapped to colors: each token's light value
+ * as `--patina-light-*` and its dark one as `--patina-dark-*`, which `theme.css` takes as the
+ * tokens' values by the mode. A page takes the theme with `data-patina-theme='flexoki'` on <html>,
+ * and its dark mode with the `dark` class; a part of the page takes another theme by its own
+ * attribute, and the dark mode by the class, at any depth: the nearest of each decides. Every text
+ * color reaches 4.5:1 on its fill, the control edge and the focus ring 3:1, and the chart palette
+ * keeps its neighbors apart for every reader, as the contract asks; Patina's Themes story checks
+ * them. A theme of an app's own: copy this file, give the theme its own name, and change the
+ * colors.
+ */
+[data-patina-theme='flexoki'] {
+  /* The light mode. */
+  --patina-light-canvas: #f2f0e5; /* 50 */
+  --patina-light-canvas-foreground: #100f0f; /* black */
+  --patina-light-canvas-foreground-muted: #575653; /* 700 */
+  --patina-light-canvas-border: #cecdc3; /* 200 */
+  --patina-light-surface: #fffcf0; /* paper */
+  --patina-light-surface-foreground: #100f0f; /* black */
+  --patina-light-surface-foreground-muted: #575653; /* 700 */
+  --patina-light-surface-border: #dad8ce; /* 150 */
+  --patina-light-surface-hover: #f2f0e5; /* 50 */
+  --patina-light-overlay: #fffcf0; /* paper */
+  --patina-light-overlay-foreground: #100f0f; /* black */
+  --patina-light-overlay-foreground-muted: #575653; /* 700 */
+  --patina-light-overlay-border: #cecdc3; /* 200 */
+  --patina-light-overlay-hover: #e6e4d9; /* 100 */
+  --patina-light-input: #fffcf0; /* paper */
+  --patina-light-input-foreground: #100f0f; /* black */
+  --patina-light-input-placeholder: #575653; /* 700 */
+  --patina-light-input-border: #b7b5ac; /* 300 */
+  --patina-light-input-readonly: #f2f0e5; /* 50 */
+  --patina-light-input-readonly-foreground: #100f0f; /* black */
+  --patina-light-control-border: #6f6e69; /* 600 */
+  --patina-light-primary: #1c6c66; /* cyan-700 */
+  --patina-light-primary-foreground: #fffcf0; /* paper */
+  --patina-light-primary-hover: #164f4a; /* cyan-800 */
+  --patina-light-neutral: #e6e4d9; /* 100 */
+  --patina-light-neutral-foreground: #100f0f; /* black */
+  --patina-light-neutral-hover: #dad8ce; /* 150 */
+  --patina-light-destructive: #af3029; /* red-600 */
+  --patina-light-destructive-foreground: #fffcf0; /* paper */
+  --patina-light-destructive-hover: #942822; /* red-700 */
+  --patina-light-destructive-tint: #c03e35; /* red-500 */
+  --patina-light-info: #205ea6; /* blue-600 */
+  --patina-light-info-foreground: #fffcf0; /* paper */
+  --patina-light-info-tint: #3171b2; /* blue-500 */
+  --patina-light-success: #536907; /* green-700 */
+  --patina-light-success-foreground: #fffcf0; /* paper */
+  --patina-light-success-tint: #768d21; /* green-500 */
+  --patina-light-warning: #9d4310; /* orange-700 */
+  --patina-light-warning-foreground: #fffcf0; /* paper */
+  --patina-light-warning-tint: #d0a215; /* yellow-400 */
+  --patina-light-error: #942822; /* red-700 */
+  --patina-light-error-foreground: #fffcf0; /* paper */
+  --patina-light-error-tint: #c03e35; /* red-500 */
+  --patina-light-focus-ring: #24837b; /* cyan-600 */
+  --patina-light-scrim: rgb(16 15 15 / 0.45);
+  /* The chart palette, in the contract's eight hue roles (blue, orange, aqua, yellow, magenta,
+     green, violet, red), from the scheme's own colors. */
+  --patina-light-chart-1: #3171b2; /* blue-500 */
+  --patina-light-chart-2: #cb6120; /* orange-500 */
+  --patina-light-chart-3: #38a99f; /* cyan-400, moved for the chart checks */
+  --patina-light-chart-4: #be9207; /* yellow-500 */
+  --patina-light-chart-5: #b74583; /* magenta-500 */
+  --patina-light-chart-6: #768d21; /* green-500 */
+  --patina-light-chart-7: #735eb5; /* purple-500 */
+  --patina-light-chart-8: #c03e35; /* red-500 */
+
+  /* The dark mode. */
+  --patina-dark-canvas: #100f0f; /* black */
+  --patina-dark-canvas-foreground: #e6e4d9; /* 100 */
+  --patina-dark-canvas-foreground-muted: #b7b5ac; /* 300 */
+  --patina-dark-canvas-border: #343331; /* 850 */
+  --patina-dark-surface: #1c1b1a; /* 950 */
+  --patina-dark-surface-foreground: #e6e4d9; /* 100 */
+  --patina-dark-surface-foreground-muted: #b7b5ac; /* 300 */
+  --patina-dark-surface-border: #343331; /* 850 */
+  --patina-dark-surface-hover: #282726; /* 900 */
+  --patina-dark-overlay: #282726; /* 900 */
+  --patina-dark-overlay-foreground: #e6e4d9; /* 100 */
+  --patina-dark-overlay-foreground-muted: #b7b5ac; /* 300 */
+  --patina-dark-overlay-border: #403e3c; /* 800 */
+  --patina-dark-overlay-hover: #343331; /* 850 */
+  --patina-dark-input: #100f0f; /* black */
+  --patina-dark-input-foreground: #e6e4d9; /* 100 */
+  --patina-dark-input-placeholder: #9f9d96; /* 400 */
+  --patina-dark-input-border: #403e3c; /* 800 */
+  --patina-dark-input-readonly: #1c1b1a; /* 950 */
+  --patina-dark-input-readonly-foreground: #cecdc3; /* 200 */
+  --patina-dark-control-border: #878580; /* 500 */
+  --patina-dark-primary: #3aa99f; /* cyan-400 */
+  --patina-dark-primary-foreground: #100f0f; /* black */
+  --patina-dark-primary-hover: #5abdac; /* cyan-300 */
+  --patina-dark-neutral: #343331; /* 850 */
+  --patina-dark-neutral-foreground: #e6e4d9; /* 100 */
+  --patina-dark-neutral-hover: #403e3c; /* 800 */
+  --patina-dark-destructive: #e8705f; /* red-300 */
+  --patina-dark-destructive-foreground: #100f0f; /* black */
+  --patina-dark-destructive-hover: #f89a8a; /* red-200 */
+  --patina-dark-destructive-tint: #d14d41; /* red-400 */
+  --patina-dark-info: #66a0c8; /* blue-300 */
+  --patina-dark-info-foreground: #100f0f; /* black */
+  --patina-dark-info-tint: #4385be; /* blue-400 */
+  --patina-dark-success: #a0af54; /* green-300 */
+  --patina-dark-success-foreground: #100f0f; /* black */
+  --patina-dark-success-tint: #879a39; /* green-400 */
+  --patina-dark-warning: #dfb431; /* yellow-300 */
+  --patina-dark-warning-foreground: #100f0f; /* black */
+  --patina-dark-warning-tint: #d0a215; /* yellow-400 */
+  --patina-dark-error: #e8705f; /* red-300 */
+  --patina-dark-error-foreground: #100f0f; /* black */
+  --patina-dark-error-tint: #d14d41; /* red-400 */
+  --patina-dark-focus-ring: #3aa99f; /* cyan-400 */
+  --patina-dark-scrim: rgb(0 0 0 / 0.65);
+  /* The chart palette, in the same hue roles. */
+  --patina-dark-chart-1: #4385be; /* blue-400 */
+  --patina-dark-chart-2: #da702c; /* orange-400 */
+  --patina-dark-chart-3: #38a99f; /* cyan-400, moved for the chart checks */
+  --patina-dark-chart-4: #be9207; /* yellow-500 */
+  --patina-dark-chart-5: #ce5d97; /* magenta-400 */
+  --patina-dark-chart-6: #879a39; /* green-400 */
+  --patina-dark-chart-7: #8b7ec8; /* purple-400 */
+  --patina-dark-chart-8: #d14d41; /* red-400 */
+
+  /* The colors that define the theme, which `ThemeSwatch` shows in this order: teal ink on paper,
+     then red and yellow. */
+  --patina-swatch-1: var(--patina-clr-primary);
+  --patina-swatch-2: var(--patina-clr-canvas);
+  --patina-swatch-3: var(--patina-clr-chart-8);
+  --patina-swatch-4: var(--patina-clr-chart-4);
+  --patina-swatch-5: var(--patina-clr-canvas-foreground);
+  --patina-swatch-6: var(--patina-clr-chart-2);
+  --patina-swatch-7: var(--patina-clr-chart-6);
+  --patina-swatch-8: var(--patina-clr-chart-1);
+  --patina-swatch-9: var(--patina-clr-chart-5);
+  --patina-swatch-10: var(--patina-clr-chart-7);
+}

@@ -25,9 +25,15 @@
   }
   // A theme the showcase does not offer keeps the one index.html opens in.
   if (
-    ['catppuccin', 'patina', 'nord', 'rosepine', 'primer', 'cobalt'].indexOf(
-      theme,
-    ) !== -1
+    [
+      'catppuccin',
+      'patina',
+      'nord',
+      'rosepine',
+      'primer',
+      'cobalt',
+      'flexoki',
+    ].indexOf(theme) !== -1
   ) {
     document.documentElement.dataset.patinaTheme = theme;
   }
