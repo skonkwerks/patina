@@ -1,4 +1,4 @@
-import { SITE } from './agentguide.js';
+import { REPOSITORY, SITE } from './agentguide.js';
 import { componentDocs } from './docs/registry.js';
 import { galleryGroups } from './gallery.js';
 import { seedProjects } from './projects.js';
@@ -14,7 +14,13 @@ export type PageHead = Readonly<{
   isListed: boolean;
 }>;
 
-const NAME = 'Patina';
+/** The library's full name, which search engines tell from other projects called Patina. */
+const NAME = 'React Patina';
+
+const NPM = 'https://www.npmjs.com/package/@skonkwerks/patina';
+
+const SUMMARY =
+  'React Patina is an open-source library of accessible React components for the web, built on React Aria Components and styled with Tailwind CSS: forms, tables, charts, dashboards and overlays.';
 
 const listed = (title: string, description: string): PageHead => ({
   title: `${title} – ${NAME}`,
@@ -27,8 +33,7 @@ const heads: ReadonlyMap<string, PageHead> = new Map([
     '/',
     {
       title: `${NAME} – React components built on React Aria and Tailwind CSS`,
-      description:
-        'Patina is an open-source library of accessible React components, built on React Aria Components and styled with Tailwind CSS: forms, tables, charts, dashboards and overlays.',
+      description: SUMMARY,
       isListed: true,
     },
   ],
@@ -120,6 +125,37 @@ const escapes: Readonly<Record<string, string>> = {
 const escapeHtml = (text: string) =>
   text.replaceAll(/[&<>"]/g, (character) => escapes[character] ?? character);
 
+/**
+ * The front page's structured data (https://schema.org): the site's name, and that the site, the
+ * repository and the npm package are one project.
+ */
+const structuredData = (): string => {
+  const names = {
+    name: NAME,
+    alternateName: ['Patina', '@skonkwerks/patina'],
+    url: `${SITE}/`,
+  };
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', ...names },
+      {
+        '@type': 'SoftwareSourceCode',
+        ...names,
+        description: SUMMARY,
+        codeRepository: REPOSITORY,
+        sameAs: [REPOSITORY, NPM],
+        programmingLanguage: 'TypeScript',
+        runtimePlatform: 'Web browser',
+        license: 'https://opensource.org/license/mit',
+      },
+    ],
+  };
+  // A `<` in the text could end the script element.
+  const json = JSON.stringify(data).replaceAll('<', String.raw`\u003c`);
+  return `<script type="application/ld+json">${json}</script>`;
+};
+
 /** A page's tags for its document's head: what it is called, what it is about, and where it is. */
 export const headTags = (path: string): string => {
   const head = pageHead(path);
@@ -140,6 +176,7 @@ export const headTags = (path: string): string => {
           `<meta name="twitter:card" content="summary" />`,
         ]
       : [`<meta name="robots" content="noindex" />`]),
+    ...(path === '/' ? [structuredData()] : []),
   ].join('\n    ');
 };
 

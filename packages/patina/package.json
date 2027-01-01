@@ -1,7 +1,7 @@
 {
   "name": "@skonkwerks/patina",
   "version": "0.1.7",
-  "description": "Accessible React components built on React Aria Components and styled with Tailwind CSS, themed by your own color tokens.",
+  "description": "React Patina: accessible React components for the web, built on React Aria Components and styled with Tailwind CSS, themed by your own color tokens.",
   "keywords": [
     "react",
     "react-aria",

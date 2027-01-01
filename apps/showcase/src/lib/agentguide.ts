@@ -12,7 +12,7 @@ import { builtOn, REACT_ARIA, REACT_ARIA_PAGES } from './reactaria.js';
 /** The site's address, for links that must hold wherever an agent read the text. */
 export const SITE = 'https://reactpatina.com';
 
-const REPOSITORY = 'https://github.com/skonkwerks/patina';
+export const REPOSITORY = 'https://github.com/skonkwerks/patina';
 const RAW = 'https://raw.githubusercontent.com/skonkwerks/patina/main';
 
 /** One group of components, as the gallery lists it. */
@@ -254,9 +254,9 @@ export const llmsText = (
   const wrapped = all.filter((name) => name in REACT_ARIA_PAGES);
   const namesOn = (page: string) =>
     nameList(catalog.filter((entry) => entry.page === page).flatMap(namesOf));
-  return `# Patina
+  return `# React Patina
 
-> Accessible React components built on React Aria Components and styled with Tailwind CSS 4, from everyday controls to a whole application layout. The npm package is \`@skonkwerks/patina\`.
+> Accessible React components for the web, built on React Aria Components and styled with Tailwind CSS 4, from everyday controls to a whole application layout. The npm package is \`@skonkwerks/patina\`.
 
 Read the guide first to install Patina and set it up. Then, for what you build, read an examples page for working code and a component's reference for its props. Every page of the gallery has its Markdown at its own address with \`.md\` added.
 

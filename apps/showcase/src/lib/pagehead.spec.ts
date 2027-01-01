@@ -56,9 +56,43 @@ describe('pageHead', () => {
   });
 
   it('keeps an address without a page out of search engines', () => {
-    expect(pageHead('/nowhere').title).toBe('Page not found – Patina');
+    expect(pageHead('/nowhere').title).toBe('Page not found – React Patina');
     expect(headTags('/nowhere')).toContain('content="noindex"');
     expect(headTags('/nowhere')).not.toContain('canonical');
+  });
+});
+
+describe('headTags', () => {
+  const structured = (path: string): unknown => {
+    const [, json] =
+      /<script type="application\/ld\+json">(.*)<\/script>/.exec(
+        headTags(path),
+      ) ?? [];
+    return json === undefined ? undefined : JSON.parse(json);
+  };
+
+  it('names the site, the repository and the npm package as one project', () => {
+    const names = {
+      name: 'React Patina',
+      alternateName: ['Patina', '@skonkwerks/patina'],
+    };
+    expect(structured('/')).toMatchObject({
+      '@graph': [
+        { '@type': 'WebSite', ...names, url: 'https://reactpatina.com/' },
+        {
+          '@type': 'SoftwareSourceCode',
+          ...names,
+          sameAs: [
+            'https://github.com/skonkwerks/patina',
+            'https://www.npmjs.com/package/@skonkwerks/patina',
+          ],
+        },
+      ],
+    });
+  });
+
+  it('describes the project on the front page alone', () => {
+    expect(structured('/components')).toBeUndefined();
   });
 });
 
@@ -71,7 +105,7 @@ describe('pageDocument', () => {
     );
     expect(html.match(/<title>/g)).toHaveLength(1);
     expect(html.match(/name="description"/g)).toHaveLength(1);
-    expect(html).toContain('<title>Pie chart – Patina</title>');
+    expect(html).toContain('<title>Pie chart – React Patina</title>');
     expect(html).toContain(
       '<link rel="canonical" href="https://reactpatina.com/components/piechart" />',
     );
