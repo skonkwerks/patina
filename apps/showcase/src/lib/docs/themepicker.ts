@@ -4,7 +4,7 @@ export const themePickerDoc: ComponentDoc = {
   name: 'ThemePicker',
   slug: 'themepicker',
   title: 'Theme picker',
-  group: '/components/navigation',
+  group: '/components/themes',
   source: 'composites/themepicker',
   summary: 'An icon button that opens a menu of color themes.',
   uses: ['Users select the color theme of the application.'],
@@ -16,7 +16,7 @@ export const themePickerDoc: ComponentDoc = {
   examples: [
     {
       title: 'Basic',
-      text: 'The application stores the theme and sets it as `data-patina-theme` on the `html` element. This example does not change the page.',
+      text: 'The application sets the theme as `data-patina-theme` on the `html` element, and stores it to restore it on the next visit. This example changes the theme of this site.',
       file: 'basic',
     },
     {

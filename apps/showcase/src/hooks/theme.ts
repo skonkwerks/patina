@@ -1,9 +1,4 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useState,
-  useSyncExternalStore,
-} from 'react';
+import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react';
 
 import {
   BUILT_IN_THEMES,
@@ -23,15 +18,32 @@ const subscribeToSystem = (onChange: () => void) => {
 };
 const systemPrefersDark = () => window.matchMedia(DARK_QUERY).matches;
 
+/** Follows the theme and the mode the page is in, which `<html>` holds. */
+const subscribeToTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributeFilter: ['data-patina-theme', 'data-theme-mode'],
+  });
+  return () => observer.disconnect();
+};
+const modeOfPage = () =>
+  parseThemeMode(
+    document.documentElement.dataset.themeMode ??
+      readStorage('patina.theme.mode'),
+  );
+
 /**
  * The theme mode the visitor chose, remembered in this browser, and applied as the `light` or
  * `dark` class on `<html>`, which the theme's colors follow. In the system mode the page follows the
  * system's own choice as it changes. `public/thememode.js` sets the class before the first paint;
- * this keeps it right afterwards.
+ * this keeps it right afterwards. A mode chosen on the page is held in `data-theme-mode` on `<html>`, so
+ * every control of it on the page agrees.
  */
 export const useThemeMode = () => {
-  const [mode, setMode] = useState(() =>
-    parseThemeMode(readStorage('patina.theme.mode')),
+  const mode = useSyncExternalStore<ThemeModeValue>(
+    subscribeToTheme,
+    modeOfPage,
+    () => 'system',
   );
   const prefersDark = useSyncExternalStore(
     subscribeToSystem,
@@ -45,19 +57,12 @@ export const useThemeMode = () => {
     document.documentElement.classList.toggle('light', !isDark);
   }, [mode, prefersDark]);
   const changeMode = (next: ThemeModeValue) => {
-    setMode(next);
+    document.documentElement.dataset.themeMode = next;
     writeStorage('patina.theme.mode', next);
   };
   return { mode, changeMode };
 };
 
-const subscribeToTheme = (onChange: () => void) => {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, {
-    attributeFilter: ['data-patina-theme'],
-  });
-  return () => observer.disconnect();
-};
 const themeOfPage = () =>
   themeInUse(
     BUILT_IN_THEMES,

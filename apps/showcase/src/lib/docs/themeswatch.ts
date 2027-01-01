@@ -4,7 +4,7 @@ export const themeSwatchDoc: ComponentDoc = {
   name: 'ThemeSwatch',
   slug: 'themeswatch',
   title: 'Theme swatch',
-  group: '/components/navigation',
+  group: '/components/themes',
   source: 'themeswatch',
   summary: 'A strip of the colors of a theme.',
   uses: [

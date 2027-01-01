@@ -4,7 +4,7 @@ export const themeModeDoc: ComponentDoc = {
   name: 'ThemeMode',
   slug: 'thememode',
   title: 'Theme mode',
-  group: '/components/navigation',
+  group: '/components/themes',
   source: 'composites/thememode',
   summary:
     'An icon button that switches between the system, light and dark modes.',

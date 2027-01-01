@@ -33,6 +33,12 @@ export const galleryGroups = [
     description: 'Color pickers, areas, wheels, sliders and swatches',
   },
   {
+    href: '/components/themes',
+    title: 'Themes',
+    description:
+      'The built-in color themes, a theme picker, and light and dark',
+  },
+  {
     href: '/components/forms',
     title: 'Forms',
     description:

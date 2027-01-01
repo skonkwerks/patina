@@ -842,17 +842,20 @@ export const catalog: readonly CatalogEntry[] = [
   {
     name: 'ThemeMode',
     aliases: ['dark mode', 'light mode', 'theme toggle', 'color scheme'],
-    page: '/tracker',
+    page: '/components/themes',
+    section: 'Light and dark',
   },
   {
     name: 'ThemePicker',
     aliases: ['color theme', 'theme switcher', 'palette', 'skin'],
-    page: '/tracker',
+    page: '/components/themes',
+    section: 'Theme picker',
   },
   {
     name: 'ThemeSwatch',
     aliases: ['theme preview', 'theme colors', 'theme selector'],
-    page: '/tracker',
+    page: '/components/themes',
+    section: 'Built-in themes',
   },
   // Hooks
   {

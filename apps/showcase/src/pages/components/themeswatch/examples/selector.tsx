@@ -30,7 +30,7 @@ const ThemeSelector = () => {
     <GridList
       aria-label='Color theme'
       layout='grid'
-      className='grid w-full grid-cols-2 gap-3 sm:grid-cols-3'
+      className='grid w-full grid-cols-2 gap-3 p-3 sm:grid-cols-3'
       items={BUILT_IN_THEMES}
       emptyState={{ title: 'No themes' }}
       selectionMode='single'
