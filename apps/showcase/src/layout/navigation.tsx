@@ -3,6 +3,7 @@ import {
   IconArrowsSort,
   IconCalendar,
   IconCalendarTime,
+  IconChartAreaLine,
   IconChartBar,
   IconClick,
   IconCode,
@@ -190,6 +191,11 @@ export const Navigation = () => {
           label='Overview'
           isTab
           tabLabel='Sample app'
+        />
+        <SidebarItem
+          href='/tracker/dashboard'
+          icon={<IconChartAreaLine aria-hidden />}
+          label='Dashboard'
         />
         <SidebarItem
           href='/tracker/projects'

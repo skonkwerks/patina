@@ -17,6 +17,8 @@ export type StorageKey =
   | 'patina.components.arrangement'
   /** The dashboard page's sample board, as the visitor arranged it, as JSON. */
   | 'patina.sample.board'
+  /** The sample tracker's dashboard, as the visitor arranged it, as JSON. */
+  | 'patina.tracker.board'
   /** The clock chosen in the sample time range picker: `local` or `UTC`. */
   | 'patina.sample.timezone';
 

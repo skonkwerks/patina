@@ -148,6 +148,7 @@ import { Route as ComponentsUsefiledropRouteImport } from './routes/components/u
 import { Route as ComponentsUsesidebarRouteImport } from './routes/components/usesidebar';
 import { Route as ComponentsZoomablepictureRouteImport } from './routes/components/zoomablepicture';
 import { Route as TrackerIndexRouteImport } from './routes/tracker/index';
+import { Route as TrackerDashboardRouteImport } from './routes/tracker/dashboard';
 import { Route as TrackerSettingsRouteImport } from './routes/tracker/settings';
 import { Route as ExamplesAppshellBasicRouteImport } from './routes/examples/appshell/basic';
 import { Route as ExamplesAppshellPhoneRouteImport } from './routes/examples/appshell/phone';
@@ -867,6 +868,11 @@ const TrackerIndexRoute = TrackerIndexRouteImport.update({
   path: '/tracker/',
   getParentRoute: () => rootRouteImport,
 } as any);
+const TrackerDashboardRoute = TrackerDashboardRouteImport.update({
+  id: '/tracker/dashboard',
+  path: '/tracker/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const TrackerSettingsRoute = TrackerSettingsRouteImport.update({
   id: '/tracker/settings',
   path: '/tracker/settings',
@@ -1057,6 +1063,7 @@ export interface FileRoutesByFullPath {
   '/components/usefiledrop': typeof ComponentsUsefiledropRoute;
   '/components/usesidebar': typeof ComponentsUsesidebarRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
+  '/tracker/dashboard': typeof TrackerDashboardRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
   '/tracker/': typeof TrackerIndexRoute;
@@ -1208,6 +1215,7 @@ export interface FileRoutesByTo {
   '/components/usefiledrop': typeof ComponentsUsefiledropRoute;
   '/components/usesidebar': typeof ComponentsUsesidebarRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
+  '/tracker/dashboard': typeof TrackerDashboardRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components': typeof ComponentsIndexRoute;
   '/tracker': typeof TrackerIndexRoute;
@@ -1360,6 +1368,7 @@ export interface FileRoutesById {
   '/components/usefiledrop': typeof ComponentsUsefiledropRoute;
   '/components/usesidebar': typeof ComponentsUsesidebarRoute;
   '/components/zoomablepicture': typeof ComponentsZoomablepictureRoute;
+  '/tracker/dashboard': typeof TrackerDashboardRoute;
   '/tracker/settings': typeof TrackerSettingsRoute;
   '/components/': typeof ComponentsIndexRoute;
   '/tracker/': typeof TrackerIndexRoute;
@@ -1513,6 +1522,7 @@ export interface FileRouteTypes {
     | '/components/usefiledrop'
     | '/components/usesidebar'
     | '/components/zoomablepicture'
+    | '/tracker/dashboard'
     | '/tracker/settings'
     | '/components/'
     | '/tracker/'
@@ -1664,6 +1674,7 @@ export interface FileRouteTypes {
     | '/components/usefiledrop'
     | '/components/usesidebar'
     | '/components/zoomablepicture'
+    | '/tracker/dashboard'
     | '/tracker/settings'
     | '/components'
     | '/tracker'
@@ -1815,6 +1826,7 @@ export interface FileRouteTypes {
     | '/components/usefiledrop'
     | '/components/usesidebar'
     | '/components/zoomablepicture'
+    | '/tracker/dashboard'
     | '/tracker/settings'
     | '/components/'
     | '/tracker/'
@@ -1967,6 +1979,7 @@ export interface RootRouteChildren {
   ComponentsUsefiledropRoute: typeof ComponentsUsefiledropRoute;
   ComponentsUsesidebarRoute: typeof ComponentsUsesidebarRoute;
   ComponentsZoomablepictureRoute: typeof ComponentsZoomablepictureRoute;
+  TrackerDashboardRoute: typeof TrackerDashboardRoute;
   TrackerSettingsRoute: typeof TrackerSettingsRoute;
   ComponentsIndexRoute: typeof ComponentsIndexRoute;
   TrackerIndexRoute: typeof TrackerIndexRoute;
@@ -2956,6 +2969,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrackerIndexRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/tracker/dashboard': {
+      id: '/tracker/dashboard';
+      path: '/tracker/dashboard';
+      fullPath: '/tracker/dashboard';
+      preLoaderRoute: typeof TrackerDashboardRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/tracker/settings': {
       id: '/tracker/settings';
       path: '/tracker/settings';
@@ -3167,6 +3187,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsUsefiledropRoute: ComponentsUsefiledropRoute,
   ComponentsUsesidebarRoute: ComponentsUsesidebarRoute,
   ComponentsZoomablepictureRoute: ComponentsZoomablepictureRoute,
+  TrackerDashboardRoute: TrackerDashboardRoute,
   TrackerSettingsRoute: TrackerSettingsRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,
   TrackerIndexRoute: TrackerIndexRoute,

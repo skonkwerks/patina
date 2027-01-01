@@ -36,8 +36,9 @@ export const timelineChartStyles = tv({
     row: 'relative flex min-w-0 items-center gap-2 border-s-2 border-transparent ps-1.5 pe-3 text-xs select-none',
     rowKey: 'shrink-0',
     rowName: 'flex min-w-0 gap-1',
-    rowNameMain: 'truncate font-medium',
-    rowDescription: 'max-w-1/2 shrink-0 truncate',
+    // Both grow from nothing up to their own text, so what one does not need goes to the other.
+    rowNameMain: 'max-w-max grow basis-0 truncate font-medium',
+    rowDescription: 'max-w-max grow basis-0 truncate',
     durationTitle: 'truncate ps-3 pe-1 pb-1.5 text-end',
     duration:
       'relative flex items-center justify-end ps-3 pe-1 whitespace-nowrap [unicode-bidi:plaintext]',

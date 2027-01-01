@@ -964,3 +964,57 @@ export const OpenUntilNow: Story = {
     );
   },
 };
+
+/**
+ * A short name leaves its room to the description, and a long one is cut short before the
+ * description is. Where both are long, each has half.
+ */
+export const NamesAndDescriptions: Story = {
+  decorators: [
+    (Story) => (
+      <div className='w-150'>
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    series: [
+      {
+        type: 'span',
+        name: 'Runs',
+        data: [
+          { id: 'short', name: 'API', description: '#230416' },
+          {
+            id: 'long',
+            name: 'Rebuild the search of every product',
+            description: '#55',
+          },
+          {
+            id: 'both',
+            name: 'Rebuild the search of every product',
+            description: 'after the import of every order',
+          },
+        ].map((row) => ({ ...row, start: at(2), end: at(10) })),
+      },
+    ],
+  },
+  play: async ({ canvas }) => {
+    const partsOf = async (description: string) => {
+      const second = await canvas.findByText(description);
+      return { first: second.previousElementSibling, second };
+    };
+    const isCut = (element: Element | null) =>
+      element !== null && element.scrollWidth > element.clientWidth;
+    const short = await partsOf('#230416');
+    await expect(isCut(short.first)).toBe(false);
+    await expect(isCut(short.second)).toBe(false);
+    const long = await partsOf('#55');
+    await expect(isCut(long.first)).toBe(true);
+    await expect(isCut(long.second)).toBe(false);
+    const both = await partsOf('after the import of every order');
+    await expect(both.first?.clientWidth).toBeCloseTo(
+      both.second.clientWidth,
+      -1,
+    );
+  },
+};

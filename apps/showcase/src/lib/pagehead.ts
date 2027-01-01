@@ -44,6 +44,13 @@ const heads: ReadonlyMap<string, PageHead> = new Map([
     listed('Sample app', 'A sample project tracker, built only from Patina.'),
   ],
   [
+    '/tracker/dashboard',
+    listed(
+      'Dashboard (sample app)',
+      'A dashboard of charts to move, resize, remove and add in the sample app, built only from Patina.',
+    ),
+  ],
+  [
     '/tracker/projects',
     listed(
       'Projects (sample app)',
