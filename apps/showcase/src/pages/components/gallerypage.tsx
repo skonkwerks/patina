@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react';
 
-import { Page } from '@skonkwerks/patina';
+import { Header, Page } from '@skonkwerks/patina';
 
 import { Trail } from '../../layout/trail.js';
+import { componentDocs } from '../../lib/docs/registry.js';
 import { galleryGroups, type GalleryHref } from '../../lib/gallery.js';
+import { ComponentLinks } from './componentlinks.js';
 
 /**
  * A page of the gallery: its trail back to every component, its group's title and description (as
- * the gallery lists them), and its examples.
+ * the gallery lists them), its components, each a link to its own page, and its examples.
  */
 export const GalleryPage = ({
   group,
@@ -32,7 +34,19 @@ export const GalleryPage = ({
       title={title}
       description={description}
     >
-      <div className='flex flex-col gap-10 pb-10'>{children}</div>
+      <div className='flex flex-col gap-10 pb-10'>
+        <section className='flex flex-col gap-3'>
+          <Header
+            variant='section'
+            title='Components'
+            description='Examples and API reference for each'
+          />
+          <ComponentLinks
+            docs={componentDocs.filter((doc) => doc.group === group)}
+          />
+        </section>
+        {children}
+      </div>
     </Page>
   );
 };
