@@ -87,24 +87,25 @@ it.each(['cartesianchart', 'piechart', 'lanechart', 'timelinechart'])(
 
 // In the server's language, since a change of language alone draws the days anew.
 it.each(MARKS_TODAY)("%s marks the browser's today", async (file) => {
-  const pages = await commands.renderStories(file);
+  // Without a value, a calendar opens at the current month, so today is always among its days.
+  const args: StoryArguments = { defaultValue: null };
+  const pages = await commands.renderStories(file, args);
   const today = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' }).format(
     new Date(),
   );
-  const marked: string[] = [];
-  for (const [name, Story] of await storiesOf(file)) {
-    const { container, remove } = await hydrate(pages[name] ?? '', () => (
-      <I18nProvider locale='en-US'>
-        <Story />
-      </I18nProvider>
-    ));
-    marked.push(
-      ...[...container.querySelectorAll('[data-today]')].map(
-        (day) => day.getAttribute('aria-label') ?? '',
-      ),
-    );
-    remove();
+  const stories = new Map(await storiesOf(file));
+  const Default = stories.get('Default');
+  if (Default === undefined) {
+    throw new Error(`${file} has no Default story`);
   }
-  expect(marked.length).toBeGreaterThan(0);
-  expect(marked.filter((label) => !label.includes(today))).toEqual([]);
+  const { container, remove } = await hydrate(pages.Default ?? '', () => (
+    <I18nProvider locale='en-US'>
+      <Default {...args} />
+    </I18nProvider>
+  ));
+  const marked = [...container.querySelectorAll('[data-today]')].map(
+    (day) => day.getAttribute('aria-label') ?? '',
+  );
+  remove();
+  expect(marked).toEqual([expect.stringContaining(today)]);
 });

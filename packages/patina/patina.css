@@ -2,8 +2,8 @@
  * @skonkwerks/patina's stylesheet. An app imports it from its Tailwind entry:
  *
  *   @import 'tailwindcss';
- *   @plugin 'tailwindcss-react-aria-components';
  *   @import '@skonkwerks/patina/patina.css';
+ *   @plugin 'tailwindcss-react-aria-components';
  *
  * The `tailwindcss-react-aria-components` plugin is the app's: it gives the React Aria state
  * variants the wrappers use (`selected:`, `hover:` and `disabled:` on React Aria's data attributes).

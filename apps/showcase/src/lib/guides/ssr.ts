@@ -33,17 +33,17 @@ export const ssrGuide: Guide = {
               language: 'css',
               title: 'app/globals.css',
               text: `@import 'tailwindcss';
-@plugin 'tailwindcss-react-aria-components';
 @import '@skonkwerks/patina/patina.css';
 @import '@skonkwerks/patina/theme.css';
-@import '@skonkwerks/patina/themes/patina.css';`,
+@import '@skonkwerks/patina/themes/patina.css';
+@plugin 'tailwindcss-react-aria-components';`,
             },
           ],
         },
         {
           title: '3. Connect the router and the language',
           texts: [
-            'Without `RouterProvider`, a link in a Patina component loads the whole page again. `I18nProvider` sets the language of dates and numbers on both sides; without it, the server uses `en-US` and the browser uses its own language.',
+            "Without `RouterProvider`, a link in a Patina component loads the whole page again. `I18nProvider` sets the language of dates and numbers on both sides; without it, the server uses `en-US` and the browser uses its own language. In an app with a `basePath`, also set `useHref` on `RouterProvider` to a function that adds it to the addresses of the app, such as `(href) => (href.startsWith('/') ? '/base' + href : href)`.",
           ],
           code: [
             {

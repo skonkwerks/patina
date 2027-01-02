@@ -14,7 +14,10 @@ export const storyFiles = Object.fromEntries(
 );
 
 /** What a story is given beside its own arguments. */
-export type StoryArguments = Readonly<{ initialWidth?: number }>;
+export type StoryArguments = Readonly<{
+  initialWidth?: number;
+  defaultValue?: null;
+}>;
 export type StoryComponent = ComponentType<StoryArguments>;
 
 const isStory = (value: unknown): value is StoryComponent =>

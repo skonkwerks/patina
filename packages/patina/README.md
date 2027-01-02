@@ -59,7 +59,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 Patina takes React and React DOM, React Aria Components and React Aria, Tailwind CSS, Tabler icons and Motion from your app, so the app has one copy of each: React 19.2.0, React Aria Components 1.23.0 with React Aria 3.54.0, Tailwind CSS 4.3.3, Tabler icons 3.52.0 and Motion 14.14.0, or a later version with the same major number. Install React Aria Components and React Aria at their latest, and update them together: Adobe releases the two as a pair, and an app with one ahead of the other loads two copies of React Aria. Install Patina with them, and the Tailwind plugin for React Aria's states:
 
 ```sh
-npm install @skonkwerks/patina react react-dom react-aria-components react-aria @tabler/icons-react motion tailwindcss
+npm install @skonkwerks/patina react react-dom react-aria-components react-aria @tabler/icons-react motion@14 tailwindcss
 npm install --save-dev tailwindcss-react-aria-components
 ```
 
@@ -71,13 +71,13 @@ Your app builds with Tailwind CSS 4 already set up, through its Vite plugin or i
 
    ```css
    @import 'tailwindcss';
-   @plugin 'tailwindcss-react-aria-components';
    @import '@skonkwerks/patina/patina.css';
+   @plugin 'tailwindcss-react-aria-components';
    ```
 
    The stylesheet tells Tailwind to find the classes the components use. The plugin gives the variants for React Aria's states (`selected:`, `hover:` and `disabled:` on React Aria's `data-*` attributes).
 
-2. Add the theme's base and a theme, after Patina's stylesheet, and name the theme on `<html>` (the `dark` class there gives its dark mode):
+2. Add the theme's base and a theme, after Patina's stylesheet and before `@plugin` (PostCSS ignores an `@import` that follows it), and name the theme on `<html>` (the `dark` class there gives its dark mode):
 
    ```css
    @import '@skonkwerks/patina/theme.css';

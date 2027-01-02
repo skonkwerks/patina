@@ -2,10 +2,10 @@
  * The base of a Patina theme, imported from an app's Tailwind entry after Patina's stylesheet:
  *
  *   @import 'tailwindcss';
- *   @plugin 'tailwindcss-react-aria-components';
  *   @import '@skonkwerks/patina/patina.css';
  *   @import '@skonkwerks/patina/theme.css';
  *   @import '@skonkwerks/patina/themes/patina.css';
+ *   @plugin 'tailwindcss-react-aria-components';
  *
  * It maps the token contract (patina.css) to `--patina-clr-*` variables, which take each mode's
  * value from a theme's `--patina-light-*` and `--patina-dark-*`: a built-in theme from themes/,

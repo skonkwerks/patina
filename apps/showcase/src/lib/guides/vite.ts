@@ -10,7 +10,7 @@ export const viteGuide: Guide = {
     {
       title: 'Set up Vite',
       texts: [
-        'These steps start from a new app. In an existing app that uses Tailwind CSS 4, skip steps 1 and 3.',
+        'These steps start from a new app. In an existing app that uses Tailwind CSS 4, through its Vite plugin or through PostCSS, skip steps 1 and 3.',
       ],
       parts: [
         {
@@ -19,7 +19,7 @@ export const viteGuide: Guide = {
             {
               language: 'sh',
               title: 'Terminal',
-              text: 'npm create vite@latest my-app -- --template react-ts\ncd my-app',
+              text: 'npm create vite@latest my-app -- --template react-ts --no-interactive\ncd my-app',
             },
           ],
         },
@@ -55,17 +55,17 @@ export default defineConfig({
         {
           title: '4. Import the styles',
           texts: [
-            "Replace the styles of the template, which conflict with the theme. Import a theme's stylesheet for each theme that the app offers.",
+            "Replace the styles of the template, which conflict with the theme. Import a theme's stylesheet for each theme that the app offers, and keep `@plugin` after every `@import`: PostCSS ignores an import that follows it.",
           ],
           code: [
             {
               language: 'css',
               title: 'src/index.css',
               text: `@import 'tailwindcss';
-@plugin 'tailwindcss-react-aria-components';
 @import '@skonkwerks/patina/patina.css';
 @import '@skonkwerks/patina/theme.css';
-@import '@skonkwerks/patina/themes/patina.css';`,
+@import '@skonkwerks/patina/themes/patina.css';
+@plugin 'tailwindcss-react-aria-components';`,
             },
           ],
         },
@@ -153,7 +153,7 @@ export default App;`,
     {
       title: 'Connect a router',
       texts: [
-        'Links in Patina components, such as `Link`, `LinkButton` and the items of a `Menu`, load the whole page unless React Aria has the navigate function of the router. Render `RouterProvider` from `react-aria-components` in the root route, so that it contains every page.',
+        'Links in Patina components, such as `Link`, `LinkButton` and the items of a `Menu`, load the whole page unless React Aria has the navigate function of the router. Render `RouterProvider` from `react-aria-components` in the root route, so that it contains every page. `useHref` adds the base path of the app to the address of a link, and leaves links to other sites as they are.',
       ],
       parts: [
         {
@@ -165,10 +165,21 @@ export default App;`,
               text: `import { RouterProvider } from 'react-aria-components';
 import { Outlet, useHref, useNavigate } from 'react-router';
 
+// An address of another site, or one such as mailto:, which React Router would change.
+const isExternal = (href: string) => /^([a-z][a-z\\d+.-]*:|\\/\\/)/i.test(href);
+
+const useLinkHref = (href: string) => {
+  const routerHref = useHref(href);
+  return isExternal(href) ? href : routerHref;
+};
+
 export const Root = () => {
   const navigate = useNavigate();
   return (
-    <RouterProvider navigate={(href) => void navigate(href)} useHref={useHref}>
+    <RouterProvider
+      navigate={(href) => void navigate(href)}
+      useHref={useLinkHref}
+    >
       <Outlet />
     </RouterProvider>
   );
@@ -185,10 +196,22 @@ export const Root = () => {
               text: `import { createRootRoute, Outlet, useRouter } from '@tanstack/react-router';
 import { RouterProvider } from 'react-aria-components';
 
+// An address of another site, or one such as mailto:, which is not a route.
+const isExternal = (href: string) => /^([a-z][a-z\\d+.-]*:|\\/\\/)/i.test(href);
+
 const Root = () => {
   const router = useRouter();
   return (
-    <RouterProvider navigate={(href) => void router.navigate({ href })}>
+    <RouterProvider
+      navigate={(href) => void router.navigate({ href })}
+      useHref={(href) =>
+        isExternal(href)
+          ? href
+          : router.history.createHref(
+              router.buildLocation({ to: href }).publicHref,
+            )
+      }
+    >
       <Outlet />
     </RouterProvider>
   );
@@ -203,7 +226,7 @@ export const rootRoute = createRootRoute({ component: Root });`,
     {
       title: 'Restore a stored theme',
       texts: [
-        'When users can choose a theme or a mode, apply the stored choice before the first paint. Otherwise, the default theme is visible for a moment. Load a small script in `<head>`, before the app:',
+        'When users can choose a theme or a mode, apply the stored choice before the first paint. Otherwise, the default theme is visible for a moment. Load a small script in `<head>`, before the app. Its list holds the themes whose stylesheets the app imports, so that a stored theme the app no longer offers is ignored:',
       ],
       code: [
         {
@@ -211,7 +234,8 @@ export const rootRoute = createRootRoute({ component: Root });`,
           title: 'public/theme.js',
           text: `try {
   const { classList, dataset } = document.documentElement;
-  dataset.patinaTheme = localStorage.getItem('theme') ?? 'patina';
+  const theme = localStorage.getItem('theme');
+  dataset.patinaTheme = ['patina', 'nord'].includes(theme) ? theme : 'patina';
   classList.toggle('dark', localStorage.getItem('mode') === 'dark');
 } catch {
   // The browser does not allow storage: the theme in index.html stays.
@@ -238,7 +262,7 @@ export const rootRoute = createRootRoute({ component: Root });`,
           ],
           [
             '`initialWidth` on charts',
-            'A chart measures its container before it is displayed.',
+            'A chart measures its container as soon as it is mounted.',
           ],
           [
             '`suppressHydrationWarning` and server values for storage or time',
@@ -261,7 +285,7 @@ export const rootRoute = createRootRoute({ component: Root });`,
             'The stylesheet of the theme is not imported, or `data-patina-theme` is missing on `<html>`.',
           ],
           [
-            'A selected or focused item looks the same as the others',
+            'A `Switch` that is on looks as if it were off',
             'The `tailwindcss-react-aria-components` plugin is missing from the CSS file.',
           ],
           [
