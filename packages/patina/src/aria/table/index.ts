@@ -9,3 +9,4 @@ export { type TableLoadMore, tableLoadMoreStyles } from './loadmore.js';
 export * from './row.js';
 export { tableScrollbarStyles } from './scrollbar.js';
 export type { StickyColumns } from './sticky.js';
+export * from './styles.js';

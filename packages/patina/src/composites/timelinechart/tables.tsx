@@ -34,6 +34,11 @@ type TablesProps = Readonly<{
   styles: TimelineStyles;
 }>;
 
+type TableOfProps = TablesProps & {
+  /** Whether it is the only table, which then scrolls its own rows under its header. */
+  isAlone: boolean;
+};
+
 /** A page of a table's rows, and the control that turns them. */
 const usePages = <T,>(all: readonly T[], label: string, first = 0) => {
   const [askedPage, setAskedPage] = useState(
@@ -66,7 +71,8 @@ const SpansTable = ({
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledby,
   styles,
-}: TablesProps) => {
+  isAlone,
+}: TableOfProps) => {
   const { rows } = geometry;
   const { isSelectable, selected, disallowEmptySelection, select } = selection;
   const { page, pagination } = usePages(
@@ -84,6 +90,7 @@ const SpansTable = ({
       aria-labelledby={rowsLabel === undefined ? ariaLabelledby : undefined}
       emptyState={shared.emptyRangeText}
       isCompact
+      hasStickyHeader={isAlone}
       pagination={pagination}
       selectionMode={isSelectable ? 'single' : 'none'}
       selectedKeys={selected === undefined ? [] : [selected]}
@@ -155,7 +162,8 @@ const EventsTable = ({
   eventsTitle,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledby,
-}: TablesProps) => {
+  isAlone,
+}: TableOfProps) => {
   const marks = (geometry.bands[0]?.stops ?? []).flatMap((stop) =>
     stop.kind === 'span' ? [] : stop.marks,
   );
@@ -166,6 +174,7 @@ const EventsTable = ({
       aria-labelledby={eventsTitle === undefined ? ariaLabelledby : undefined}
       emptyState={shared.emptyRangeText}
       isCompact
+      hasStickyHeader={isAlone}
       pagination={pagination}
     >
       <TableHeader>
@@ -199,18 +208,28 @@ const EventsTable = ({
 
 /**
  * The chart as tables: the rows in view, which it selects as the drawing does, and under them the
- * events and the thresholds, in the tooltip's words. They lie over the drawing, in the same box,
- * and scroll inside it.
+ * events and the thresholds, in the tooltip's words. They lie over the drawing, in the same box.
+ * One table alone scrolls its rows under its header; two scroll together.
  */
 export const TimelineTables = (props: TablesProps) => {
   const { geometry, styles } = props;
+  const hasSpans = geometry.rows.length > 0 || !geometry.hasTrack;
+  if (!hasSpans || !geometry.hasTrack) {
+    return (
+      <div className={styles.table()}>
+        {hasSpans ? (
+          <SpansTable {...props} isAlone />
+        ) : (
+          <EventsTable {...props} isAlone />
+        )}
+      </div>
+    );
+  }
   return (
     <ScrollArea className={styles.table()}>
       <div className={styles.tables()}>
-        {(geometry.rows.length > 0 || !geometry.hasTrack) && (
-          <SpansTable {...props} />
-        )}
-        {geometry.hasTrack && <EventsTable {...props} />}
+        <SpansTable {...props} isAlone={false} />
+        <EventsTable {...props} isAlone={false} />
       </div>
     </ScrollArea>
   );

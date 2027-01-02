@@ -27,6 +27,11 @@ export const tableDoc: ComponentDoc = {
       file: 'full',
     },
     {
+      title: 'Sticky header',
+      text: 'With `hasStickyHeader`, the rows scroll inside the table and the header row remains visible. The table is at most as tall as `maxHeight`. Without `maxHeight`, it is at most as tall as its container, which must have a height. Selecting a page in `Pagination` scrolls the table to its first row.',
+      file: 'stickyheader',
+    },
+    {
       title: 'Sorting and selection',
       text: 'The application sorts the rows according to `sortDescriptor`.',
       file: 'sorting',
@@ -111,6 +116,8 @@ export const tableDoc: ComponentDoc = {
           'isStriped',
           'hasStripedColumns',
           'stickyColumns',
+          'hasStickyHeader',
+          'maxHeight',
           'isCompact',
           'allowsWrapping',
           'allowsColumnResizing',

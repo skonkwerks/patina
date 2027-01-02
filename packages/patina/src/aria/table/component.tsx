@@ -1,78 +1,32 @@
 'use client';
 
-import { type ReactNode, useCallback, useRef, useState } from 'react';
+import {
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useRef,
+  useState,
+} from 'react';
 import {
   ResizableTableContainer,
   type ResizableTableContainerProps,
   Table as AriaTable,
   type TableProps as AriaTableProps,
 } from 'react-aria-components';
-import { tv } from 'tailwind-variants';
 
-import { focusRing } from '../../internal/focus.js';
+import { ScrollBars } from '../../scrollbars/bars.js';
 import {
   BodyStatusContext,
   ColumnResizingContext,
+  ScrollToTopContext,
   type TableEmptyState,
   TableLookContext,
 } from './context.js';
 import { LoadMoreBar, type TableLoadMore } from './loadmore.js';
 import { TableScrollbar } from './scrollbar.js';
 import { type StickyColumns, useStickyColumns } from './sticky.js';
-
-/**
- * The frame around the table: the tools row above it, where the error notice stands, the bordered
- * box, the scroller inside it, the pending status.
- */
-export const tableFrameStyles = tv({
-  slots: {
-    root: 'flex min-h-0 flex-col gap-3',
-    // Cloudscape's tools row: the filter at the start, growing to fill the row (from its content's
-    // width where the browser takes `fit-content` as a flex basis, as Cloudscape guards it); the
-    // pagination and the preferences' control at the end. Where the row is narrower than
-    // Cloudscape's small breakpoint (688px), the filter takes a row of its own and the end wraps
-    // under it.
-    tools: '@container flex flex-wrap items-end gap-x-5 gap-y-2',
-    filter:
-      'max-w-full flex-[1_1_auto] supports-[flex-basis:fit-content]:flex-[1_1_fit-content] @max-[43rem]:basis-full',
-    // The row's end: the pagination, then the preferences' control, with a line between them.
-    end: 'ms-auto flex items-center',
-    pagination: 'flex',
-    preferences:
-      'not-first:border-surface-border flex not-first:ms-2 not-first:border-s not-first:ps-2',
-    frame:
-      'bg-surface border-surface-border w-full overflow-clip rounded-lg border',
-    // The table scrolls sideways inside its frame when its columns are wider than the frame, as
-    // Cloudscape's does. A scroller is the scroll root React Aria's load-more row would watch, and
-    // as it grows with the rows, that row would always count as in view and read every page by
-    // itself; so a paged table reads its next page from the bar's button instead. Its own scrollbar
-    // is hidden: the table's sticky scrollbar under it takes its place (`tableScrollbarStyles`).
-    // It keeps its sticky columns' stacking to itself, so they stay under the sticky scrollbar.
-    scroller:
-      'isolate [scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden',
-    // Around the scroller alone, for the sticky columns' edges, which stand over it and do not scroll.
-    viewport: 'relative',
-    // The edge beside the sticky columns: a faint line and a soft shadow on the columns scrolled
-    // under it, drawn once for the whole height. A browser draws no box shadow on a cell of a table
-    // whose borders collapse. It shows only while something is scrolled under it (`sticky.ts`).
-    startEdge:
-      'border-control-border/40 pointer-events-none absolute inset-y-0 start-(--patina-sticky-start-width,0px) w-3 border-s bg-linear-to-r from-black/12 to-transparent opacity-(--patina-sticky-start-edge,0) rtl:bg-linear-to-l dark:from-black/40',
-    endEdge:
-      'border-control-border/40 pointer-events-none absolute inset-y-0 end-(--patina-sticky-end-width,0px) w-3 border-e bg-linear-to-l from-black/12 to-transparent opacity-(--patina-sticky-end-edge,0) rtl:bg-linear-to-r dark:from-black/40',
-    pending: 'text-surface-foreground-muted p-4',
-  },
-});
-
-/** The table element, which carries the shared focus ring. */
-export const tableStyles = tv({
-  extend: focusRing,
-  base: 'text-surface-foreground w-full border-collapse text-sm',
-  variants: {
-    // A resizable table lays its columns out at the widths React Aria gives them; any other table
-    // sizes each column to its content within the sizes the column sets, as Cloudscape's does.
-    allowsColumnResizing: { true: 'table-fixed', false: 'table-auto' },
-  },
-});
+import { useStickyHeader } from './stickyheader.js';
+import { tableFrameStyles, tableStyles } from './styles.js';
 
 export type TableProps = Omit<AriaTableProps, 'className'> & {
   /** The accessible name. */
@@ -147,6 +101,22 @@ export type TableProps = Omit<AriaTableProps, 'className'> & {
       }
   ) &
   (
+    | { hasStickyHeader?: false; maxHeight?: undefined }
+    | {
+        /**
+         * Whether the header row remains visible while the rows scroll inside the table. The table
+         * is as tall as its container at most, or as `maxHeight`. Defaults to `false`.
+         */
+        hasStickyHeader: boolean;
+        /**
+         * The maximum height of the table, including the controls above it, as a number of pixels
+         * or a CSS length such as `60dvh`. Requires `hasStickyHeader`. Defaults to the height of
+         * the container.
+         */
+        maxHeight?: number | string;
+      }
+  ) &
+  (
     | {
         allowsColumnResizing?: false;
         onResizeStart?: undefined;
@@ -165,6 +135,17 @@ export type TableProps = Omit<AriaTableProps, 'className'> & {
       }
   );
 
+/** The height as the variable the root's styles read, so that print can lay out every row. */
+const heightStyle = (
+  maxHeight: number | string | undefined,
+): (CSSProperties & { '--patina-table-max-height': string }) | undefined =>
+  maxHeight === undefined
+    ? undefined
+    : {
+        '--patina-table-max-height':
+          typeof maxHeight === 'number' ? `${String(maxHeight)}px` : maxHeight,
+      };
+
 /**
  * A table of items for comparing their properties. It scrolls horizontally when the columns do not
  * fit.
@@ -180,6 +161,8 @@ export const Table = ({
   hasStripedColumns = false,
   isCompact = false,
   stickyColumns,
+  hasStickyHeader = false,
+  maxHeight,
   loadMore,
   isPending = false,
   pendingText,
@@ -190,7 +173,7 @@ export const Table = ({
   children,
   ...rest
 }: TableProps) => {
-  const frame = tableFrameStyles();
+  const frame = tableFrameStyles({ hasStickyHeader });
   const tableRef = useRef<HTMLTableElement>(null);
   // The table and its scroller as elements, for the scrollbar, which watches them: switching
   // `allowsColumnResizing` replaces both.
@@ -220,6 +203,11 @@ export const Table = ({
     first,
     last,
   });
+  useStickyHeader({
+    viewport,
+    scroller,
+    table: hasStickyHeader ? tableElement : null,
+  });
   const table = (
     <AriaTable
       {...rest}
@@ -235,6 +223,7 @@ export const Table = ({
           hasStripedColumns,
           isCompact,
           sticky: { first, last, columnCount },
+          hasStickyHeader,
         }}
       >
         <BodyStatusContext
@@ -257,7 +246,7 @@ export const Table = ({
     preferences !== undefined;
   const hasEnd = pagination !== undefined || preferences !== undefined;
   return (
-    <div className={frame.root()}>
+    <div className={frame.root()} style={heightStyle(maxHeight)}>
       {hasTools && (
         <div className={frame.tools()}>
           {filter !== undefined && (
@@ -266,7 +255,15 @@ export const Table = ({
           {hasEnd && (
             <div className={frame.end()}>
               {pagination !== undefined && (
-                <div className={frame.pagination()}>{pagination}</div>
+                <div className={frame.pagination()}>
+                  <ScrollToTopContext
+                    value={() =>
+                      scroller?.scrollTo({ top: 0, behavior: 'instant' })
+                    }
+                  >
+                    {pagination}
+                  </ScrollToTopContext>
+                </div>
               )}
               {preferences !== undefined && (
                 <div className={frame.preferences()}>{preferences}</div>
@@ -297,8 +294,13 @@ export const Table = ({
           </ColumnResizingContext>
           {first > 0 && <div aria-hidden className={frame.startEdge()} />}
           {last > 0 && <div aria-hidden className={frame.endEdge()} />}
+          {hasStickyHeader && <ScrollBars scroller={scroller} />}
         </div>
-        <TableScrollbar scroller={scroller} table={tableElement} />
+        <TableScrollbar
+          scroller={scroller}
+          table={tableElement}
+          hasStickyHeader={hasStickyHeader}
+        />
         {loadMore && <LoadMoreBar loadMore={loadMore} tableRef={tableRef} />}
       </div>
     </div>

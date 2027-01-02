@@ -34,6 +34,8 @@ type TableLook = Readonly<{
   isCompact: boolean;
   /** The columns that stay in place while the table scrolls sideways. */
   sticky: StickyLayout;
+  /** Whether the header row remains visible while the rows scroll. */
+  hasStickyHeader: boolean;
 }>;
 
 export const TableLookContext = createContext<TableLook>({
@@ -42,7 +44,14 @@ export const TableLookContext = createContext<TableLook>({
   hasStripedColumns: false,
   isCompact: false,
   sticky: { first: 0, last: 0, columnCount: 0 },
+  hasStickyHeader: false,
 });
+
+/**
+ * Scrolls a table with a sticky header to its first row, which the `Pagination` in its slot calls as
+ * the user selects a page; null outside that slot.
+ */
+export const ScrollToTopContext = createContext<(() => void) | null>(null);
 
 /** Whether the table's columns can be resized, which its columns read to draw their resizers. */
 export const ColumnResizingContext = createContext(false);

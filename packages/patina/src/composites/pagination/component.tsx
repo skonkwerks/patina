@@ -1,11 +1,12 @@
 'use client';
 
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { useLocale } from 'react-aria-components';
 
 import { ButtonBase } from '../../aria/button/base.js';
 import { IconButton } from '../../aria/iconbutton/index.js';
+import { ScrollToTopContext } from '../../aria/table/context.js';
 import { useMessages } from '../../internal/messages.js';
 import { pagePlaces } from './pages.js';
 import { paginationPageStyles, paginationStyles } from './styles.js';
@@ -63,6 +64,7 @@ export const Pagination = ({
 }: PaginationProps) => {
   const words = useMessages().pagination;
   const number = new Intl.NumberFormat(useLocale().locale);
+  const scrollToTop = use(ScrollToTopContext);
   const [ownPage, setOwnPage] = useState(defaultPage);
   const current = page ?? ownPage;
   const choose = (chosen: number) => {
@@ -70,6 +72,7 @@ export const Pagination = ({
       setOwnPage(chosen);
     }
     onChange?.(chosen);
+    scrollToTop?.();
   };
   const nameOf = pageLabel ?? words.pageLabel;
   const styles = paginationStyles();

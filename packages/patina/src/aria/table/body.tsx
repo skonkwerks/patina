@@ -12,8 +12,8 @@ import {
   emptyStateStyles,
 } from '../../emptystate/index.js';
 import { PendingStatus } from '../../spinner/index.js';
-import { tableFrameStyles } from './component.js';
 import { BodyStatusContext, type TableEmptyState } from './context.js';
+import { tableFrameStyles } from './styles.js';
 
 export type TableBodyProps<T extends object> = Omit<
   AriaTableBodyProps<T>,

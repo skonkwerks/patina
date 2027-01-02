@@ -117,7 +117,8 @@ export const cartesianChartStyles = tv({
     pinnedCloseIcon: 'size-4',
     // The pinned tooltip's mark: the crosshair's line, which the popover stands beside.
     pinnedAnchor: 'pointer-events-none absolute',
-    table: 'absolute inset-0',
+    // In print the table lays out every row, which this box cuts, so none covers what follows the chart.
+    table: 'absolute inset-0 print:overflow-clip',
     tableValue: 'tabular-nums [unicode-bidi:plaintext]',
     // The table is a surface whatever layer the chart stands on, as Patina's tables are.
     tableDescription: 'text-surface-foreground-muted block text-xs',

@@ -19,7 +19,12 @@ export const tableScrollbarStyles = tv({
     track: 'h-px',
   },
   variants: {
-    isShown: { false: { root: 'hidden' } },
+    // The frame ends at the bottom of the scroller, where the browser's own scrollbar is in reach: this
+    // one stands only where Patina hides it (`drawn-scrollbars`).
+    hasStickyHeader: {
+      true: { root: 'drawn-scrollbars:block hidden shrink-0' },
+    },
+    isShown: { false: { root: 'drawn-scrollbars:hidden hidden' } },
     hasOverlayScrollbar: {
       false: { root: 'bg-surface' },
       true: { root: 'h-4' },
@@ -47,6 +52,7 @@ type TableScrollbarProps = Readonly<{
   scroller: HTMLElement | null;
   /** The table, which widens as rows with longer text are read or a column is resized. */
   table: HTMLElement | null;
+  hasStickyHeader: boolean;
 }>;
 
 /**
@@ -56,7 +62,11 @@ type TableScrollbarProps = Readonly<{
  * technology and out of the Tab order, since the keyboard and assistive technology reach every
  * cell through the table itself.
  */
-export const TableScrollbar = ({ scroller, table }: TableScrollbarProps) => {
+export const TableScrollbar = ({
+  scroller,
+  table,
+  hasStickyHeader,
+}: TableScrollbarProps) => {
   const barRef = useRef<HTMLDivElement>(null);
   // The table's scroll width while it is wider than its frame; null while it fits.
   const [contentWidth, setContentWidth] = useState<number | null>(null);
@@ -114,12 +124,14 @@ export const TableScrollbar = ({ scroller, table }: TableScrollbarProps) => {
       return;
     }
     follow(scroller, bar);
-    if (!hasOverlayScrollbar) {
+    // Out of the page (`hasStickyHeader` where the browser draws the scrollbars), it has no size to tell.
+    if (!hasOverlayScrollbar && bar.offsetHeight > 0) {
       setHasOverlayScrollbar(bar.offsetHeight === bar.clientHeight);
     }
-  }, [contentWidth, scroller, hasOverlayScrollbar]);
+  }, [contentWidth, scroller, hasOverlayScrollbar, hasStickyHeader]);
 
   const styles = tableScrollbarStyles({
+    hasStickyHeader,
     isShown: contentWidth !== null,
     hasOverlayScrollbar,
   });

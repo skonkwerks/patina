@@ -9,7 +9,6 @@ import { Table } from '../../aria/table/component.js';
 import { TableHeader } from '../../aria/table/header.js';
 import { Row } from '../../aria/table/row.js';
 import type { Messages } from '../../internal/messages.js';
-import { ScrollArea } from '../../scrollbars/component.js';
 import { Pagination } from '../pagination/component.js';
 import type { LanesAt, LaneWriter } from './at.js';
 import type { Shown } from './model.js';
@@ -67,12 +66,13 @@ export const LaneTable = ({
   const page = Math.min(askedPage, Math.max(1, pageCount));
   const events = [...shown.flows, ...shown.intervals, ...shown.markers];
   return (
-    <ScrollArea className={styles.table()}>
+    <div className={styles.table()}>
       <Table
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         emptyState={emptyText}
         isCompact
+        hasStickyHeader
         onRowAction={(key) => onCursor(Number(key))}
         pagination={
           pageCount > 1 ? (
@@ -175,6 +175,6 @@ export const LaneTable = ({
           })}
         </TableBody>
       </Table>
-    </ScrollArea>
+    </div>
   );
 };

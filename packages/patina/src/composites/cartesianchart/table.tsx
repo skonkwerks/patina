@@ -6,7 +6,6 @@ import { Column } from '../../aria/table/column.js';
 import { Table } from '../../aria/table/component.js';
 import { TableHeader } from '../../aria/table/header.js';
 import { Row } from '../../aria/table/row.js';
-import { ScrollArea } from '../../scrollbars/component.js';
 import type { ChartFormatters } from './formatters.js';
 import type { SeriesModel } from './model.js';
 import type { cartesianChartStyles } from './styles.js';
@@ -60,12 +59,13 @@ export const ChartTable = ({
   // A series' column id, which the x column's (`x`) can never be, whatever the series is named.
   const columnId = (model: SeriesModel) => `series-${model.key}`;
   return (
-    <ScrollArea className={styles.table()}>
+    <div className={styles.table()}>
       <Table
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         emptyState={words.noValueText}
         isCompact
+        hasStickyHeader
       >
         <TableHeader>
           <Column id='x' isRowHeader>
@@ -123,6 +123,6 @@ export const ChartTable = ({
           ))}
         </TableBody>
       </Table>
-    </ScrollArea>
+    </div>
   );
 };

@@ -1,5 +1,6 @@
 'use client';
 
+import { use } from 'react';
 import {
   Collection,
   Column as AriaColumn,
@@ -11,10 +12,19 @@ import { tv } from 'tailwind-variants';
 
 import { SelectionCheckbox } from '../../internal/selectioncheckbox.js';
 import { tableColumnStyles } from './column.js';
+import { TableLookContext } from './context.js';
 import { SelectionColumnName } from './selectioncolumnname.js';
 
 export const tableHeaderStyles = tv({
   base: 'bg-neutral text-neutral-foreground border-surface-border border-b',
+  variants: {
+    // Over the rows, their sticky cells and a focused row's ring. The collapsed border scrolls away with the rows, so the
+    // header draws its line itself, with a soft shadow under it while rows are scrolled there. Both
+    // are `::after`: in Chromium a `::before` here takes a fixed-layout table's width to nothing.
+    isSticky: {
+      true: "after:border-surface-border sticky top-0 z-40 after:pointer-events-none after:absolute after:inset-x-0 after:top-[calc(100%-1px)] after:h-3 after:border-t after:bg-linear-to-b after:from-[rgb(0_0_0/calc(var(--patina-sticky-header-edge,0)*0.12))] after:to-transparent after:content-[''] dark:after:from-[rgb(0_0_0/calc(var(--patina-sticky-header-edge,0)*0.4))] print:static print:after:hidden",
+    },
+  },
 });
 
 /**
@@ -37,8 +47,12 @@ export const TableHeader = <T extends object>({
   ...rest
 }: TableHeaderProps<T>) => {
   const { selectionMode, selectionBehavior } = useTableOptions();
+  const { hasStickyHeader } = use(TableLookContext);
   return (
-    <AriaTableHeader {...rest} className={tableHeaderStyles()}>
+    <AriaTableHeader
+      {...rest}
+      className={tableHeaderStyles({ isSticky: hasStickyHeader })}
+    >
       {selectionBehavior === 'toggle' && (
         <AriaColumn
           focusMode='child'

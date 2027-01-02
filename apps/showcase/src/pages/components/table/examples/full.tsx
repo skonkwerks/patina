@@ -93,7 +93,7 @@ const OrdersWithEverything = () => {
     () => new Set(['A-1043', 'A-1045']),
   );
   const [preferences, setPreferences] = useState<CollectionPreferencesValue>({
-    pageSize: 5,
+    pageSize: 10,
     allowsWrapping: false,
     isStriped: true,
     isCompact: false,
@@ -135,6 +135,8 @@ const OrdersWithEverything = () => {
         {...collection.tableProps}
         {...look}
         allowsColumnResizing
+        hasStickyHeader
+        maxHeight={400}
         selectionMode='multiple'
         selectedKeys={selected}
         onSelectionChange={setSelected}

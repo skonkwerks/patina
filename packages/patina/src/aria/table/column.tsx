@@ -28,6 +28,8 @@ export const tableColumnStyles = tv({
   // Positioned, for the resizer at its end edge.
   base: [
     'relative px-4 align-middle text-xs font-medium whitespace-nowrap',
+    // A heading of a sticky header is never behind it, whatever the scroller's padding says.
+    'scroll-mt-[calc(-1*var(--patina-sticky-header-height,0px))] **:scroll-mt-[calc(-1*var(--patina-sticky-header-height,0px))]',
     // A sticky heading, which the table marks (`sticky.ts`): opaque, as a sticky cell is.
     'data-sticky:not-data-hovered:bg-neutral data-sticky:sticky data-sticky:z-20',
     'data-[sticky=end]:scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))] data-[sticky=start]:scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))]',

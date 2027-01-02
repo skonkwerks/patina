@@ -6,7 +6,6 @@ import { Column } from '../../aria/table/column.js';
 import { Table } from '../../aria/table/component.js';
 import { TableHeader } from '../../aria/table/header.js';
 import { Row } from '../../aria/table/row.js';
-import { ScrollArea } from '../../scrollbars/component.js';
 import type { SegmentModel } from './model.js';
 import type { pieChartStyles } from './styles.js';
 import type { SegmentWriter } from './words.js';
@@ -38,12 +37,13 @@ export const SegmentTable = ({
 }: SegmentTableProps) => {
   const { words } = writer;
   return (
-    <ScrollArea className={styles.table()}>
+    <div className={styles.table()}>
       <Table
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         emptyState={words.noValueText}
         isCompact
+        hasStickyHeader
       >
         <TableHeader>
           <Column id='name' isRowHeader>
@@ -98,6 +98,6 @@ export const SegmentTable = ({
           </Row>
         </TableBody>
       </Table>
-    </ScrollArea>
+    </div>
   );
 };
