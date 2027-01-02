@@ -125,3 +125,52 @@ export const pageRows = <T>(
     rows: items.slice((shown - 1) * pageSize, shown * pageSize),
   };
 };
+
+/** A row of `useCollection` and the rows under it. */
+export type UseCollectionNode<T> = Readonly<{
+  /** The row, one of `items` or of the rows that `getChildren` returns. */
+  item: T;
+  /** The rows under it that are displayed, filtered and sorted. */
+  children: readonly UseCollectionNode<T>[];
+}>;
+
+/** The rows under a row; none where there are none, or where they are not loaded. */
+type GetChildren<T> = (item: T) => readonly T[] | null | undefined;
+
+/** For rows with none under them. */
+export const noChildren = () => null;
+
+/**
+ * The rows with every row under them. `getChildren` is called once for each row, as it may make new
+ * objects each time, which no match could be found by afterwards.
+ */
+export const nestRows = <T>(
+  items: readonly T[],
+  getChildren: GetChildren<T>,
+): UseCollectionNode<T>[] =>
+  items.map((item) => ({
+    item,
+    children: nestRows(getChildren(item) ?? [], getChildren),
+  }));
+
+/** Every row of the nodes, each before those under it. */
+export const flattenNodes = <T>(nodes: readonly UseCollectionNode<T>[]): T[] =>
+  nodes.flatMap(({ item, children }) => [item, ...flattenNodes(children)]);
+
+/**
+ * The nodes that match, each level in the sort's order. A row that does not match stays while one
+ * under it does, so every match is shown in its place.
+ */
+export const matchNodes = <T>(
+  nodes: readonly UseCollectionNode<T>[],
+  isMatch: (item: T) => boolean,
+  sort: (nodes: readonly UseCollectionNode<T>[]) => UseCollectionNode<T>[],
+): UseCollectionNode<T>[] =>
+  sort(
+    nodes
+      .map(({ item, children }) => ({
+        item,
+        children: matchNodes(children, isMatch, sort),
+      }))
+      .filter(({ item, children }) => isMatch(item) || children.length > 0),
+  );

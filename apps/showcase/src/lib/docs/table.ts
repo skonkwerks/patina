@@ -33,7 +33,7 @@ export const tableDoc: ComponentDoc = {
     },
     {
       title: 'Expandable rows',
-      text: '`treeColumn` is the `id` of the column with the control that expands a row. Place the rows under a row after its cells, in a `Collection`. To load rows when their row is expanded, place a disabled `Row` with a `PendingStatus` under it and replace it in `onExpandedChange`, as for East in this example. Selecting a row does not select the rows under it. Sort, filter and paginate the nested rows in the application: `useCollection` does not read them.',
+      text: '`treeColumn` is the `id` of the column with the control that expands a row. Place the rows under a row after its cells, in a `Collection`. To load rows when their row is expanded, place a disabled `Row` with a `PendingStatus` under it and replace it in `onExpandedChange`, as for East in this example. Selecting a row does not select the rows under it. `useCollection` with `nesting` filters, sorts and paginates nested rows.',
       file: 'expandable',
     },
     {

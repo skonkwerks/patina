@@ -43,6 +43,11 @@ export const useCollectionDoc: ComponentDoc = {
       text: '`propertyFiltering` takes the properties of the rows and returns `propertyFilterProps` for `PropertyFilter`. A search and a property filter apply together.',
       file: 'properties',
     },
+    {
+      title: 'Nested rows',
+      text: '`nesting` returns the rows under each row, for a `Table` with `treeColumn`. Render `nodes`, which have each row with the rows under it. Each level is sorted by itself. A row is displayed when it or a row under it matches, and is not expanded by a search. Only the top-level rows count towards the page size.',
+      file: 'nested',
+    },
   ],
   interactions: [],
   accessibility: [
@@ -58,7 +63,9 @@ export const useCollectionDoc: ComponentDoc = {
     'UseCollectionNoMatchActions',
     'UseCollectionSorting',
     'UseCollectionPagination',
+    'UseCollectionNesting',
     'UseCollectionResult',
+    'UseCollectionNode',
     'UseCollectionTableProps',
     'UseCollectionFilterProps',
     'UseCollectionPropertyFilterProps',

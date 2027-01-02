@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { compareByField, matchRows, pageRows, sortRows } from './rows.js';
+import {
+  compareByField,
+  flattenNodes,
+  matchNodes,
+  matchRows,
+  nestRows,
+  pageRows,
+  sortRows,
+  type UseCollectionNode,
+} from './rows.js';
 
 type Invoice = { id: string; customer: string; amount: number; note?: string };
 
@@ -118,5 +127,58 @@ describe('pageRows', () => {
   it('refuses a page of no rows', () => {
     expect(() => pageRows(many, 0, 1)).toThrow(RangeError);
     expect(() => pageRows([], Number.NaN, 1)).toThrow(RangeError);
+  });
+});
+
+describe('matchNodes', () => {
+  type Place = { name: string; places?: Place[] | null };
+  const places: Place[] = [
+    {
+      name: 'West',
+      places: [
+        { name: 'Seattle', places: [{ name: 'Pier' }, { name: 'Market' }] },
+        { name: 'Portland' },
+      ],
+    },
+    { name: 'East', places: null },
+  ];
+  const getChildren = (place: Place) => place.places;
+  /** The names of the rows, those under a row in brackets after it. */
+  const write = (nodes: readonly UseCollectionNode<Place>[]): string =>
+    nodes
+      .map(({ item, children }) =>
+        children.length > 0 ? `${item.name}(${write(children)})` : item.name,
+      )
+      .join(' ');
+  type Nodes = readonly UseCollectionNode<Place>[];
+  const byName = (level: Nodes) =>
+    [...level].sort((a, b) => a.item.name.localeCompare(b.item.name));
+  const asGiven = (level: Nodes) => [...level];
+  const nodes = nestRows(places, getChildren);
+
+  it('sorts each level by itself', () => {
+    expect(write(matchNodes(nodes, () => true, byName))).toBe(
+      'East West(Portland Seattle(Market Pier))',
+    );
+  });
+
+  it('keeps the rows above a match, and not the rows beside it', () => {
+    const isPier = ({ name }: Place) => name === 'Pier';
+    expect(write(matchNodes(nodes, isPier, asGiven))).toBe(
+      'West(Seattle(Pier))',
+    );
+  });
+
+  it('keeps a row that matches without the rows under it that do not', () => {
+    const isWest = ({ name }: Place) => name === 'West';
+    expect(write(matchNodes(nodes, isWest, asGiven))).toBe('West');
+  });
+
+  it('lists every row before those under it', () => {
+    expect(
+      flattenNodes(nodes)
+        .map(({ name }) => name)
+        .join(' '),
+    ).toBe('West Seattle Pier Market Portland East');
   });
 });

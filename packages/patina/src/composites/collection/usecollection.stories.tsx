@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { Collection } from 'react-aria-components';
 import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../../aria/button/index.js';
@@ -14,7 +15,7 @@ import {
 import { Header } from '../../header/index.js';
 import { Pagination } from '../pagination/index.js';
 import { TextFilter } from '../textfilter/index.js';
-import { useCollection } from './index.js';
+import { useCollection, type UseCollectionNode } from './index.js';
 
 type Invoice = { id: string; customer: string; amount: number };
 
@@ -354,5 +355,91 @@ export const ClearsFromItsOwnButtons: Story = {
     await expect(
       canvas.getByRole('heading', { name: 'Billing' }),
     ).toHaveFocus();
+  },
+};
+
+type Place = {
+  id: string;
+  name: string;
+  orders: number;
+  places?: readonly Place[];
+};
+
+const places: readonly Place[] = [
+  {
+    id: 'west',
+    name: 'West',
+    orders: 420,
+    places: [
+      { id: 'portland', name: 'Portland', orders: 160 },
+      { id: 'seattle', name: 'Seattle', orders: 260 },
+    ],
+  },
+  {
+    id: 'east',
+    name: 'East',
+    orders: 310,
+    places: [{ id: 'boston', name: 'Boston', orders: 310 }],
+  },
+  { id: 'online', name: 'Online', orders: 95 },
+];
+
+const renderPlace = ({ item, children }: UseCollectionNode<Place>) => (
+  <Row id={item.id}>
+    <Cell>{item.name}</Cell>
+    <Cell align='end'>{item.orders}</Cell>
+    <Collection items={children}>{renderPlace}</Collection>
+  </Row>
+);
+
+const PlaceTable = () => {
+  const collection = useCollection(places, {
+    emptyState: { title: 'No places' },
+    // New objects at each call, as an app that maps its data gives.
+    nesting: {
+      getChildren: (place) => place.places?.map((child) => ({ ...child })),
+    },
+    pagination: { pageSize: 2 },
+  });
+  return (
+    <Table
+      aria-label='Places'
+      {...collection.tableProps}
+      treeColumn='name'
+      defaultExpandedKeys={['west', 'east']}
+      filter={<TextFilter label='Find places' {...collection.filterProps} />}
+      pagination={
+        <Pagination aria-label='Place pages' {...collection.paginationProps} />
+      }
+    >
+      <TableHeader>
+        <Column id='name' isRowHeader allowsSorting>
+          Place
+        </Column>
+        <Column id='orders' align='end' allowsSorting>
+          Orders
+        </Column>
+      </TableHeader>
+      <TableBody items={collection.nodes}>{renderPlace}</TableBody>
+    </Table>
+  );
+};
+
+/** Nested rows: each level is sorted by itself, and a match keeps the rows above it. */
+export const NestedRows: Story = {
+  render: () => <PlaceTable />,
+  play: async ({ canvas, userEvent }) => {
+    const table = canvas.getByRole('treegrid', { name: 'Places' });
+    // Only the top-level rows count towards the page of two.
+    await expect(shownIds(table)).toBe('West Portland Seattle East Boston');
+    await userEvent.click(
+      within(table).getByRole('columnheader', { name: 'Orders' }),
+    );
+    await waitFor(() => expect(shownIds(table)).toBe('Online East Boston'));
+    await userEvent.type(
+      canvas.getByRole('searchbox', { name: 'Find places' }),
+      'seattle',
+    );
+    await waitFor(() => expect(shownIds(table)).toBe('West Seattle'));
   },
 };

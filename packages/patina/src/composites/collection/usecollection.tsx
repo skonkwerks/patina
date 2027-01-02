@@ -18,7 +18,17 @@ import type {
   PropertyFilterProperty,
   PropertyFilterQuery,
 } from '../propertyfilter/types.js';
-import { compareByField, matchRows, pageRows, sortRows } from './rows.js';
+import {
+  compareByField,
+  flattenNodes,
+  matchNodes,
+  matchRows,
+  nestRows,
+  noChildren,
+  pageRows,
+  sortRows,
+  type UseCollectionNode,
+} from './rows.js';
 
 /** The search of `useCollection`. */
 export type UseCollectionFiltering<T extends object> = {
@@ -74,6 +84,15 @@ export type UseCollectionPagination = {
   pageSize: number;
 };
 
+/** The nested rows of `useCollection`. */
+export type UseCollectionNesting<T extends object> = {
+  /**
+   * Returns the rows under a row, or `null` or `undefined` where there are none or they are not
+   * loaded.
+   */
+  getChildren: (item: T) => readonly T[] | null | undefined;
+};
+
 /** The options of `useCollection`. */
 export type UseCollectionOptions<T extends object> = {
   /** The empty state displayed when `items` is empty. */
@@ -86,13 +105,24 @@ export type UseCollectionOptions<T extends object> = {
   sorting?: UseCollectionSorting<T>;
   /** Enables pagination. Without it, all rows are on one page. */
   pagination?: UseCollectionPagination;
+  /**
+   * Configures nested rows, for a `Table` with `treeColumn`. Each level is sorted by itself, a row
+   * is displayed when it or a row under it matches, and only the top-level rows count towards the
+   * page size. Render `nodes` in place of `items`.
+   */
+  nesting?: UseCollectionNesting<T>;
 };
 
 /** The value returned by `useCollection`. */
 export type UseCollectionResult<T extends object> = {
-  /** The rows of the current page, filtered and sorted. */
+  /** The rows of the current page, filtered and sorted. With `nesting`, only the top-level rows. */
   items: T[];
-  /** The number of rows that match the search and the property filter, on all pages. */
+  /** The rows of the current page, each with the rows under it, for a table with `nesting`. */
+  nodes: readonly UseCollectionNode<T>[];
+  /**
+   * The number of rows that match the search and the property filter, on all pages. With `nesting`,
+   * it includes the rows under other rows, and not a row displayed only for a row under it.
+   */
   matchCount: number;
   /** The properties for `Table`. */
   tableProps: UseCollectionTableProps;
@@ -167,6 +197,7 @@ export const useCollection = <T extends object>(
     propertyFiltering,
     sorting,
     pagination,
+    nesting,
   }: UseCollectionOptions<T>,
 ): UseCollectionResult<T> => {
   const words = useMessages().collection;
@@ -211,16 +242,22 @@ export const useCollection = <T extends object>(
       changeQuery(EMPTY_PROPERTY_FILTER_QUERY);
     }
   }, [search, changeQuery, hasFilters]);
+  const nodes = nestRows(items, nesting?.getChildren ?? noChildren);
   const matched = matchRows(
-    matchQuery(items, query, properties, comparison),
+    matchQuery(flattenNodes(nodes), query, properties, comparison),
     filterText,
     filtering?.fields,
     comparison.contains,
   );
-  const sorted = sortRows(
-    matched,
-    sort,
-    sorting?.compare ?? compareByField(collator),
+  const matches = new Set(matched);
+  const compare = sorting?.compare ?? compareByField(collator);
+  const sorted = matchNodes(
+    nodes,
+    (item) => matches.has(item),
+    (level) =>
+      sortRows(level, sort, (first, second, column) =>
+        compare(first.item, second.item, column),
+      ),
   );
   const shown =
     pagination === undefined
@@ -256,7 +293,8 @@ export const useCollection = <T extends object>(
         });
 
   return {
-    items: shown.rows,
+    items: shown.rows.map(({ item }) => item),
+    nodes: shown.rows,
     matchCount: matched.length,
     tableProps: {
       emptyState: items.length === 0 ? emptyState : noMatchState,
