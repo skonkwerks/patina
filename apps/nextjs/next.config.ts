@@ -9,7 +9,10 @@ const config: NextConfig = {
   // The examples are the showcase's, beside this app.
   turbopack: { root: path.join(import.meta.dirname, '../..') },
   // `pnpm check` checks the types, with the workspace's own compiler.
-  typescript: { ignoreBuildErrors: true },
+  typescript: {
+    ignoreBuildErrors: true,
+    tsconfigPath: 'tsconfig.next.json',
+  },
 };
 
 export default config;

@@ -5,7 +5,11 @@
     "jsx": "preserve",
     "erasableSyntaxOnly": true,
     "noUncheckedIndexedAccess": true,
-    "plugins": [{ "name": "next" }]
+    // Patina's source, so the checks need no build. Next.js reads tsconfig.next.json, which has no
+    // such path, and bundles the build, as an app that installs Patina does.
+    "paths": {
+      "@skonkwerks/patina": ["../../packages/patina/src/index.ts"]
+    }
   },
   "include": ["app", "src", "next.config.ts"]
 }

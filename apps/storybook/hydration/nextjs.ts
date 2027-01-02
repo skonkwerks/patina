@@ -24,6 +24,12 @@ const env = {
 };
 const next = path.join(APP, 'node_modules/next/dist/bin/next');
 
+const isAnswering = (origin: string) =>
+  fetch(origin).then(
+    () => true,
+    () => false,
+  );
+
 /**
  * Serves the app with a command of Next.js, visits every page it links to, and gives the
  * errors, each after its page.
@@ -34,6 +40,9 @@ const errorsIn = async (
   port: number,
 ) => {
   const origin = `http://localhost:${port}`;
+  if (await isAnswering(origin)) {
+    throw new Error(`Another server is on port ${port}`);
+  }
   const server = spawn(process.execPath, [next, command, '-p', String(port)], {
     cwd: APP,
     env,
@@ -67,11 +76,7 @@ const errorsIn = async (
   };
   try {
     for (let tries = 0; ; tries += 1) {
-      const isUp = await fetch(origin).then(
-        () => true,
-        () => false,
-      );
-      if (isUp) {
+      if (await isAnswering(origin)) {
         break;
       }
       if (server.exitCode !== null || tries === 100) {
@@ -101,8 +106,10 @@ const errorsIn = async (
     process.stdout.write(`next ${command}: ${routes.size} pages\n`);
   } finally {
     await context.close();
-    server.kill();
-    await once(server, 'exit');
+    if (server.exitCode === null) {
+      server.kill();
+      await once(server, 'exit');
+    }
   }
   return errors;
 };

@@ -600,6 +600,7 @@ export default function OrdersPage() {
 ```
 
 - **Functions as props.** React does not pass a function from a server component to a client component, so a component that takes an event handler, a formatter or a render function belongs in a file marked `'use client'`.
+- **Items of a collection.** Write the items of a collection (the rows and cells of a `Table`, the items of a `ListBox`, a `Menu` or a `Select`, the tabs of `Tabs`) in a file marked `'use client'`, and render that component from the server component with the data as props. React sends a large page from a server component in several pieces, and React Aria omits from the HTML the items that are in a later one, which causes a hydration error. Whether it happens depends on the size of the page, so a small page can work until it grows.
 - **Calling from the server.** `parseBoardLayout`, `addToBoard`, `removeFromBoard`, `timeRangeBounds`, `themeInUse`, `BUILT_IN_THEMES` and `buttonStyles` work in a server component. Hooks, `showToast` and most other style functions belong to the browser, so call them from a file marked `'use client'`.
 - **Language.** The server renders in `en-US` unless an `I18nProvider` gives the `locale`. Give it the request's language to avoid a change of language after hydration.
 - **Time zone.** The server does not know the visitor's time zone. `TimeRangePicker` shows local times in UTC until the page is hydrated. `Calendar` and `RangeCalendar` mark the server's today, then the browser's; when the two differ, React logs a hydration warning in development.
