@@ -173,6 +173,15 @@ export type Messages = {
     /** The number of rows that match the search and the filters. */
     countText: (count: number) => string;
   };
+  /** The buttons and the error of an `EditableCell`. */
+  editableCell: {
+    /** The label of the button that saves the value: "Save". */
+    saveLabel: string;
+    /** The label of the button that discards the edit: "Cancel". */
+    cancelLabel: string;
+    /** The error displayed when saving fails: "The change was not saved. Try again.". */
+    saveFailedText: string;
+  };
   /** `CollectionPreferences`: its gear, and the form it opens in the side panel. */
   collectionPreferences: {
     /** The label of the button and the title of the side panel: "Preferences". */
@@ -664,6 +673,11 @@ export const englishMessages: Messages = {
         ? '1 match'
         : `${new Intl.NumberFormat('en-US').format(count)} matches`,
   },
+  editableCell: {
+    saveLabel: 'Save',
+    cancelLabel: 'Cancel',
+    saveFailedText: 'The change was not saved. Try again.',
+  },
   collectionPreferences: {
     triggerLabel: 'Preferences',
     pageSizeLabel: 'Page size',
@@ -914,6 +928,7 @@ export const overrideMessages = (
     base.collectionPreferences,
     given?.collectionPreferences,
   ),
+  editableCell: overrideGroup(base.editableCell, given?.editableCell),
   laneChart: overrideGroup(base.laneChart, given?.laneChart),
   maskPainter: overrideGroup(base.maskPainter, given?.maskPainter),
   menu: overrideGroup(base.menu, given?.menu),

@@ -9,6 +9,7 @@ import {
   CollectionPreferences,
   type CollectionPreferencesValue,
   Column,
+  EditableCell,
   Header,
   MenuItem,
   Pagination,
@@ -19,6 +20,7 @@ import {
   Table,
   TableBody,
   TableHeader,
+  TextField,
   useCollection,
 } from '@skonkwerks/patina';
 
@@ -54,7 +56,7 @@ const notes = [
 ];
 const states: readonly Status[] = ['open', 'shipped', 'delayed', 'returned'];
 
-const orders = Array.from({ length: 24 }, (_, index): Order => ({
+const initialOrders = Array.from({ length: 24 }, (_, index): Order => ({
   id: `A-${String(1041 + index)}`,
   customer: customers[(index * 3) % customers.length] ?? '',
   status: states[(index * 5 + (index % 3)) % states.length] ?? 'open',
@@ -86,6 +88,7 @@ const properties: PropertyFilterProperty<keyof Order>[] = [
 ];
 
 const OrdersWithEverything = () => {
+  const [orders, setOrders] = useState<readonly Order[]>(initialOrders);
   const [selected, setSelected] = useState<Selection>(
     () => new Set(['A-1043', 'A-1045']),
   );
@@ -184,7 +187,20 @@ const OrdersWithEverything = () => {
           {(order) => (
             <Row id={order.id}>
               <Cell>{order.id}</Cell>
-              <Cell>{order.customer}</Cell>
+              <EditableCell
+                aria-label={`Customer of order ${order.id}`}
+                value={order.customer}
+                onSave={(customer) =>
+                  setOrders(
+                    orders.map((each) =>
+                      each.id === order.id ? { ...each, customer } : each,
+                    ),
+                  )
+                }
+                renderField={(field) => <TextField {...field} isRequired />}
+              >
+                {order.customer}
+              </EditableCell>
               <Cell>
                 <Chip tone={statuses[order.status].tone}>
                   {statuses[order.status].label}

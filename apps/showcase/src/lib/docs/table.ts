@@ -23,7 +23,7 @@ export const tableDoc: ComponentDoc = {
     },
     {
       title: 'All features',
-      text: 'Property filters, sorting, pages, multiple selection, resizable columns, row actions and preferences in one table. `useCollection` filters, sorts and paginates the rows. The preferences button changes the page size, line wrapping, striped rows, striped columns, compact rows and sticky columns. `stickyColumns` keeps the first and last columns visible while the others scroll horizontally.',
+      text: 'Property filters, sorting, pages, editable cells, multiple selection, resizable columns, row actions and preferences in one table. `useCollection` filters, sorts and paginates the rows. The preferences button changes the page size, line wrapping, striped rows, striped columns, compact rows and sticky columns. `stickyColumns` keeps the first and last columns visible while the others scroll horizontally.',
       file: 'full',
     },
     {
@@ -36,8 +36,32 @@ export const tableDoc: ComponentDoc = {
       text: '`onResizeEnd` is called with a `Map` of the widths of all columns by `id`. Store them, and pass them as the `defaultWidth` of each `Column` when the table is next displayed. A resized column has a number of pixels; a column that has not been resized can have a share of the remaining width, such as `1fr`, which this example does not restore.',
       file: 'resizable',
     },
+    {
+      title: 'Editable cells',
+      text: '`EditableCell` replaces `Cell` in the columns that users can edit. `renderField` returns any field that accepts `value` and `onChange`, and the validation of the field applies. `onSave` can return a promise, which displays progress, and a string, which is displayed as an error. `disabledReason` prevents editing. In this example, a customer name of more than 20 characters is rejected.',
+      file: 'editable',
+    },
   ],
   interactions: [
+    {
+      title: 'Editing a cell',
+      rows: [
+        {
+          input: 'Press the cell, or `Enter` while it has focus',
+          result: 'Opens the field over the cell and moves focus to it.',
+        },
+        {
+          input: '`Enter` in a text field, or the save button',
+          result:
+            'Calls `onSave` if the value is valid and has changed. The field closes when the value is saved, and focus returns to the cell.',
+        },
+        {
+          input: '`Escape`, the cancel button or a press outside',
+          result:
+            'Discards the edit. It has no effect while the value is saved.',
+        },
+      ],
+    },
     {
       title: 'Resizing a column',
       rows: [
@@ -119,6 +143,26 @@ export const tableDoc: ComponentDoc = {
       summary: 'A cell of a row.',
       properties: { main: ['align', 'allowsWrapping'], groups: [] },
     },
+    {
+      name: 'EditableCell',
+      summary: 'A cell whose value users can edit in place.',
+      properties: {
+        main: ['aria-label', 'children', 'value', 'onSave', 'renderField'],
+        groups: [
+          { title: 'State', isOpen: true, names: ['disabledReason'] },
+          {
+            title: 'Appearance',
+            isOpen: true,
+            names: ['align', 'allowsWrapping'],
+          },
+        ],
+      },
+    },
   ],
-  types: ['TableLoadMore', 'StickyColumns'],
+  words: {
+    group: 'editableCell',
+    example:
+      "<I18nProvider messages={{ editableCell: { saveLabel: 'Apply' } }}>\n  <App />\n</I18nProvider>",
+  },
+  types: ['TableLoadMore', 'StickyColumns', 'EditableCellField'],
 };

@@ -174,7 +174,14 @@ export const catalog: readonly CatalogEntry[] = [
   // Collections
   {
     name: 'Table',
-    parts: ['TableHeader', 'TableBody', 'Column', 'Row', 'Cell'],
+    parts: [
+      'TableHeader',
+      'TableBody',
+      'Column',
+      'Row',
+      'Cell',
+      'EditableCell',
+    ],
     aliases: [
       'data table',
       'datatable',

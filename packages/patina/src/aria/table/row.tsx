@@ -26,8 +26,6 @@ export const tableRowStyles = tv({
   base: 'border-surface-border border-t first:border-t-0',
   variants: {
     isStriped: { true: '', false: '' },
-    // The first cell holds the selected bar. A sticky one is positioned already.
-    hasStickyStart: { true: '', false: '[&>:first-child]:relative' },
     hasStickyColumns: { true: '[--patina-row-fill:transparent]', false: '' },
   },
   compoundVariants: [
@@ -108,7 +106,6 @@ export const Row = <T extends object>({
         tableRowStyles({
           ...renderProps,
           isStriped,
-          hasStickyStart: sticky.first > 0,
           hasStickyColumns: sticky.first + sticky.last > 0,
         })
       }

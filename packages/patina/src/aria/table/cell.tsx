@@ -16,7 +16,8 @@ import { stickyPlace } from './sticky.js';
 
 export const tableCellStyles = tv({
   extend: focusRing,
-  base: 'px-4 align-middle outline-offset-[-2px]',
+  // Positioned, for a row's selected bar and an editable cell's button.
+  base: 'relative px-4 align-middle outline-offset-[-2px]',
   variants: {
     align,
     allowsWrapping: { false: 'truncate' },
