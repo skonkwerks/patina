@@ -4,7 +4,9 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Patina in Next.js',
+  title: 'React Patina test site (Next.js)',
+  description:
+    'Test pages for server rendering. The library is at https://reactpatina.com.',
   robots: { index: false, follow: false },
 };
 

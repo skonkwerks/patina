@@ -4,7 +4,7 @@
 
 From everyday controls to complete application layouts, Patina offers over 100 ready-to-use components and a growing collection of original creations. Beautiful out of the box, yours to customize, and backed by the full power of React Aria's primitives.
 
-**Ready for server rendering.** Patina supports SSR, including React Server Components in the Next.js App Router. Its components are tested in a [Next.js app](apps/nextjs) for hydration errors.
+**Ready for server rendering.** Patina supports SSR, including React Server Components in the Next.js App Router. Its components are tested in a [Next.js app](apps/nextjs) for hydration errors, which is [live on Vercel](https://reactpatina.vercel.app/).
 
 **See it live at [reactpatina.com](https://reactpatina.com/):** every component, and a sample app built only from Patina.
 

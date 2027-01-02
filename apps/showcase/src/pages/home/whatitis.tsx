@@ -18,7 +18,9 @@ const C = () => (
       <p>
         It supports server-side rendering (SSR), including React Server
         Components in the Next.js App Router, and client-rendered apps such as
-        those built with Vite.
+        those built with Vite. Its components are on a{' '}
+        <Link href='https://reactpatina.vercel.app/'>Next.js test site</Link>{' '}
+        too.
       </p>
       <p>
         It is for the web, not for React Native, and is not related to Patine UI

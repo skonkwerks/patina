@@ -9,7 +9,7 @@ import {
 } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 
-import { Header } from '@skonkwerks/patina';
+import { Header, Link } from '@skonkwerks/patina';
 
 const icon = 'size-6';
 
@@ -18,6 +18,8 @@ const highlights: readonly {
   icon: ReactNode;
   title: string;
   text: string;
+  /** Where to see it. */
+  link?: Readonly<{ href: `https://${string}`; label: string }>;
 }[] = [
   {
     id: 'accessible',
@@ -48,6 +50,10 @@ const highlights: readonly {
     icon: <IconServer aria-hidden className={icon} />,
     title: 'Server rendering',
     text: 'Works with SSR in the Next.js App Router and other React frameworks. Its components are tested in a Next.js app for hydration errors.',
+    link: {
+      href: 'https://reactpatina.vercel.app/',
+      label: 'See the Next.js test site',
+    },
   },
   {
     id: 'install',
@@ -84,6 +90,11 @@ const C = () => (
             <p className='text-canvas-foreground-muted text-sm leading-6'>
               {highlight.text}
             </p>
+            {highlight.link !== undefined && (
+              <p className='text-sm leading-6'>
+                <Link href={highlight.link.href}>{highlight.link.label}</Link>
+              </p>
+            )}
           </div>
         </li>
       ))}
