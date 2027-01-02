@@ -1,5 +1,30 @@
 # @skonkwerks/patina
 
+## 0.1.8
+
+### Patch Changes
+
+- 695bc5c: Add the Dracula theme: Dracula in the dark mode and Alucard, its official light theme, in the light mode, with a purple accent and high contrast: `themes/dracula.css`, taken with `data-patina-theme='dracula'` and listed in `BUILT_IN_THEMES`. An app that offers `BUILT_IN_THEMES` as it is and imports the themes' stylesheets one by one imports this one too.
+
+  `BUILT_IN_THEMES` is in alphabetical order, and a `ThemePicker` lists them so. An app's own list keeps its own order.
+
+- 8c4b42b: Add the Flexoki theme, ink on warm paper in the light mode and on warm black in the dark, with a teal accent and high contrast, from Steph Ango's color scheme: `themes/flexoki.css`, taken with `data-patina-theme='flexoki'` and listed in `BUILT_IN_THEMES`. An app that offers `BUILT_IN_THEMES` as it is and imports the themes' stylesheets one by one imports this one too.
+- 4ab4c79: `MaskPainter` shows a picture to paint an area on with a brush, and gives the area as a mask: a PNG of the picture's own width and height, white on black or transparent in black, with every pixel fully painted or not at all. It paints and erases with a mouse, a pen, a finger or the keyboard, and has a brush size, Undo and Clear. `MaskPainterDialog` shows it in a dialog that gives the mask when the user completes it, and opens again with one made earlier. Its words are the `maskPainter` group of `I18nProvider`'s `messages`.
+- 98b3ef4: Add the Mono theme, black on white in the light mode and white on near-black in the dark, with no accent color: `themes/mono.css`, taken with `data-patina-theme='mono'` and listed in `BUILT_IN_THEMES`. An app that offers `BUILT_IN_THEMES` as it is and imports the themes' stylesheets one by one imports this one too.
+- 42d2cea: `PropertyFilter` filters the rows of a table by their properties, in the table's `filter` slot. The user types a filter such as `Status = Open` with suggestions for the property, the operator and the value, or chooses a date or several values in an editor. Each filter is a chip that can be edited or removed, and a row must match all of them or any. Text without a property is searched in every one. Properties are text, numbers, dates or a fixed set of values, and the filters are plain data, to send to a server or to save; `parsePropertyFilterQuery` reads them back.
+
+  `useCollection` takes `propertyFiltering` and returns `propertyFilterProps`, to filter the rows in the browser.
+
+- d9b473b: The package's description on npm begins with the library's full name, React Patina.
+- 98b3ef4: The Rosé Pine theme's light mode has darker text: 10.9:1 on a surface, as in its dark mode, where it was 7:1, and its muted text 7:1.
+- e46e15d: `ThemeSwatch` is a strip of a theme's colors, for a theme selector of your own: it takes the theme's `id` and how many colors to show (`colorCount`), fills what holds it, and follows the light or dark mode. Each theme's stylesheet names the colors that define it, in order, as `--patina-swatch-1` to `--patina-swatch-10`; a theme of your own can do the same, or take the defaults.
+
+  `ThemePicker` takes `hasSwatches`, which shows each theme's swatch after its name in the menu, and `colorCount`. Without them the menu lists the names alone, as before.
+
+  A theme that gives no chart colors, on a part of a page with another theme, has the default chart colors there. It took those of the page's theme.
+
+- df01d7e: `TimelineChart` no longer cuts a row's description short when its name is the shorter of the two and there is room for both.
+
 ## 0.1.7
 
 ### Patch Changes
