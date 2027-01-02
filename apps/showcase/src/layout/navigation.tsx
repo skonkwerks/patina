@@ -21,6 +21,7 @@ import {
   IconPalette,
   IconPhoto,
   IconSelect,
+  IconServer,
   IconSettings,
   IconSlideshow,
   IconStack2,
@@ -182,6 +183,11 @@ export const Navigation = () => {
           icon={<IconHome aria-hidden />}
           label='Home'
           isTab
+        />
+        <SidebarItem
+          href='/ssr'
+          icon={<IconServer aria-hidden />}
+          label='SSR and Next.js'
         />
       </SidebarGroup>
       <SidebarGroup id='sample' title='Sample app'>

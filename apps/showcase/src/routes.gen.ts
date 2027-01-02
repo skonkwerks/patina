@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
+import { Route as SsrRouteImport } from './routes/ssr';
 import { Route as ComponentsIndexRouteImport } from './routes/components/index';
 import { Route as ComponentsActionmenuRouteImport } from './routes/components/actionmenu';
 import { Route as ComponentsActionsRouteImport } from './routes/components/actions';
@@ -173,6 +174,11 @@ import { Route as TrackerProjectsProjectIdRouteImport } from './routes/tracker/p
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const SsrRoute = SsrRouteImport.update({
+  id: '/ssr',
+  path: '/ssr',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
@@ -990,6 +996,7 @@ const TrackerProjectsProjectIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
+  '/ssr': typeof SsrRoute;
   '/components/actionmenu': typeof ComponentsActionmenuRoute;
   '/components/actions': typeof ComponentsActionsRoute;
   '/components/alert': typeof ComponentsAlertRoute;
@@ -1152,6 +1159,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
+  '/ssr': typeof SsrRoute;
   '/components/actionmenu': typeof ComponentsActionmenuRoute;
   '/components/actions': typeof ComponentsActionsRoute;
   '/components/alert': typeof ComponentsAlertRoute;
@@ -1315,6 +1323,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
+  '/ssr': typeof SsrRoute;
   '/components/actionmenu': typeof ComponentsActionmenuRoute;
   '/components/actions': typeof ComponentsActionsRoute;
   '/components/alert': typeof ComponentsAlertRoute;
@@ -1479,6 +1488,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | '/'
+    | '/ssr'
     | '/components/actionmenu'
     | '/components/actions'
     | '/components/alert'
@@ -1641,6 +1651,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo;
   to:
     | '/'
+    | '/ssr'
     | '/components/actionmenu'
     | '/components/actions'
     | '/components/alert'
@@ -1803,6 +1814,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ssr'
     | '/components/actionmenu'
     | '/components/actions'
     | '/components/alert'
@@ -1966,6 +1978,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
+  SsrRoute: typeof SsrRoute;
   ComponentsActionmenuRoute: typeof ComponentsActionmenuRoute;
   ComponentsActionsRoute: typeof ComponentsActionsRoute;
   ComponentsAlertRoute: typeof ComponentsAlertRoute;
@@ -2134,6 +2147,13 @@ declare module '@tanstack/react-router' {
       path: '/';
       fullPath: '/';
       preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/ssr': {
+      id: '/ssr';
+      path: '/ssr';
+      fullPath: '/ssr';
+      preLoaderRoute: typeof SsrRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/': {
@@ -3254,6 +3274,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SsrRoute: SsrRoute,
   ComponentsActionmenuRoute: ComponentsActionmenuRoute,
   ComponentsActionsRoute: ComponentsActionsRoute,
   ComponentsAlertRoute: ComponentsAlertRoute,

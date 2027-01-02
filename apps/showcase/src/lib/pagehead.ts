@@ -1,6 +1,7 @@
 import { REPOSITORY, SITE } from './agentguide.js';
 import { componentDocs } from './docs/registry.js';
 import { galleryGroups } from './gallery.js';
+import { guides } from './guides/registry.js';
 import { seedProjects } from './projects.js';
 
 /** What a page says of itself to a search engine and to an app that previews a link to it. */
@@ -75,6 +76,10 @@ const heads: ReadonlyMap<string, PageHead> = new Map([
       ...listed(`${project.name} (sample app)`, project.summary),
       isListed: false,
     },
+  ]),
+  ...guides.map((guide): [string, PageHead] => [
+    `/${guide.slug}`,
+    listed(`${guide.title} with Next.js`, guide.summary.replaceAll('`', '')),
   ]),
   ...galleryGroups.map((group): [string, PageHead] => [
     group.href,

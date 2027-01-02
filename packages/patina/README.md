@@ -30,7 +30,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Your colors.** The components draw only a small set of color tokens (`surface`, `primary`, `error` and their kin) that your theme defines once per mode. Light, dark, or a brand of your own is your choice, and the contrast each token must reach is written down.
 - **One vocabulary.** Every button-like component takes the same `variant`, `tone`, `size` and `radius`, and the controls share one compact scale, made for dashboards and tools: a button is 28, 32 or 36 pixels tall, and a field matches the default 32.
 - **The details handled.** A button that can't be pressed says why (`disabledReason`), a pending one shows a spinner (`isPending`), and every field with its label above it draws the same header: the label, an optional info control beside it, the description, and the error under the control.
-- **Ready for server rendering.** Patina supports SSR, including React Server Components in the Next.js App Router, and its components are tested in a [Next.js app](https://reactpatina.vercel.app/) for hydration errors. [Server rendering](#server-rendering) says what an app does.
+- **Ready for server rendering.** Patina supports SSR, including React Server Components in the Next.js App Router, and its components are tested in a [Next.js app](https://reactpatina.vercel.app/) for hydration errors. [Server rendering](#server-side-rendering-ssr) says what an app does.
 - **Whole patterns, not only parts.** An app shell with a collapsible sidebar and a side panel, tables with search, sorting, pages and preferences, a command palette, a media viewer, and file drop zones.
 - **Light to install.** One entry, which your bundler tree-shakes to what you use. Beyond the peer dependencies your app provides, Patina depends only on `tailwind-variants` (with `tailwind-merge`), Immer, `@internationalized/date` (which React Aria already installs), and, for the charts' math, `d3-scale` and `d3-shape`, which a page without a chart leaves out.
 - **Looks you can extend.** Each component's look is exported as a `tailwind-variants` function (`buttonStyles`, `tableCellStyles`), so you can build on a look without forking the component.
@@ -607,9 +607,9 @@ A word that depends on a number is a function of it, so your app words it as its
 
 The date components (`DateField`, `TimeField`, `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`) take and give `@internationalized/date` values, which they only pass through. An app that passes them a value builds it with `@internationalized/date` (`parseDate`, `today`) and installs that package itself, as React Aria's documentation says. `TimeRangePicker` is the exception: its value is plain data, a relative range (`{ type: 'relative', amount: 7, unit: 'day' }`) or an absolute one with ISO strings (`{ type: 'absolute', startDate, endDate }`), and Patina's own `@internationalized/date` reads and writes it.
 
-## Server rendering
+## Server-side rendering (SSR)
 
-Patina renders on a server and hydrates in the browser, in the Next.js App Router and in any other framework that renders React to HTML. Each component is a client component (`'use client'`), so a server component can import and render it without a file of its own:
+Patina renders on a server and hydrates in the browser, in the Next.js App Router and in any other framework that renders React to HTML. [The SSR guide](https://reactpatina.com/ssr) on the site sets up a Next.js app step by step. Each component is a client component (`'use client'`), so a server component can import and render it without a file of its own:
 
 ```tsx
 // app/orders/page.tsx, a server component
@@ -649,7 +649,7 @@ const layout = changed ?? parseBoardLayout(stored, FIRST_LAYOUT);
 
 `initialWidth` is for server rendering only. An app rendered in the browser alone does not need it.
 
-A chart is drawn to the width of its container, which the browser measures. A server has no screen to measure, so by default the plot is empty in the server's HTML: its height is kept and its legend is there, and the plot is drawn once the page is hydrated. To have the plot in the HTML, for a chart at the top of a public page or for a reader without JavaScript, give `CartesianChart`, `PieChart`, `LaneChart` or `TimelineChart` the width to draw at:
+A chart is drawn to the width of its container, which the browser measures. A server has no screen to measure, so by default the plot is empty in the server's HTML: its height is kept and its legend is there, and the plot is drawn once the page is hydrated. To have the plot in the HTML, for a chart at the top of a public page or for a reader without JavaScript, give `CartesianChart`, `PieChart`, `HeatmapChart`, `LaneChart` or `TimelineChart` the width to draw at:
 
 ```tsx
 <PieChart

@@ -11,12 +11,17 @@ import { importLine, shownCode } from './src/lib/docs/markdown.js';
 import { pageApi, typeLinks } from './src/lib/docs/pageapi.js';
 import { componentDocs } from './src/lib/docs/registry.js';
 import type { ComponentDoc, ComponentSource } from './src/lib/docs/types.js';
+import { guideCode, guides } from './src/lib/guides/registry.js';
+import type { GuideCode } from './src/lib/guides/types.js';
 
 /**
  * A module whose name starts with this gives a component's page what it shows from source
  * (`virtual:componentdocs/piechart`): its API, read from the package, and all its code, colored.
  */
 const MODULE = 'virtual:componentdocs/';
+
+/** A module whose name starts with this gives a guide's page its code, colored, by its titles. */
+const GUIDE_MODULE = 'virtual:guides/';
 
 /** The kinds of code, by the names Shiki's own theme of CSS variables gives them. */
 const KINDS: ReadonlyMap<string, CodeKind> = new Map([
@@ -34,14 +39,18 @@ const createHighlight = async () => {
     variablePrefix: '--code-',
   });
   const highlighter = await createHighlighter({
-    langs: ['tsx'],
+    langs: ['css', 'sh', 'tsx'],
     themes: [theme],
   });
   /** `before` is code that sets the scene, such as for a type that stands on its own. */
-  return (text: string, before?: string): Code =>
+  return (
+    text: string,
+    before?: string,
+    lang: GuideCode['language'] = 'tsx',
+  ): Code =>
     highlighter
       .codeToTokens(text, {
-        lang: 'tsx',
+        lang,
         theme: 'kinds',
         ...(before === undefined ? undefined : { grammarContextCode: before }),
       })
@@ -98,11 +107,36 @@ export const componentSource = async (
   };
 };
 
+/** A guide's code, colored, by its titles. */
+const guideSource = async (
+  slug: string,
+): Promise<Readonly<Record<string, Code>>> => {
+  const guide = guides.find((each) => each.slug === slug);
+  if (guide === undefined) {
+    throw new Error(`No guide is registered for ${slug}`);
+  }
+  highlight ??= createHighlight();
+  const colored = await highlight;
+  return Object.fromEntries(
+    guideCode(guide).map(({ title, text, language }) => [
+      title,
+      colored(text, undefined, language),
+    ]),
+  );
+};
+
 /** Gives each component's page its API and its code, colored while the site is built. */
 export const componentDocsSource = (): Plugin => ({
   name: 'patina-component-docs',
-  resolveId: (id) => (id.startsWith(MODULE) ? `\0${id}` : undefined),
+  resolveId: (id) =>
+    id.startsWith(MODULE) || id.startsWith(GUIDE_MODULE)
+      ? `\0${id}`
+      : undefined,
   async load(id) {
+    if (id.startsWith(`\0${GUIDE_MODULE}`)) {
+      const code = await guideSource(id.slice(GUIDE_MODULE.length + 1));
+      return `export default ${JSON.stringify(code)};`;
+    }
     if (!id.startsWith(`\0${MODULE}`)) {
       return undefined;
     }

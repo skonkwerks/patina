@@ -266,7 +266,7 @@ These pages describe the newest source, which can be ahead of the version an app
 
 - Look for a Patina component before building one, under its other names too: a modal is \`Dialog\`, a badge is \`Chip\`, a toast is \`showToast\` with a \`ToastRegion\`.
 - Import every component from \`@skonkwerks/patina\`, its one entry.
-- In an app rendered on a server, such as a Next.js app, a server component can render Patina's components. One that is given a function, such as \`onPress\`, belongs in a file marked \`'use client'\`, and so do the items of a collection, such as a \`Table\`'s rows or a \`Menu\`'s items. The guide's Server rendering section has the rest.
+- In an app rendered on a server, such as a Next.js app, a server component can render Patina's components. One that is given a function, such as \`onPress\`, belongs in a file marked \`'use client'\`, and so do the items of a collection, such as a \`Table\`'s rows or a \`Menu\`'s items. The SSR guide has the rest.
 - Behavior and events are React Aria's: \`onPress\`, not \`onClick\`.
 - Buttons take \`variant\` (\`solid\`, \`outline\`, \`ghost\`, \`link\`), \`tone\` (\`neutral\`, \`primary\`, \`destructive\`), \`size\` and \`radius\`. A component that shows a state takes a status \`tone\`: \`neutral\`, \`info\`, \`success\`, \`warning\` or \`error\`.
 - Color with the theme's tokens (\`bg-surface\`, \`text-surface-foreground\`), never a fixed color, so light, dark and every theme work.
@@ -278,6 +278,7 @@ These pages describe the newest source, which can be ahead of the version an app
 
 - [Guide](${SITE}/guide.md): installing, setting up, themes, looks, other languages, dates, a Content Security Policy, a time range for charts and queries, swimlane charts, timeline charts, a dashboard people arrange and its saved layout, a tray of what a person has picked, pictures compared side by side, and the app shell (${namesOn('/tracker')})
 - [Themes](${SITE}/themes.md): choosing a theme, making one, dark mode, and every color token with what it is for
+- [Server-side rendering (SSR)](${SITE}/ssr.md): setting up a Next.js app, what belongs in a client component, charts in the HTML, and values the server does not have
 - [Hooks and functions](${SITE}/reference/functions.md): \`useCollection\`, \`useSidePanel\`, \`showToast\`, \`timeRangeBounds\` and the rest
 - [Contributing](${RAW}/CONTRIBUTING.md): the naming spec for components, props and color tokens
 

@@ -18,7 +18,8 @@ const C = () => (
       <p>
         It supports server-side rendering (SSR), including React Server
         Components in the Next.js App Router, and client-rendered apps such as
-        those built with Vite. Its components are on a{' '}
+        those built with Vite. The <Link href='/ssr'>SSR guide</Link> has the
+        setup for Next.js. Its components are on a{' '}
         <Link href='https://reactpatina.vercel.app/'>Next.js test site</Link>{' '}
         too.
       </p>

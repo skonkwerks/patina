@@ -11,6 +11,8 @@ import type { ReactNode } from 'react';
 
 import { Header, Link } from '@skonkwerks/patina';
 
+import type { GuideSlug } from '../../lib/guides/types.js';
+
 const icon = 'size-6';
 
 const highlights: readonly {
@@ -19,7 +21,7 @@ const highlights: readonly {
   title: string;
   text: string;
   /** Where to see it. */
-  link?: Readonly<{ href: `https://${string}`; label: string }>;
+  link?: Readonly<{ href: `/${GuideSlug}`; label: string }>;
 }[] = [
   {
     id: 'accessible',
@@ -48,11 +50,11 @@ const highlights: readonly {
   {
     id: 'server',
     icon: <IconServer aria-hidden className={icon} />,
-    title: 'Server rendering',
-    text: 'Works with SSR in the Next.js App Router and other React frameworks. Its components are tested in a Next.js app for hydration errors.',
+    title: 'Server-side rendering (SSR)',
+    text: 'Works in the Next.js App Router and other React frameworks. Its components are tested in a Next.js app for hydration errors.',
     link: {
-      href: 'https://reactpatina.vercel.app/',
-      label: 'See the Next.js test site',
+      href: '/ssr',
+      label: 'Set up Next.js',
     },
   },
   {

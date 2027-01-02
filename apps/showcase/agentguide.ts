@@ -16,6 +16,8 @@ import { componentMarkdown } from './src/lib/docs/markdown.js';
 import { pageApi } from './src/lib/docs/pageapi.js';
 import { componentDocs, variantsOf } from './src/lib/docs/registry.js';
 import { galleryGroups } from './src/lib/gallery.js';
+import { guideMarkdown } from './src/lib/guides/markdown.js';
+import { guides } from './src/lib/guides/registry.js';
 
 /** The site's pages. */
 export const PAGES = new URL('src/pages/', import.meta.url);
@@ -53,6 +55,10 @@ export const agentGuideFiles = (): ReadonlyMap<string, string> => {
     ['guide.md', readme],
     ['themes.md', themesGuide(readme, stylesheet)],
     ['reference/functions.md', functionsReference(api)],
+    ...guides.map((guide): [string, string] => [
+      `${guide.slug}.md`,
+      guideMarkdown(guide),
+    ]),
     ...[...catalog, ...notInGallery.map((name) => ({ name }))].map(
       (entry): [string, string] => [
         `reference/${entry.name}.md`,
