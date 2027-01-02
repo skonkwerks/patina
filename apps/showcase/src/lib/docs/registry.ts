@@ -93,6 +93,7 @@ import { sliderDoc } from './slider.js';
 import { sparklineDoc } from './sparkline.js';
 import { spinnerDoc } from './spinner.js';
 import { splitButtonDoc } from './splitbutton.js';
+import { splitPanesDoc } from './splitpanes.js';
 import { starRatingDoc } from './starrating.js';
 import { statDoc } from './stat.js';
 import { stateDetailsDoc } from './statedetails.js';
@@ -181,6 +182,7 @@ export const componentDocs: readonly ComponentDoc[] = [
   chipDoc,
   skeletonDoc,
   cardDoc,
+  splitPanesDoc,
   keyboardDoc,
   previewTriggerDoc,
   copyButtonDoc,

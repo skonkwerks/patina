@@ -80,6 +80,7 @@ export * from './composites/selectiontray/index.js';
 export * from './composites/sidebar/index.js';
 export * from './composites/sidepanel/index.js';
 export * from './composites/splitbutton/index.js';
+export * from './composites/splitpanes/index.js';
 export * from './composites/statedetails/index.js';
 export * from './composites/stepper/index.js';
 export * from './composites/textdroparea/index.js';

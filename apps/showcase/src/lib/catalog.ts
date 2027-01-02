@@ -618,6 +618,19 @@ export const catalog: readonly CatalogEntry[] = [
     page: '/components/layout',
     section: 'Card',
   },
+  {
+    name: 'SplitPanes',
+    parts: ['SplitPane'],
+    aliases: [
+      'resizable panels',
+      'split view',
+      'splitter',
+      'split pane',
+      'resizer',
+    ],
+    page: '/components/layout',
+    section: 'Split panes',
+  },
   // Overlays
   {
     name: 'Dialog',

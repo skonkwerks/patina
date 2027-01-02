@@ -119,6 +119,7 @@ import { Route as ComponentsSliderRouteImport } from './routes/components/slider
 import { Route as ComponentsSparklineRouteImport } from './routes/components/sparkline';
 import { Route as ComponentsSpinnerRouteImport } from './routes/components/spinner';
 import { Route as ComponentsSplitbuttonRouteImport } from './routes/components/splitbutton';
+import { Route as ComponentsSplitpanesRouteImport } from './routes/components/splitpanes';
 import { Route as ComponentsStarratingRouteImport } from './routes/components/starrating';
 import { Route as ComponentsStatRouteImport } from './routes/components/stat';
 import { Route as ComponentsStatedetailsRouteImport } from './routes/components/statedetails';
@@ -728,6 +729,11 @@ const ComponentsSplitbuttonRoute = ComponentsSplitbuttonRouteImport.update({
   path: '/components/splitbutton',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsSplitpanesRoute = ComponentsSplitpanesRouteImport.update({
+  id: '/components/splitpanes',
+  path: '/components/splitpanes',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsStarratingRoute = ComponentsStarratingRouteImport.update({
   id: '/components/starrating',
   path: '/components/starrating',
@@ -1079,6 +1085,7 @@ export interface FileRoutesByFullPath {
   '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/spinner': typeof ComponentsSpinnerRoute;
   '/components/splitbutton': typeof ComponentsSplitbuttonRoute;
+  '/components/splitpanes': typeof ComponentsSplitpanesRoute;
   '/components/starrating': typeof ComponentsStarratingRoute;
   '/components/stat': typeof ComponentsStatRoute;
   '/components/statedetails': typeof ComponentsStatedetailsRoute;
@@ -1238,6 +1245,7 @@ export interface FileRoutesByTo {
   '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/spinner': typeof ComponentsSpinnerRoute;
   '/components/splitbutton': typeof ComponentsSplitbuttonRoute;
+  '/components/splitpanes': typeof ComponentsSplitpanesRoute;
   '/components/starrating': typeof ComponentsStarratingRoute;
   '/components/stat': typeof ComponentsStatRoute;
   '/components/statedetails': typeof ComponentsStatedetailsRoute;
@@ -1398,6 +1406,7 @@ export interface FileRoutesById {
   '/components/sparkline': typeof ComponentsSparklineRoute;
   '/components/spinner': typeof ComponentsSpinnerRoute;
   '/components/splitbutton': typeof ComponentsSplitbuttonRoute;
+  '/components/splitpanes': typeof ComponentsSplitpanesRoute;
   '/components/starrating': typeof ComponentsStarratingRoute;
   '/components/stat': typeof ComponentsStatRoute;
   '/components/statedetails': typeof ComponentsStatedetailsRoute;
@@ -1559,6 +1568,7 @@ export interface FileRouteTypes {
     | '/components/sparkline'
     | '/components/spinner'
     | '/components/splitbutton'
+    | '/components/splitpanes'
     | '/components/starrating'
     | '/components/stat'
     | '/components/statedetails'
@@ -1718,6 +1728,7 @@ export interface FileRouteTypes {
     | '/components/sparkline'
     | '/components/spinner'
     | '/components/splitbutton'
+    | '/components/splitpanes'
     | '/components/starrating'
     | '/components/stat'
     | '/components/statedetails'
@@ -1877,6 +1888,7 @@ export interface FileRouteTypes {
     | '/components/sparkline'
     | '/components/spinner'
     | '/components/splitbutton'
+    | '/components/splitpanes'
     | '/components/starrating'
     | '/components/stat'
     | '/components/statedetails'
@@ -2037,6 +2049,7 @@ export interface RootRouteChildren {
   ComponentsSparklineRoute: typeof ComponentsSparklineRoute;
   ComponentsSpinnerRoute: typeof ComponentsSpinnerRoute;
   ComponentsSplitbuttonRoute: typeof ComponentsSplitbuttonRoute;
+  ComponentsSplitpanesRoute: typeof ComponentsSplitpanesRoute;
   ComponentsStarratingRoute: typeof ComponentsStarratingRoute;
   ComponentsStatRoute: typeof ComponentsStatRoute;
   ComponentsStatedetailsRoute: typeof ComponentsStatedetailsRoute;
@@ -2859,6 +2872,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentsSplitbuttonRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/components/splitpanes': {
+      id: '/components/splitpanes';
+      path: '/components/splitpanes';
+      fullPath: '/components/splitpanes';
+      preLoaderRoute: typeof ComponentsSplitpanesRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/starrating': {
       id: '/components/starrating';
       path: '/components/starrating';
@@ -3301,6 +3321,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsSparklineRoute: ComponentsSparklineRoute,
   ComponentsSpinnerRoute: ComponentsSpinnerRoute,
   ComponentsSplitbuttonRoute: ComponentsSplitbuttonRoute,
+  ComponentsSplitpanesRoute: ComponentsSplitpanesRoute,
   ComponentsStarratingRoute: ComponentsStarratingRoute,
   ComponentsStatRoute: ComponentsStatRoute,
   ComponentsStatedetailsRoute: ComponentsStatedetailsRoute,

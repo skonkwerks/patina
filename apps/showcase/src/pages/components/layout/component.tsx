@@ -4,6 +4,7 @@ import Plans from '../card/examples/footer.js';
 import { ExampleFrame } from '../docs/exampleframe.js';
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import SplitPanesBasic from '../splitpanes/examples/basic.js';
 import HeroBanner from './herobanner.js';
 import YearRail from './yearrail.js';
 
@@ -39,6 +40,14 @@ const LayoutPage = () => (
       docs='hero'
     >
       <HeroBanner />
+    </Example>
+    <Example
+      title='Split panes'
+      description='Two areas with a divider that resizes them'
+      hint='Drag the divider, or focus it and press the arrow keys.'
+      docs='splitpanes'
+    >
+      <SplitPanesBasic />
     </Example>
     <Example
       title='Scroll area'

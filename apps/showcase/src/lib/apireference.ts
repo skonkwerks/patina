@@ -30,9 +30,10 @@ const PAIRS: Readonly<Record<string, number>> = {
   ']': -1,
   '}': -1,
 };
-// A comment, a string or any one character: what a scan steps over, so a bracket in words is none.
+// A comment, a string, a template or any one character: what a scan steps over, so a bracket in
+// words is none.
 export const STEP =
-  /\/\*.*?\*\/|\/\/[^\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|=>|./gsy;
+  /\/\*.*?\*\/|\/\/[^\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|=>|./gsy;
 
 /** The text from `start` up to the first `end` outside every bracket, or `undefined`. */
 export const textUntil = (source: string, start: number, end: ';' | '=>') => {
