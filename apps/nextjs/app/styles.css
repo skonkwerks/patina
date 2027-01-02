@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@plugin 'tailwindcss-react-aria-components';
+@import '@skonkwerks/patina/patina.css';
+@import '@skonkwerks/patina/theme.css';
+@import '@skonkwerks/patina/themes/all.css';
+/* The examples' own classes. Patina's are found by patina.css. */
+@source '../../showcase/src/pages/components';

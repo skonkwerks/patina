@@ -1,0 +1,34 @@
+{
+  "name": "@skonkwerks/nextjs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Every component's examples in Next.js, to find hydration errors",
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --filter @skonkwerks/patina run build && next dev -p 5240",
+    "build": "pnpm --filter @skonkwerks/patina run build && next build",
+    "start": "next start -p 5240",
+    "check": "tsgo --noEmit",
+    "lint": "oxlint --type-aware ."
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.4",
+    "@skonkwerks/patina": "workspace:*",
+    "@tabler/icons-react": "^3.52.0",
+    "motion": "^14.14.0",
+    "next": "16.5.3",
+    "react": "19.2.8",
+    "react-aria": "3.54.0",
+    "react-aria-components": "1.23.0",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "19.2.8",
+    "@types/react-dom": "^19.2.3",
+    "tailwindcss": "^4.3.5",
+    "tailwindcss-react-aria-components": "^2.2.0"
+  }
+}

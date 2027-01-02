@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import {
   Cell,
@@ -37,10 +37,23 @@ const readWidths = (): ReadonlyMap<string, number> => {
   return widths;
 };
 
+/** Whether the browser's storage can be read: not on a server, nor while its HTML is hydrated. */
+const useHasStorage = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+
 const ResizableOrders = () => {
-  const [savedWidths] = useState(readWidths);
+  const hasStorage = useHasStorage();
+  const savedWidths: ReadonlyMap<string, number> = hasStorage
+    ? readWidths()
+    : new Map();
   return (
     <Table
+      // A column reads its default width when it mounts.
+      key={hasStorage ? 'stored' : 'default'}
       aria-label='Resizable orders'
       emptyState={{ title: 'No orders' }}
       allowsColumnResizing

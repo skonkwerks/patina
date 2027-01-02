@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
 import {
   Board,
@@ -25,17 +25,25 @@ const initialLayout: BoardLayout = [
 
 const STORAGE_KEY = 'shop.dashboard';
 
-const SavedBoard = () => {
-  const [layout, setLayout] = useState(() =>
-    parseBoardLayout(localStorage.getItem(STORAGE_KEY), initialLayout),
+/** The stored text, and nothing on a server, which has no storage. Only this component changes it. */
+const useStored = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => localStorage.getItem(STORAGE_KEY),
+    () => null,
   );
+
+const SavedBoard = () => {
+  const stored = useStored();
+  const [changed, setChanged] = useState<BoardLayout | null>(null);
+  const layout = changed ?? parseBoardLayout(stored, initialLayout);
   return (
     <Board
       aria-label='Shop dashboard'
       items={items}
       layout={layout}
       onLayoutChange={(next) => {
-        setLayout(next);
+        setChanged(next);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       }}
     >

@@ -7,6 +7,9 @@ dist/
 # A packed package (pnpm pack), never committed.
 *.tgz
 storybook-static/
+.next/
+# Written by Next.js.
+next-env.d.ts
 *.tsbuildinfo
 
 # Environment and local files

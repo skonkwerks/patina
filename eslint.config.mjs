@@ -28,7 +28,9 @@ export const importSortGroups = [
 
 /** Paths lint never touches. */
 export const ignores = [
-  '**/{node_modules,dist,build,storybook-static}/**',
+  '**/{node_modules,dist,build,storybook-static,.next}/**',
+  // Written by Next.js.
+  '**/next-env.d.ts',
   // Written by the router's Vite plugin, never by hand.
   '**/*.gen.ts',
   '.sessions/**',
@@ -348,6 +350,27 @@ export default tseslint.config([
     'apps/storybook/vitest.config.ts',
   ]),
   ...workspace('apps/showcase'),
+  ...workspace('apps/nextjs'),
+
+  // Next.js reads its settings from a page's other exports, and its bundler does not find a .tsx file
+  // by the name of the .js file a build would write, so imports there have no extension.
+  {
+    files: ['apps/nextjs/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+      'no-restricted-syntax': [
+        'error',
+        ...restrictedSyntax.filter(
+          ({ selector }) => !selector.endsWith(extensionless),
+        ),
+      ],
+      'import-x/extensions': [
+        'error',
+        'ignorePackages',
+        { ts: 'never', tsx: 'never' },
+      ],
+    },
+  },
 
   // The showcase's lib/ is pure (react/structure.md, "Purity and effects"): no browser globals, no
   // import from the rest of src/, and only type imports of React, its libraries, TanStack and Patina.

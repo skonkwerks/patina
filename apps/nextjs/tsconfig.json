@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.react.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "jsx": "preserve",
+    "erasableSyntaxOnly": true,
+    "noUncheckedIndexedAccess": true,
+    "plugins": [{ "name": "next" }]
+  },
+  "include": ["app", "src", "next.config.ts"]
+}

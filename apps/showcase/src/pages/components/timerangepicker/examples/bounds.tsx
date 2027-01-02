@@ -14,12 +14,7 @@ const options: readonly RelativeTimeOption[] = [
 ];
 
 const RangeBounds = () => {
-  const [range, setRange] = useState<TimeRange | null>({
-    type: 'relative',
-    key: '7d',
-    amount: 7,
-    unit: 'day',
-  });
+  const [range, setRange] = useState<TimeRange | null>(null);
   const bounds =
     range === null ? null : timeRangeBounds(range, { timeZone: 'local' });
   return (
@@ -33,7 +28,7 @@ const RangeBounds = () => {
       />
       <p className='font-mono text-sm'>
         {bounds === null
-          ? 'No range'
+          ? 'Select a range'
           : `${new Date(bounds.start).toISOString()} to ${new Date(bounds.end).toISOString()}`}
       </p>
     </div>

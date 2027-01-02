@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
 import {
   Cell,
@@ -6,6 +6,7 @@ import {
   parsePropertyFilterQuery,
   PropertyFilter,
   type PropertyFilterProperty,
+  type PropertyFilterQuery,
   Row,
   Table,
   TableBody,
@@ -69,17 +70,25 @@ const properties: PropertyFilterProperty<keyof Order>[] = [
 
 const STORAGE_KEY = 'orders.filters';
 
-const SavedFilters = () => {
-  const [query, setQuery] = useState(() =>
-    parsePropertyFilterQuery(localStorage.getItem(STORAGE_KEY), properties),
+/** The stored text, and nothing on a server, which has no storage. Only this component changes it. */
+const useStored = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => localStorage.getItem(STORAGE_KEY),
+    () => null,
   );
+
+const SavedFilters = () => {
+  const stored = useStored();
+  const [changed, setChanged] = useState<PropertyFilterQuery | null>(null);
+  const query = changed ?? parsePropertyFilterQuery(stored, properties);
   const collection = useCollection(orders, {
     emptyState: { title: 'No orders' },
     propertyFiltering: {
       properties,
       query,
       onQueryChange: (next) => {
-        setQuery(next);
+        setChanged(next);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       },
     },

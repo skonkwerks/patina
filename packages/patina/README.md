@@ -602,6 +602,19 @@ export default function OrdersPage() {
 - **Calling from the server.** `parseBoardLayout`, `addToBoard`, `removeFromBoard`, `timeRangeBounds`, `themeInUse`, `BUILT_IN_THEMES` and `buttonStyles` work in a server component. Hooks, `showToast` and most other style functions belong to the browser, so call them from a file marked `'use client'`.
 - **Language.** The server renders in `en-US` unless an `I18nProvider` gives the `locale`. Give it the request's language to avoid a change of language after hydration.
 - **Time zone.** The server does not know the visitor's time zone. `TimeRangePicker` shows local times in UTC until the page is hydrated. `Calendar` and `RangeCalendar` mark the server's today, then the browser's; when the two differ, React logs a hydration warning in development.
+- **The current time.** `timeRangeBounds` of a relative range ends now, which is later in the browser than on the server. Use its result for a query or a chart's axis, not for text in the first render.
+- **Values stored in the browser.** The server has no `localStorage`, and a first render that reads it in the browser differs from the server's HTML. Read it with `useSyncExternalStore`, whose third argument is the value on the server:
+
+```tsx
+const [changed, setChanged] = useState<BoardLayout | null>(null);
+const stored = useSyncExternalStore(
+  () => () => {},
+  () => localStorage.getItem('dashboard'),
+  () => null,
+);
+const layout = changed ?? parseBoardLayout(stored, FIRST_LAYOUT);
+```
+
 - **Charts.** See [`initialWidth`](#a-chart-in-the-servers-html) below.
 
 ### A chart in the server's HTML
