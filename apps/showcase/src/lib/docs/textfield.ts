@@ -12,6 +12,8 @@ export const textFieldDoc: ComponentDoc = {
     { need: 'Several lines', use: '`TextArea`' },
     { need: 'A number', use: '`NumberField`' },
     { need: 'A search', use: '`SearchField`' },
+    { need: 'A password', use: '`PasswordField`' },
+    { need: 'A verification code', use: '`OneTimeCodeField`' },
   ],
   examples: [
     {

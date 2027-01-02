@@ -1,5 +1,7 @@
 import {
   NumberField,
+  OneTimeCodeField,
+  PasswordField,
   TextArea,
   TextField,
   Token,
@@ -57,6 +59,16 @@ const TextPage = () => (
         />
       </div>
       <Notes />
+    </Example>
+    <Example
+      title='Passwords and codes'
+      description='A password that can be shown, and a code from a text message'
+      docs='passwordfield'
+    >
+      <div className={field}>
+        <PasswordField label='Password' defaultValue='correct horse' />
+      </div>
+      <OneTimeCodeField label='Verification code' />
     </Example>
     <Example
       title='Numbers'

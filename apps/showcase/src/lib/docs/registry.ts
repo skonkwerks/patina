@@ -69,9 +69,11 @@ import { meterDoc } from './meter.js';
 import { multiSelectDoc } from './multiselect.js';
 import { navigationTreeDoc } from './navigationtree.js';
 import { numberFieldDoc } from './numberfield.js';
+import { oneTimeCodeFieldDoc } from './onetimecodefield.js';
 import { pageDoc } from './page.js';
 import { paginationDoc } from './pagination.js';
 import { panScrollDoc } from './panscroll.js';
+import { passwordFieldDoc } from './passwordfield.js';
 import { pieChartDoc } from './piechart.js';
 import { pipelineDoc } from './pipeline.js';
 import { popoverDoc } from './popover.js';
@@ -221,6 +223,8 @@ export const componentDocs: readonly ComponentDoc[] = [
   tagGroupDoc,
   sliderDoc,
   textFieldDoc,
+  passwordFieldDoc,
+  oneTimeCodeFieldDoc,
   textAreaDoc,
   numberFieldDoc,
   searchFieldDoc,

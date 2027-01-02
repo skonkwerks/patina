@@ -19,6 +19,7 @@ import {
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
 import {
+  useFollowedValue,
   useShownErrorFollowsValue,
   type ValidationDependenciesProps,
 } from '../../internal/shownerror.js';
@@ -84,12 +85,14 @@ export const DatePicker = <T extends DateValue>({
   ...rest
 }: DatePickerProps<T>) => {
   const field = useRef<HTMLDivElement>(null);
-  useShownErrorFollowsValue(field, rest.value, validationDependencies);
+  const { followed, onChange } = useFollowedValue(rest.value, rest.onChange);
+  useShownErrorFollowsValue(field, followed, validationDependencies);
   const styles = datePickerStyles();
   return (
     <AriaDatePicker
       ref={field}
       {...rest}
+      onChange={onChange}
       // An explicit isInvalid makes React Aria skip `validate` and native constraints, so it is set
       // only for a caller's error.
       isInvalid={errorMessage === undefined ? rest.isInvalid : true}

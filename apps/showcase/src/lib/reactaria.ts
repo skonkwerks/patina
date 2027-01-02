@@ -63,6 +63,8 @@ export const REACT_ARIA_PAGES: Readonly<Record<string, string>> = {
   GridListTile: 'GridList',
   IconButton: 'Button',
   LinkButton: 'Link',
+  OneTimeCodeField: 'TextField',
+  PasswordField: 'TextField',
   TextArea: 'TextField',
   ToastRegion: 'Toast',
   Toggle: 'ToggleButton',

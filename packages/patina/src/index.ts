@@ -27,6 +27,8 @@ export * from './aria/menu/index.js';
 export * from './aria/meter/index.js';
 export * from './aria/navigationtree/index.js';
 export * from './aria/numberfield/index.js';
+export * from './aria/onetimecodefield/index.js';
+export * from './aria/passwordfield/index.js';
 export * from './aria/popover/index.js';
 export * from './aria/previewtrigger/index.js';
 export * from './aria/progressbar/index.js';

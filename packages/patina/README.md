@@ -39,7 +39,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 ## Components
 
 - **Actions:** `Button`, `IconButton`, `LinkButton`, `Toggle`, `IconToggle`, `ToggleGroup`, `SplitButton`, `ActionMenu`, `Menu`, `Toolbar`, `Link`, `CopyButton` (copies text to the clipboard and shows the result), `FileTrigger`, `FilePicker`.
-- **Text and numbers:** `TextField`, `TextArea`, `TextDropArea`, `NumberField`, `SearchField`, `TokenField`, and `Keyboard` (a key or a shortcut in a text or a menu item).
+- **Text and numbers:** `TextField`, `TextArea`, `TextDropArea`, `PasswordField` (with a toggle that shows the password), `OneTimeCodeField` (a code from a text message or an authenticator app), `NumberField`, `SearchField`, `TokenField`, and `Keyboard` (a key or a shortcut in a text or a menu item).
 - **Selectors:** `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`, `Select`, `ComboBox`, `MultiSelect`, `ListBox`, `TagGroup`, `Slider`, `StarRating`.
 - **Dates and times:** `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`, and `TimeRangePicker` (the range a page's charts and queries cover: relative, such as the last 7 days, absolute between two times, or a choice of both; its value after Cloudscape's `DateRangePicker`, and `timeRangeBounds` to turn it into a chart's `xAxis` `min` and `max`).
 - **Colors:** `ColorPicker`, `ColorArea`, `ColorWheel`, `ColorSlider`, `ColorField`, `ColorSwatch`, `ColorSwatchPicker`, `ColorLabelPicker`.

@@ -95,6 +95,8 @@ export type ComponentSlug =
   | 'slider'
   | 'textfield'
   | 'textarea'
+  | 'passwordfield'
+  | 'onetimecodefield'
   | 'numberfield'
   | 'searchfield'
   | 'datefield'

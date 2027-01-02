@@ -406,6 +406,32 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Text areas',
   },
   {
+    name: 'PasswordField',
+    aliases: [
+      'password input',
+      'password',
+      'show password',
+      'password toggle',
+      'sign in',
+    ],
+    page: '/components/text',
+    section: 'Passwords and codes',
+  },
+  {
+    name: 'OneTimeCodeField',
+    aliases: [
+      'otp',
+      'input otp',
+      'one-time password',
+      'pin input',
+      'verification code',
+      'two-factor',
+      '2fa',
+    ],
+    page: '/components/text',
+    section: 'Passwords and codes',
+  },
+  {
     name: 'NumberField',
     aliases: ['number input', 'numeric input', 'spinbutton', 'quantity'],
     page: '/components/text',

@@ -1,7 +1,7 @@
 import { parseDate, parseTime } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { expect, waitFor } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { Button } from '../aria/button/index.js';
 import { ColorField } from '../aria/color/index.js';
@@ -12,6 +12,8 @@ import { DateRangePicker } from '../aria/daterangepicker/index.js';
 import { Form } from '../aria/form/index.js';
 import { ListBoxItem } from '../aria/listbox/index.js';
 import { NumberField } from '../aria/numberfield/index.js';
+import { OneTimeCodeField } from '../aria/onetimecodefield/index.js';
+import { PasswordField } from '../aria/passwordfield/index.js';
 import { TextArea } from '../aria/textarea/index.js';
 import { TextField } from '../aria/textfield/index.js';
 import { TimeField } from '../aria/timefield/index.js';
@@ -27,6 +29,8 @@ const names = [
   'Date picker',
   'Date range picker',
   'Combo box',
+  'Password field',
+  'Code field',
 ] as const;
 
 /** The error a field shows while the limit stands. */
@@ -87,6 +91,8 @@ const ValidationDependencies = () => {
       >
         <ListBoxItem id='north'>North</ListBoxItem>
       </ComboBox>
+      <PasswordField {...props('Password field')} defaultValue='patina' />
+      <OneTimeCodeField {...props('Code field')} defaultValue='123456' />
     </Form>
   );
 };
@@ -150,6 +156,59 @@ export const FollowsWhatValidateReads: Story = {
           `${name}, saved again`,
         ).toBeVisible();
       });
+    }
+  },
+};
+
+/** Fields the app gives no value, each with what a person enters to fix it. */
+const entries = [
+  ['Text field', 'Patina'],
+  ['Text area', 'A note.'],
+  ['Password field', 'correct horse'],
+  ['Date field', '11182026'],
+  ['Time field', '0245p'],
+  ['Date picker', '11182026'],
+] as const;
+
+/**
+ * An error in a field the app gives no value clears as the person enters the fix, before the field
+ * loses the focus: cleared by the press of Save, it would move Save from under the pointer.
+ */
+export const FollowsWhatIsEntered: Story = {
+  render: () => (
+    <Form
+      className='w-80'
+      onSubmit={() => undefined}
+      actions={<Button type='submit'>Save</Button>}
+    >
+      <TextField label='Text field' isRequired />
+      <TextArea label='Text area' isRequired rows={2} />
+      <PasswordField label='Password field' isRequired />
+      <DateField label='Date field' isRequired />
+      <TimeField label='Time field' isRequired />
+      <DatePicker label='Date picker' isRequired />
+    </Form>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const errors = () =>
+      canvasElement.querySelectorAll('[slot="errorMessage"]').length;
+    await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(errors()).toBe(entries.length));
+    for (const [position, [name, text]] of entries.entries()) {
+      const control =
+        name.startsWith('Date') || name.startsWith('Time')
+          ? within(canvas.getByRole('group', { name })).getAllByRole(
+              'spinbutton',
+            )[0]
+          : canvas.getByLabelText(name);
+      if (control === undefined) {
+        throw new Error(`${name} has nothing to type in`);
+      }
+      await userEvent.click(control);
+      await userEvent.keyboard(text);
+      await waitFor(() =>
+        expect(errors(), name).toBe(entries.length - position - 1),
+      );
     }
   },
 };

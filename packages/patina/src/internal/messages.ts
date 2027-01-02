@@ -330,6 +330,11 @@ export type Messages = {
      */
     runningLabel: string;
   };
+  /** `OneTimeCodeField`. */
+  oneTimeCodeField: {
+    /** The error for a code with missing characters: "Enter all 6 characters". */
+    incompleteText: (length: number) => string;
+  };
   /** `Pagination`. */
   pagination: {
     /** The label of the previous button: "Previous page". */
@@ -342,6 +347,11 @@ export type Messages = {
     firstPageReason: string;
     /** The explanation on the disabled next button: "This is the last page". */
     lastPageReason: string;
+  };
+  /** `PasswordField`. */
+  passwordField: {
+    /** The accessible name and tooltip of the visibility toggle: "Show password". */
+    showLabel: string;
   };
   /** `PieChart`'s words. */
   pieChart: {
@@ -792,12 +802,18 @@ export const englishMessages: Messages = {
   menu: {
     runningLabel: 'Running',
   },
+  oneTimeCodeField: {
+    incompleteText: (length) => `Enter all ${length} characters`,
+  },
   pagination: {
     previousLabel: 'Previous page',
     nextLabel: 'Next page',
     pageLabel: (page) => `Page ${page}`,
     firstPageReason: 'This is the first page',
     lastPageReason: 'This is the last page',
+  },
+  passwordField: {
+    showLabel: 'Show password',
   },
   pieChart: {
     roleDescription: 'pie chart',
@@ -980,7 +996,12 @@ export const overrideMessages = (
   laneChart: overrideGroup(base.laneChart, given?.laneChart),
   maskPainter: overrideGroup(base.maskPainter, given?.maskPainter),
   menu: overrideGroup(base.menu, given?.menu),
+  oneTimeCodeField: overrideGroup(
+    base.oneTimeCodeField,
+    given?.oneTimeCodeField,
+  ),
   pagination: overrideGroup(base.pagination, given?.pagination),
+  passwordField: overrideGroup(base.passwordField, given?.passwordField),
   pieChart: overrideGroup(base.pieChart, given?.pieChart),
   propertyFilter: overrideGroup(base.propertyFilter, given?.propertyFilter),
   stat: overrideGroup(base.stat, given?.stat),
