@@ -174,3 +174,9 @@ export const matchNodes = <T>(
       }))
       .filter(({ item, children }) => isMatch(item) || children.length > 0),
   );
+
+/** The rows that have rows under them. */
+export const parentRows = <T>(nodes: readonly UseCollectionNode<T>[]): T[] =>
+  nodes.flatMap(({ item, children }) =>
+    children.length > 0 ? [item, ...parentRows(children)] : [],
+  );

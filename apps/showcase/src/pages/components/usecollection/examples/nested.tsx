@@ -52,14 +52,17 @@ const renderPlace = ({ item, children }: UseCollectionNode<Place>) => (
 const SearchedPlaces = () => {
   const collection = useCollection(places, {
     emptyState: { title: 'No places' },
-    nesting: { getChildren: (place) => place.places },
+    nesting: {
+      getChildren: (place) => place.places,
+      getKey: (place) => place.id,
+      defaultExpandedKeys: ['west'],
+    },
   });
   return (
     <Table
       aria-label='Orders by place'
       {...collection.tableProps}
       treeColumn='name'
-      defaultExpandedKeys={['west', 'east']}
       filter={<TextFilter label='Find places' {...collection.filterProps} />}
     >
       <TableHeader>

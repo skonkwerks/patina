@@ -45,7 +45,7 @@ export const useCollectionDoc: ComponentDoc = {
     },
     {
       title: 'Nested rows',
-      text: '`nesting` returns the rows under each row, for a `Table` with `treeColumn`. Render `nodes`, which have each row with the rows under it. Each level is sorted by itself. A row is displayed when it or a row under it matches, and is not expanded by a search. Only the top-level rows count towards the page size.',
+      text: '`nesting` returns the rows under each row, for a `Table` with `treeColumn`. Render `nodes`, which have each row with the rows under it. Each level is sorted by itself. A row is displayed when it or a row under it matches. A search expands the rows that contain matches; when it is cleared, the rows that the user had expanded are restored. Rows that are not loaded are not searched. Only the top-level rows count towards the page size.',
       file: 'nested',
     },
   ],

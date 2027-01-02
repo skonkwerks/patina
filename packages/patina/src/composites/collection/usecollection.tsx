@@ -18,6 +18,7 @@ import type {
   PropertyFilterProperty,
   PropertyFilterQuery,
 } from '../propertyfilter/types.js';
+import { useExpansion } from './expansion.js';
 import {
   compareByField,
   flattenNodes,
@@ -26,6 +27,7 @@ import {
   nestRows,
   noChildren,
   pageRows,
+  parentRows,
   sortRows,
   type UseCollectionNode,
 } from './rows.js';
@@ -91,6 +93,15 @@ export type UseCollectionNesting<T extends object> = {
    * loaded.
    */
   getChildren: (item: T) => readonly T[] | null | undefined;
+  /** Returns the key of a row, which is the `id` of its `Row`. */
+  getKey: (item: T) => Key;
+  /** The keys of the rows that are expanded initially. Defaults to none. */
+  defaultExpandedKeys?: Iterable<Key>;
+  /**
+   * Called with the keys of the expanded rows when the user expands or collapses a row, for example
+   * to load the rows under it. During a search, they include the rows that the search expanded.
+   */
+  onExpandedChange?: (keys: Set<Key>) => void;
 };
 
 /** The options of `useCollection`. */
@@ -108,7 +119,8 @@ export type UseCollectionOptions<T extends object> = {
   /**
    * Configures nested rows, for a `Table` with `treeColumn`. Each level is sorted by itself, a row
    * is displayed when it or a row under it matches, and only the top-level rows count towards the
-   * page size. Render `nodes` in place of `items`.
+   * page size. A search or a property filter expands the rows that contain matches until it is
+   * cleared. Render `nodes` in place of `items`.
    */
   nesting?: UseCollectionNesting<T>;
 };
@@ -144,6 +156,10 @@ export type UseCollectionTableProps = {
   sortDescriptor: SortDescriptor | undefined;
   /** Changes the sort and returns to the first page. */
   onSortChange: (sort: SortDescriptor) => void;
+  /** The keys of the expanded rows, with `nesting`. */
+  expandedKeys?: ReadonlySet<Key>;
+  /** Changes the expanded rows, with `nesting`. */
+  onExpandedChange?: (keys: Set<Key>) => void;
 };
 
 /** The properties that `useCollection` returns for `TextFilter`. */
@@ -186,7 +202,8 @@ const NO_PROPERTIES: readonly PropertyFilterProperty[] = [];
  * search ignores case and accents. A new search, filter or sort returns to the first page. The page is kept when `items`
  * changes, including while it is empty. To start again with other data, set a `key` on the calling
  * component. The returned functions are the same on every render, except that those of the property
- * filter change with `onQueryChange`, and `clearSearch` also when the filters are added or cleared.
+ * filter change with `onQueryChange`, `clearSearch` also when the filters are added or cleared, and
+ * `onExpandedChange` on every render.
  * The hook does not manage selection.
  */
 export const useCollection = <T extends object>(
@@ -259,6 +276,15 @@ export const useCollection = <T extends object>(
         compare(first.item, second.item, column),
       ),
   );
+  const isSearching = filterText !== '' || hasFilters;
+  const expansion = useExpansion({
+    defaultExpandedKeys: nesting?.defaultExpandedKeys,
+    onExpandedChange: nesting?.onExpandedChange,
+    search: isSearching ? JSON.stringify([filterText, query]) : null,
+    // Once the rows that do not match are gone, those that still have rows under them contain a match.
+    matchParents: () =>
+      nesting === undefined ? [] : parentRows(sorted).map(nesting.getKey),
+  });
   const shown =
     pagination === undefined
       ? { pageCount: 1, page: 1, rows: sorted }
@@ -300,6 +326,8 @@ export const useCollection = <T extends object>(
       emptyState: items.length === 0 ? emptyState : noMatchState,
       sortDescriptor: sort,
       onSortChange: changeSort,
+      // Left out without nested rows, so that they do not replace the caller's own.
+      ...(nesting === undefined ? {} : expansion),
     },
     filterProps: {
       value: filterText,

@@ -398,6 +398,8 @@ const PlaceTable = () => {
     // New objects at each call, as an app that maps its data gives.
     nesting: {
       getChildren: (place) => place.places?.map((child) => ({ ...child })),
+      getKey: (place) => place.id,
+      defaultExpandedKeys: ['west', 'east'],
     },
     pagination: { pageSize: 2 },
   });
@@ -406,7 +408,6 @@ const PlaceTable = () => {
       aria-label='Places'
       {...collection.tableProps}
       treeColumn='name'
-      defaultExpandedKeys={['west', 'east']}
       filter={<TextFilter label='Find places' {...collection.filterProps} />}
       pagination={
         <Pagination aria-label='Place pages' {...collection.paginationProps} />
@@ -441,5 +442,31 @@ export const NestedRows: Story = {
       'seattle',
     );
     await waitFor(() => expect(shownIds(table)).toBe('West Seattle'));
+  },
+};
+
+/** A search expands the rows that contain matches; once it is cleared, the user's own return. */
+export const SearchExpandsRows: Story = {
+  render: () => <PlaceTable />,
+  play: async ({ canvas, userEvent }) => {
+    const table = canvas.getByRole('treegrid', { name: 'Places' });
+    const search = canvas.getByRole('searchbox', { name: 'Find places' });
+    await userEvent.click(
+      within(table).getByRole('button', { name: 'Collapse East' }),
+    );
+    await expect(shownIds(table)).toBe('West Portland Seattle East');
+    await userEvent.type(search, 'bost');
+    await waitFor(() => expect(shownIds(table)).toBe('East Boston'));
+    // Collapsed during the search, it stays so until the search changes.
+    await userEvent.click(
+      within(table).getByRole('button', { name: 'Collapse East' }),
+    );
+    await waitFor(() => expect(shownIds(table)).toBe('East'));
+    await userEvent.type(search, 'o');
+    await waitFor(() => expect(shownIds(table)).toBe('East Boston'));
+    await userEvent.clear(search);
+    await waitFor(() =>
+      expect(shownIds(table)).toBe('West Portland Seattle East'),
+    );
   },
 };
