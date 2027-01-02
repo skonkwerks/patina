@@ -448,9 +448,20 @@ export const catalog: readonly CatalogEntry[] = [
   {
     name: 'ZoomablePicture',
     parts: ['ZoomablePictureGroup'],
-    aliases: ['zoom', 'pan and zoom', 'image compare', 'side by side', 'pinch'],
+    aliases: ['zoom', 'pan and zoom', 'side by side', 'pinch'],
     page: '/components/media',
     section: 'Pictures side by side',
+  },
+  {
+    name: 'ImageComparison',
+    aliases: [
+      'before and after',
+      'before after slider',
+      'image compare',
+      'compare slider',
+    ],
+    page: '/components/media',
+    section: 'Image comparison',
   },
   {
     name: 'MaskPainter',

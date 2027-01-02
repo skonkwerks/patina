@@ -230,6 +230,13 @@ export type Messages = {
     /** The explanation on the disabled save button: "Nothing has changed". */
     nothingChangedReason: string;
   };
+  /** The labels on the pictures of `ImageComparison`. */
+  imageComparison: {
+    /** The label on the first picture: "Before". */
+    beforeText: string;
+    /** The label on the second picture: "After". */
+    afterText: string;
+  };
   /** `LaneChart`'s own words; it shares the rest with the other charts (`chart`). */
   laneChart: {
     /** The `aria-roledescription` of the plot: "lane chart". */
@@ -720,6 +727,10 @@ export const englishMessages: Messages = {
     saveLabel: 'Save',
     nothingChangedReason: 'Nothing has changed',
   },
+  imageComparison: {
+    beforeText: 'Before',
+    afterText: 'After',
+  },
   laneChart: {
     roleDescription: 'lane chart',
     ofMaxText: (value, max) => `${value} of ${max}`,
@@ -944,6 +955,7 @@ export const overrideMessages = (
   ),
   copyButton: overrideGroup(base.copyButton, given?.copyButton),
   editableCell: overrideGroup(base.editableCell, given?.editableCell),
+  imageComparison: overrideGroup(base.imageComparison, given?.imageComparison),
   laneChart: overrideGroup(base.laneChart, given?.laneChart),
   maskPainter: overrideGroup(base.maskPainter, given?.maskPainter),
   menu: overrideGroup(base.menu, given?.menu),

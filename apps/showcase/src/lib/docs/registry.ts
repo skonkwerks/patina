@@ -48,6 +48,7 @@ import { headerDoc } from './header.js';
 import { heroDoc } from './hero.js';
 import { iconButtonDoc } from './iconbutton.js';
 import { iconMarkDoc } from './iconmark.js';
+import { imageComparisonDoc } from './imagecomparison.js';
 import { imageOverlayDoc } from './imageoverlay.js';
 import { infoButtonDoc } from './infobutton.js';
 import { inlineMetadataDoc } from './inlinemetadata.js';
@@ -183,6 +184,7 @@ export const componentDocs: readonly ComponentDoc[] = [
   skeletonDoc,
   cardDoc,
   splitPanesDoc,
+  imageComparisonDoc,
   keyboardDoc,
   previewTriggerDoc,
   copyButtonDoc,

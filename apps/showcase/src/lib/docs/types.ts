@@ -60,6 +60,7 @@ export type ComponentSlug =
   | 'keyboard'
   | 'previewtrigger'
   | 'copybutton'
+  | 'imagecomparison'
   | 'splitpanes'
   | 'count'
   | 'propertylist'

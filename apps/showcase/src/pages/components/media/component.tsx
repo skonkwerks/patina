@@ -1,5 +1,6 @@
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import BeforeAfter from '../imagecomparison/examples/basic.js';
 import ChooseFolder from './choosefolder.js';
 import ComparePicks from './comparepicks.js';
 import CoverDrop from './coverdrop.js';
@@ -53,6 +54,14 @@ const MediaPage = () => (
       docs='zoomablepicture'
     >
       <SideBySide />
+    </Example>
+    <Example
+      title='Image comparison'
+      description='Two versions of a picture, before and after an edit'
+      hint='Drag the divider, or focus it and press the arrow keys.'
+      docs='imagecomparison'
+    >
+      <BeforeAfter />
     </Example>
     <Example
       title='Mask painter'

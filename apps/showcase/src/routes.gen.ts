@@ -69,6 +69,7 @@ import { Route as ComponentsHeroRouteImport } from './routes/components/hero';
 import { Route as ComponentsHooksRouteImport } from './routes/components/hooks';
 import { Route as ComponentsIconbuttonRouteImport } from './routes/components/iconbutton';
 import { Route as ComponentsIconmarkRouteImport } from './routes/components/iconmark';
+import { Route as ComponentsImagecomparisonRouteImport } from './routes/components/imagecomparison';
 import { Route as ComponentsImageoverlayRouteImport } from './routes/components/imageoverlay';
 import { Route as ComponentsInfobuttonRouteImport } from './routes/components/infobutton';
 import { Route as ComponentsInlinemetadataRouteImport } from './routes/components/inlinemetadata';
@@ -474,6 +475,12 @@ const ComponentsIconmarkRoute = ComponentsIconmarkRouteImport.update({
   path: '/components/iconmark',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ComponentsImagecomparisonRoute =
+  ComponentsImagecomparisonRouteImport.update({
+    id: '/components/imagecomparison',
+    path: '/components/imagecomparison',
+    getParentRoute: () => rootRouteImport,
+  } as any);
 const ComponentsImageoverlayRoute = ComponentsImageoverlayRouteImport.update({
   id: '/components/imageoverlay',
   path: '/components/imageoverlay',
@@ -1035,6 +1042,7 @@ export interface FileRoutesByFullPath {
   '/components/hooks': typeof ComponentsHooksRoute;
   '/components/iconbutton': typeof ComponentsIconbuttonRoute;
   '/components/iconmark': typeof ComponentsIconmarkRoute;
+  '/components/imagecomparison': typeof ComponentsImagecomparisonRoute;
   '/components/imageoverlay': typeof ComponentsImageoverlayRoute;
   '/components/infobutton': typeof ComponentsInfobuttonRoute;
   '/components/inlinemetadata': typeof ComponentsInlinemetadataRoute;
@@ -1195,6 +1203,7 @@ export interface FileRoutesByTo {
   '/components/hooks': typeof ComponentsHooksRoute;
   '/components/iconbutton': typeof ComponentsIconbuttonRoute;
   '/components/iconmark': typeof ComponentsIconmarkRoute;
+  '/components/imagecomparison': typeof ComponentsImagecomparisonRoute;
   '/components/imageoverlay': typeof ComponentsImageoverlayRoute;
   '/components/infobutton': typeof ComponentsInfobuttonRoute;
   '/components/inlinemetadata': typeof ComponentsInlinemetadataRoute;
@@ -1356,6 +1365,7 @@ export interface FileRoutesById {
   '/components/hooks': typeof ComponentsHooksRoute;
   '/components/iconbutton': typeof ComponentsIconbuttonRoute;
   '/components/iconmark': typeof ComponentsIconmarkRoute;
+  '/components/imagecomparison': typeof ComponentsImagecomparisonRoute;
   '/components/imageoverlay': typeof ComponentsImageoverlayRoute;
   '/components/infobutton': typeof ComponentsInfobuttonRoute;
   '/components/inlinemetadata': typeof ComponentsInlinemetadataRoute;
@@ -1518,6 +1528,7 @@ export interface FileRouteTypes {
     | '/components/hooks'
     | '/components/iconbutton'
     | '/components/iconmark'
+    | '/components/imagecomparison'
     | '/components/imageoverlay'
     | '/components/infobutton'
     | '/components/inlinemetadata'
@@ -1678,6 +1689,7 @@ export interface FileRouteTypes {
     | '/components/hooks'
     | '/components/iconbutton'
     | '/components/iconmark'
+    | '/components/imagecomparison'
     | '/components/imageoverlay'
     | '/components/infobutton'
     | '/components/inlinemetadata'
@@ -1838,6 +1850,7 @@ export interface FileRouteTypes {
     | '/components/hooks'
     | '/components/iconbutton'
     | '/components/iconmark'
+    | '/components/imagecomparison'
     | '/components/imageoverlay'
     | '/components/infobutton'
     | '/components/inlinemetadata'
@@ -1999,6 +2012,7 @@ export interface RootRouteChildren {
   ComponentsHooksRoute: typeof ComponentsHooksRoute;
   ComponentsIconbuttonRoute: typeof ComponentsIconbuttonRoute;
   ComponentsIconmarkRoute: typeof ComponentsIconmarkRoute;
+  ComponentsImagecomparisonRoute: typeof ComponentsImagecomparisonRoute;
   ComponentsImageoverlayRoute: typeof ComponentsImageoverlayRoute;
   ComponentsInfobuttonRoute: typeof ComponentsInfobuttonRoute;
   ComponentsInlinemetadataRoute: typeof ComponentsInlinemetadataRoute;
@@ -2520,6 +2534,13 @@ declare module '@tanstack/react-router' {
       path: '/components/iconmark';
       fullPath: '/components/iconmark';
       preLoaderRoute: typeof ComponentsIconmarkRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/imagecomparison': {
+      id: '/components/imagecomparison';
+      path: '/components/imagecomparison';
+      fullPath: '/components/imagecomparison';
+      preLoaderRoute: typeof ComponentsImagecomparisonRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/imageoverlay': {
@@ -3271,6 +3292,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsHooksRoute: ComponentsHooksRoute,
   ComponentsIconbuttonRoute: ComponentsIconbuttonRoute,
   ComponentsIconmarkRoute: ComponentsIconmarkRoute,
+  ComponentsImagecomparisonRoute: ComponentsImagecomparisonRoute,
   ComponentsImageoverlayRoute: ComponentsImageoverlayRoute,
   ComponentsInfobuttonRoute: ComponentsInfobuttonRoute,
   ComponentsInlinemetadataRoute: ComponentsInlinemetadataRoute,
