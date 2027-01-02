@@ -22,6 +22,11 @@ export const tableDoc: ComponentDoc = {
       file: 'basic',
     },
     {
+      title: 'All features',
+      text: 'Property filters, sorting, pages, multiple selection, resizable columns, row actions and preferences in one table. `useCollection` filters, sorts and paginates the rows. The preferences button changes the page size, line wrapping, striped rows and compact rows. The table scrolls horizontally to the notes and the row actions. Drag the edge of a column header to resize the column; to keep the widths, store the value of `onResizeEnd` and pass it as the `width` of each `Column`.',
+      file: 'full',
+    },
+    {
       title: 'Sorting and selection',
       text: 'The application sorts the rows according to `sortDescriptor`.',
       file: 'sorting',
