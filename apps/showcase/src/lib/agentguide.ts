@@ -256,7 +256,7 @@ export const llmsText = (
     nameList(catalog.filter((entry) => entry.page === page).flatMap(namesOf));
   return `# React Patina
 
-> Accessible React components for the web, built on React Aria Components and styled with Tailwind CSS 4, from everyday controls to a whole application layout. The npm package is \`@skonkwerks/patina\`.
+> Accessible React components for the web, built on React Aria Components and styled with Tailwind CSS 4, from everyday controls to a whole application layout. It supports server-side rendering (SSR), including the Next.js App Router. The npm package is \`@skonkwerks/patina\`.
 
 Read the guide first to install Patina and set it up. Then, for what you build, read an examples page for working code and a component's reference for its props. Every page of the gallery has its Markdown at its own address with \`.md\` added.
 
@@ -266,6 +266,7 @@ These pages describe the newest source, which can be ahead of the version an app
 
 - Look for a Patina component before building one, under its other names too: a modal is \`Dialog\`, a badge is \`Chip\`, a toast is \`showToast\` with a \`ToastRegion\`.
 - Import every component from \`@skonkwerks/patina\`, its one entry.
+- In an app rendered on a server, such as a Next.js app, a server component can render Patina's components. One that is given a function, such as \`onPress\`, belongs in a file marked \`'use client'\`. The guide's Server rendering section has the rest.
 - Behavior and events are React Aria's: \`onPress\`, not \`onClick\`.
 - Buttons take \`variant\` (\`solid\`, \`outline\`, \`ghost\`, \`link\`), \`tone\` (\`neutral\`, \`primary\`, \`destructive\`), \`size\` and \`radius\`. A component that shows a state takes a status \`tone\`: \`neutral\`, \`info\`, \`success\`, \`warning\` or \`error\`.
 - Color with the theme's tokens (\`bg-surface\`, \`text-surface-foreground\`), never a fixed color, so light, dark and every theme work.

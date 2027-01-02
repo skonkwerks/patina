@@ -1,6 +1,6 @@
 # Working on Patina
 
-This repository holds `@skonkwerks/patina`, in `packages/patina`; the Storybook that shows its components, in `apps/storybook`; and the showcase site, a sample app and a gallery built from it, in `apps/showcase`. Both apps draw the package's own built-in themes. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, releasing the package, publishing the showcase site, testing a component, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
+This repository holds `@skonkwerks/patina`, in `packages/patina`; the Storybook that shows its components, in `apps/storybook`; the showcase site, a sample app and a gallery built from it, in `apps/showcase`; and a Next.js app that looks for hydration errors, in `apps/nextjs`. The apps draw the package's own built-in themes. The [package's README](packages/patina/README.md) says how an app uses it. This guide covers working on it: the commands, releasing the package, publishing the showcase site, testing a component, trying a change in an app, how the source is laid out, the rule on dependencies, and the naming spec every component follows.
 
 ## Commands
 
@@ -27,6 +27,7 @@ pnpm test             # unit specs, and every story in Chromium with the axe che
 pnpm build            # compile packages/patina into its dist/ (JavaScript and type definitions)
 pnpm build:showcase   # build the showcase site into apps/showcase/dist, a static site
 pnpm check:package    # pack packages/patina, check the tarball, and install it into a throwaway app
+pnpm check:nextjs     # open every page of apps/nextjs in Chromium, and fail on a hydration error
 ```
 
 `pnpm check`, `pnpm lint`, `pnpm lint:es`, `pnpm format:check`, `pnpm test`, `pnpm build:showcase` and `pnpm check:package` are the checks a change must pass. The maintainers run them together with `just ci-local`, which also checks that their shared guidelines are linked into the checkout (`just setup` links them), so it runs only where those guidelines are.
@@ -51,6 +52,8 @@ The site also publishes a guide for coding agents: [`/llms.txt`](https://llmstxt
 Each component family keeps its stories next to it (`*.stories.tsx`). A few pieces are shown in the stories of the component they serve: `RowTile` in `GridListRow`'s, the side panel in `AppShell`'s, and drag and drop in `GridList`'s. `pnpm storybook` opens Storybook at http://localhost:6006, with a light and dark switch in the toolbar. The Accessibility panel shows each story's axe check.
 
 The story tests also run every story as an app rendered on a server meets it (`apps/storybook/hydration/`): rendered to HTML in Node, then hydrated in Chromium in another time zone and language, where any difference fails the test. A module with a component, a hook or a context starts with `'use client'`, and no other does; `apps/showcase/src/lib/useclient.spec.ts` holds the package to it. Run these alone with `pnpm exec vitest run --project hydration` in `apps/storybook`.
+
+`apps/nextjs` renders the showcase's examples in the Next.js App Router, a tab for each group of components and a page for each component. `pnpm --filter @skonkwerks/nextjs dev` serves it on port 5240. `pnpm check:nextjs` opens every page in Chromium, in development and as built, and fails on any error in the console. Run it before a release; it is not part of `just ci-local`. Stop the development server first, since both write in `apps/nextjs/.next`.
 
 The showcase's gallery shows each component in a section of one of its pages, and the site's search finds it there: a new component gets an entry in `apps/showcase/src/lib/catalog.ts` (its name, the other names people know it by, its page and section), becomes a part of one, or takes a place in that file's `notInGallery` until it has an example of its own. The catalog's spec fails until it has one or the other.
 

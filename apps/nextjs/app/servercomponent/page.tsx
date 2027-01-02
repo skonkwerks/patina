@@ -13,9 +13,13 @@ import {
   TextField,
 } from '@skonkwerks/patina';
 
+import { groups } from '../../src/docs';
+import { GroupTabs } from '../../src/grouptabs';
+
 /** Patina imported by a server component itself, with no `'use client'` between them. */
 const ServerComponentPage = () => (
   <main className='flex flex-col gap-6 p-6'>
+    <GroupTabs groups={groups} selected='servercomponent' />
     <Header title='Server component' />
     <Alert tone='info' title='Rendered by a server component' />
     <Stat label='Themes' value={BUILT_IN_THEMES.length} />

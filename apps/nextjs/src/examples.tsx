@@ -2,6 +2,8 @@
 
 import type { ComponentType } from 'react';
 
+import type { Doc } from './docs';
+
 type ExampleModule = Readonly<{ default: ComponentType }>;
 
 /**
@@ -14,18 +16,29 @@ const modules = require.context<ExampleModule>(
   /^\.\/[a-z]+\/examples\/[a-z]+\.tsx$/,
 );
 
-/** Every example of a component, each rendered on the server and hydrated in the browser. */
-export const Examples = ({ component }: { component: string }) =>
-  modules
-    .keys()
-    .filter((path) => path.startsWith(`./${component}/`))
-    .map((path) => {
-      const Example = modules(path).default;
-      return (
-        <section key={path} className='flex flex-col gap-3'>
-          <h2 className='font-semibold'>{path.replace(/^.*\/|\.tsx$/g, '')}</h2>
-          <Example />
-        </section>
-      );
-    });
+/** One example of a component, rendered on the server and hydrated in the browser. */
+export const Example = ({ slug, file }: { slug: string; file: string }) => {
+  const Content = modules(`./${slug}/examples/${file}.tsx`).default;
+  return <Content />;
+};
+Example.displayName = 'Example';
+
+/** Every example of a component. One that takes the whole window is in a frame, a page of its own. */
+export const Examples = ({ slug, title, examples }: Doc) =>
+  examples.map(({ title: name, file, frame }) => (
+    <section key={file} className='flex min-w-0 flex-col gap-3'>
+      <h3 className='text-canvas-foreground-muted text-sm'>{name}</h3>
+      {frame === undefined ? (
+        <Example slug={slug} file={file} />
+      ) : (
+        <iframe
+          title={`${title}: ${name}`}
+          src={`/${slug}/${file}`}
+          width={frame.width ?? '100%'}
+          height={frame.height}
+          className='border-canvas-border max-w-full border'
+        />
+      )}
+    </section>
+  ));
 Examples.displayName = 'Examples';

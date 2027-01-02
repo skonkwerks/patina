@@ -4,6 +4,8 @@
 
 From everyday controls to complete application layouts, Patina offers over 100 ready-to-use components and a growing collection of original creations. Beautiful out of the box, yours to customize, and backed by the full power of React Aria's primitives.
 
+**Ready for server rendering.** Patina supports SSR, including React Server Components in the Next.js App Router. Its components are tested in a [Next.js app](apps/nextjs) for hydration errors.
+
 **See it live at [reactpatina.com](https://reactpatina.com/):** every component, and a sample app built only from Patina.
 
 React Aria gives every component its behavior: keyboard use, focus, screen reader support, and dates and numbers in the reader's language. Patina gives them one compact, consistent look, and your theme decides every color.
@@ -13,6 +15,7 @@ Patina covers the controls an application is made of (buttons, fields, pickers f
 | Folder            | What it holds                                                                                                                                                      |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `packages/patina` | The package, `@skonkwerks/patina`. Its [README](packages/patina/README.md) lists the components and says how to install and use them.                              |
+| `apps/nextjs`     | A Next.js app that renders every component's examples on a server, to find hydration errors.                                                                       |
 | `apps/storybook`  | Storybook, which shows every component's states in light and dark. It is not published.                                                                            |
 | `apps/showcase`   | The showcase site, [reactpatina.com](https://reactpatina.com/): a sample app built only from Patina, and a gallery of every component. It is not published to npm. |
 

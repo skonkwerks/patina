@@ -5,6 +5,7 @@ import {
   IconLayoutDashboard,
   IconPackage,
   IconPalette,
+  IconServer,
 } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 
@@ -43,10 +44,16 @@ const highlights: readonly {
     text: 'An app shell with a sidebar and a side panel, tables with search, pages and preferences, a command palette and a media viewer.',
   },
   {
+    id: 'server',
+    icon: <IconServer aria-hidden className={icon} />,
+    title: 'Server rendering',
+    text: 'Works with SSR in the Next.js App Router and other React frameworks. Its components are tested in a Next.js app for hydration errors.',
+  },
+  {
     id: 'install',
     icon: <IconPackage aria-hidden className={icon} />,
     title: 'Light to install',
-    text: 'One entry your bundler tree-shakes, and beyond the peer dependencies your app provides, only tailwind-variants and Immer.',
+    text: 'One entry your bundler tree-shakes, and beyond the peer dependencies your app provides, only a few small libraries.',
   },
   {
     id: 'languages',
@@ -56,7 +63,7 @@ const highlights: readonly {
   },
 ];
 
-/** What Patina gives, in six short points. */
+/** What Patina gives, in short points. */
 const C = () => (
   <section className='flex flex-col gap-4'>
     <Header

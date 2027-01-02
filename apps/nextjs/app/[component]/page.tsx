@@ -1,32 +1,23 @@
-import Link from 'next/link';
+import { ComponentsPage } from '../../src/componentspage';
+import { docs, groups } from '../../src/docs';
 
-import { SidePanel, SidePanelProvider } from '@skonkwerks/patina';
-
-import { components } from '../../src/components';
-import { Examples } from '../../src/examples';
-
-/** One page per component, built ahead, and no other. */
 export const dynamicParams = false;
 export const generateStaticParams = () =>
-  components.map((component) => ({ component }));
+  docs.map(({ slug }) => ({ component: slug }));
 
+/** One component alone, where a failure in another cannot hide its own. */
 const ComponentPage = async ({
   params,
 }: {
   params: Promise<{ component: string }>;
 }) => {
   const { component } = await params;
+  const shown = docs.filter(({ slug }) => slug === component);
   return (
-    <main className='flex flex-col gap-8 p-6'>
-      <Link href='/' className='underline'>
-        All components
-      </Link>
-      <h1 className='text-xl font-semibold'>{component}</h1>
-      <SidePanelProvider>
-        <Examples component={component} />
-        <SidePanel closeLabel='Close' />
-      </SidePanelProvider>
-    </main>
+    <ComponentsPage
+      group={groups.find(({ href }) => href === shown[0]?.group)?.slug ?? ''}
+      docs={shown}
+    />
   );
 };
 ComponentPage.displayName = 'ComponentPage';

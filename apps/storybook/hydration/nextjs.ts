@@ -25,7 +25,7 @@ const env = {
 const next = path.join(APP, 'node_modules/next/dist/bin/next');
 
 /**
- * Serves the app with a command of Next.js, visits every page its index links to, and gives the
+ * Serves the app with a command of Next.js, visits every page it links to, and gives the
  * errors, each after its page.
  */
 const errorsIn = async (
@@ -60,7 +60,7 @@ const errorsIn = async (
     }
     await pause(SETTLE_MS);
     const links = await page
-      .locator('main a[data-page]')
+      .locator('a[data-page]')
       .evaluateAll((all) => all.map((link) => link.getAttribute('href') ?? ''));
     await page.close();
     return links;
@@ -79,19 +79,26 @@ const errorsIn = async (
       }
       await pause(200);
     }
-    const routes = await visit('/');
-    if (routes.length === 0) {
+    // The index links to the groups, and a group to its components.
+    const routes = new Set<string>(['/']);
+    let found: readonly string[] = ['/'];
+    while (found.length > 0) {
+      const waiting = found.values();
+      const links: string[] = [];
+      await Promise.all(
+        Array.from({ length: TABS }, async () => {
+          for (const route of waiting) {
+            links.push(...(await visit(route)));
+          }
+        }),
+      );
+      found = [...new Set(links)].filter((link) => !routes.has(link));
+      found.forEach((link) => routes.add(link));
+    }
+    if (routes.size === 1) {
       throw new Error('The index links to no page');
     }
-    const waiting = routes.values();
-    await Promise.all(
-      Array.from({ length: TABS }, async () => {
-        for (const route of waiting) {
-          await visit(route);
-        }
-      }),
-    );
-    process.stdout.write(`next ${command}: ${routes.length} pages\n`);
+    process.stdout.write(`next ${command}: ${routes.size} pages\n`);
   } finally {
     await context.close();
     server.kill();

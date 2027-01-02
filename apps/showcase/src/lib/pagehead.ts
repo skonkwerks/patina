@@ -20,7 +20,7 @@ const NAME = 'React Patina';
 const NPM = 'https://www.npmjs.com/package/@skonkwerks/patina';
 
 const SUMMARY =
-  'React Patina is an open-source library of accessible React components for the web, built on React Aria Components and styled with Tailwind CSS: forms, tables, charts, dashboards and overlays.';
+  'React Patina is an open-source library of accessible React components for the web, built on React Aria Components and styled with Tailwind CSS: forms, tables, charts, dashboards and overlays. It supports server-side rendering (SSR) and Next.js.';
 
 const listed = (title: string, description: string): PageHead => ({
   title: `${title} – ${NAME}`,
