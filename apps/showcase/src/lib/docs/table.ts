@@ -23,7 +23,7 @@ export const tableDoc: ComponentDoc = {
     },
     {
       title: 'All features',
-      text: 'Property filters, sorting, pages, multiple selection, resizable columns, row actions and preferences in one table. `useCollection` filters, sorts and paginates the rows. The preferences button changes the page size, line wrapping, striped rows and compact rows. The table scrolls horizontally to the notes and the row actions.',
+      text: 'Property filters, sorting, pages, multiple selection, resizable columns, row actions and preferences in one table. `useCollection` filters, sorts and paginates the rows. The preferences button changes the page size, line wrapping, striped rows and compact rows. The switch sets `hasStripedColumns`. The table scrolls horizontally to the notes and the row actions.',
       file: 'full',
     },
     {
@@ -85,6 +85,7 @@ export const tableDoc: ComponentDoc = {
         isOpen: true,
         names: [
           'isStriped',
+          'hasStripedColumns',
           'isCompact',
           'allowsWrapping',
           'allowsColumnResizing',

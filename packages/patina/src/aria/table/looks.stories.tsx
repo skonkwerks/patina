@@ -46,6 +46,7 @@ type LooksProps = Pick<
   TableProps,
   | 'allowsWrapping'
   | 'isStriped'
+  | 'hasStripedColumns'
   | 'isCompact'
   | 'preferences'
   | 'selectionMode'
@@ -56,6 +57,7 @@ type LooksProps = Pick<
 const InvoiceTable = ({
   allowsWrapping,
   isStriped,
+  hasStripedColumns,
   isCompact,
   preferences,
   pagination,
@@ -68,6 +70,7 @@ const InvoiceTable = ({
     onRowAction={() => undefined}
     allowsWrapping={allowsWrapping}
     isStriped={isStriped}
+    hasStripedColumns={hasStripedColumns}
     isCompact={isCompact}
     selectionMode={selectionMode}
     defaultSelectedKeys={defaultSelectedKeys}
@@ -142,6 +145,53 @@ export const Striped: Story = {
     const hovered = rowFill(third);
     await userEvent.hover(second);
     await expect(rowFill(second)).toBe(hovered);
+  },
+};
+
+/** The fills of a row's cells, in order. */
+const cellFills = (row: HTMLElement) =>
+  [...row.children].map((cell) => getComputedStyle(cell).backgroundColor);
+
+/**
+ * Striped columns: every other column on the fill of a striped row, so a column is easier to read
+ * down. A row under the pointer and a selected row show their own fill from end to end.
+ */
+export const StripedColumns: Story = {
+  args: { hasStripedColumns: true },
+  play: async ({ canvas, userEvent }) => {
+    const row = canvas.getByRole('row', { name: '1043' });
+    const [number, customer, note, amount] = cellFills(row);
+    await expect(number).toBe(TRANSPARENT);
+    await expect(customer).not.toBe(TRANSPARENT);
+    await expect(note).toBe(TRANSPARENT);
+    await expect(amount).toBe(customer);
+
+    await userEvent.hover(row);
+    await expect(new Set(cellFills(row))).toEqual(new Set([TRANSPARENT]));
+  },
+};
+
+/** The selection column is not counted, so selecting rows does not move the stripes. */
+export const StripedColumnsWithSelection: Story = {
+  args: {
+    hasStripedColumns: true,
+    isStriped: true,
+    selectionMode: 'multiple',
+    defaultSelectedKeys: ['1042'],
+  },
+  play: async ({ canvas }) => {
+    const [mark, number, customer, note, amount] = cellFills(
+      canvas.getByRole('row', { name: '1043' }),
+    );
+    await expect([mark, number, note]).toEqual([
+      TRANSPARENT,
+      TRANSPARENT,
+      TRANSPARENT,
+    ]);
+    await expect(customer).not.toBe(TRANSPARENT);
+    await expect(amount).toBe(customer);
+    const selected = canvas.getByRole('row', { name: '1042' });
+    await expect(new Set(cellFills(selected))).toEqual(new Set([TRANSPARENT]));
   },
 };
 

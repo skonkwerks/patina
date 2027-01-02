@@ -4,6 +4,7 @@ import { use } from 'react';
 import {
   Cell as AriaCell,
   type CellProps as AriaCellProps,
+  useTableOptions,
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 
@@ -18,6 +19,11 @@ export const tableCellStyles = tv({
     align,
     allowsWrapping: { false: 'truncate' },
     isCompact: { false: 'py-3', true: 'py-1.5' },
+    // The fill of a striped row. A row the person hovers shows its own fill instead, as a selected
+    // row does, whose cells are never given this one.
+    isInStripedColumn: {
+      true: 'bg-surface-hover/50 [tr[data-hovered]>&]:bg-transparent',
+    },
   },
   defaultVariants: {
     align: 'start',
@@ -38,6 +44,9 @@ export type CellProps = Omit<AriaCellProps, 'className'> & {
  */
 export const Cell = ({ align, allowsWrapping, ...rest }: CellProps) => {
   const look = use(TableLookContext);
+  const { selectionBehavior } = useTableOptions();
+  // The selection column is the first where there is one, and is not counted.
+  const firstColumn = selectionBehavior === 'toggle' ? 1 : 0;
   return (
     <AriaCell
       {...rest}
@@ -47,6 +56,10 @@ export const Cell = ({ align, allowsWrapping, ...rest }: CellProps) => {
           align,
           allowsWrapping: allowsWrapping ?? look.allowsWrapping,
           isCompact: look.isCompact,
+          isInStripedColumn:
+            look.hasStripedColumns &&
+            !renderProps.isSelected &&
+            ((renderProps.columnIndex ?? 0) - firstColumn) % 2 === 1,
         })
       }
     />

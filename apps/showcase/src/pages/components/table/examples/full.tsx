@@ -15,6 +15,7 @@ import {
   type PropertyFilterProperty,
   Row,
   showToast,
+  Switch,
   Table,
   TableBody,
   TableHeader,
@@ -94,6 +95,7 @@ const OrdersWithEverything = () => {
     isStriped: true,
     isCompact: false,
   });
+  const [hasStripedColumns, setHasStripedColumns] = useState(false);
   const { pageSize, ...look } = preferences;
   const collection = useCollection(orders, {
     emptyState: { title: 'No orders' },
@@ -111,20 +113,34 @@ const OrdersWithEverything = () => {
         title='Orders'
         count={`(${String(selectedCount)}/${String(orders.length)})`}
         actions={
-          <Button
-            disabledReason={selectedCount === 0 ? 'Select an order' : undefined}
-            onPress={() =>
-              showToast({ title: `Orders exported: ${String(selectedCount)}` })
-            }
-          >
-            Export
-          </Button>
+          <>
+            <Switch
+              isSelected={hasStripedColumns}
+              onChange={setHasStripedColumns}
+              className='sm:me-3'
+            >
+              Striped columns
+            </Switch>
+            <Button
+              disabledReason={
+                selectedCount === 0 ? 'Select an order' : undefined
+              }
+              onPress={() =>
+                showToast({
+                  title: `Orders exported: ${String(selectedCount)}`,
+                })
+              }
+            >
+              Export
+            </Button>
+          </>
         }
       />
       <Table
         aria-label='Orders'
         {...collection.tableProps}
         {...look}
+        hasStripedColumns={hasStripedColumns}
         allowsColumnResizing
         selectionMode='multiple'
         selectedKeys={selected}

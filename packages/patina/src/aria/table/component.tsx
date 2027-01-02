@@ -77,6 +77,12 @@ export type TableProps = Omit<AriaTableProps, 'className'> & {
   allowsWrapping?: boolean;
   /** Whether every other row has a background. Defaults to `false`. */
   isStriped?: boolean;
+  /**
+   * Whether every other column has a background, for reading down the columns of a wide table. The
+   * selection column is not counted. With `isStriped`, the two patterns overlap. Defaults to
+   * `false`.
+   */
+  hasStripedColumns?: boolean;
   /** Whether the rows have less vertical padding. Defaults to `false`. */
   isCompact?: boolean;
   /**
@@ -154,6 +160,7 @@ export const Table = ({
   preferences,
   allowsWrapping = false,
   isStriped = false,
+  hasStripedColumns = false,
   isCompact = false,
   loadMore,
   isPending = false,
@@ -189,7 +196,9 @@ export const Table = ({
         tableStyles({ ...renderProps, allowsColumnResizing })
       }
     >
-      <TableLookContext value={{ allowsWrapping, isStriped, isCompact }}>
+      <TableLookContext
+        value={{ allowsWrapping, isStriped, hasStripedColumns, isCompact }}
+      >
         <BodyStatusContext
           value={{
             emptyState,

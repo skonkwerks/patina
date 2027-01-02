@@ -27,6 +27,8 @@ type TableLook = Readonly<{
   allowsWrapping: boolean;
   /** Whether every other row is drawn on a faint fill. */
   isStriped: boolean;
+  /** Whether every other column is drawn on a faint fill. */
+  hasStripedColumns: boolean;
   /** Whether the rows stand closer together, with less room above and below their text. */
   isCompact: boolean;
 }>;
@@ -34,6 +36,7 @@ type TableLook = Readonly<{
 export const TableLookContext = createContext<TableLook>({
   allowsWrapping: false,
   isStriped: false,
+  hasStripedColumns: false,
   isCompact: false,
 });
 
