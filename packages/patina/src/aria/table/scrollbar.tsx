@@ -27,6 +27,13 @@ export const tableScrollbarStyles = tv({
   },
 });
 
+/**
+ * Whether an element stands where it was last moved to: within a pixel, as a fractional position is
+ * read back rounded.
+ */
+const isAt = (element: HTMLElement, position: number | null) =>
+  position !== null && Math.abs(element.scrollLeft - position) < 1;
+
 /** Moves `to` sideways to where `from` is, unless it is there already. */
 const follow = (from: HTMLElement, to: HTMLElement) => {
   // Within a pixel: a fractional position read back rounded would otherwise move the two in turn.
@@ -72,11 +79,23 @@ export const TableScrollbar = ({ scroller, table }: TableScrollbarProps) => {
     const observer = new ResizeObserver(measure);
     observer.observe(scroller);
     observer.observe(table);
+    // Where each was last moved to follow the other. A move reports its own scroll a frame later,
+    // and by then the one it followed may have scrolled on: following that report would pull it back.
+    let barMovedTo: number | null = null;
+    let scrollerMovedTo: number | null = null;
     const fromScroller = () => {
-      follow(scroller, bar);
+      if (!isAt(scroller, scrollerMovedTo)) {
+        follow(scroller, bar);
+        barMovedTo = bar.scrollLeft;
+      }
+      scrollerMovedTo = null;
     };
     const fromBar = () => {
-      follow(bar, scroller);
+      if (!isAt(bar, barMovedTo)) {
+        follow(bar, scroller);
+        scrollerMovedTo = scroller.scrollLeft;
+      }
+      barMovedTo = null;
     };
     scroller.addEventListener('scroll', fromScroller, { passive: true });
     bar.addEventListener('scroll', fromBar, { passive: true });

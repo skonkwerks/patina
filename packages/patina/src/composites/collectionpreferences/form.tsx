@@ -51,6 +51,67 @@ const C = ({
     pageSizeOptions !== undefined,
   );
   const unchanged = isUnchanged(shown, preferences);
+  const isSticky = (side: 'first' | 'last') => {
+    const count = shown.stickyColumns?.[side];
+    return count === undefined ? undefined : count > 0;
+  };
+  // Selecting the option again keeps the number of columns the app stored.
+  const stick = (side: 'first' | 'last') => (isSelected: boolean) => {
+    const count = Math.max(preferences.stickyColumns?.[side] ?? 0, 1);
+    dispatch({
+      type: 'SET',
+      payload: {
+        field: 'stickyColumns',
+        value: { ...shown.stickyColumns, [side]: isSelected ? count : 0 },
+      },
+    });
+  };
+  // One checkbox for each, shown while the app holds the preference.
+  const options = [
+    {
+      label: words.wrappedLinesLabel,
+      description: words.wrappedLinesDescription,
+      isSelected: shown.allowsWrapping,
+      onChange: (value: boolean) =>
+        dispatch({ type: 'SET', payload: { field: 'allowsWrapping', value } }),
+    },
+    {
+      label: words.stripedRowsLabel,
+      description: words.stripedRowsDescription,
+      isSelected: shown.isStriped,
+      onChange: (value: boolean) =>
+        dispatch({ type: 'SET', payload: { field: 'isStriped', value } }),
+    },
+    {
+      label: words.stripedColumnsLabel,
+      description: words.stripedColumnsDescription,
+      isSelected: shown.hasStripedColumns,
+      onChange: (value: boolean) =>
+        dispatch({
+          type: 'SET',
+          payload: { field: 'hasStripedColumns', value },
+        }),
+    },
+    {
+      label: words.compactRowsLabel,
+      description: words.compactRowsDescription,
+      isSelected: shown.isCompact,
+      onChange: (value: boolean) =>
+        dispatch({ type: 'SET', payload: { field: 'isCompact', value } }),
+    },
+    {
+      label: words.stickyFirstColumnLabel,
+      description: words.stickyFirstColumnDescription,
+      isSelected: isSticky('first'),
+      onChange: stick('first'),
+    },
+    {
+      label: words.stickyLastColumnLabel,
+      description: words.stickyLastColumnDescription,
+      isSelected: isSticky('last'),
+      onChange: stick('last'),
+    },
+  ];
   return (
     <Form
       onSubmit={() => {
@@ -90,47 +151,18 @@ const C = ({
           ))}
         </RadioGroup>
       )}
-      {shown.allowsWrapping !== undefined && (
-        <Checkbox
-          isSelected={shown.allowsWrapping}
-          onChange={(value) =>
-            dispatch({
-              type: 'SET',
-              payload: { field: 'allowsWrapping', value },
-            })
-          }
-          description={words.wrappedLinesDescription}
-        >
-          {words.wrappedLinesLabel}
-        </Checkbox>
-      )}
-      {shown.isStriped !== undefined && (
-        <Checkbox
-          isSelected={shown.isStriped}
-          onChange={(value) =>
-            dispatch({
-              type: 'SET',
-              payload: { field: 'isStriped', value },
-            })
-          }
-          description={words.stripedRowsDescription}
-        >
-          {words.stripedRowsLabel}
-        </Checkbox>
-      )}
-      {shown.isCompact !== undefined && (
-        <Checkbox
-          isSelected={shown.isCompact}
-          onChange={(value) =>
-            dispatch({
-              type: 'SET',
-              payload: { field: 'isCompact', value },
-            })
-          }
-          description={words.compactRowsDescription}
-        >
-          {words.compactRowsLabel}
-        </Checkbox>
+      {options.map(
+        ({ label, description, isSelected, onChange }) =>
+          isSelected !== undefined && (
+            <Checkbox
+              key={label}
+              isSelected={isSelected}
+              onChange={onChange}
+              description={description}
+            >
+              {label}
+            </Checkbox>
+          ),
       )}
     </Form>
   );

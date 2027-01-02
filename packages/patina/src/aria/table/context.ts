@@ -3,6 +3,7 @@
 import { createContext, type ReactNode } from 'react';
 
 import type { EmptyStateProps } from '../../emptystate/index.js';
+import type { StickyLayout } from './sticky.js';
 
 /**
  * A table's empty state: the `EmptyState` control's props, or content of the app's own. Never
@@ -31,6 +32,8 @@ type TableLook = Readonly<{
   hasStripedColumns: boolean;
   /** Whether the rows stand closer together, with less room above and below their text. */
   isCompact: boolean;
+  /** The columns that stay in place while the table scrolls sideways. */
+  sticky: StickyLayout;
 }>;
 
 export const TableLookContext = createContext<TableLook>({
@@ -38,6 +41,7 @@ export const TableLookContext = createContext<TableLook>({
   isStriped: false,
   hasStripedColumns: false,
   isCompact: false,
+  sticky: { first: 0, last: 0, columnCount: 0 },
 });
 
 /** Whether the table's columns can be resized, which its columns read to draw their resizers. */

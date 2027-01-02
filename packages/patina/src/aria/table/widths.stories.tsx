@@ -424,3 +424,36 @@ export const ResizableWidthsHeldByTheApp: Story = {
     await expect(canvas.getByText(/Service is 240 wide/)).toBeVisible();
   },
 };
+
+/** The next time an element reports a scroll. */
+const nextScroll = (element: HTMLElement) =>
+  new Promise((resolve) => {
+    element.addEventListener('scroll', resolve, { once: true });
+  });
+
+/**
+ * A table scrolled again before its scrollbar has caught up stays where it was scrolled to, as while
+ * an arrow key is held: the scrollbar's late report of the first scroll does not pull it back.
+ */
+export const ScrolledTwiceQuickly: Story = {
+  render: (args) => (
+    <div className='w-80'>
+      <DeploymentTable {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const table = canvas.getByRole('grid');
+    const scroller = scrollerOf(table);
+    const bar = scrollbarOf(table);
+    await waitFor(() => expect(rangeOf(bar)).toBe(rangeOf(scroller)));
+    const first = nextScroll(scroller);
+    scroller.scrollLeft = rangeOf(scroller);
+    await first;
+    const late = nextScroll(bar);
+    const half = Math.round(rangeOf(scroller) / 2);
+    scroller.scrollLeft = half;
+    await late;
+    await waitFor(() => expect(bar.scrollLeft).toBeCloseTo(half, 0));
+    await expect(scroller.scrollLeft).toBeCloseTo(half, 0);
+  },
+};

@@ -7,6 +7,7 @@ import {
   Cell,
   Chip,
   CollectionPreferences,
+  type CollectionPreferencesValue,
   Column,
   Header,
   MenuItem,
@@ -15,7 +16,6 @@ import {
   type PropertyFilterProperty,
   Row,
   showToast,
-  Switch,
   Table,
   TableBody,
   TableHeader,
@@ -89,14 +89,15 @@ const OrdersWithEverything = () => {
   const [selected, setSelected] = useState<Selection>(
     () => new Set(['A-1043', 'A-1045']),
   );
-  const [preferences, setPreferences] = useState({
+  const [preferences, setPreferences] = useState<CollectionPreferencesValue>({
     pageSize: 5,
     allowsWrapping: false,
     isStriped: true,
     isCompact: false,
+    hasStripedColumns: false,
+    stickyColumns: { first: 1, last: 1 },
   });
-  const [hasStripedColumns, setHasStripedColumns] = useState(false);
-  const { pageSize, ...look } = preferences;
+  const { pageSize = 5, ...look } = preferences;
   const collection = useCollection(orders, {
     emptyState: { title: 'No orders' },
     propertyFiltering: { properties },
@@ -111,36 +112,25 @@ const OrdersWithEverything = () => {
       <Header
         variant='section'
         title='Orders'
+        description='Select the gear icon for more options.'
         count={`(${String(selectedCount)}/${String(orders.length)})`}
         actions={
-          <>
-            <Switch
-              isSelected={hasStripedColumns}
-              onChange={setHasStripedColumns}
-              className='sm:me-3'
-            >
-              Striped columns
-            </Switch>
-            <Button
-              disabledReason={
-                selectedCount === 0 ? 'Select an order' : undefined
-              }
-              onPress={() =>
-                showToast({
-                  title: `Orders exported: ${String(selectedCount)}`,
-                })
-              }
-            >
-              Export
-            </Button>
-          </>
+          <Button
+            disabledReason={selectedCount === 0 ? 'Select an order' : undefined}
+            onPress={() =>
+              showToast({
+                title: `Orders exported: ${String(selectedCount)}`,
+              })
+            }
+          >
+            Export
+          </Button>
         }
       />
       <Table
         aria-label='Orders'
         {...collection.tableProps}
         {...look}
-        hasStripedColumns={hasStripedColumns}
         allowsColumnResizing
         selectionMode='multiple'
         selectedKeys={selected}
@@ -162,7 +152,7 @@ const OrdersWithEverything = () => {
           <CollectionPreferences
             aria-label='Order table preferences'
             preferences={preferences}
-            onConfirm={(next) => setPreferences({ ...preferences, ...next })}
+            onConfirm={setPreferences}
             pageSizeOptions={[5, 10, 20]}
           />
         }

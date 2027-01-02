@@ -32,7 +32,7 @@ export type CollectionPreferencesProps = {
 
 /**
  * A button that opens the display preferences of a table in the side panel: the page size, line
- * wrapping, striped rows and compact rows. Changes take effect when they are saved. Pass it to the
+ * wrapping, striped rows and columns, compact rows and sticky columns. Changes take effect when they are saved. Pass it to the
  * `preferences` slot of `Table`. It requires an `AppShell`, which contains the side panel.
  */
 export const CollectionPreferences = ({

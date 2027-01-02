@@ -193,6 +193,18 @@ export type Messages = {
     compactRowsLabel: string;
     /** The description of the compact rows option. */
     compactRowsDescription: string;
+    /** The label of the striped columns option: "Striped columns". */
+    stripedColumnsLabel: string;
+    /** The description of the striped columns option. */
+    stripedColumnsDescription: string;
+    /** The label of the option that keeps the first column visible: "Sticky first column". */
+    stickyFirstColumnLabel: string;
+    /** The description of the option that keeps the first column visible. */
+    stickyFirstColumnDescription: string;
+    /** The label of the option that keeps the last column visible: "Sticky last column". */
+    stickyLastColumnLabel: string;
+    /** The description of the option that keeps the last column visible. */
+    stickyLastColumnDescription: string;
     /** The label of the cancel button. */
     cancelLabel: string;
     /** The label of the save button. */
@@ -667,6 +679,15 @@ export const englishMessages: Messages = {
       'Every other row is shaded, so a row is easier to follow across.',
     compactRowsLabel: 'Compact rows',
     compactRowsDescription: 'Rows stand closer together, so more are in view.',
+    stripedColumnsLabel: 'Striped columns',
+    stripedColumnsDescription:
+      'Every other column is shaded, so a column is easier to follow down.',
+    stickyFirstColumnLabel: 'Sticky first column',
+    stickyFirstColumnDescription:
+      'The first column stays in view while the others scroll sideways.',
+    stickyLastColumnLabel: 'Sticky last column',
+    stickyLastColumnDescription:
+      'The last column stays in view while the others scroll sideways.',
     cancelLabel: 'Cancel',
     saveLabel: 'Save',
     nothingChangedReason: 'Nothing has changed',

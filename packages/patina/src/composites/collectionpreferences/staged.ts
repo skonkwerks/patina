@@ -38,4 +38,7 @@ export const isUnchanged = (
   shown.pageSize === stored.pageSize &&
   shown.allowsWrapping === stored.allowsWrapping &&
   shown.isStriped === stored.isStriped &&
-  shown.isCompact === stored.isCompact;
+  shown.isCompact === stored.isCompact &&
+  shown.hasStripedColumns === stored.hasStripedColumns &&
+  (shown.stickyColumns?.first ?? 0) === (stored.stickyColumns?.first ?? 0) &&
+  (shown.stickyColumns?.last ?? 0) === (stored.stickyColumns?.last ?? 0);

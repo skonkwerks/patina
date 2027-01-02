@@ -4,6 +4,7 @@ import { use } from 'react';
 import {
   Cell as AriaCell,
   type CellProps as AriaCellProps,
+  composeRenderProps,
   useTableOptions,
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
@@ -11,6 +12,7 @@ import { tv } from 'tailwind-variants';
 import { focusRing } from '../../internal/focus.js';
 import { type Align, align } from './align.js';
 import { TableLookContext } from './context.js';
+import { stickyPlace } from './sticky.js';
 
 export const tableCellStyles = tv({
   extend: focusRing,
@@ -24,7 +26,36 @@ export const tableCellStyles = tv({
     isInStripedColumn: {
       true: 'bg-surface-hover/50 [tr[data-hovered]>&]:bg-transparent',
     },
+    // A sticky cell is opaque, over the cells scrolled under it: the surface, then its row's fill and
+    // its column's, which the row and the striped column give as variables. A negative scroll margin
+    // takes back the scroller's padding, so focusing the cell or a control in it, always in view,
+    // scrolls nothing.
+    stickySide: {
+      start:
+        'scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))] **:scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))]',
+      end: 'scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))] **:scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))]',
+    },
+    // The edge of the sticky columns, drawn in the cell while others are scrolled under it: a
+    // browser draws no box shadow on a cell of a table whose borders collapse.
+    stickyEdge: {
+      start:
+        'after:bg-surface-border after:absolute after:inset-y-0 after:end-0 after:w-px after:opacity-(--patina-sticky-start-edge,0)',
+      end: 'after:bg-surface-border after:absolute after:inset-y-0 after:start-0 after:w-px after:opacity-(--patina-sticky-end-edge,0)',
+    },
   },
+  compoundVariants: [
+    {
+      stickySide: ['start', 'end'],
+      class:
+        'bg-surface sticky z-20 bg-[image:linear-gradient(var(--patina-column-fill,transparent),var(--patina-column-fill,transparent)),linear-gradient(var(--patina-row-fill,transparent),var(--patina-row-fill,transparent))] [--patina-column-fill:transparent]',
+    },
+    {
+      stickySide: ['start', 'end'],
+      isInStripedColumn: true,
+      class:
+        '[--patina-column-fill:color-mix(in_oklab,--theme(--color-surface-hover)_50%,transparent)] [tr[data-hovered]>&]:bg-surface [tr[data-hovered]>&]:[--patina-column-fill:transparent]',
+    },
+  ],
   defaultVariants: {
     align: 'start',
     allowsWrapping: false,
@@ -42,16 +73,30 @@ export type CellProps = Omit<AriaCellProps, 'className'> & {
 /**
  * A cell of a `Row`. Its text is truncated unless wrapping is enabled.
  */
-export const Cell = ({ align, allowsWrapping, ...rest }: CellProps) => {
+export const Cell = ({
+  align,
+  allowsWrapping,
+  style,
+  colSpan,
+  ...rest
+}: CellProps) => {
   const look = use(TableLookContext);
   const { selectionBehavior } = useTableOptions();
   // The selection column is the first where there is one, and is not counted.
   const firstColumn = selectionBehavior === 'toggle' ? 1 : 0;
+  const placeOf = (columnIndex: number | null | undefined) =>
+    stickyPlace(look.sticky, columnIndex ?? 0, colSpan);
   return (
     <AriaCell
       {...rest}
-      className={(renderProps) =>
-        tableCellStyles({
+      colSpan={colSpan}
+      style={composeRenderProps(style, (given, { columnIndex }) => ({
+        ...given,
+        ...placeOf(columnIndex)?.style,
+      }))}
+      className={(renderProps) => {
+        const place = placeOf(renderProps.columnIndex);
+        return tableCellStyles({
           ...renderProps,
           align,
           allowsWrapping: allowsWrapping ?? look.allowsWrapping,
@@ -60,8 +105,10 @@ export const Cell = ({ align, allowsWrapping, ...rest }: CellProps) => {
             look.hasStripedColumns &&
             !renderProps.isSelected &&
             ((renderProps.columnIndex ?? 0) - firstColumn) % 2 === 1,
-        })
-      }
+          stickySide: place?.side,
+          stickyEdge: place?.isEdge ? place.side : undefined,
+        });
+      }}
     />
   );
 };

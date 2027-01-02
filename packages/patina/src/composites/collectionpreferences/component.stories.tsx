@@ -70,6 +70,8 @@ const InvoiceTable = ({
         isStriped={preferences.isStriped}
         isCompact={preferences.isCompact}
         allowsWrapping={preferences.allowsWrapping}
+        hasStripedColumns={preferences.hasStripedColumns}
+        stickyColumns={preferences.stickyColumns}
         pagination={
           <Pagination
             aria-label={`${name} pages`}
@@ -299,6 +301,44 @@ export const OnlyHeldPreferences: Story = {
     ).toBeChecked();
     await expect(form.queryByRole('radiogroup')).toBeNull();
     await expect(form.getAllByRole('checkbox')).toHaveLength(1);
+  },
+};
+
+/**
+ * Striped and sticky columns. Each end of the table has an option of its own, shown where the app
+ * holds a number for it. An option cleared and selected again keeps the number the app stored.
+ */
+export const Columns: Story = {
+  args: {
+    initial: { hasStripedColumns: false, stickyColumns: { first: 2, last: 0 } },
+    pageSizeOptions: undefined,
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Preferences' }));
+    const form = within(
+      await canvas.findByRole('complementary', { name: 'Preferences' }),
+    );
+    await expect(form.getAllByRole('checkbox')).toHaveLength(3);
+    const first = form.getByRole('checkbox', { name: 'Sticky first column' });
+    await expect(first).toBeChecked();
+    await userEvent.click(first);
+    await expect(first).not.toBeChecked();
+    await userEvent.click(first);
+    await expect(form.getByRole('button', { name: 'Save' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+    await userEvent.click(
+      form.getByRole('checkbox', { name: 'Sticky last column' }),
+    );
+    await userEvent.click(
+      form.getByRole('checkbox', { name: 'Striped columns' }),
+    );
+    await userEvent.click(form.getByRole('button', { name: 'Save' }));
+    await expect(args.onConfirm).toHaveBeenCalledWith({
+      hasStripedColumns: true,
+      stickyColumns: { first: 2, last: 1 },
+    });
   },
 };
 

@@ -23,8 +23,13 @@ export const tableRowStyles = tv({
   // React Aria sizes to fill its scroller, would come out a pixel wider and scroll.
   extend: itemStateStyles,
   // The line is drawn above each row but the first, and not below each but the last.
-  base: 'border-surface-border border-t first:border-t-0 [&>:first-child]:relative',
-  variants: { isStriped: { true: '', false: '' } },
+  base: 'border-surface-border border-t first:border-t-0',
+  variants: {
+    isStriped: { true: '', false: '' },
+    // The first cell holds the selected bar. A sticky one is positioned already.
+    hasStickyStart: { true: '', false: '[&>:first-child]:relative' },
+    hasStickyColumns: { true: '[--patina-row-fill:transparent]', false: '' },
+  },
   compoundVariants: [
     // A striped table draws every other row on a faint fill, half its hover's, so the rows' lines
     // are easier to follow across. A row the person hovers or has selected shows that instead.
@@ -44,6 +49,43 @@ export const tableRowStyles = tv({
     // an extending style that defines a boolean variant again loses its boolean type in
     // tailwind-variants 3.3.1.
     { isHovered: true, class: 'cursor-pointer' },
+    // Sticky cells stand over the row, and so over its focus ring, which is drawn again over them.
+    {
+      hasStickyColumns: true,
+      isFocusVisible: true,
+      class:
+        'after:outline-focus-ring relative after:pointer-events-none after:absolute after:inset-0 after:z-30 after:outline-2 after:-outline-offset-2 forced-colors:after:outline-[Highlight]',
+    },
+    // The row's fill once more, as a variable its sticky cells draw over the surface: they are
+    // opaque, so they cover the row's own. The StickyFills story holds the two the same.
+    {
+      hasStickyColumns: true,
+      isStriped: true,
+      isHovered: false,
+      isSelected: false,
+      class:
+        'even:[--patina-row-fill:color-mix(in_oklab,--theme(--color-surface-hover)_50%,transparent)]',
+    },
+    {
+      hasStickyColumns: true,
+      isHovered: true,
+      isSelected: false,
+      class: '[--patina-row-fill:--theme(--color-surface-hover)]',
+    },
+    {
+      hasStickyColumns: true,
+      isHovered: false,
+      isSelected: true,
+      class:
+        '[--patina-row-fill:color-mix(in_oklab,--theme(--color-primary)_10%,transparent)]',
+    },
+    {
+      hasStickyColumns: true,
+      isHovered: true,
+      isSelected: true,
+      class:
+        '[--patina-row-fill:color-mix(in_oklab,--theme(--color-primary)_12%,transparent)]',
+    },
   ],
 });
 
@@ -58,11 +100,18 @@ export const Row = <T extends object>({
   ...rest
 }: RowProps<T>) => {
   const { selectionMode, selectionBehavior } = useTableOptions();
-  const { isStriped } = use(TableLookContext);
+  const { isStriped, sticky } = use(TableLookContext);
   return (
     <AriaRow
       {...rest}
-      className={(renderProps) => tableRowStyles({ ...renderProps, isStriped })}
+      className={(renderProps) =>
+        tableRowStyles({
+          ...renderProps,
+          isStriped,
+          hasStickyStart: sticky.first > 0,
+          hasStickyColumns: sticky.first + sticky.last > 0,
+        })
+      }
     >
       {selectionBehavior === 'toggle' && (
         <Cell focusMode='child' allowsArrowNavigation>

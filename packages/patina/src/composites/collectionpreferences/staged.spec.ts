@@ -89,6 +89,23 @@ describe('isUnchanged', () => {
     expect(isUnchanged({ ...stored, isCompact: true }, stored)).toBe(false);
   });
 
+  it('compares striped columns and the number of sticky ones', () => {
+    const held = {
+      ...stored,
+      hasStripedColumns: false,
+      stickyColumns: { first: 1, last: 0 },
+    };
+    expect(isUnchanged({ ...held, hasStripedColumns: true }, held)).toBe(false);
+    for (const [stickyColumns, isSame] of [
+      [{ first: 1, last: 0 }, true],
+      [{ first: 1 }, true],
+      [{ first: 0, last: 0 }, false],
+      [{ first: 1, last: 1 }, false],
+    ] as const) {
+      expect(isUnchanged({ ...held, stickyColumns }, held)).toBe(isSame);
+    }
+  });
+
   it('is true again when a change is taken back', () => {
     const back = stripes(stripes(nothing, true), false);
     expect(isUnchanged(shownPreferences(stored, back, true), stored)).toBe(

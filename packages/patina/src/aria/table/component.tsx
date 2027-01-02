@@ -18,6 +18,7 @@ import {
 } from './context.js';
 import { LoadMoreBar, type TableLoadMore } from './loadmore.js';
 import { TableScrollbar } from './scrollbar.js';
+import { type StickyColumns, useStickyColumns } from './sticky.js';
 
 /**
  * The frame around the table: the tools row above it, where the error notice stands, the bordered
@@ -46,8 +47,9 @@ export const tableFrameStyles = tv({
     // as it grows with the rows, that row would always count as in view and read every page by
     // itself; so a paged table reads its next page from the bar's button instead. Its own scrollbar
     // is hidden: the table's sticky scrollbar under it takes its place (`tableScrollbarStyles`).
+    // It keeps its sticky columns' stacking to itself, so they stay under the sticky scrollbar.
     scroller:
-      '[scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden',
+      'isolate [scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden',
     pending: 'text-surface-foreground-muted p-4',
   },
 });
@@ -85,6 +87,12 @@ export type TableProps = Omit<AriaTableProps, 'className'> & {
   hasStripedColumns?: boolean;
   /** Whether the rows have less vertical padding. Defaults to `false`. */
   isCompact?: boolean;
+  /**
+   * The columns at the start and the end that remain visible while the others scroll horizontally.
+   * When the table is too narrow to display other columns beside them, all columns scroll. Defaults
+   * to none.
+   */
+  stickyColumns?: StickyColumns;
   /**
    * An error displayed above the table, such as a `LoadFailure`. While it is set, the empty state
    * is not displayed, and existing rows remain visible.
@@ -162,6 +170,7 @@ export const Table = ({
   isStriped = false,
   hasStripedColumns = false,
   isCompact = false,
+  stickyColumns,
   loadMore,
   isPending = false,
   pendingText,
@@ -188,6 +197,18 @@ export const Table = ({
     tableRef.current = element;
     setTableElement(element);
   }, []);
+  const { selectionMode = 'none', selectionBehavior = 'toggle' } = rest;
+  const hasSelectionColumn =
+    selectionMode !== 'none' && selectionBehavior === 'toggle';
+  const { first: firstCount = 0, last = 0 } = stickyColumns ?? {};
+  const first =
+    firstCount > 0 && hasSelectionColumn ? firstCount + 1 : firstCount;
+  const columnCount = useStickyColumns({
+    scroller,
+    table: tableElement,
+    first,
+    last,
+  });
   const table = (
     <AriaTable
       {...rest}
@@ -197,7 +218,13 @@ export const Table = ({
       }
     >
       <TableLookContext
-        value={{ allowsWrapping, isStriped, hasStripedColumns, isCompact }}
+        value={{
+          allowsWrapping,
+          isStriped,
+          hasStripedColumns,
+          isCompact,
+          sticky: { first, last, columnCount },
+        }}
       >
         <BodyStatusContext
           value={{

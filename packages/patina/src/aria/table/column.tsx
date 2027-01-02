@@ -26,7 +26,17 @@ export const tableColumnStyles = tv({
   // 3.3.1 a slot named `base` would drop `focusRing`'s base, and with it the shared ring's color.
   extend: focusRing,
   // Positioned, for the resizer at its end edge.
-  base: 'relative px-4 align-middle text-xs font-medium whitespace-nowrap',
+  base: [
+    'relative px-4 align-middle text-xs font-medium whitespace-nowrap',
+    // A sticky heading, which the table marks (`sticky.ts`): opaque, with its group's edge, as a
+    // sticky cell is.
+    'data-sticky:not-data-hovered:bg-neutral data-sticky:sticky data-sticky:z-20',
+    'data-[sticky=end]:scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))] data-[sticky=start]:scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))]',
+    'data-[sticky=end]:**:scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))] data-[sticky=start]:**:scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))]',
+    'data-sticky-edge:after:bg-neutral-foreground/20 data-sticky-edge:after:absolute data-sticky-edge:after:inset-y-0 data-sticky-edge:after:w-px',
+    'data-[sticky-edge=start]:after:end-0 data-[sticky-edge=start]:after:opacity-(--patina-sticky-start-edge,0)',
+    'data-[sticky-edge=end]:after:start-0 data-[sticky-edge=end]:after:opacity-(--patina-sticky-end-edge,0)',
+  ],
   slots: {
     // Cut where the column ends, which a resizable column can be dragged narrower than its text.
     title: 'block truncate',
@@ -51,11 +61,12 @@ export const tableColumnStyles = tv({
  * which turns primary and wider while it is hovered or dragged. It stands half over the next
  * heading, so the pointer finds it on either side of the line, and takes no touch scrolling. The
  * last column's stands inside the table, 2px in from its end, so it adds nothing to the table's
- * width to scroll, and its focus ring ends at the frame's edge.
+ * width to scroll, and its focus ring ends at the frame's edge. So
+ * does one before a sticky heading, which would cover the half that stands over it.
  */
 export const columnResizerStyles = tv({
   extend: focusRing,
-  base: 'before:bg-neutral-foreground absolute inset-y-0 -end-1 z-10 flex w-2 cursor-col-resize touch-none justify-center outline-offset-0 before:my-2.5 before:w-px in-[th:last-child]:end-0.5',
+  base: 'before:bg-neutral-foreground absolute inset-y-0 -end-1 z-10 flex w-2 cursor-col-resize touch-none justify-center outline-offset-0 before:my-2.5 before:w-px in-[th:has(+th[data-sticky])]:end-0.5 in-[th:last-child]:end-0.5',
   variants: {
     isHovered: { true: 'before:bg-primary before:w-0.5' },
     isResizing: { true: 'before:bg-primary before:w-0.5' },
