@@ -198,6 +198,28 @@ export const Thresholds: Story = {
   },
 };
 
+/** The app's own colors, one for each step. */
+export const OwnColors: Story = {
+  args: {
+    hasCellValues: true,
+    colorScale: {
+      thresholds: [20, 80],
+      colors: ['rgb(0, 128, 0)', 'rgb(255, 255, 0)', 'rgb(128, 0, 0)'],
+    },
+  },
+  play: async ({ canvasElement }) => {
+    await drawn(canvasElement);
+    const fills = [...canvasElement.querySelectorAll('[data-cell] rect')].map(
+      (rect) => getComputedStyle(rect).fill,
+    );
+    await expect([...new Set(fills)]).toEqual([
+      'rgb(0, 128, 0)',
+      'rgb(255, 255, 0)',
+      'rgb(128, 0, 0)',
+    ]);
+  },
+};
+
 /** The table has the same rows and columns as the chart. */
 export const TableView: Story = {
   args: { yAxis: { title: 'Weekday' } },

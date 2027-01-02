@@ -19,6 +19,8 @@ export type ColorScale = Readonly<{
   /** The neutral value, where it is between `min` and `max`. */
   midpoint: number | undefined;
   colorOf: (value: number) => string;
+  /** The values between `min` and `max` at which a continuous scale turns to another color. */
+  turns: readonly number[];
   /** The steps, or none for a continuous scale. */
   steps: readonly ColorStep[] | undefined;
 }>;
@@ -28,6 +30,17 @@ const clamp = (value: number, least: number, most: number) =>
 
 const mix = (color: string, percent: number, base: string) =>
   `color-mix(in oklab, ${color} ${String(Math.round(percent * 100) / 100)}%, ${base})`;
+
+/** The color at a share from 0 to 1 of a list of colors that blend into each other. */
+const blendAt = (colors: readonly string[], share: number) => {
+  const place = share * (colors.length - 1);
+  const index = Math.min(Math.floor(place), colors.length - 1);
+  const from = colors[index] ?? '';
+  const to = colors[index + 1];
+  return to === undefined || place === index
+    ? from
+    : mix(to, (place - index) * 100, from);
+};
 
 /**
  * Maps values to colors, mixed in the page from the theme's own, so they follow the theme and the
@@ -41,6 +54,7 @@ export const colorScaleOf = (
     max: givenMax,
     midpoint,
     thresholds,
+    colors: given = [],
     highColor = 'var(--patina-clr-chart-1)',
     lowColor = 'var(--patina-clr-chart-2)',
   }: HeatmapChartColorScale,
@@ -65,14 +79,21 @@ export const colorScaleOf = (
   );
 
   /** The color at a strength from 0 to 1, or from -1 below a midpoint. */
-  const colorAt = (strength: number) =>
-    midpoint === undefined
+  const colorAt = (strength: number) => {
+    if (given.length > 0) {
+      return blendAt(
+        given,
+        midpoint === undefined ? strength : (strength + 1) / 2,
+      );
+    }
+    return midpoint === undefined
       ? mix(highColor, WEAKEST + (100 - WEAKEST) * strength, layerColor)
       : mix(
           strength < 0 ? lowColor : highColor,
           Math.abs(strength) * 100,
           neutral,
         );
+  };
 
   const middle =
     midpoint !== undefined && midpoint > min && midpoint < max
@@ -102,15 +123,25 @@ export const colorScaleOf = (
       // The step around the midpoint is neutral.
       return fromAbove < 0 ? 0 : (fromAbove + 1) / above;
     };
+    /** The app's own colors go by the step alone, whatever the midpoint. */
+    const stepColor = (index: number) => {
+      if (given.length === 0) {
+        return colorAt(strengthOf(index));
+      }
+      return given.length === ends.length
+        ? (given[index] ?? '')
+        : blendAt(given, index / (ends.length - 1));
+    };
     const steps = ends.map((end, index) => ({
       ...end,
-      color: colorAt(strengthOf(index)),
+      color: stepColor(index),
     }));
-    const last = colorAt(strengthOf(ends.length - 1));
+    const last = stepColor(ends.length - 1);
     return {
       min,
       max,
       midpoint: middle,
+      turns: [],
       steps,
       colorOf: (value) =>
         steps.find(({ to }) => to !== undefined && value < to)?.color ?? last,
@@ -124,10 +155,22 @@ export const colorScaleOf = (
     midpoint === undefined
       ? max - min
       : Math.max(Math.abs(max - midpoint), Math.abs(midpoint - min));
+  const turns =
+    given.length > 1
+      ? given.map((_, index) => {
+          const share = index / (given.length - 1);
+          return midpoint === undefined
+            ? min + share * reach
+            : midpoint + (2 * share - 1) * reach;
+        })
+      : middle === undefined
+        ? []
+        : [middle];
   return {
     min,
     max,
     midpoint: middle,
+    turns: turns.filter((value) => value > min && value < max),
     steps: undefined,
     colorOf: (value) => {
       const within = clamp(value, min, max);

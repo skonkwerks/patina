@@ -25,6 +25,11 @@ type ScaleKeyProps = Readonly<{
   styles: HeatmapStyles;
 }>;
 
+const isIn = ({ from, to }: ColorStep, value: number | null | undefined) =>
+  typeof value === 'number' &&
+  (from === undefined || value >= from) &&
+  (to === undefined || value < to);
+
 const ScaleBar = ({
   scale,
   value,
@@ -32,7 +37,7 @@ const ScaleBar = ({
   styles,
 }: Pick<ScaleKeyProps, 'scale' | 'value' | 'format' | 'styles'>) => {
   const { direction } = useLocale();
-  const { min, max, midpoint, colorOf } = scale;
+  const { min, max, midpoint, turns, colorOf } = scale;
   const isRightToLeft = direction === 'rtl';
   const shareOf = (at: number) =>
     max > min ? Math.min(Math.max((at - min) / (max - min), 0), 1) : 1;
@@ -41,7 +46,7 @@ const ScaleBar = ({
     return `${String((isRightToLeft ? 1 - share : share) * 100)}%`;
   };
   const middle = midpoint === undefined ? [] : [midpoint];
-  const stops = [min, ...middle, max].map(
+  const stops = [min, ...turns, max].map(
     (at) => `${colorOf(at)} ${String(shareOf(at) * 100)}%`,
   );
   return (
@@ -125,11 +130,7 @@ export const ScaleKey = ({
             <div key={String(step.from)} className={styles.keyItem()}>
               <span
                 className={styles.keySwatch({
-                  className:
-                    typeof value === 'number' &&
-                    scale.colorOf(value) === step.color
-                      ? 'outline-2'
-                      : undefined,
+                  className: isIn(step, value) ? 'outline-2' : undefined,
                 })}
                 style={{ background: step.color }}
               />

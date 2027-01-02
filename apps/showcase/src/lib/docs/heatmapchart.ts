@@ -37,6 +37,11 @@ export const heatmapChartDoc: ComponentDoc = {
       file: 'thresholds',
     },
     {
+      title: 'Custom colors',
+      text: 'Set `colorScale.colors` to a list of colors from the lowest value to the highest: one for each step with `thresholds`, or blended into each other without them. To change only the default colors, set `highColor`, and `lowColor` for values below a midpoint. Theme variables adapt to light and dark mode. Display the values in the cells when the colors are green and red, which some users cannot distinguish.',
+      file: 'colors',
+    },
+    {
       title: 'Comparing charts',
       text: 'By default, colors extend from the lowest to the highest value of each chart. Set the same `colorScale.min` and `colorScale.max` on charts that are compared, so that a color has the same meaning in each.',
       file: 'compare',

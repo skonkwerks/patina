@@ -342,7 +342,7 @@ const changeTimeZone = (next: TimeZone) => {
 />
 ```
 
-- **Colors.** One color, stronger for higher values; two around `colorScale.midpoint`, such as zero for a change; or a fixed number of steps with `colorScale.thresholds`.
+- **Colors.** One color, stronger for higher values; two around `colorScale.midpoint`, such as zero for a change; or a fixed number of steps with `colorScale.thresholds`. `colorScale.colors` takes a list of your own, one for each step or blended.
 - **Comparing charts.** Give each the same `colorScale.min` and `max`, or the same color means another number in each.
 - **Missing data** is not zero: a cell that is `null` or left out is an outline with a stroke across.
 - **Order.** Rows and columns are in the order of the data, or of each axis' `categories`.

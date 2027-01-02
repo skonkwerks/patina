@@ -44,12 +44,15 @@ export type HeatmapChartColorScale = Readonly<{
    * data.
    */
   min?: number;
-  /** The value with the highest color. Higher values have the same color. It has no effect with
-   * `thresholds`. Defaults to the highest value in the data. */
+  /**
+   * The value with the highest color. Higher values have the same color. It has no effect with
+   * `thresholds`. Defaults to the highest value in the data.
+   */
   max?: number;
   /**
    * The neutral value, such as `0` for a change or a target. Values above and below it have different
-   * colors, whose strength increases with the distance from it. Without it, one color is used.
+   * colors, whose strength increases with the distance from it. Without it, one color
+   * is used, or the list in `colors`.
    */
   midpoint?: number;
   /**
@@ -57,6 +60,14 @@ export type HeatmapChartColorScale = Readonly<{
    * 10 to below 50, and 50 and above. Without it, the color is continuous.
    */
   thresholds?: readonly number[];
+  /**
+   * The CSS colors from the lowest value to the highest, in place of `highColor` and `lowColor`. With
+   * `thresholds`, one for each step, which is one more than there are thresholds. Without them, the
+   * colors blend into each other at equal distances, and a `midpoint` has the middle of the list.
+   * Another number of colors than steps is blended to fit, and steps with a list of colors take no
+   * account of the `midpoint`.
+   */
+  colors?: readonly string[];
   /**
    * The CSS color of high values, such as `var(--patina-clr-chart-6)`. Defaults to the first color of
    * the theme's chart palette.

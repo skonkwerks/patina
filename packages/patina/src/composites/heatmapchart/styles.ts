@@ -18,9 +18,9 @@ export const heatmapChartStyles = tv({
     // A cell without data: an outline with a stroke across, unlike any value's fill.
     missing:
       'fill-none stroke-current stroke-1 opacity-50 forced-colors:stroke-[CanvasText] forced-colors:opacity-100',
-    // The row and the column of the cell pointed at, and the cell.
+    // The row and the column of the cell pointed at, faintly, and the cell.
     marks: 'pointer-events-none absolute inset-0 overflow-visible',
-    band: 'fill-none stroke-current stroke-1',
+    band: 'fill-none stroke-current stroke-1 opacity-50 forced-colors:opacity-100',
     mark: 'fill-none stroke-current stroke-2',
     // A name with its cell pointed at takes the text's full color.
     activeName: '',

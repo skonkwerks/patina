@@ -70,3 +70,45 @@ describe('a scale with thresholds', () => {
     expect(at(0)).toEqual(['chart-1', 100]);
   });
 });
+
+describe('a scale of the colors given', () => {
+  const colors = ['green', 'yellow', 'red'];
+
+  it('blends them from the lowest value to the highest', () => {
+    const { colorOf, turns } = colorScaleOf([0, 100], { colors }, 'surface');
+    expect([0, 50, 100].map((value) => colorOf(value))).toEqual(colors);
+    expect(colorOf(75)).toBe('color-mix(in oklab, red 50%, yellow)');
+    expect(turns).toEqual([50]);
+  });
+
+  it('has the middle of the list at the midpoint', () => {
+    const { colorOf, turns } = colorScaleOf(
+      [-10, 40],
+      { colors, midpoint: 0 },
+      'surface',
+    );
+    expect(colorOf(0)).toBe('yellow');
+    expect(colorOf(40)).toBe('red');
+    expect(colorOf(-10)).toBe('color-mix(in oklab, yellow 75%, green)');
+    expect(turns).toEqual([0]);
+  });
+
+  it('gives each step its own, and blends another number of them', () => {
+    const { steps } = colorScaleOf(
+      [0],
+      { colors, thresholds: [10, 50] },
+      'surface',
+    );
+    expect(steps?.map(({ color }) => color)).toEqual(colors);
+    const more = colorScaleOf(
+      [0],
+      { colors: ['white', 'red'], thresholds: [10, 50] },
+      'surface',
+    );
+    expect(more.steps?.map(({ color }) => color)).toEqual([
+      'white',
+      'color-mix(in oklab, red 50%, white)',
+      'red',
+    ]);
+  });
+});
