@@ -434,6 +434,23 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Pictures side by side',
   },
   {
+    name: 'MaskPainter',
+    parts: ['MaskPainterDialog'],
+    aliases: [
+      'mask editor',
+      'brush',
+      'paint',
+      'draw',
+      'eraser',
+      'inpainting',
+      'region',
+      'redact',
+      'canvas',
+    ],
+    page: '/components/media',
+    section: 'Mask painter',
+  },
+  {
     name: 'SelectionTray',
     aliases: [
       'compare tray',

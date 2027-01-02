@@ -56,6 +56,7 @@ import { linkDoc } from './link.js';
 import { linkButtonDoc } from './linkbutton.js';
 import { listBoxDoc } from './listbox.js';
 import { loadStatusDoc } from './loadstatus.js';
+import { maskPainterDoc } from './maskpainter.js';
 import { mediaStripDoc } from './mediastrip.js';
 import { mediaViewerDoc } from './mediaviewer.js';
 import { menuDoc } from './menu.js';
@@ -143,6 +144,7 @@ export const componentDocs: readonly ComponentDoc[] = [
   carouselDoc,
   mediaViewerDoc,
   zoomablePictureDoc,
+  maskPainterDoc,
   selectionTrayDoc,
   useCollectionDoc,
   paginationDoc,

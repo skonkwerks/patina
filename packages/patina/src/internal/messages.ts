@@ -241,6 +241,37 @@ export type Messages = {
     /** The accessible name of the table pagination: "Table pages". */
     pagesLabel: string;
   };
+  /** `MaskPainter` and `MaskPainterDialog`. */
+  maskPainter: {
+    /** The accessible name of the choice between painting and erasing: "Tool". */
+    toolLabel: string;
+    /** The label of the paint tool: "Paint". */
+    paintLabel: string;
+    /** The label of the erase tool: "Erase". */
+    eraseLabel: string;
+    /** The label of the brush size slider: "Brush size". */
+    brushSizeLabel: string;
+    /** The label of the undo button: "Undo". */
+    undoLabel: string;
+    /** The explanation on the disabled undo button: "There is nothing to undo". */
+    undoReason: string;
+    /** The label of the clear button: "Clear". */
+    clearLabel: string;
+    /** The explanation on the disabled clear and done buttons: "Nothing is painted". */
+    emptyReason: string;
+    /** The description of the painting area for assistive technology, which explains its keys. */
+    keyboardText: string;
+    /** Announced when the painted share changes: "12% of the picture is painted". */
+    paintedText: (percent: string) => string;
+    /** Displayed when the picture cannot be loaded: "The picture could not be loaded". */
+    pictureErrorText: string;
+    /** Displayed when the picture has more pixels than the browser can hold a mask of. */
+    tooLargeText: string;
+    /** Displayed when the earlier mask cannot be loaded. */
+    maskErrorText: string;
+    /** Displayed in the dialog when the mask cannot be created: "The mask could not be created". */
+    saveErrorText: string;
+  };
   /** A `MenuItem`, such as a `CommandPalette`'s command. */
   menu: {
     /**
@@ -661,6 +692,23 @@ export const englishMessages: Messages = {
     hiddenByLaneText: (lane) => `Hidden with ${lane}`,
     pagesLabel: 'Table pages',
   },
+  maskPainter: {
+    toolLabel: 'Tool',
+    paintLabel: 'Paint',
+    eraseLabel: 'Erase',
+    brushSizeLabel: 'Brush size',
+    undoLabel: 'Undo',
+    undoReason: 'There is nothing to undo',
+    clearLabel: 'Clear',
+    emptyReason: 'Nothing is painted',
+    keyboardText:
+      'Press an arrow key to move the brush, Space to apply it, and Shift with an arrow key to draw a line.',
+    paintedText: (percent) => `${percent} of the picture is painted`,
+    pictureErrorText: 'The picture could not be loaded',
+    tooLargeText: 'The picture is too large to paint on in this browser',
+    maskErrorText: 'The earlier mask could not be loaded',
+    saveErrorText: 'The mask could not be created',
+  },
   menu: {
     runningLabel: 'Running',
   },
@@ -846,6 +894,7 @@ export const overrideMessages = (
     given?.collectionPreferences,
   ),
   laneChart: overrideGroup(base.laneChart, given?.laneChart),
+  maskPainter: overrideGroup(base.maskPainter, given?.maskPainter),
   menu: overrideGroup(base.menu, given?.menu),
   pagination: overrideGroup(base.pagination, given?.pagination),
   pieChart: overrideGroup(base.pieChart, given?.pieChart),

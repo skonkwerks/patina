@@ -66,6 +66,7 @@ export * from './composites/gridlistrow/index.js';
 export * from './composites/infobutton/index.js';
 export * from './composites/lanechart/index.js';
 export * from './composites/loadstatus/index.js';
+export * from './composites/maskpainter/index.js';
 export * from './composites/mediaviewer/index.js';
 export * from './composites/multiselect/index.js';
 export * from './composites/pagination/index.js';

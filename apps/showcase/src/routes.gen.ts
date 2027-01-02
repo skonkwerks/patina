@@ -78,6 +78,7 @@ import { Route as ComponentsLinkRouteImport } from './routes/components/link';
 import { Route as ComponentsLinkbuttonRouteImport } from './routes/components/linkbutton';
 import { Route as ComponentsListboxRouteImport } from './routes/components/listbox';
 import { Route as ComponentsLoadstatusRouteImport } from './routes/components/loadstatus';
+import { Route as ComponentsMaskpainterRouteImport } from './routes/components/maskpainter';
 import { Route as ComponentsMediaRouteImport } from './routes/components/media';
 import { Route as ComponentsMediastripRouteImport } from './routes/components/mediastrip';
 import { Route as ComponentsMediaviewerRouteImport } from './routes/components/mediaviewer';
@@ -512,6 +513,11 @@ const ComponentsListboxRoute = ComponentsListboxRouteImport.update({
 const ComponentsLoadstatusRoute = ComponentsLoadstatusRouteImport.update({
   id: '/components/loadstatus',
   path: '/components/loadstatus',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsMaskpainterRoute = ComponentsMaskpainterRouteImport.update({
+  id: '/components/maskpainter',
+  path: '/components/maskpainter',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsMediaRoute = ComponentsMediaRouteImport.update({
@@ -1001,6 +1007,7 @@ export interface FileRoutesByFullPath {
   '/components/linkbutton': typeof ComponentsLinkbuttonRoute;
   '/components/listbox': typeof ComponentsListboxRoute;
   '/components/loadstatus': typeof ComponentsLoadstatusRoute;
+  '/components/maskpainter': typeof ComponentsMaskpainterRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
@@ -1154,6 +1161,7 @@ export interface FileRoutesByTo {
   '/components/linkbutton': typeof ComponentsLinkbuttonRoute;
   '/components/listbox': typeof ComponentsListboxRoute;
   '/components/loadstatus': typeof ComponentsLoadstatusRoute;
+  '/components/maskpainter': typeof ComponentsMaskpainterRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
@@ -1308,6 +1316,7 @@ export interface FileRoutesById {
   '/components/linkbutton': typeof ComponentsLinkbuttonRoute;
   '/components/listbox': typeof ComponentsListboxRoute;
   '/components/loadstatus': typeof ComponentsLoadstatusRoute;
+  '/components/maskpainter': typeof ComponentsMaskpainterRoute;
   '/components/media': typeof ComponentsMediaRoute;
   '/components/mediastrip': typeof ComponentsMediastripRoute;
   '/components/mediaviewer': typeof ComponentsMediaviewerRoute;
@@ -1463,6 +1472,7 @@ export interface FileRouteTypes {
     | '/components/linkbutton'
     | '/components/listbox'
     | '/components/loadstatus'
+    | '/components/maskpainter'
     | '/components/media'
     | '/components/mediastrip'
     | '/components/mediaviewer'
@@ -1616,6 +1626,7 @@ export interface FileRouteTypes {
     | '/components/linkbutton'
     | '/components/listbox'
     | '/components/loadstatus'
+    | '/components/maskpainter'
     | '/components/media'
     | '/components/mediastrip'
     | '/components/mediaviewer'
@@ -1769,6 +1780,7 @@ export interface FileRouteTypes {
     | '/components/linkbutton'
     | '/components/listbox'
     | '/components/loadstatus'
+    | '/components/maskpainter'
     | '/components/media'
     | '/components/mediastrip'
     | '/components/mediaviewer'
@@ -1923,6 +1935,7 @@ export interface RootRouteChildren {
   ComponentsLinkbuttonRoute: typeof ComponentsLinkbuttonRoute;
   ComponentsListboxRoute: typeof ComponentsListboxRoute;
   ComponentsLoadstatusRoute: typeof ComponentsLoadstatusRoute;
+  ComponentsMaskpainterRoute: typeof ComponentsMaskpainterRoute;
   ComponentsMediaRoute: typeof ComponentsMediaRoute;
   ComponentsMediastripRoute: typeof ComponentsMediastripRoute;
   ComponentsMediaviewerRoute: typeof ComponentsMediaviewerRoute;
@@ -2491,6 +2504,13 @@ declare module '@tanstack/react-router' {
       path: '/components/loadstatus';
       fullPath: '/components/loadstatus';
       preLoaderRoute: typeof ComponentsLoadstatusRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/maskpainter': {
+      id: '/components/maskpainter';
+      path: '/components/maskpainter';
+      fullPath: '/components/maskpainter';
+      preLoaderRoute: typeof ComponentsMaskpainterRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/media': {
@@ -3139,6 +3159,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsLinkbuttonRoute: ComponentsLinkbuttonRoute,
   ComponentsListboxRoute: ComponentsListboxRoute,
   ComponentsLoadstatusRoute: ComponentsLoadstatusRoute,
+  ComponentsMaskpainterRoute: ComponentsMaskpainterRoute,
   ComponentsMediaRoute: ComponentsMediaRoute,
   ComponentsMediastripRoute: ComponentsMediastripRoute,
   ComponentsMediaviewerRoute: ComponentsMediaviewerRoute,

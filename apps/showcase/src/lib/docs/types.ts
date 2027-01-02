@@ -25,6 +25,7 @@ export type ComponentSlug =
   | 'carousel'
   | 'mediaviewer'
   | 'zoomablepicture'
+  | 'maskpainter'
   | 'selectiontray'
   | 'usecollection'
   | 'pagination'

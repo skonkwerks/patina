@@ -5,6 +5,7 @@ import ComparePicks from './comparepicks.js';
 import CoverDrop from './coverdrop.js';
 import FileList from './filelist.js';
 import FilesDropZone from './filesdropzone.js';
+import HarborMask from './harbormask.js';
 import InlineViewer from './inlineviewer.js';
 import PictureCarousel from './picturecarousel.js';
 import SideBySide from './sidebyside.js';
@@ -52,6 +53,14 @@ const MediaPage = () => (
       docs='zoomablepicture'
     >
       <SideBySide />
+    </Example>
+    <Example
+      title='Mask painter'
+      description='An area of a picture, painted with a brush'
+      hint='Paint over the picture, then erase, undo or clear. With the keyboard, hold Shift and press the arrow keys.'
+      docs='maskpainter'
+    >
+      <HarborMask />
     </Example>
     <Example
       title='Selection tray'
