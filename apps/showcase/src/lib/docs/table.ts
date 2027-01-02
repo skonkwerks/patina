@@ -32,6 +32,11 @@ export const tableDoc: ComponentDoc = {
       file: 'stickyheader',
     },
     {
+      title: 'Expandable rows',
+      text: '`treeColumn` is the `id` of the column with the control that expands a row. Place the rows under a row after its cells, in a `Collection`. To load rows when their row is expanded, place a disabled `Row` with a `PendingStatus` under it and replace it in `onExpandedChange`, as for East in this example. Selecting a row does not select the rows under it. Sort, filter and paginate the nested rows in the application: `useCollection` does not read them.',
+      file: 'expandable',
+    },
+    {
       title: 'Sorting and selection',
       text: 'The application sorts the rows according to `sortDescriptor`.',
       file: 'sorting',
@@ -48,6 +53,20 @@ export const tableDoc: ComponentDoc = {
     },
   ],
   interactions: [
+    {
+      title: 'Expanding a row',
+      rows: [
+        {
+          input: 'Press the chevron, or `Right` while the row has focus',
+          result: 'Displays the rows under it.',
+        },
+        {
+          input: '`Left` while the row has focus',
+          result:
+            'Hides the rows under it. On a row that is not expanded, moves focus to the row above it in the hierarchy.',
+        },
+      ],
+    },
     {
       title: 'Editing a cell',
       rows: [
@@ -129,7 +148,7 @@ export const tableDoc: ComponentDoc = {
     ],
   },
   inherited:
-    "Other properties, such as `selectionMode`, `sortDescriptor` and `onRowAction`, are passed to React Aria's [Table](https://react-aria.adobe.com/Table), which also documents the keyboard interaction. To filter, sort and paginate in the browser, use `useCollection`.",
+    "Other properties, such as `selectionMode`, `sortDescriptor`, `treeColumn`, `expandedKeys` and `onRowAction`, are passed to React Aria's [Table](https://react-aria.adobe.com/Table), which also documents the keyboard interaction. To filter, sort and paginate in the browser, use `useCollection`.",
   parts: [
     {
       name: 'Column',

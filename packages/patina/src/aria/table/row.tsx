@@ -87,10 +87,16 @@ export const tableRowStyles = tv({
   ],
 });
 
-export type RowProps<T extends object> = Omit<AriaRowProps<T>, 'className'>;
+// `hasChildItems` is left out: React Aria reads it for the chevron, and not for the keyboard or the
+// row's `aria-expanded`. A row whose rows are not loaded yet has a row that says so under it.
+export type RowProps<T extends object> = Omit<
+  AriaRowProps<T>,
+  'className' | 'hasChildItems'
+>;
 
 /**
- * A row of a `Table`. With `selectionMode`, it contains a selection control.
+ * A row of a `Table`. With `selectionMode`, it contains a selection control. In a table with
+ * `treeColumn`, it can contain further rows after its cells.
  */
 export const Row = <T extends object>({
   columns,

@@ -13,6 +13,7 @@ import { focusRing } from '../../internal/focus.js';
 import { type Align, align } from './align.js';
 import { TableLookContext } from './context.js';
 import { stickyPlace } from './sticky.js';
+import { TreeCell } from './treecell.js';
 
 export const tableCellStyles = tv({
   extend: focusRing,
@@ -70,11 +71,13 @@ export type CellProps = Omit<AriaCellProps, 'className'> & {
 export const Cell = ({
   align,
   allowsWrapping,
+  children,
   style,
   colSpan,
   ...rest
 }: CellProps) => {
   const look = use(TableLookContext);
+  const wraps = allowsWrapping ?? look.allowsWrapping;
   const { selectionBehavior } = useTableOptions();
   // The selection column is the first where there is one, and is not counted.
   const firstColumn = selectionBehavior === 'toggle' ? 1 : 0;
@@ -82,6 +85,9 @@ export const Cell = ({
     stickyPlace(look.sticky, columnIndex ?? 0, colSpan);
   return (
     <AriaCell
+      // React Aria reads the text of a cell, which typing a row's name looks for, from children that are
+      // a string; here they are a function.
+      textValue={typeof children === 'string' ? children : undefined}
       {...rest}
       colSpan={colSpan}
       style={composeRenderProps(style, (given, { columnIndex }) => ({
@@ -92,7 +98,7 @@ export const Cell = ({
         return tableCellStyles({
           ...renderProps,
           align,
-          allowsWrapping: allowsWrapping ?? look.allowsWrapping,
+          allowsWrapping: wraps,
           isCompact: look.isCompact,
           isInStripedColumn:
             look.hasStripedColumns &&
@@ -101,6 +107,24 @@ export const Cell = ({
           stickySide: placeOf(renderProps.columnIndex)?.side,
         });
       }}
-    />
+    >
+      {composeRenderProps(
+        children,
+        (content, { isTreeColumn, hasChildItems, isExpanded, isDisabled }) =>
+          isTreeColumn ? (
+            <TreeCell
+              hasChildItems={hasChildItems}
+              isExpanded={isExpanded}
+              isDisabled={isDisabled}
+              allowsWrapping={wraps}
+              isCompact={look.isCompact}
+            >
+              {content}
+            </TreeCell>
+          ) : (
+            content
+          ),
+      )}
+    </AriaCell>
   );
 };
