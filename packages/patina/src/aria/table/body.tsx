@@ -1,6 +1,7 @@
 'use client';
 
 import { isValidElement, use } from 'react';
+import { useIsSSR } from 'react-aria';
 import {
   TableBody as AriaTableBody,
   type TableBodyProps as AriaTableBodyProps,
@@ -12,7 +13,11 @@ import {
   emptyStateStyles,
 } from '../../emptystate/index.js';
 import { PendingStatus } from '../../spinner/index.js';
-import { BodyStatusContext, type TableEmptyState } from './context.js';
+import {
+  BodyStatusContext,
+  type TableEmptyState,
+  TableLookContext,
+} from './context.js';
 import { tableFrameStyles } from './styles.js';
 
 export type TableBodyProps<T extends object> = Omit<
@@ -41,6 +46,14 @@ const drawEmptyState = (emptyState: TableEmptyState) =>
  */
 export const TableBody = <T extends object>(props: TableBodyProps<T>) => {
   const status = use(BodyStatusContext);
+  const { isVirtualized } = use(TableLookContext);
+  // A server has no size to tell which rows are in view, so a virtualized table draws none there. They
+  // are left out rather than given to React Aria, which would still read them all, in a time that
+  // grows with the square of their number.
+  const isOnServer = useIsSSR();
+  if (isVirtualized && isOnServer) {
+    return <AriaTableBody />;
+  }
   return (
     <AriaTableBody
       {...props}
