@@ -10,8 +10,10 @@ export const headerStyles = tv({
   slots: {
     root: 'flex flex-col gap-2',
     row: 'flex flex-wrap items-start justify-between gap-3',
-    // The title yields its width to the actions and wraps; the actions never wrap under it.
-    main: 'min-w-0 flex-1',
+    // The title yields its width to the actions down to its longest word, and the actions go under
+    // it when they do not fit beside that. Its width is what the row is broken by; alone on its
+    // line it still shrinks, so a word longer than the whole header breaks.
+    main: 'w-min min-w-0 flex-auto',
     mediaFrame: 'relative aspect-square',
     media:
       'absolute inset-0 flex items-center justify-center [&>*]:h-full [&>*]:w-full',
@@ -25,8 +27,9 @@ export const headerStyles = tv({
     // in an app laid out for one, where the column is narrow everywhere, it wraps from a tablet's
     // width down, so nothing of it is lost. No hover `title` holds the rest: nothing is available
     // on hover only, out of reach of keyboard and touch.
-    description: 'text-canvas-foreground-muted text-sm',
-    actions: 'flex shrink-0 flex-wrap items-center gap-2',
+    // It asks for 8rem beside the actions, whatever its length, and fills the column.
+    description: 'text-canvas-foreground-muted w-32 min-w-full text-sm',
+    actions: 'flex max-w-full shrink-0 flex-wrap items-center gap-2',
   },
   variants: {
     variant: {
@@ -35,7 +38,7 @@ export const headerStyles = tv({
     },
     hasMedia: {
       true: {
-        main: 'grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-3',
+        main: 'grid grid-cols-[auto_1fr] items-stretch gap-3',
       },
     },
     hasPhoneLayout: {

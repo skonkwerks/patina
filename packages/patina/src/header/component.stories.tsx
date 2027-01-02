@@ -91,6 +91,83 @@ export const WithMedia: Story = {
   },
 };
 
+/** How many lines the first word of a heading is broken over. */
+const linesOfFirstWord = (heading: HTMLElement) => {
+  const text = heading.firstChild;
+  const range = document.createRange();
+  if (text) {
+    range.setStart(text, 0);
+    range.setEnd(text, text.textContent?.split(/[\s-]/)[0]?.length ?? 0);
+  }
+  return new Set([...range.getClientRects()].map(({ top }) => top)).size;
+};
+
+const filters = <div className='h-8 w-[34rem] max-w-full'>Filters</div>;
+
+/**
+ * Actions too wide to stand beside the title's longest word go under it, so no word is broken and
+ * the description keeps the whole width; beside a title they leave room for, they stay. A word
+ * longer than the header itself is broken rather than cut off.
+ */
+export const WideActions: Story = {
+  render: () => (
+    <div className='flex flex-col gap-8'>
+      <section className='w-[37rem]'>
+        <Header
+          title='Shipments'
+          count='(118)'
+          description='Everything on its way to a customer today.'
+          actions={filters}
+        />
+      </section>
+      <section className='w-[37rem]'>
+        <Header title='Returns' media={<IconPhoto />} actions={filters} />
+      </section>
+      <section className='w-[24rem]'>
+        <Header
+          title='Invoices waiting for an approval'
+          description='Sent this month.'
+          actions={<Button>New invoice</Button>}
+        />
+      </section>
+      <section className='w-48'>
+        <Header
+          title='quarterly_report_final_version.xlsx'
+          media={<IconPhoto />}
+          actions={<Button>Open</Button>}
+        />
+      </section>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const parts = (name: RegExp) => {
+      const heading = canvas.getByRole('heading', { name });
+      const header = heading.closest('header');
+      return { heading, header, actions: header?.firstChild?.lastChild };
+    };
+    const isUnder = ({ heading, actions }: ReturnType<typeof parts>) =>
+      actions instanceof HTMLElement &&
+      actions.getBoundingClientRect().top >=
+        heading.getBoundingClientRect().bottom;
+
+    const crowded = parts(/Shipments/);
+    await expect(linesOfFirstWord(crowded.heading)).toBe(1);
+    await expect(isUnder(crowded)).toBe(true);
+    const description = canvas.getByText(/on its way/);
+    await expect(description.scrollWidth).toBe(description.clientWidth);
+
+    const withMedia = parts(/Returns/);
+    await expect(linesOfFirstWord(withMedia.heading)).toBe(1);
+    await expect(isUnder(withMedia)).toBe(true);
+
+    await expect(isUnder(parts(/Invoices/))).toBe(false);
+
+    const { heading, header } = parts(/quarterly/);
+    await expect(linesOfFirstWord(heading)).toBeGreaterThan(1);
+    await expect(header?.scrollWidth).toBe(header?.clientWidth);
+  },
+};
+
 /** A long title wraps beside the actions rather than being cut. */
 export const LongTitle: Story = {
   args: {
