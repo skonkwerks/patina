@@ -23,7 +23,7 @@ export const tableDoc: ComponentDoc = {
     },
     {
       title: 'All features',
-      text: 'Property filters, sorting, pages, multiple selection, resizable columns, row actions and preferences in one table. `useCollection` filters, sorts and paginates the rows. The preferences button changes the page size, line wrapping, striped rows and compact rows. The table scrolls horizontally to the notes and the row actions. Drag the edge of a column header to resize the column; to keep the widths, store the value of `onResizeEnd` and pass it as the `width` of each `Column`.',
+      text: 'Property filters, sorting, pages, multiple selection, resizable columns, row actions and preferences in one table. `useCollection` filters, sorts and paginates the rows. The preferences button changes the page size, line wrapping, striped rows and compact rows. The table scrolls horizontally to the notes and the row actions.',
       file: 'full',
     },
     {
@@ -31,8 +31,35 @@ export const tableDoc: ComponentDoc = {
       text: 'The application sorts the rows according to `sortDescriptor`.',
       file: 'sorting',
     },
+    {
+      title: 'Resizable columns',
+      text: '`onResizeEnd` is called with a `Map` of the widths of all columns by `id`. Store them, and pass them as the `defaultWidth` of each `Column` when the table is next displayed. A resized column has a number of pixels; a column that has not been resized can have a share of the remaining width, such as `1fr`, which this example does not restore.',
+      file: 'resizable',
+    },
   ],
-  interactions: [],
+  interactions: [
+    {
+      title: 'Resizing a column',
+      rows: [
+        {
+          input: 'Drag the line at the end of a column header',
+          result: 'Resizes the column between its `minWidth` and `maxWidth`.',
+        },
+        {
+          input: '`Enter` on the line',
+          result: 'Starts resizing. The arrow keys move focus to the line.',
+        },
+        {
+          input: '`Left` or `Right` while resizing',
+          result: 'Changes the width by 10 pixels.',
+        },
+        {
+          input: '`Enter` or `Escape` while resizing',
+          result: 'Ends resizing and keeps the width.',
+        },
+      ],
+    },
+  ],
   accessibility: [
     '`aria-label` is required.',
     'Set `isRowHeader` on at least one column.',
@@ -74,7 +101,16 @@ export const tableDoc: ComponentDoc = {
     {
       name: 'Column',
       summary: 'A column header.',
-      properties: { main: ['children', 'align'], groups: [] },
+      properties: {
+        main: ['children', 'align'],
+        groups: [
+          {
+            title: 'Width',
+            isOpen: true,
+            names: ['width', 'defaultWidth', 'minWidth', 'maxWidth'],
+          },
+        ],
+      },
     },
     {
       name: 'Cell',

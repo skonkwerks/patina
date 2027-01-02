@@ -90,12 +90,39 @@ const sortMark = (direction: SortDirection | undefined, className: string) => {
 
 export type ColumnProps = Omit<
   AriaColumnProps,
-  'className' | 'children' | 'style'
+  | 'className'
+  | 'children'
+  | 'style'
+  | 'width'
+  | 'defaultWidth'
+  | 'minWidth'
+  | 'maxWidth'
 > & {
   /** The heading of the column. */
   children: string;
   /** The alignment of the heading. Use `end` for numbers. Defaults to `start`. */
   align?: Align;
+  /**
+   * The width, as a number of pixels or a percentage. In a table with `allowsColumnResizing`, it can
+   * also be a share of the remaining width, such as `1fr`, and it is controlled: update it in
+   * `onResize`, or the column does not change size.
+   */
+  width?: AriaColumnProps['width'];
+  /**
+   * The initial width, in the same units as `width`. Users can change it in a table with
+   * `allowsColumnResizing`. To restore stored widths, pass them here.
+   */
+  defaultWidth?: AriaColumnProps['defaultWidth'];
+  /**
+   * The minimum width, as a number of pixels or a percentage. Defaults to `120` in a table with
+   * `allowsColumnResizing`.
+   */
+  minWidth?: AriaColumnProps['minWidth'];
+  /**
+   * The maximum width, as a number of pixels or a percentage. It applies only in a table with
+   * `allowsColumnResizing`.
+   */
+  maxWidth?: AriaColumnProps['maxWidth'];
 };
 
 /**
