@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as SsrRouteImport } from './routes/ssr';
+import { Route as ViteRouteImport } from './routes/vite';
 import { Route as ComponentsIndexRouteImport } from './routes/components/index';
 import { Route as ComponentsActionmenuRouteImport } from './routes/components/actionmenu';
 import { Route as ComponentsActionsRouteImport } from './routes/components/actions';
@@ -32,6 +33,7 @@ import { Route as ComponentsCartesianchartRouteImport } from './routes/component
 import { Route as ComponentsCheckboxRouteImport } from './routes/components/checkbox';
 import { Route as ComponentsChipRouteImport } from './routes/components/chip';
 import { Route as ComponentsChoicesRouteImport } from './routes/components/choices';
+import { Route as ComponentsCodeblockRouteImport } from './routes/components/codeblock';
 import { Route as ComponentsCollectionpreferencesRouteImport } from './routes/components/collectionpreferences';
 import { Route as ComponentsCollectionsRouteImport } from './routes/components/collections';
 import { Route as ComponentsColorareaRouteImport } from './routes/components/colorarea';
@@ -183,6 +185,11 @@ const SsrRoute = SsrRouteImport.update({
   path: '/ssr',
   getParentRoute: () => rootRouteImport,
 } as any);
+const ViteRoute = ViteRouteImport.update({
+  id: '/vite',
+  path: '/vite',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
   id: '/components/',
   path: '/components/',
@@ -288,6 +295,11 @@ const ComponentsChipRoute = ComponentsChipRouteImport.update({
 const ComponentsChoicesRoute = ComponentsChoicesRouteImport.update({
   id: '/components/choices',
   path: '/components/choices',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsCodeblockRoute = ComponentsCodeblockRouteImport.update({
+  id: '/components/codeblock',
+  path: '/components/codeblock',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsCollectionpreferencesRoute =
@@ -1010,6 +1022,7 @@ const TrackerProjectsProjectIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/ssr': typeof SsrRoute;
+  '/vite': typeof ViteRoute;
   '/components/actionmenu': typeof ComponentsActionmenuRoute;
   '/components/actions': typeof ComponentsActionsRoute;
   '/components/alert': typeof ComponentsAlertRoute;
@@ -1030,6 +1043,7 @@ export interface FileRoutesByFullPath {
   '/components/checkbox': typeof ComponentsCheckboxRoute;
   '/components/chip': typeof ComponentsChipRoute;
   '/components/choices': typeof ComponentsChoicesRoute;
+  '/components/codeblock': typeof ComponentsCodeblockRoute;
   '/components/collectionpreferences': typeof ComponentsCollectionpreferencesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colorarea': typeof ComponentsColorareaRoute;
@@ -1175,6 +1189,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/ssr': typeof SsrRoute;
+  '/vite': typeof ViteRoute;
   '/components/actionmenu': typeof ComponentsActionmenuRoute;
   '/components/actions': typeof ComponentsActionsRoute;
   '/components/alert': typeof ComponentsAlertRoute;
@@ -1195,6 +1210,7 @@ export interface FileRoutesByTo {
   '/components/checkbox': typeof ComponentsCheckboxRoute;
   '/components/chip': typeof ComponentsChipRoute;
   '/components/choices': typeof ComponentsChoicesRoute;
+  '/components/codeblock': typeof ComponentsCodeblockRoute;
   '/components/collectionpreferences': typeof ComponentsCollectionpreferencesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colorarea': typeof ComponentsColorareaRoute;
@@ -1341,6 +1357,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/ssr': typeof SsrRoute;
+  '/vite': typeof ViteRoute;
   '/components/actionmenu': typeof ComponentsActionmenuRoute;
   '/components/actions': typeof ComponentsActionsRoute;
   '/components/alert': typeof ComponentsAlertRoute;
@@ -1361,6 +1378,7 @@ export interface FileRoutesById {
   '/components/checkbox': typeof ComponentsCheckboxRoute;
   '/components/chip': typeof ComponentsChipRoute;
   '/components/choices': typeof ComponentsChoicesRoute;
+  '/components/codeblock': typeof ComponentsCodeblockRoute;
   '/components/collectionpreferences': typeof ComponentsCollectionpreferencesRoute;
   '/components/collections': typeof ComponentsCollectionsRoute;
   '/components/colorarea': typeof ComponentsColorareaRoute;
@@ -1508,6 +1526,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ssr'
+    | '/vite'
     | '/components/actionmenu'
     | '/components/actions'
     | '/components/alert'
@@ -1528,6 +1547,7 @@ export interface FileRouteTypes {
     | '/components/checkbox'
     | '/components/chip'
     | '/components/choices'
+    | '/components/codeblock'
     | '/components/collectionpreferences'
     | '/components/collections'
     | '/components/colorarea'
@@ -1673,6 +1693,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ssr'
+    | '/vite'
     | '/components/actionmenu'
     | '/components/actions'
     | '/components/alert'
@@ -1693,6 +1714,7 @@ export interface FileRouteTypes {
     | '/components/checkbox'
     | '/components/chip'
     | '/components/choices'
+    | '/components/codeblock'
     | '/components/collectionpreferences'
     | '/components/collections'
     | '/components/colorarea'
@@ -1838,6 +1860,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ssr'
+    | '/vite'
     | '/components/actionmenu'
     | '/components/actions'
     | '/components/alert'
@@ -1858,6 +1881,7 @@ export interface FileRouteTypes {
     | '/components/checkbox'
     | '/components/chip'
     | '/components/choices'
+    | '/components/codeblock'
     | '/components/collectionpreferences'
     | '/components/collections'
     | '/components/colorarea'
@@ -2004,6 +2028,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   SsrRoute: typeof SsrRoute;
+  ViteRoute: typeof ViteRoute;
   ComponentsActionmenuRoute: typeof ComponentsActionmenuRoute;
   ComponentsActionsRoute: typeof ComponentsActionsRoute;
   ComponentsAlertRoute: typeof ComponentsAlertRoute;
@@ -2024,6 +2049,7 @@ export interface RootRouteChildren {
   ComponentsCheckboxRoute: typeof ComponentsCheckboxRoute;
   ComponentsChipRoute: typeof ComponentsChipRoute;
   ComponentsChoicesRoute: typeof ComponentsChoicesRoute;
+  ComponentsCodeblockRoute: typeof ComponentsCodeblockRoute;
   ComponentsCollectionpreferencesRoute: typeof ComponentsCollectionpreferencesRoute;
   ComponentsCollectionsRoute: typeof ComponentsCollectionsRoute;
   ComponentsColorareaRoute: typeof ComponentsColorareaRoute;
@@ -2183,6 +2209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SsrRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/vite': {
+      id: '/vite';
+      path: '/vite';
+      fullPath: '/vite';
+      preLoaderRoute: typeof ViteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/components/': {
       id: '/components/';
       path: '/components';
@@ -2328,6 +2361,13 @@ declare module '@tanstack/react-router' {
       path: '/components/choices';
       fullPath: '/components/choices';
       preLoaderRoute: typeof ComponentsChoicesRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/codeblock': {
+      id: '/components/codeblock';
+      path: '/components/codeblock';
+      fullPath: '/components/codeblock';
+      preLoaderRoute: typeof ComponentsCodeblockRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/collectionpreferences': {
@@ -3316,6 +3356,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SsrRoute: SsrRoute,
+  ViteRoute: ViteRoute,
   ComponentsActionmenuRoute: ComponentsActionmenuRoute,
   ComponentsActionsRoute: ComponentsActionsRoute,
   ComponentsAlertRoute: ComponentsAlertRoute,
@@ -3336,6 +3377,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsCheckboxRoute: ComponentsCheckboxRoute,
   ComponentsChipRoute: ComponentsChipRoute,
   ComponentsChoicesRoute: ComponentsChoicesRoute,
+  ComponentsCodeblockRoute: ComponentsCodeblockRoute,
   ComponentsCollectionpreferencesRoute: ComponentsCollectionpreferencesRoute,
   ComponentsCollectionsRoute: ComponentsCollectionsRoute,
   ComponentsColorareaRoute: ComponentsColorareaRoute,

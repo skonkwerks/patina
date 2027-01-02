@@ -5,7 +5,7 @@ export const ssrGuide: Guide = {
   slug: 'ssr',
   title: 'Server-side rendering (SSR)',
   summary:
-    'Set up Patina in a Next.js app, and write components whose HTML is the same on the server and in the browser. An app that is rendered only in the browser, such as one built with Vite, needs none of this.',
+    'Set up Patina in a Next.js app, and write components whose HTML is the same on the server and in the browser. An app that is rendered only in the browser needs none of this: use the guide for Vite and single-page apps.',
   sections: [
     {
       title: 'Set up Next.js',

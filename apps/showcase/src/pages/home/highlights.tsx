@@ -1,5 +1,6 @@
 import {
   IconAccessible,
+  IconBolt,
   IconChecklist,
   IconLanguage,
   IconLayoutDashboard,
@@ -46,6 +47,16 @@ const highlights: readonly {
     icon: <IconLayoutDashboard aria-hidden className={icon} />,
     title: 'Whole patterns',
     text: 'An app shell with a sidebar and a side panel, tables with search, pages and preferences, a command palette and a media viewer.',
+  },
+  {
+    id: 'spa',
+    icon: <IconBolt aria-hidden className={icon} />,
+    title: 'Single-page apps',
+    text: 'Works in any React app that is rendered in the browser, with no server. This site is built with Vite and TanStack Router.',
+    link: {
+      href: '/vite',
+      label: 'Set up Vite',
+    },
   },
   {
     id: 'server',

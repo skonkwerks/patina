@@ -30,7 +30,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 - **Your colors.** The components draw only a small set of color tokens (`surface`, `primary`, `error` and their kin) that your theme defines once per mode. Light, dark, or a brand of your own is your choice, and the contrast each token must reach is written down.
 - **One vocabulary.** Every button-like component takes the same `variant`, `tone`, `size` and `radius`, and the controls share one compact scale, made for dashboards and tools: a button is 28, 32 or 36 pixels tall, and a field matches the default 32.
 - **The details handled.** A button that can't be pressed says why (`disabledReason`), a pending one shows a spinner (`isPending`), and every field with its label above it draws the same header: the label, an optional info control beside it, the description, and the error under the control.
-- **Ready for server rendering.** Patina supports SSR, including React Server Components in the Next.js App Router, and its components are tested in a [Next.js app](https://reactpatina.vercel.app/) for hydration errors. [Server rendering](#server-side-rendering-ssr) says what an app does.
+- **For single-page apps and server rendering.** Patina works in apps rendered in the browser, such as those [built with Vite](https://reactpatina.com/vite), and supports SSR, including React Server Components in the Next.js App Router, and its components are tested in a [Next.js app](https://reactpatina.vercel.app/) for hydration errors. [Server rendering](#server-side-rendering-ssr) says what an app does.
 - **Whole patterns, not only parts.** An app shell with a collapsible sidebar and a side panel, tables with search, sorting, pages and preferences, a command palette, a media viewer, and file drop zones.
 - **Light to install.** One entry, which your bundler tree-shakes to what you use. Beyond the peer dependencies your app provides, Patina depends only on `tailwind-variants` (with `tailwind-merge`), Immer, `@internationalized/date` (which React Aria already installs), and, for the charts' math, `d3-scale` and `d3-shape`, which a page without a chart leaves out.
 - **Looks you can extend.** Each component's look is exported as a `tailwind-variants` function (`buttonStyles`, `tableCellStyles`), so you can build on a look without forking the component.
@@ -39,7 +39,7 @@ export const NewProject = ({ onCreate }: { onCreate: () => void }) => (
 ## Components
 
 - **Actions:** `Button`, `IconButton`, `LinkButton`, `Toggle`, `IconToggle`, `ToggleGroup`, `SplitButton`, `ActionMenu`, `Menu`, `Toolbar`, `Link`, `CopyButton` (copies text to the clipboard and shows the result), `FileTrigger`, `FilePicker`.
-- **Text and numbers:** `TextField`, `TextArea`, `TextDropArea`, `PasswordField` (with a toggle that shows the password), `OneTimeCodeField` (a code from a text message or an authenticator app), `NumberField`, `SearchField`, `TokenField`, and `Keyboard` (a key or a shortcut in a text or a menu item).
+- **Text and numbers:** `TextField`, `TextArea`, `TextDropArea`, `PasswordField` (with a toggle that shows the password), `OneTimeCodeField` (a code from a text message or an authenticator app), `NumberField`, `SearchField`, `TokenField`, `CodeBlock` (with your syntax highlighter: `createShikiHighlight` connects Shiki), and `Keyboard` (a key or a shortcut in a text or a menu item).
 - **Selectors:** `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Switch`, `Select`, `ComboBox`, `MultiSelect`, `ListBox`, `TagGroup`, `Slider`, `StarRating`.
 - **Dates and times:** `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`, and `TimeRangePicker` (the range a page's charts and queries cover: relative, such as the last 7 days, absolute between two times, or a choice of both; its value after Cloudscape's `DateRangePicker`, and `timeRangeBounds` to turn it into a chart's `xAxis` `min` and `max`).
 - **Colors:** `ColorPicker`, `ColorArea`, `ColorWheel`, `ColorSlider`, `ColorField`, `ColorSwatch`, `ColorSwatchPicker`, `ColorLabelPicker`.
@@ -63,7 +63,7 @@ npm install @skonkwerks/patina react react-dom react-aria-components react-aria 
 npm install --save-dev tailwindcss-react-aria-components
 ```
 
-Your app builds with Tailwind CSS 4 already set up, through its Vite plugin or its PostCSS plugin. The package ships ES modules with their type definitions, which work under TypeScript's `moduleResolution` `bundler` and `nodenext`.
+Your app builds with Tailwind CSS 4 already set up, through its Vite plugin or its PostCSS plugin. The site has each setup step by step, for [Vite and single-page apps](https://reactpatina.com/vite) and for [Next.js](https://reactpatina.com/ssr). The package ships ES modules with their type definitions, which work under TypeScript's `moduleResolution` `bundler` and `nodenext`.
 
 ## Set up
 

@@ -1,4 +1,5 @@
 import {
+  CodeBlock,
   NumberField,
   OneTimeCodeField,
   PasswordField,
@@ -96,6 +97,19 @@ const TextPage = () => (
       docs='searchfield'
     >
       <Search />
+    </Example>
+    <Example
+      title='Code'
+      description='A file with its name, line numbers and a copy button'
+      docs='codeblock'
+    >
+      <CodeBlock
+        className='w-full max-w-lg'
+        title='install.sh'
+        language='sh'
+        code={'npm install @skonkwerks/patina\nnpm run dev'}
+        hasLineNumbers
+      />
     </Example>
     <Example
       title='Tokens'

@@ -1,6 +1,6 @@
 /** A piece of code in a guide: its language, its text, and the file it belongs in or what it is. */
 export type GuideCode = Readonly<{
-  language: 'css' | 'sh' | 'tsx';
+  language: 'css' | 'html' | 'sh' | 'tsx';
   title: string;
   text: string;
 }>;
@@ -18,7 +18,7 @@ export type GuidePart = Readonly<{
 }>;
 
 /** A guide's address on the site, and its page's file name. */
-export type GuideSlug = 'ssr';
+export type GuideSlug = 'ssr' | 'vite';
 
 /** A page that explains a subject that is not one component's. */
 export type Guide = Readonly<{

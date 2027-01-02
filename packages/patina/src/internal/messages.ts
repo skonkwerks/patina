@@ -173,6 +173,16 @@ export type Messages = {
     /** The number of rows that match the search and the filters. */
     countText: (count: number) => string;
   };
+  /** `CodeBlock`. */
+  codeBlock: {
+    /** The accessible name of a code block without a title or a language: "Code". */
+    label: string;
+    /**
+     * The accessible name of the copy button, with the `aria-label` or the title of the code block
+     * if it has one: "Copy app.tsx".
+     */
+    copyLabel: (name: string | undefined) => string;
+  };
   /** The name and the announcements of a `CopyButton`. */
   copyButton: {
     /** The accessible name of the button: "Copy". */
@@ -712,6 +722,10 @@ export const englishMessages: Messages = {
         ? '1 match'
         : `${new Intl.NumberFormat('en-US').format(count)} matches`,
   },
+  codeBlock: {
+    label: 'Code',
+    copyLabel: (name) => (name === undefined ? 'Copy code' : `Copy ${name}`),
+  },
   copyButton: {
     copyLabel: 'Copy',
     copiedText: 'Copied',
@@ -989,6 +1003,7 @@ export const overrideMessages = (
     base.collectionPreferences,
     given?.collectionPreferences,
   ),
+  codeBlock: overrideGroup(base.codeBlock, given?.codeBlock),
   copyButton: overrideGroup(base.copyButton, given?.copyButton),
   editableCell: overrideGroup(base.editableCell, given?.editableCell),
   heatmapChart: overrideGroup(base.heatmapChart, given?.heatmapChart),

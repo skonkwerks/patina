@@ -39,7 +39,7 @@ const createHighlight = async () => {
     variablePrefix: '--code-',
   });
   const highlighter = await createHighlighter({
-    langs: ['css', 'sh', 'tsx'],
+    langs: ['css', 'html', 'sh', 'tsx'],
     themes: [theme],
   });
   /** `before` is code that sets the scene, such as for a type that stands on its own. */

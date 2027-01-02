@@ -256,7 +256,7 @@ export const llmsText = (
     nameList(catalog.filter((entry) => entry.page === page).flatMap(namesOf));
   return `# React Patina
 
-> Accessible React components for the web, built on React Aria Components and styled with Tailwind CSS 4, from everyday controls to a whole application layout. It supports server-side rendering (SSR), including the Next.js App Router. The npm package is \`@skonkwerks/patina\`.
+> Accessible React components for the web, built on React Aria Components and styled with Tailwind CSS 4, from everyday controls to a whole application layout. It works in single-page apps, such as those built with Vite, and supports server-side rendering (SSR), including the Next.js App Router. The npm package is \`@skonkwerks/patina\`.
 
 Read the guide first to install Patina and set it up. Then, for what you build, read an examples page for working code and a component's reference for its props. Every page of the gallery has its Markdown at its own address with \`.md\` added.
 
@@ -278,6 +278,7 @@ These pages describe the newest source, which can be ahead of the version an app
 
 - [Guide](${SITE}/guide.md): installing, setting up, themes, looks, other languages, dates, a Content Security Policy, a time range for charts and queries, swimlane charts, timeline charts, a dashboard people arrange and its saved layout, a tray of what a person has picked, pictures compared side by side, and the app shell (${namesOn('/tracker')})
 - [Themes](${SITE}/themes.md): choosing a theme, making one, dark mode, and every color token with what it is for
+- [Vite and single-page apps](${SITE}/vite.md): setting up an app rendered in the browser, connecting React Router or TanStack Router, and restoring a stored theme
 - [Server-side rendering (SSR)](${SITE}/ssr.md): setting up a Next.js app, what belongs in a client component, charts in the HTML, and values the server does not have
 - [Hooks and functions](${SITE}/reference/functions.md): \`useCollection\`, \`useSidePanel\`, \`showToast\`, \`timeRangeBounds\` and the rest
 - [Contributing](${RAW}/CONTRIBUTING.md): the naming spec for components, props and color tokens

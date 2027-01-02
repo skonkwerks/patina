@@ -1,8 +1,9 @@
 import { ssrGuide } from './ssr.js';
 import type { Guide, GuideCode } from './types.js';
+import { viteGuide } from './vite.js';
 
 /** Every guide, each on a page of its own. */
-export const guides: readonly Guide[] = [ssrGuide];
+export const guides: readonly Guide[] = [viteGuide, ssrGuide];
 
 /** All the code of a guide, from its top to its end. */
 export const guideCode = (guide: Guide): readonly GuideCode[] =>

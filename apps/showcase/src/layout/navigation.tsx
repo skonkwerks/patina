@@ -1,6 +1,7 @@
 import {
   IconAppWindow,
   IconArrowsSort,
+  IconBolt,
   IconCalendar,
   IconCalendarTime,
   IconChartAreaLine,
@@ -183,6 +184,11 @@ export const Navigation = () => {
           icon={<IconHome aria-hidden />}
           label='Home'
           isTab
+        />
+        <SidebarItem
+          href='/vite'
+          icon={<IconBolt aria-hidden />}
+          label='Vite and SPAs'
         />
         <SidebarItem
           href='/ssr'

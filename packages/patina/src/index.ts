@@ -62,6 +62,7 @@ export * from './composites/appshell/index.js';
 export * from './composites/board/index.js';
 export * from './composites/carousel/index.js';
 export * from './composites/cartesianchart/index.js';
+export * from './composites/codeblock/index.js';
 export * from './composites/collection/index.js';
 export * from './composites/collectionpreferences/index.js';
 export * from './composites/commandpalette/index.js';

@@ -444,6 +444,20 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Search',
   },
   {
+    name: 'CodeBlock',
+    aliases: [
+      'code',
+      'code snippet',
+      'code view',
+      'syntax highlighting',
+      'highlighter',
+      'shiki',
+      'pre',
+    ],
+    page: '/components/text',
+    section: 'Code',
+  },
+  {
     name: 'TokenField',
     parts: ['Token', 'TokenFieldValue'],
     aliases: ['tags input', 'chips input', 'multi value input', 'recipients'],

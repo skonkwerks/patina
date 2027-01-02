@@ -61,6 +61,7 @@ export type ComponentSlug =
   | 'keyboard'
   | 'previewtrigger'
   | 'copybutton'
+  | 'codeblock'
   | 'imagecomparison'
   | 'splitpanes'
   | 'count'

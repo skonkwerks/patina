@@ -16,6 +16,7 @@ import { carouselDoc } from './carousel.js';
 import { cartesianChartDoc } from './cartesianchart.js';
 import { checkboxDoc } from './checkbox.js';
 import { chipDoc } from './chip.js';
+import { codeBlockDoc } from './codeblock.js';
 import { collectionPreferencesDoc } from './collectionpreferences.js';
 import { colorAreaDoc } from './colorarea.js';
 import { colorFieldDoc } from './colorfield.js';
@@ -236,6 +237,7 @@ export const componentDocs: readonly ComponentDoc[] = [
   rangeCalendarDoc,
   formDoc,
   tokenFieldDoc,
+  codeBlockDoc,
   tableDoc,
   gridListDoc,
   gridListTileDoc,

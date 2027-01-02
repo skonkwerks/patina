@@ -16,10 +16,12 @@ const C = () => (
         .
       </p>
       <p>
-        It supports server-side rendering (SSR), including React Server
-        Components in the Next.js App Router, and client-rendered apps such as
-        those built with Vite. The <Link href='/ssr'>SSR guide</Link> has the
-        setup for Next.js. Its components are on a{' '}
+        It works in client-rendered apps, such as single-page apps built with
+        Vite, and supports server-side rendering (SSR), including React Server
+        Components in the Next.js App Router. The{' '}
+        <Link href='/vite'>Vite guide</Link> and the{' '}
+        <Link href='/ssr'>SSR guide</Link> have the setup for each. This site is
+        built with Vite, and the components are on a{' '}
         <Link href='https://reactpatina.vercel.app/'>Next.js test site</Link>{' '}
         too.
       </p>
