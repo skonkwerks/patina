@@ -1,5 +1,16 @@
 # @skonkwerks/patina
 
+## 0.1.9
+
+### Patch Changes
+
+- 34b71e1: `CollectionPreferences` has options for striped columns and for a sticky first and last column, displayed when `preferences` has `hasStripedColumns` or `stickyColumns`. A table scrolled twice in quick succession is no longer moved back by its horizontal scrollbar.
+- 559fa74: The width properties of `Column` (`width`, `defaultWidth`, `minWidth` and `maxWidth`) are documented in its types. Nothing else changes.
+- 229672c: `EditableCell` is a cell of a `Table` whose value users can edit in place. It opens a field over the cell, displays progress while the value is saved, and displays an error when it is not.
+- 7442bff: A `Header`'s title is no longer broken inside a word when its actions are wide. The actions go under the title when they do not fit beside its longest word, or beside a short part of its description. A word longer than the header itself still breaks.
+- 34b71e1: `Table` has `stickyColumns`, such as `{ first: 1, last: 1 }`, which keeps columns at the start and the end visible while the others scroll horizontally. The selection column remains visible with the first columns. When the table is too narrow to display other columns beside them, all columns scroll.
+- d0bf828: `Table` has `hasStripedColumns`, which gives every other column a background. The selection column is not counted, and a hovered or selected row keeps its own background.
+
 ## 0.1.8
 
 ### Patch Changes
