@@ -1,6 +1,6 @@
 {
   "name": "@skonkwerks/patina",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "React Patina: accessible React components for the web, built on React Aria Components and styled with Tailwind CSS, themed by your own color tokens. Supports server-side rendering (SSR) and Next.js.",
   "keywords": [
     "react",

@@ -1,5 +1,23 @@
 # @skonkwerks/patina
 
+## 0.1.10
+
+### Patch Changes
+
+- 9e37725: `Card` is a bordered container for related content, with an optional title, description, badges, image, actions and footer.
+- 9e37725: `CopyButton` copies text to the clipboard, and displays and announces the result. `onCopyError` is called when the browser denies access to the clipboard.
+- cba27df: `Table` has expandable rows: set `treeColumn`, and place rows after the cells of a `Row`. `useCollection` has `nesting`, which filters, sorts and paginates nested rows.
+- 27f0917: Add `HeatmapChart`: a value for each combination of two categories as a grid of colored cells, such as orders by weekday and hour. The color scale is continuous or in steps, with one color, two around a midpoint or a list of your own, and can have fixed ends so that charts can be compared. It has a color legend, a tooltip, keyboard navigation between the cells, values in the cells, a table view, and the states and layout properties of the other charts.
+- ff30a26: Add `ImageComparison`: two pictures of one subject on top of each other, with a divider that displays more of one and less of the other (a before and after slider). It can be horizontal or vertical, with labels on the pictures and a controlled or an initial position.
+- 9e37725: `Keyboard` displays a key or a keyboard shortcut. In a `MenuItem`, it is the accessible description of the item.
+- 9e37725: `PreviewTrigger` opens a `Popover` on hover, keyboard focus or a long press, such as the preview of a link. The preview can contain interactive elements.
+- 7178362: The package's description on npm and its README say that Patina supports server-side rendering (SSR), including the Next.js App Router. The README's Server rendering section describes how to read values stored in the browser and how to display the current time. It also says to write a collection's items, such as a `Table`'s rows, in a client component: React Aria omits some of them from the HTML of a large server component page ([react-spectrum#11224](https://github.com/adobe/react-spectrum/issues/11224)).
+- 9e37725: `Skeleton` is a placeholder with the shape of content that is loading: lines of text, a box or a circle. `SkeletonGroup` contains the placeholders and announces that the content is loading.
+- 5927074: Add `SplitPanes` and `SplitPane`: areas side by side or one above the other, with a divider between each two that users drag, or move with the arrow keys, to resize them. A pane can have an initial, a minimum and a maximum size, in pixels or as a percentage, and can be collapsed. `onResizeEnd` reports the sizes to store.
+- e26bfcf: `Table` has `hasStickyHeader`, which keeps the header row visible while the rows scroll inside the table, and `maxHeight`. The table views of the charts use it.
+- 2653fb8: Selecting a row, moving the focus and sorting are faster in a long `Table`, `GridList` or `Tree`, and use less memory: the styles of each row no longer read the state of the whole collection.
+- 2653fb8: `Table` has `isVirtualized`, which renders only the rows in view, for a table of thousands of rows.
+
 ## 0.1.9
 
 ### Patch Changes
