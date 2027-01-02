@@ -1,5 +1,6 @@
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import OrdersByHour from '../heatmapchart/examples/basic.js';
 import Arranged from './arranged.js';
 import FigureTrends from './figuretrends.js';
 import LeadFigure from './leadfigure.js';
@@ -85,6 +86,14 @@ const DashboardPage = () => (
       docs='sparkline'
     >
       <FigureTrends />
+    </Example>
+    <Example
+      title='Heatmap'
+      docs='heatmapchart'
+      description='Orders for each hour of each weekday, the busiest in the strongest color'
+      hint='Point at a cell for its value, or move between the cells with the arrow keys.'
+    >
+      <OrdersByHour />
     </Example>
     <Example
       title='Pie chart'

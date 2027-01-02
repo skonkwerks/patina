@@ -13,6 +13,8 @@ import type { cartesianChartStyles } from './styles.js';
 type ChartFooterProps = Readonly<{
   /** The legend's items, or none when the chart has no legend to show. */
   legendItems: readonly LegendItem[] | undefined;
+  /** A legend of the chart's own in that one's place, such as a scale of colors. */
+  legend?: ReactNode;
   visible: ReadonlySet<string>;
   onToggle: (key: string, isVisible: boolean) => void;
   onHighlight: (key: string | undefined) => void;
@@ -41,6 +43,7 @@ type ChartFooterProps = Readonly<{
  */
 export const ChartFooter = ({
   legendItems,
+  legend,
   visible,
   onToggle,
   onHighlight,
@@ -56,6 +59,7 @@ export const ChartFooter = ({
   styles,
 }: ChartFooterProps) => (
   <div className={styles.footer()}>
+    {legend}
     {legendItems !== undefined && (
       <Legend
         items={legendItems}

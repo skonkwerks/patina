@@ -230,6 +230,19 @@ export type Messages = {
     /** The explanation on the disabled save button: "Nothing has changed". */
     nothingChangedReason: string;
   };
+  /** The words of `HeatmapChart` alone; it shares the rest with the other charts. */
+  heatmapChart: {
+    /** The `aria-roledescription` of the plot: "heatmap". */
+    roleDescription: string;
+    /** The name of a cell in the tooltip, from its row and column: "Monday, 09:00". */
+    cellText: (row: string, column: string) => string;
+    /** The first color step in the legend, from its upper bound: "< 10". */
+    belowText: (value: string) => string;
+    /** The last color step in the legend, from its lower bound: "≥ 50". */
+    atLeastText: (value: string) => string;
+    /** The heading of the row names in the table view when `yAxis.title` is not set: "Row". */
+    rowColumnLabel: string;
+  };
   /** The labels on the pictures of `ImageComparison`. */
   imageComparison: {
     /** The label on the first picture: "Before". */
@@ -727,6 +740,13 @@ export const englishMessages: Messages = {
     saveLabel: 'Save',
     nothingChangedReason: 'Nothing has changed',
   },
+  heatmapChart: {
+    roleDescription: 'heatmap',
+    cellText: (row, column) => `${row}, ${column}`,
+    belowText: (value) => `< ${value}`,
+    atLeastText: (value) => `≥ ${value}`,
+    rowColumnLabel: 'Row',
+  },
   imageComparison: {
     beforeText: 'Before',
     afterText: 'After',
@@ -955,6 +975,7 @@ export const overrideMessages = (
   ),
   copyButton: overrideGroup(base.copyButton, given?.copyButton),
   editableCell: overrideGroup(base.editableCell, given?.editableCell),
+  heatmapChart: overrideGroup(base.heatmapChart, given?.heatmapChart),
   imageComparison: overrideGroup(base.imageComparison, given?.imageComparison),
   laneChart: overrideGroup(base.laneChart, given?.laneChart),
   maskPainter: overrideGroup(base.maskPainter, given?.maskPainter),

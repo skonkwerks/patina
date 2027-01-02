@@ -45,6 +45,7 @@ import { gridListDoc } from './gridlist.js';
 import { gridListRowDoc } from './gridlistrow.js';
 import { gridListTileDoc } from './gridlisttile.js';
 import { headerDoc } from './header.js';
+import { heatmapChartDoc } from './heatmapchart.js';
 import { heroDoc } from './hero.js';
 import { iconButtonDoc } from './iconbutton.js';
 import { iconMarkDoc } from './iconmark.js';
@@ -139,6 +140,7 @@ export const componentDocs: readonly ComponentDoc[] = [
   scatterChartDoc,
   bubbleChartDoc,
   pieChartDoc,
+  heatmapChartDoc,
   laneChartDoc,
   timelineChartDoc,
   segmentedBarDoc,

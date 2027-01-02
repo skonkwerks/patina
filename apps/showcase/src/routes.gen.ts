@@ -65,6 +65,7 @@ import { Route as ComponentsGridlistRouteImport } from './routes/components/grid
 import { Route as ComponentsGridlistrowRouteImport } from './routes/components/gridlistrow';
 import { Route as ComponentsGridlisttileRouteImport } from './routes/components/gridlisttile';
 import { Route as ComponentsHeaderRouteImport } from './routes/components/header';
+import { Route as ComponentsHeatmapchartRouteImport } from './routes/components/heatmapchart';
 import { Route as ComponentsHeroRouteImport } from './routes/components/hero';
 import { Route as ComponentsHooksRouteImport } from './routes/components/hooks';
 import { Route as ComponentsIconbuttonRouteImport } from './routes/components/iconbutton';
@@ -453,6 +454,11 @@ const ComponentsGridlisttileRoute = ComponentsGridlisttileRouteImport.update({
 const ComponentsHeaderRoute = ComponentsHeaderRouteImport.update({
   id: '/components/header',
   path: '/components/header',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ComponentsHeatmapchartRoute = ComponentsHeatmapchartRouteImport.update({
+  id: '/components/heatmapchart',
+  path: '/components/heatmapchart',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ComponentsHeroRoute = ComponentsHeroRouteImport.update({
@@ -1038,6 +1044,7 @@ export interface FileRoutesByFullPath {
   '/components/gridlistrow': typeof ComponentsGridlistrowRoute;
   '/components/gridlisttile': typeof ComponentsGridlisttileRoute;
   '/components/header': typeof ComponentsHeaderRoute;
+  '/components/heatmapchart': typeof ComponentsHeatmapchartRoute;
   '/components/hero': typeof ComponentsHeroRoute;
   '/components/hooks': typeof ComponentsHooksRoute;
   '/components/iconbutton': typeof ComponentsIconbuttonRoute;
@@ -1199,6 +1206,7 @@ export interface FileRoutesByTo {
   '/components/gridlistrow': typeof ComponentsGridlistrowRoute;
   '/components/gridlisttile': typeof ComponentsGridlisttileRoute;
   '/components/header': typeof ComponentsHeaderRoute;
+  '/components/heatmapchart': typeof ComponentsHeatmapchartRoute;
   '/components/hero': typeof ComponentsHeroRoute;
   '/components/hooks': typeof ComponentsHooksRoute;
   '/components/iconbutton': typeof ComponentsIconbuttonRoute;
@@ -1361,6 +1369,7 @@ export interface FileRoutesById {
   '/components/gridlistrow': typeof ComponentsGridlistrowRoute;
   '/components/gridlisttile': typeof ComponentsGridlisttileRoute;
   '/components/header': typeof ComponentsHeaderRoute;
+  '/components/heatmapchart': typeof ComponentsHeatmapchartRoute;
   '/components/hero': typeof ComponentsHeroRoute;
   '/components/hooks': typeof ComponentsHooksRoute;
   '/components/iconbutton': typeof ComponentsIconbuttonRoute;
@@ -1524,6 +1533,7 @@ export interface FileRouteTypes {
     | '/components/gridlistrow'
     | '/components/gridlisttile'
     | '/components/header'
+    | '/components/heatmapchart'
     | '/components/hero'
     | '/components/hooks'
     | '/components/iconbutton'
@@ -1685,6 +1695,7 @@ export interface FileRouteTypes {
     | '/components/gridlistrow'
     | '/components/gridlisttile'
     | '/components/header'
+    | '/components/heatmapchart'
     | '/components/hero'
     | '/components/hooks'
     | '/components/iconbutton'
@@ -1846,6 +1857,7 @@ export interface FileRouteTypes {
     | '/components/gridlistrow'
     | '/components/gridlisttile'
     | '/components/header'
+    | '/components/heatmapchart'
     | '/components/hero'
     | '/components/hooks'
     | '/components/iconbutton'
@@ -2008,6 +2020,7 @@ export interface RootRouteChildren {
   ComponentsGridlistrowRoute: typeof ComponentsGridlistrowRoute;
   ComponentsGridlisttileRoute: typeof ComponentsGridlisttileRoute;
   ComponentsHeaderRoute: typeof ComponentsHeaderRoute;
+  ComponentsHeatmapchartRoute: typeof ComponentsHeatmapchartRoute;
   ComponentsHeroRoute: typeof ComponentsHeroRoute;
   ComponentsHooksRoute: typeof ComponentsHooksRoute;
   ComponentsIconbuttonRoute: typeof ComponentsIconbuttonRoute;
@@ -2506,6 +2519,13 @@ declare module '@tanstack/react-router' {
       path: '/components/header';
       fullPath: '/components/header';
       preLoaderRoute: typeof ComponentsHeaderRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/components/heatmapchart': {
+      id: '/components/heatmapchart';
+      path: '/components/heatmapchart';
+      fullPath: '/components/heatmapchart';
+      preLoaderRoute: typeof ComponentsHeatmapchartRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/components/hero': {
@@ -3288,6 +3308,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentsGridlistrowRoute: ComponentsGridlistrowRoute,
   ComponentsGridlisttileRoute: ComponentsGridlisttileRoute,
   ComponentsHeaderRoute: ComponentsHeaderRoute,
+  ComponentsHeatmapchartRoute: ComponentsHeatmapchartRoute,
   ComponentsHeroRoute: ComponentsHeroRoute,
   ComponentsHooksRoute: ComponentsHooksRoute,
   ComponentsIconbuttonRoute: ComponentsIconbuttonRoute,

@@ -67,6 +67,7 @@ export * from './composites/copybutton/index.js';
 export * from './composites/dropzone/index.js';
 export * from './composites/filepicker/index.js';
 export * from './composites/gridlistrow/index.js';
+export * from './composites/heatmapchart/index.js';
 export * from './composites/imagecomparison/index.js';
 export * from './composites/infobutton/index.js';
 export * from './composites/lanechart/index.js';

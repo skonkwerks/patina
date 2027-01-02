@@ -13,6 +13,7 @@ export type ComponentSlug =
   | 'scatterchart'
   | 'bubblechart'
   | 'piechart'
+  | 'heatmapchart'
   | 'lanechart'
   | 'timelinechart'
   | 'segmentedbar'

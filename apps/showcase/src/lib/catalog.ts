@@ -842,6 +842,19 @@ export const catalog: readonly CatalogEntry[] = [
     section: 'Line chart',
   },
   {
+    name: 'HeatmapChart',
+    aliases: [
+      'heatmap',
+      'heat map',
+      'matrix chart',
+      'correlation matrix',
+      'activity grid',
+      'chart',
+    ],
+    page: '/components/dashboard',
+    section: 'Heatmap',
+  },
+  {
     name: 'PieChart',
     aliases: [
       'pie chart',
