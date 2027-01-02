@@ -34,16 +34,15 @@ const END_EDGE = '--patina-sticky-end-edge';
 const startInset = (index: number) => `--patina-sticky-start-${String(index)}`;
 const endInset = (index: number) => `--patina-sticky-end-${String(index)}`;
 
-/** Where a cell or a heading sticks: its side, its inset, and whether its group ends with it. */
+/** Where a cell or a heading sticks: its side and its inset. */
 type StickyPlace = Readonly<{
   side: 'start' | 'end';
-  isEdge: boolean;
   style: CSSProperties;
 }>;
 
 /**
  * Where the cell at `index` that spans `span` columns sticks, or null where it scrolls. Its inset is
- * a variable on the scroller, so a column resized beside it moves it without rendering it again.
+ * a variable on the viewport, so a column resized beside it moves it without rendering it again.
  */
 export const stickyPlace = (
   { first, last, columnCount }: StickyLayout,
@@ -53,7 +52,6 @@ export const stickyPlace = (
   if (index + span <= first) {
     return {
       side: 'start',
-      isEdge: index + span === first,
       style: { insetInlineStart: `var(${startInset(index)}, auto)` },
     };
   }
@@ -61,7 +59,6 @@ export const stickyPlace = (
   if (after >= 0 && after + span <= last) {
     return {
       side: 'end',
-      isEdge: after + span === last,
       style: { insetInlineEnd: `var(${endInset(after)}, auto)` },
     };
   }
@@ -87,23 +84,18 @@ const placeHeading = (heading: HTMLElement, place: StickyPlace | null) => {
   heading.style.insetInlineEnd = String(place?.style.insetInlineEnd ?? '');
   if (place === null) {
     delete heading.dataset.sticky;
-    delete heading.dataset.stickyEdge;
-    return;
-  }
-  heading.dataset.sticky = place.side;
-  if (place.isEdge) {
-    heading.dataset.stickyEdge = place.side;
   } else {
-    delete heading.dataset.stickyEdge;
+    heading.dataset.sticky = place.side;
   }
 };
 
 /**
  * Keeps the sticky columns in place until the function it returns is called. It writes where each
- * sticks as variables on the scroller, which the cells' styles read, with the scroller's scroll
- * padding, so a cell the keyboard reaches is brought clear of them.
+ * sticks as variables on the viewport, the scroller's parent, which the cells' and the edges' styles
+ * read, and the scroller's scroll padding, so a cell the keyboard reaches is brought clear of them.
  */
 const watchStickyColumns = (
+  viewport: HTMLElement,
   scroller: HTMLElement,
   head: HTMLTableSectionElement,
   { first, last }: Pick<StickyLayout, 'first' | 'last'>,
@@ -124,11 +116,11 @@ const watchStickyColumns = (
   const drawEdges = () => {
     const scrolled = Math.abs(scroller.scrollLeft);
     const range = scroller.scrollWidth - scroller.clientWidth;
-    scroller.style.setProperty(
+    viewport.style.setProperty(
       START_EDGE,
       String(canStick && scrolled >= 1 ? 1 : 0),
     );
-    scroller.style.setProperty(
+    viewport.style.setProperty(
       END_EDGE,
       String(canStick && scrolled < range - 1 ? 1 : 0),
     );
@@ -158,21 +150,21 @@ const watchStickyColumns = (
     canStick =
       startWidth + endWidth + MIN_SCROLLED_WIDTH <= scroller.clientWidth;
     offsetsOf(atStart).forEach((offset, index) => {
-      scroller.style.setProperty(
+      viewport.style.setProperty(
         startInset(index),
         canStick ? `${String(offset)}px` : 'auto',
       );
     });
     offsetsOf(atEnd).forEach((offset, index) => {
-      scroller.style.setProperty(
+      viewport.style.setProperty(
         endInset(index),
         canStick ? `${String(offset)}px` : 'auto',
       );
     });
     const startPadding = `${String(canStick ? startWidth : 0)}px`;
     const endPadding = `${String(canStick ? endWidth : 0)}px`;
-    scroller.style.setProperty(START_WIDTH, startPadding);
-    scroller.style.setProperty(END_WIDTH, endPadding);
+    viewport.style.setProperty(START_WIDTH, startPadding);
+    viewport.style.setProperty(END_WIDTH, endPadding);
     scroller.style.scrollPaddingInline = `${startPadding} ${endPadding}`;
     const layout = { first, last, columnCount: cells.length };
     cells.forEach((cell, index) => {
@@ -193,7 +185,7 @@ const watchStickyColumns = (
     changes.disconnect();
     scroller.removeEventListener('scroll', drawEdges);
     for (const name of names) {
-      scroller.style.removeProperty(name);
+      viewport.style.removeProperty(name);
     }
     scroller.style.scrollPaddingInline = '';
     for (const heading of headings()) {
@@ -207,11 +199,14 @@ const watchStickyColumns = (
  * the cells at the end are counted from.
  */
 export const useStickyColumns = ({
+  viewport,
   scroller,
   table,
   first,
   last,
 }: Readonly<{
+  /** The element around the scroller, which the edges are drawn in. */
+  viewport: HTMLElement | null;
   scroller: HTMLElement | null;
   table: HTMLTableElement | null;
   first: number;
@@ -221,10 +216,16 @@ export const useStickyColumns = ({
 
   useLayoutEffect(() => {
     const head = table?.tHead;
-    return scroller && head && first + last > 0
-      ? watchStickyColumns(scroller, head, { first, last }, setColumnCount)
+    return viewport && scroller && head && first + last > 0
+      ? watchStickyColumns(
+          viewport,
+          scroller,
+          head,
+          { first, last },
+          setColumnCount,
+        )
       : undefined;
-  }, [scroller, table, first, last]);
+  }, [viewport, scroller, table, first, last]);
 
   return columnCount;
 };

@@ -112,7 +112,7 @@ const OrdersWithEverything = () => {
       <Header
         variant='section'
         title='Orders'
-        description='Select the gear icon for more options.'
+        description='Press the gear icon to change table options.'
         count={`(${String(selectedCount)}/${String(orders.length)})`}
         actions={
           <Button

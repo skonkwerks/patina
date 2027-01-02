@@ -452,10 +452,10 @@ export const EmptyWithContent: Story = {
 
 /** The tools row's boxes: the row, its filter's slot and its pagination's slot. */
 const toolsOf = (table: HTMLElement) => {
-  // The table stands in its scroller, in its frame, in the table's root, whose first child is the
-  // tools row.
-  const row =
-    table.parentElement?.parentElement?.parentElement?.firstElementChild;
+  // The table stands in its scroller, in its viewport, in its frame, in the table's root, whose
+  // first child is the tools row.
+  const frame = table.parentElement?.parentElement?.parentElement;
+  const row = frame?.parentElement?.firstElementChild;
   const [filter, pages] = row ? Array.from(row.children) : [];
   if (!row || !filter || !pages) {
     throw new Error('The table has no tools row with two slots.');

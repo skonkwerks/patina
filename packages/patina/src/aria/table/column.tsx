@@ -28,14 +28,10 @@ export const tableColumnStyles = tv({
   // Positioned, for the resizer at its end edge.
   base: [
     'relative px-4 align-middle text-xs font-medium whitespace-nowrap',
-    // A sticky heading, which the table marks (`sticky.ts`): opaque, with its group's edge, as a
-    // sticky cell is.
+    // A sticky heading, which the table marks (`sticky.ts`): opaque, as a sticky cell is.
     'data-sticky:not-data-hovered:bg-neutral data-sticky:sticky data-sticky:z-20',
     'data-[sticky=end]:scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))] data-[sticky=start]:scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))]',
     'data-[sticky=end]:**:scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))] data-[sticky=start]:**:scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))]',
-    'data-sticky-edge:after:bg-neutral-foreground/20 data-sticky-edge:after:absolute data-sticky-edge:after:inset-y-0 data-sticky-edge:after:w-px',
-    'data-[sticky-edge=start]:after:end-0 data-[sticky-edge=start]:after:opacity-(--patina-sticky-start-edge,0)',
-    'data-[sticky-edge=end]:after:start-0 data-[sticky-edge=end]:after:opacity-(--patina-sticky-end-edge,0)',
   ],
   slots: {
     // Cut where the column ends, which a resizable column can be dragged narrower than its text.

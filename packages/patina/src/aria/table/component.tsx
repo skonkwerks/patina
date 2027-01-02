@@ -50,6 +50,15 @@ export const tableFrameStyles = tv({
     // It keeps its sticky columns' stacking to itself, so they stay under the sticky scrollbar.
     scroller:
       'isolate [scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden',
+    // Around the scroller alone, for the sticky columns' edges, which stand over it and do not scroll.
+    viewport: 'relative',
+    // The edge beside the sticky columns: a faint line and a soft shadow on the columns scrolled
+    // under it, drawn once for the whole height. A browser draws no box shadow on a cell of a table
+    // whose borders collapse. It shows only while something is scrolled under it (`sticky.ts`).
+    startEdge:
+      'border-control-border/40 pointer-events-none absolute inset-y-0 start-(--patina-sticky-start-width,0px) w-3 border-s bg-linear-to-r from-black/12 to-transparent opacity-(--patina-sticky-start-edge,0) rtl:bg-linear-to-l dark:from-black/40',
+    endEdge:
+      'border-control-border/40 pointer-events-none absolute inset-y-0 end-(--patina-sticky-end-width,0px) w-3 border-e bg-linear-to-l from-black/12 to-transparent opacity-(--patina-sticky-end-edge,0) rtl:bg-linear-to-r dark:from-black/40',
     pending: 'text-surface-foreground-muted p-4',
   },
 });
@@ -189,6 +198,7 @@ export const Table = ({
     null,
   );
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
   // One callback ref sets both: `tableRef` for `LoadMoreBar`, which reads the table after a commit,
   // from its cleanup, and needs the element then rather than one a render captured; and the state
   // for the scrollbar. Memoized, so React does not call a new ref with null and then the element on
@@ -204,6 +214,7 @@ export const Table = ({
   const first =
     firstCount > 0 && hasSelectionColumn ? firstCount + 1 : firstCount;
   const columnCount = useStickyColumns({
+    viewport,
     scroller,
     table: tableElement,
     first,
@@ -266,23 +277,27 @@ export const Table = ({
       )}
       {error}
       <div className={frame.frame()}>
-        <ColumnResizingContext value={allowsColumnResizing}>
-          {allowsColumnResizing ? (
-            <ResizableTableContainer
-              ref={setScroller}
-              onResizeStart={onResizeStart}
-              onResize={onResize}
-              onResizeEnd={onResizeEnd}
-              className={frame.scroller()}
-            >
-              {table}
-            </ResizableTableContainer>
-          ) : (
-            <div ref={setScroller} className={frame.scroller()}>
-              {table}
-            </div>
-          )}
-        </ColumnResizingContext>
+        <div ref={setViewport} className={frame.viewport()}>
+          <ColumnResizingContext value={allowsColumnResizing}>
+            {allowsColumnResizing ? (
+              <ResizableTableContainer
+                ref={setScroller}
+                onResizeStart={onResizeStart}
+                onResize={onResize}
+                onResizeEnd={onResizeEnd}
+                className={frame.scroller()}
+              >
+                {table}
+              </ResizableTableContainer>
+            ) : (
+              <div ref={setScroller} className={frame.scroller()}>
+                {table}
+              </div>
+            )}
+          </ColumnResizingContext>
+          {first > 0 && <div aria-hidden className={frame.startEdge()} />}
+          {last > 0 && <div aria-hidden className={frame.endEdge()} />}
+        </div>
         <TableScrollbar scroller={scroller} table={tableElement} />
         {loadMore && <LoadMoreBar loadMore={loadMore} tableRef={tableRef} />}
       </div>

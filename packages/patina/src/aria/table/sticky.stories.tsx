@@ -125,15 +125,23 @@ export const FirstAndLast: Story = {
     const { scroller, rows } = partsOf(canvasElement);
     await expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
     const before = boxOf(rows[1]?.[1]).left;
-    const edgesOf = (cells: Element[] = []) =>
-      [cells[0], cells.at(-1)].map(
-        (cell) => cell && getComputedStyle(cell, '::after').opacity,
-      );
+    // The edges stand after the scroller, each where its sticky columns end.
+    const edges = () => [...(scroller.parentElement?.children ?? [])].slice(1);
+    const opacities = () =>
+      edges().map((edge) => getComputedStyle(edge).opacity);
     // Nothing is scrolled under the first column yet, only under the last.
-    await expect(edgesOf(rows[0])).toEqual(['0', '1']);
+    await expect(opacities()).toEqual(['0', '1']);
     scrollHalfWay(scroller);
-    await waitFor(() => expect(edgesOf(rows[1])).toEqual(['1', '1']));
-    await expect(edgesOf(rows[0])).toEqual(['1', '1']);
+    await waitFor(() => expect(opacities()).toEqual(['1', '1']));
+    const [startEdge, endEdge] = edges();
+    await expect(boxOf(startEdge).left).toBeCloseTo(
+      boxOf(rows[1]?.[0]).right,
+      0,
+    );
+    await expect(boxOf(endEdge).right).toBeCloseTo(
+      boxOf(rows[1]?.at(-1)).left,
+      0,
+    );
     const view = scroller.getBoundingClientRect();
     await expect(rows).toHaveLength(orders.length + 1);
     for (const cells of rows) {

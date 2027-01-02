@@ -124,9 +124,9 @@ const scrollerOf = (table: HTMLElement) => {
 
 const widthOf = (element: Element) => element.getBoundingClientRect().width;
 
-/** The table's sticky sideways scrollbar: the element after its scroller, in its frame. */
+/** The table's sticky sideways scrollbar: the element after its scroller's viewport, in its frame. */
 const scrollbarOf = (table: HTMLElement) => {
-  const bar = scrollerOf(table).nextElementSibling;
+  const bar = scrollerOf(table).parentElement?.nextElementSibling;
   if (!(bar instanceof HTMLElement)) {
     throw new Error('The table has no scrollbar after its scroller.');
   }
@@ -243,9 +243,9 @@ export const ScrollbarStaysInView: Story = {
 
     // At the table's end, the bar settles at the bottom of the frame, inside its 1px border.
     page.scrollTop = page.scrollHeight;
-    const frame = scroller.parentElement;
+    const frame = bar.parentElement;
     if (frame === null) {
-      throw new Error('The scroller stands in no frame.');
+      throw new Error('The scrollbar stands in no frame.');
     }
     await waitFor(() =>
       expect(bar.getBoundingClientRect().bottom).toBeCloseTo(

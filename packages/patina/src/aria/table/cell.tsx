@@ -35,13 +35,6 @@ export const tableCellStyles = tv({
         'scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))] **:scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))]',
       end: 'scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))] **:scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))]',
     },
-    // The edge of the sticky columns, drawn in the cell while others are scrolled under it: a
-    // browser draws no box shadow on a cell of a table whose borders collapse.
-    stickyEdge: {
-      start:
-        'after:bg-surface-border after:absolute after:inset-y-0 after:end-0 after:w-px after:opacity-(--patina-sticky-start-edge,0)',
-      end: 'after:bg-surface-border after:absolute after:inset-y-0 after:start-0 after:w-px after:opacity-(--patina-sticky-end-edge,0)',
-    },
   },
   compoundVariants: [
     {
@@ -95,7 +88,6 @@ export const Cell = ({
         ...placeOf(columnIndex)?.style,
       }))}
       className={(renderProps) => {
-        const place = placeOf(renderProps.columnIndex);
         return tableCellStyles({
           ...renderProps,
           align,
@@ -105,8 +97,7 @@ export const Cell = ({
             look.hasStripedColumns &&
             !renderProps.isSelected &&
             ((renderProps.columnIndex ?? 0) - firstColumn) % 2 === 1,
-          stickySide: place?.side,
-          stickyEdge: place?.isEdge ? place.side : undefined,
+          stickySide: placeOf(renderProps.columnIndex)?.side,
         });
       }}
     />
