@@ -26,6 +26,7 @@ import {
   ToolbarGroup,
 } from '@skonkwerks/patina';
 
+import OrderNumber from '../copybutton/examples/basic.js';
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
 import ChooseFiles from './choosefiles.js';
@@ -201,6 +202,13 @@ const ActionsPage = () => (
         Read the <Link href='/components/forms'>forms examples</Link> next.
       </p>
       <ChooseFiles />
+    </Example>
+    <Example
+      title='Copy button'
+      description='An order number with a button that copies it'
+      docs='copybutton'
+    >
+      <OrderNumber />
     </Example>
   </GalleryPage>
 );

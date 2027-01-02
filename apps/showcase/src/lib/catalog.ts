@@ -100,6 +100,12 @@ export const catalog: readonly CatalogEntry[] = [
     page: '/components/actions',
     section: 'Links and files',
   },
+  {
+    name: 'CopyButton',
+    aliases: ['copy to clipboard', 'clipboard', 'copy link', 'copy code'],
+    page: '/components/actions',
+    section: 'Copy button',
+  },
   // Selectors
   {
     name: 'Checkbox',
@@ -418,6 +424,12 @@ export const catalog: readonly CatalogEntry[] = [
     page: '/components/text',
     section: 'Tokens',
   },
+  {
+    name: 'Keyboard',
+    aliases: ['kbd', 'key', 'shortcut', 'hotkey', 'keyboard shortcut'],
+    page: '/components/text',
+    section: 'Keys',
+  },
   // Media and files
   {
     name: 'MediaViewer',
@@ -600,6 +612,12 @@ export const catalog: readonly CatalogEntry[] = [
     page: '/components/navigation',
     section: 'Command palette',
   },
+  {
+    name: 'Card',
+    aliases: ['panel', 'box', 'container', 'tile', 'paper'],
+    page: '/components/layout',
+    section: 'Card',
+  },
   // Overlays
   {
     name: 'Dialog',
@@ -631,6 +649,12 @@ export const catalog: readonly CatalogEntry[] = [
     aliases: ['pop over', 'flyout', 'popup panel', 'dropdown panel'],
     page: '/components/overlays',
     section: 'Popovers and tooltips',
+  },
+  {
+    name: 'PreviewTrigger',
+    aliases: ['hover card', 'link preview', 'preview card', 'hovercard'],
+    page: '/components/overlays',
+    section: 'Link preview',
   },
   {
     name: 'Tooltip',
@@ -682,6 +706,13 @@ export const catalog: readonly CatalogEntry[] = [
     aliases: ['loading state', 'error state', 'failed', 'retry'],
     page: '/components/status',
     section: 'Empty, reading and failed',
+  },
+  {
+    name: 'Skeleton',
+    parts: ['SkeletonGroup'],
+    aliases: ['placeholder', 'shimmer', 'loading placeholder', 'ghost'],
+    page: '/components/status',
+    section: 'Skeletons',
   },
   {
     name: 'Spinner',

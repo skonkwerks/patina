@@ -11,6 +11,7 @@ import { breadcrumbsDoc } from './breadcrumbs.js';
 import { bubbleChartDoc } from './bubblechart.js';
 import { buttonDoc } from './button.js';
 import { calendarDoc } from './calendar.js';
+import { cardDoc } from './card.js';
 import { carouselDoc } from './carousel.js';
 import { cartesianChartDoc } from './cartesianchart.js';
 import { checkboxDoc } from './checkbox.js';
@@ -26,6 +27,7 @@ import { colorWheelDoc } from './colorwheel.js';
 import { columnChartDoc } from './columnchart.js';
 import { comboBoxDoc } from './combobox.js';
 import { commandPaletteDoc } from './commandpalette.js';
+import { copyButtonDoc } from './copybutton.js';
 import { countDoc } from './count.js';
 import { dateFieldDoc } from './datefield.js';
 import { datePickerDoc } from './datepicker.js';
@@ -50,6 +52,7 @@ import { imageOverlayDoc } from './imageoverlay.js';
 import { infoButtonDoc } from './infobutton.js';
 import { inlineMetadataDoc } from './inlinemetadata.js';
 import { inlineSeparatorDoc } from './inlineseparator.js';
+import { keyboardDoc } from './keyboard.js';
 import { laneChartDoc } from './lanechart.js';
 import { lineChartDoc } from './linechart.js';
 import { linkDoc } from './link.js';
@@ -70,6 +73,7 @@ import { panScrollDoc } from './panscroll.js';
 import { pieChartDoc } from './piechart.js';
 import { pipelineDoc } from './pipeline.js';
 import { popoverDoc } from './popover.js';
+import { previewTriggerDoc } from './previewtrigger.js';
 import { progressBarDoc } from './progressbar.js';
 import { propertyFilterDoc } from './propertyfilter.js';
 import { propertyListDoc } from './propertylist.js';
@@ -84,6 +88,7 @@ import { selectionTrayDoc } from './selectiontray.js';
 import { separatorDoc } from './separator.js';
 import { sidebarDoc } from './sidebar.js';
 import { useSidePanelDoc } from './sidepanel.js';
+import { skeletonDoc } from './skeleton.js';
 import { sliderDoc } from './slider.js';
 import { sparklineDoc } from './sparkline.js';
 import { spinnerDoc } from './spinner.js';
@@ -174,6 +179,11 @@ export const componentDocs: readonly ComponentDoc[] = [
   infoButtonDoc,
   avatarDoc,
   chipDoc,
+  skeletonDoc,
+  cardDoc,
+  keyboardDoc,
+  previewTriggerDoc,
+  copyButtonDoc,
   countDoc,
   propertyListDoc,
   inlineMetadataDoc,

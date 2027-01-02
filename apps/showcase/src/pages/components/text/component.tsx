@@ -8,6 +8,7 @@ import {
 
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import SearchHint from '../keyboard/examples/basic.js';
 import Notes from './notes.js';
 import Search from './search.js';
 import { startingTags } from './tags.js';
@@ -98,6 +99,13 @@ const TextPage = () => (
           {(segment) => <Token>{segment.text}</Token>}
         </TokenField>
       </div>
+    </Example>
+    <Example
+      title='Keys'
+      description='Keyboard shortcuts in a sentence'
+      docs='keyboard'
+    >
+      <SearchHint />
     </Example>
   </GalleryPage>
 );

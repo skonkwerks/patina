@@ -1,5 +1,6 @@
 import { InlineSeparator, Separator } from '@skonkwerks/patina';
 
+import Plans from '../card/examples/footer.js';
 import { ExampleFrame } from '../docs/exampleframe.js';
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
@@ -83,6 +84,14 @@ const LayoutPage = () => (
           Archive
         </p>
       </div>
+    </Example>
+    <Example
+      isOnCanvas
+      title='Card'
+      description='Two plans, with their buttons aligned'
+      docs='card'
+    >
+      <Plans />
     </Example>
   </GalleryPage>
 );

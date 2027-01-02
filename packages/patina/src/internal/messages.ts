@@ -173,6 +173,15 @@ export type Messages = {
     /** The number of rows that match the search and the filters. */
     countText: (count: number) => string;
   };
+  /** The name and the announcements of a `CopyButton`. */
+  copyButton: {
+    /** The accessible name of the button: "Copy". */
+    copyLabel: string;
+    /** The announcement after the text is copied: "Copied". */
+    copiedText: string;
+    /** The announcement when the text cannot be copied: "Could not copy". */
+    failedText: string;
+  };
   /** The buttons and the error of an `EditableCell`. */
   editableCell: {
     /** The label of the button that saves the value: "Save". */
@@ -673,6 +682,11 @@ export const englishMessages: Messages = {
         ? '1 match'
         : `${new Intl.NumberFormat('en-US').format(count)} matches`,
   },
+  copyButton: {
+    copyLabel: 'Copy',
+    copiedText: 'Copied',
+    failedText: 'Could not copy',
+  },
   editableCell: {
     saveLabel: 'Save',
     cancelLabel: 'Cancel',
@@ -928,6 +942,7 @@ export const overrideMessages = (
     base.collectionPreferences,
     given?.collectionPreferences,
   ),
+  copyButton: overrideGroup(base.copyButton, given?.copyButton),
   editableCell: overrideGroup(base.editableCell, given?.editableCell),
   laneChart: overrideGroup(base.laneChart, given?.laneChart),
   maskPainter: overrideGroup(base.maskPainter, given?.maskPainter),

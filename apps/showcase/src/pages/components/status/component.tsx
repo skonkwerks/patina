@@ -19,6 +19,7 @@ import {
 
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import LoadingArticle from '../skeleton/examples/basic.js';
 import DismissableAlert from './dismissablealert.js';
 import DotsGlyph from './dotsglyph.js';
 import FailedRead from './failedread.js';
@@ -200,6 +201,13 @@ const StatusPage = () => (
           <Gauge label='Disk' tone='neutral' valueLabel='Not reported' />
         </div>
       </div>
+    </Example>
+    <Example
+      title='Skeletons'
+      description='The shape of content that is loading'
+      docs='skeleton'
+    >
+      <LoadingArticle />
     </Example>
   </GalleryPage>
 );

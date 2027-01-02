@@ -52,7 +52,8 @@ export const galleryGroups = [
   {
     href: '/components/layout',
     title: 'Layout',
-    description: 'The app shell, pages, heroes, scroll areas and separators',
+    description:
+      'The app shell, pages, heroes, cards, scroll areas and separators',
   },
   {
     href: '/components/navigation',

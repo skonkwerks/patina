@@ -11,6 +11,7 @@ import {
 
 import {
   comboBoxStyles,
+  Keyboard,
   listBoxEmptyStyles,
   listBoxItemStyles,
   Popover,
@@ -35,10 +36,6 @@ const MOST_SHOWN = 8;
  */
 const RESULTS =
   'flex w-max min-w-(--trigger-width) max-w-[min(32rem,calc(100vw-2rem))] flex-col overflow-hidden';
-
-/** The shortcut's keys at the field's end: quieter than its text. */
-const SHORTCUT_KEYS =
-  'border-input-border text-input-placeholder rounded border px-1.5 text-xs';
 
 /**
  * The site's search for a component, opposite every page's trail: a search field whose list, under
@@ -101,9 +98,9 @@ export const HeaderSearch = () => {
             }
           }}
         />
-        <kbd aria-hidden className={SHORTCUT_KEYS}>
+        <Keyboard aria-hidden className='text-input-placeholder'>
           {shortcutText()}
-        </kbd>
+        </Keyboard>
       </Group>
       <Popover placement='bottom end' className={RESULTS}>
         <ListBox

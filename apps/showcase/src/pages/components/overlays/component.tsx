@@ -13,6 +13,7 @@ import {
 
 import { Example } from '../example.js';
 import { GalleryPage } from '../gallerypage.js';
+import OrderOwner from '../previewtrigger/examples/basic.js';
 import DeleteProject from './deleteproject.js';
 import ImportDialog from './importdialog.js';
 import PropertiesDrawer from './propertiesdrawer.js';
@@ -73,6 +74,13 @@ const OverlaysPage = () => (
       <IconButton aria-label='Download' hasTooltip>
         <IconDownload aria-hidden className='size-4' />
       </IconButton>
+    </Example>
+    <Example
+      title='Link preview'
+      description='A name that shows who the person is on hover'
+      docs='previewtrigger'
+    >
+      <OrderOwner />
     </Example>
   </GalleryPage>
 );
