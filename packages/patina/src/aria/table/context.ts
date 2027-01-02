@@ -36,6 +36,8 @@ type TableLook = Readonly<{
   sticky: StickyLayout;
   /** Whether the header row remains visible while the rows scroll. */
   hasStickyHeader: boolean;
+  /** Whether only the rows in view are drawn, as boxes that fill the places React Aria gives them. */
+  isVirtualized: boolean;
 }>;
 
 export const TableLookContext = createContext<TableLook>({
@@ -45,6 +47,7 @@ export const TableLookContext = createContext<TableLook>({
   isCompact: false,
   sticky: { first: 0, last: 0, columnCount: 0 },
   hasStickyHeader: false,
+  isVirtualized: false,
 });
 
 /**

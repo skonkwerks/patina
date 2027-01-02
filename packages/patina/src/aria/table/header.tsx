@@ -16,8 +16,13 @@ import { TableLookContext } from './context.js';
 import { SelectionColumnName } from './selectioncolumnname.js';
 
 export const tableHeaderStyles = tv({
-  base: 'bg-neutral text-neutral-foreground border-surface-border border-b',
+  base: 'bg-neutral text-neutral-foreground',
   variants: {
+    // A virtualized table's header draws its line over its headings, as a sticky header does.
+    isVirtualized: {
+      true: "after:border-surface-border relative h-full after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-10 after:border-t after:content-[''] **:[[role=row]]:h-full",
+      false: 'border-surface-border border-b',
+    },
     // Over the rows, their sticky cells and a focused row's ring. The collapsed border scrolls away with the rows, so the
     // header draws its line itself, with a soft shadow under it while rows are scrolled there. Both
     // are `::after`: in Chromium a `::before` here takes a fixed-layout table's width to nothing.
@@ -47,11 +52,14 @@ export const TableHeader = <T extends object>({
   ...rest
 }: TableHeaderProps<T>) => {
   const { selectionMode, selectionBehavior } = useTableOptions();
-  const { hasStickyHeader } = use(TableLookContext);
+  const { hasStickyHeader, isVirtualized } = use(TableLookContext);
   return (
     <AriaTableHeader
       {...rest}
-      className={tableHeaderStyles({ isSticky: hasStickyHeader })}
+      className={tableHeaderStyles({
+        isSticky: hasStickyHeader,
+        isVirtualized,
+      })}
     >
       {selectionBehavior === 'toggle' && (
         <AriaColumn
@@ -61,7 +69,9 @@ export const TableHeader = <T extends object>({
           minWidth={SELECTION_COLUMN_WIDTH}
           maxWidth={SELECTION_COLUMN_WIDTH}
           style={{ width: SELECTION_COLUMN_WIDTH }}
-          className={(renderProps) => tableColumnStyles(renderProps).base()}
+          className={(renderProps) =>
+            tableColumnStyles({ ...renderProps, isVirtualized }).base()
+          }
         >
           {selectionMode === 'multiple' ? (
             <SelectionCheckbox mark='check' fadesWhenDisabled isOnNeutral />

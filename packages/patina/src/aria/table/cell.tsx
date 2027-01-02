@@ -10,6 +10,7 @@ import {
 import { tv } from 'tailwind-variants';
 
 import { focusRing } from '../../internal/focus.js';
+import { lookOf } from '../../internal/looks.js';
 import { type Align, align } from './align.js';
 import { TableLookContext } from './context.js';
 import { stickyPlace } from './sticky.js';
@@ -26,7 +27,7 @@ export const tableCellStyles = tv({
     // The fill of a striped row. A row the person hovers shows its own fill instead, as a selected
     // row does, whose cells are never given this one.
     isInStripedColumn: {
-      true: 'bg-surface-hover/50 [tr[data-hovered]>&]:bg-transparent',
+      true: 'bg-surface-hover/50 group-data-hovered/row:bg-transparent',
     },
     // A sticky cell is opaque, over the cells scrolled under it: the surface, then its row's fill and
     // its column's, which the row and the striped column give as variables. A negative scroll margin
@@ -36,6 +37,14 @@ export const tableCellStyles = tv({
       start:
         'scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))] **:scroll-ms-[calc(-1*var(--patina-sticky-start-width,0px))]',
       end: 'scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))] **:scroll-me-[calc(-1*var(--patina-sticky-end-width,0px))]',
+    },
+    // The row gives the color of the line above it, none for the first.
+    isVirtualized: {
+      true: 'h-full content-center border-t border-(--patina-row-line)',
+    },
+    // The selected row's bar, which a row that is not virtualized draws on its first cell.
+    hasSelectedBar: {
+      true: "before:bg-primary before:absolute before:start-0 before:-top-px before:bottom-0 before:w-0.5 before:content-[''] forced-colors:before:bg-[Highlight]",
     },
   },
   compoundVariants: [
@@ -48,7 +57,7 @@ export const tableCellStyles = tv({
       stickySide: ['start', 'end'],
       isInStripedColumn: true,
       class:
-        '[--patina-column-fill:color-mix(in_oklab,--theme(--color-surface-hover)_50%,transparent)] [tr[data-hovered]>&]:bg-surface [tr[data-hovered]>&]:[--patina-column-fill:transparent]',
+        '[--patina-column-fill:color-mix(in_oklab,--theme(--color-surface-hover)_50%,transparent)] group-data-hovered/row:bg-surface group-data-hovered/row:[--patina-column-fill:transparent]',
     },
   ],
   defaultVariants: {
@@ -96,10 +105,15 @@ export const Cell = ({
       }))}
       className={(renderProps) => {
         return tableCellStyles({
-          ...renderProps,
+          ...lookOf(renderProps),
           align,
           allowsWrapping: wraps,
           isCompact: look.isCompact,
+          isVirtualized: look.isVirtualized,
+          hasSelectedBar:
+            look.isVirtualized &&
+            renderProps.isSelected &&
+            (renderProps.columnIndex ?? 0) === 0,
           isInStripedColumn:
             look.hasStripedColumns &&
             !renderProps.isSelected &&

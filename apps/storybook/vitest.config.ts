@@ -89,6 +89,9 @@ const COMPONENT_DEPENDENCIES = [
 ];
 
 export default defineConfig({
+  // React Aria's own switch for a virtualized list in a test: without it, it takes every list for one
+  // in a DOM without layout and draws all its rows, and here a browser lays them out.
+  define: { 'process.env.VIRT_ON': JSON.stringify('true') },
   optimizeDeps: { include: COMPONENT_DEPENDENCIES },
   test: {
     projects: [...STORY_THEME_NAMES.map(storyRun), hydrationRun],

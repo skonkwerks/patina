@@ -88,7 +88,10 @@ export const TableScrollbar = ({
     };
     const observer = new ResizeObserver(measure);
     observer.observe(scroller);
-    observer.observe(table);
+    // A virtualized table is its own scroller, and its content is what widens.
+    observer.observe(
+      table === scroller ? (table.firstElementChild ?? table) : table,
+    );
     // Where each was last moved to follow the other. A move reports its own scroll a frame later,
     // and by then the one it followed may have scrolled on: following that report would pull it back.
     let barMovedTo: number | null = null;

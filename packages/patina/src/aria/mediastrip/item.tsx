@@ -8,6 +8,7 @@ import {
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 
+import { lookOf } from '../../internal/looks.js';
 import { PAN_DRAG_HANDLE } from '../../panscroll/index.js';
 import { gridListTileStateStyles } from '../gridlist/index.js';
 import { MediaStripCheckerboardContext } from './backdrop.js';
@@ -101,7 +102,7 @@ export const MediaStripItem = ({
       {...rest}
       textValue={title}
       className={(renderProps) =>
-        mediaStripItemStyles({ ...renderProps, isCompact }).base()
+        mediaStripItemStyles({ ...lookOf(renderProps), isCompact }).base()
       }
     >
       <div className={styles.media()}>{media}</div>

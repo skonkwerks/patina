@@ -21,6 +21,7 @@ import {
   FieldHeader,
   type FieldHeaderProps,
 } from '../../internal/fieldheader.js';
+import { lookOf } from '../../internal/looks.js';
 import { ScrollBars } from '../../scrollbars/bars.js';
 import {
   multiSelectListBoxStyles,
@@ -181,7 +182,9 @@ export const MultiSelect = ({
                 <p className={listBoxEmptyStyles()}>{noMatchesLabel}</p>
               )}
               items={shown}
-              className={(renderProps) => multiSelectListBoxStyles(renderProps)}
+              className={(renderProps) =>
+                multiSelectListBoxStyles(lookOf(renderProps))
+              }
             >
               {(option) => (
                 // The shared option: in a multiple choice, it shows the checkbox `Checkbox` draws.

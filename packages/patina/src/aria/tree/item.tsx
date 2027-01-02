@@ -15,6 +15,7 @@ import {
   type InlineMetadataItem,
 } from '../../inlinemetadata/index.js';
 import { rowStateStyles } from '../../internal/itemstate.js';
+import { lookOf } from '../../internal/looks.js';
 import type { OpenAction } from '../../internal/openaction.js';
 import { SelectionCheckbox } from '../../internal/selectioncheckbox.js';
 import { IconButton } from '../iconbutton/index.js';
@@ -93,7 +94,7 @@ export const TreeItem = ({
   <AriaTreeItem
     {...rest}
     textValue={title}
-    className={(renderProps) => treeItemStyles(renderProps)}
+    className={(renderProps) => treeItemStyles(lookOf(renderProps))}
   >
     <TreeItemContent>
       {({

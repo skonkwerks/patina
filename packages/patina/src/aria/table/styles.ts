@@ -43,13 +43,14 @@ export const tableFrameStyles = tv({
     pending: 'text-surface-foreground-muted p-4',
   },
   variants: {
+    isVirtualized: { true: '', false: '' },
     // The rows scroll under the headings inside the frame, which is as tall as its place or as the
     // given height at most: every box down to the scroller gives way, and the scroller alone scrolls.
     // The browser draws the scrollbars where Patina draws none (`drawn-scrollbars`). In print there is
     // nothing to scroll, so every row is laid out.
     hasStickyHeader: {
       true: {
-        root: 'max-h-(--patina-table-max-height,100%) print:max-h-none',
+        root: 'max-h-(--patina-table-max-height,100%)',
         tools: 'shrink-0',
         frame: 'flex min-h-0 flex-col print:block',
         viewport: 'flex min-h-0 flex-col print:block',
@@ -62,7 +63,25 @@ export const tableFrameStyles = tv({
       },
     },
   },
-  defaultVariants: { hasStickyHeader: false },
+  compoundVariants: [
+    {
+      hasStickyHeader: true,
+      isVirtualized: false,
+      class: { root: 'print:max-h-none' },
+    },
+    // In print, a virtualized table stays as tall as it is on the screen: the rows out of view are
+    // not drawn, and their room would print as blank pages.
+    {
+      hasStickyHeader: true,
+      isVirtualized: true,
+      class: {
+        frame: 'print:flex',
+        viewport: 'print:flex',
+        scroller: 'print:overflow-hidden',
+      },
+    },
+  ],
+  defaultVariants: { hasStickyHeader: false, isVirtualized: false },
 });
 
 /** The table element, which carries the shared focus ring. */

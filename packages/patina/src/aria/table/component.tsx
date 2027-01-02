@@ -4,6 +4,7 @@ import {
   type CSSProperties,
   type ReactNode,
   useCallback,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -12,8 +13,10 @@ import {
   type ResizableTableContainerProps,
   Table as AriaTable,
   type TableProps as AriaTableProps,
+  Virtualizer,
 } from 'react-aria-components';
 
+import { lookOf } from '../../internal/looks.js';
 import { ScrollBars } from '../../scrollbars/bars.js';
 import {
   BodyStatusContext,
@@ -27,6 +30,7 @@ import { TableScrollbar } from './scrollbar.js';
 import { type StickyColumns, useStickyColumns } from './sticky.js';
 import { useStickyHeader } from './stickyheader.js';
 import { tableFrameStyles, tableStyles } from './styles.js';
+import { VirtualTableLayout } from './virtuallayout.js';
 
 export type TableProps = Omit<AriaTableProps, 'className'> & {
   /** The accessible name. */
@@ -84,6 +88,20 @@ export type TableProps = Omit<AriaTableProps, 'className'> & {
         filter?: undefined;
         pagination?: undefined;
       }
+  ) &
+  (
+    | {
+        /**
+         * Whether only the rows in view are rendered, for a table of more than several hundred rows.
+         * Columns without a `width` share the width equally instead of fitting their content. The
+         * search of the browser and printing reach only the rendered rows. Use it with
+         * `hasStickyHeader`, so that the rows scroll inside the table. It cannot be combined with
+         * `loadMore`. Defaults to `false`.
+         */
+        isVirtualized?: boolean;
+        loadMore?: undefined;
+      }
+    | { isVirtualized?: false }
   ) &
   (
     | { isPending?: false; pendingText?: undefined }
@@ -163,6 +181,7 @@ export const Table = ({
   stickyColumns,
   hasStickyHeader = false,
   maxHeight,
+  isVirtualized = false,
   loadMore,
   isPending = false,
   pendingText,
@@ -173,23 +192,30 @@ export const Table = ({
   children,
   ...rest
 }: TableProps) => {
-  const frame = tableFrameStyles({ hasStickyHeader });
+  const frame = tableFrameStyles({ hasStickyHeader, isVirtualized });
   const tableRef = useRef<HTMLTableElement>(null);
   // The table and its scroller as elements, for the scrollbar, which watches them: switching
   // `allowsColumnResizing` replaces both.
   const [tableElement, setTableElement] = useState<HTMLTableElement | null>(
     null,
   );
-  const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
+  const [scroller, setScroller] = useState<HTMLElement | null>(null);
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
   // One callback ref sets both: `tableRef` for `LoadMoreBar`, which reads the table after a commit,
   // from its cleanup, and needs the element then rather than one a render captured; and the state
   // for the scrollbar. Memoized, so React does not call a new ref with null and then the element on
   // every render, setting the state each time.
-  const setTable = useCallback((element: HTMLTableElement | null) => {
-    tableRef.current = element;
-    setTableElement(element);
-  }, []);
+  const setTable = useCallback(
+    (element: HTMLTableElement | null) => {
+      tableRef.current = element;
+      setTableElement(element);
+      // A virtualized table scrolls its rows itself, as React Aria measures the table.
+      if (isVirtualized) {
+        setScroller(element);
+      }
+    },
+    [isVirtualized],
+  );
   const { selectionMode = 'none', selectionBehavior = 'toggle' } = rest;
   const hasSelectionColumn =
     selectionMode !== 'none' && selectionBehavior === 'toggle';
@@ -208,12 +234,25 @@ export const Table = ({
     scroller,
     table: hasStickyHeader ? tableElement : null,
   });
-  const table = (
+  const layoutOptions = useMemo(
+    () => ({
+      estimatedRowHeight: isCompact ? 33 : 45,
+      estimatedHeadingHeight: isCompact ? 28 : 40,
+      first,
+      last,
+    }),
+    [isCompact, first, last],
+  );
+  const ariaTable = (
     <AriaTable
       {...rest}
       ref={setTable}
       className={(renderProps) =>
-        tableStyles({ ...renderProps, allowsColumnResizing })
+        tableStyles({
+          ...lookOf(renderProps),
+          allowsColumnResizing,
+          className: isVirtualized ? frame.scroller() : undefined,
+        })
       }
     >
       <TableLookContext
@@ -224,6 +263,7 @@ export const Table = ({
           isCompact,
           sticky: { first, last, columnCount },
           hasStickyHeader,
+          isVirtualized,
         }}
       >
         <BodyStatusContext
@@ -239,6 +279,15 @@ export const Table = ({
         </BodyStatusContext>
       </TableLookContext>
     </AriaTable>
+  );
+  const table = isVirtualized ? (
+    <Virtualizer layout={VirtualTableLayout} layoutOptions={layoutOptions}>
+      {ariaTable}
+    </Virtualizer>
+  ) : (
+    <div ref={setScroller} className={frame.scroller()}>
+      {ariaTable}
+    </div>
   );
   const hasTools =
     filter !== undefined ||
@@ -278,18 +327,19 @@ export const Table = ({
           <ColumnResizingContext value={allowsColumnResizing}>
             {allowsColumnResizing ? (
               <ResizableTableContainer
-                ref={setScroller}
+                // React Aria watches the width of the scroller it first finds, which is the table
+                // itself while it is virtualized.
+                key={isVirtualized ? 'virtualized' : 'table'}
+                ref={isVirtualized ? undefined : setScroller}
                 onResizeStart={onResizeStart}
                 onResize={onResize}
                 onResizeEnd={onResizeEnd}
-                className={frame.scroller()}
+                className={isVirtualized ? frame.viewport() : frame.scroller()}
               >
-                {table}
+                {isVirtualized ? table : ariaTable}
               </ResizableTableContainer>
             ) : (
-              <div ref={setScroller} className={frame.scroller()}>
-                {table}
-              </div>
+              table
             )}
           </ColumnResizingContext>
           {first > 0 && <div aria-hidden className={frame.startEdge()} />}

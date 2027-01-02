@@ -8,6 +8,7 @@ import {
 import { tv } from 'tailwind-variants';
 
 import { rowStateStyles } from '../../internal/itemstate.js';
+import { lookOf } from '../../internal/looks.js';
 import {
   gridListDropTargetOutline,
   gridListRowDropLine,
@@ -66,7 +67,7 @@ export const GridListItem = ({
       textValue ?? (typeof children === 'string' ? children : undefined)
     }
     className={(renderProps) =>
-      gridListItemStyles({ ...renderProps, className })
+      gridListItemStyles({ ...lookOf(renderProps), className })
     }
   >
     {children}

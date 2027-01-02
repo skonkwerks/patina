@@ -7,6 +7,7 @@ import {
 import { tv } from 'tailwind-variants';
 
 import { focusRing } from '../../internal/focus.js';
+import { lookOf } from '../../internal/looks.js';
 
 /**
  * The tree's frame on a surface. It carries the shared focus ring for when it holds the focus
@@ -39,6 +40,8 @@ export const Tree = <T extends object>({
 }: TreeProps<T>) => (
   <AriaTree
     {...props}
-    className={(renderProps) => treeStyles({ ...renderProps, className })}
+    className={(renderProps) =>
+      treeStyles({ ...lookOf(renderProps), className })
+    }
   />
 );

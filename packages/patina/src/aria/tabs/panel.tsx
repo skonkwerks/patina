@@ -7,6 +7,7 @@ import {
 import { tv } from 'tailwind-variants';
 
 import { focusRing } from '../../internal/focus.js';
+import { lookOf } from '../../internal/looks.js';
 
 /**
  * A tab's content. One kept mounted while another tab is selected (`shouldForceMount`) is hidden
@@ -28,6 +29,6 @@ export type TabPanelProps = Omit<AriaTabPanelProps, 'className'> & {
 export const TabPanel = ({ className, ...props }: TabPanelProps) => (
   <AriaTabPanel
     {...props}
-    className={(state) => tabPanelStyles({ ...state, className })}
+    className={(state) => tabPanelStyles({ ...lookOf(state), className })}
   />
 );

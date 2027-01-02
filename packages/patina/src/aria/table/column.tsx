@@ -18,8 +18,8 @@ import { focusRing } from '../../internal/focus.js';
 import { type Align, align } from './align.js';
 import { ColumnResizingContext, TableLookContext } from './context.js';
 
-/** The narrowest a column of a resizable table gets unless it says otherwise: Cloudscape's 120px. */
-const RESIZABLE_MIN_WIDTH = 120;
+/** The narrowest a column of a resizable or virtualized table gets unless it says otherwise. */
+const LAYOUT_MIN_WIDTH = 120;
 
 export const tableColumnStyles = tv({
   // The heading's classes are the top-level `base`, beside the `title` slot: in tailwind-variants
@@ -50,6 +50,8 @@ export const tableColumnStyles = tv({
     isHovered: { true: 'bg-neutral-hover' },
     // The headings stand as close together as the rows.
     isCompact: { false: 'py-3', true: 'py-1.5' },
+    // It fills the place React Aria gives it, which cuts what stands outside.
+    isVirtualized: { true: 'h-full content-center' },
   },
   defaultVariants: { align: 'start', isCompact: false },
 });
@@ -64,7 +66,7 @@ export const tableColumnStyles = tv({
  */
 export const columnResizerStyles = tv({
   extend: focusRing,
-  base: 'before:bg-neutral-foreground absolute inset-y-0 -end-1 z-10 flex w-2 cursor-col-resize touch-none justify-center outline-offset-0 before:my-2.5 before:w-px in-[th:has(+th[data-sticky])]:end-0.5 in-[th:last-child]:end-0.5',
+  base: 'before:bg-neutral-foreground absolute inset-y-0 -end-1 z-10 flex w-2 cursor-col-resize touch-none justify-center outline-offset-0 before:my-2.5 before:w-px in-[div[role=columnheader]]:end-0.5 in-[th:has(+th[data-sticky])]:end-0.5 in-[th:last-child]:end-0.5',
   variants: {
     isHovered: { true: 'before:bg-primary before:w-0.5' },
     isResizing: { true: 'before:bg-primary before:w-0.5' },
@@ -112,9 +114,10 @@ export type ColumnProps = Omit<
   /** The alignment of the heading. Use `end` for numbers. Defaults to `start`. */
   align?: Align;
   /**
-   * The width, as a number of pixels or a percentage. In a table with `allowsColumnResizing`, it can
-   * also be a share of the remaining width, such as `1fr`, and it is controlled: update it in
-   * `onResize`, or the column does not change size.
+   * The width, as a number of pixels or a percentage. In a table with `allowsColumnResizing` or
+   * `isVirtualized`, it can also be a share of the remaining width, such as `1fr`. With
+   * `allowsColumnResizing`, it is controlled: update it in `onResize`, or the column does not change
+   * size.
    */
   width?: AriaColumnProps['width'];
   /**
@@ -124,12 +127,12 @@ export type ColumnProps = Omit<
   defaultWidth?: AriaColumnProps['defaultWidth'];
   /**
    * The minimum width, as a number of pixels or a percentage. Defaults to `120` in a table with
-   * `allowsColumnResizing`.
+   * `allowsColumnResizing` or `isVirtualized`.
    */
   minWidth?: AriaColumnProps['minWidth'];
   /**
    * The maximum width, as a number of pixels or a percentage. It applies only in a table with
-   * `allowsColumnResizing`.
+   * `allowsColumnResizing` or `isVirtualized`.
    */
   maxWidth?: AriaColumnProps['maxWidth'];
 };
@@ -148,7 +151,9 @@ export const Column = ({
   ...rest
 }: ColumnProps) => {
   const isResizable = use(ColumnResizingContext);
-  const { isCompact } = use(TableLookContext);
+  const { isCompact, isVirtualized } = use(TableLookContext);
+  // React Aria lays out the columns of these tables, and the browser those of any other.
+  const hasLayout = isResizable || isVirtualized;
   const styles = tableColumnStyles({ align });
   return (
     <AriaColumn
@@ -159,13 +164,13 @@ export const Column = ({
       textValue={rest.textValue ?? children}
       width={width}
       defaultWidth={defaultWidth}
-      minWidth={isResizable ? (minWidth ?? RESIZABLE_MIN_WIDTH) : minWidth}
+      minWidth={hasLayout ? (minWidth ?? LAYOUT_MIN_WIDTH) : minWidth}
       maxWidth={maxWidth}
-      // React Aria sizes a column only in a resizable table, so any other table gives the sizes to
+      // React Aria sizes a column only in a resizable or virtualized table, so any other table gives the sizes to
       // the heading as CSS, which sizes the whole column. Not `maxWidth`: a browser widens a column
       // to its content whatever its heading's `max-width` says.
       style={
-        isResizable
+        hasLayout
           ? undefined
           : {
               width: cssSize(width ?? defaultWidth),
@@ -173,7 +178,12 @@ export const Column = ({
             }
       }
       className={(renderProps) =>
-        tableColumnStyles({ ...renderProps, align, isCompact }).base()
+        tableColumnStyles({
+          ...renderProps,
+          align,
+          isCompact,
+          isVirtualized,
+        }).base()
       }
     >
       {({ allowsSorting, sortDirection }) => (

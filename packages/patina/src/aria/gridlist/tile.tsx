@@ -7,6 +7,7 @@ import {
 } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 
+import { lookOf } from '../../internal/looks.js';
 import { gridListTileStateStyles } from './tilestyles.js';
 
 export const gridListTileStyles = tv({
@@ -37,7 +38,7 @@ export const GridListTile = ({
   <AriaGridListItem
     {...rest}
     className={(renderProps) =>
-      gridListTileStyles({ ...renderProps, className })
+      gridListTileStyles({ ...lookOf(renderProps), className })
     }
   >
     {children}

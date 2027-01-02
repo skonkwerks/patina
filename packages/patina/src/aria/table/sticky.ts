@@ -25,7 +25,7 @@ export type StickyLayout = Readonly<{
  * The narrowest the scrolled part of the table gets beside its sticky columns, in pixels. Where
  * there is less, no column sticks, since the others could hardly be read: every column scrolls.
  */
-const MIN_SCROLLED_WIDTH = 148;
+export const MIN_SCROLLED_WIDTH = 148;
 
 const START_WIDTH = '--patina-sticky-start-width';
 const END_WIDTH = '--patina-sticky-end-width';
@@ -78,6 +78,10 @@ const offsetsOf = (widths: readonly number[]) => {
 const sum = (widths: readonly number[]) =>
   widths.reduce((total, width) => total + width, 0);
 
+/** The box of a table's headings. A virtualized table is drawn without table elements. */
+export const headOf = (table: HTMLElement | null) =>
+  table?.querySelector<HTMLElement>('[role="rowgroup"]') ?? null;
+
 /** Sticks a heading in its place. React renders a heading without its index, so it is set here. */
 const placeHeading = (heading: HTMLElement, place: StickyPlace | null) => {
   heading.style.insetInlineStart = String(place?.style.insetInlineStart ?? '');
@@ -97,7 +101,7 @@ const placeHeading = (heading: HTMLElement, place: StickyPlace | null) => {
 const watchStickyColumns = (
   viewport: HTMLElement,
   scroller: HTMLElement,
-  head: HTMLTableSectionElement,
+  head: HTMLElement,
   { first, last }: Pick<StickyLayout, 'first' | 'last'>,
   onColumnCount: (columnCount: number) => void,
 ) => {
@@ -109,7 +113,9 @@ const watchStickyColumns = (
     ...Array.from({ length: first }, (_, index) => startInset(index)),
     ...Array.from({ length: last }, (_, index) => endInset(index)),
   ];
-  const headings = () => [...(head.rows[0]?.cells ?? [])];
+  const headings = () => [
+    ...head.querySelectorAll<HTMLElement>('[role="columnheader"]'),
+  ];
   let canStick = false;
 
   // A group's edge is drawn only while columns are scrolled under it.
@@ -215,7 +221,7 @@ export const useStickyColumns = ({
   const [columnCount, setColumnCount] = useState(0);
 
   useLayoutEffect(() => {
-    const head = table?.tHead;
+    const head = headOf(table);
     return viewport && scroller && head && first + last > 0
       ? watchStickyColumns(
           viewport,

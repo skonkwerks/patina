@@ -37,6 +37,11 @@ export const tableDoc: ComponentDoc = {
       file: 'expandable',
     },
     {
+      title: 'Virtualized rows',
+      text: '`isVirtualized` renders only the rows in view, for a table of more than several hundred rows. This table has 10,000. Use it with `hasStickyHeader`. Columns are 120 pixels wide at least and share the remaining width equally, unless `width` gives a number of pixels or a share such as `2fr`. The search of the browser and printing reach only the rendered rows, and the server renders none: provide a search field, such as `TextFilter`. `loadMore` is not supported.',
+      file: 'virtualized',
+    },
+    {
       title: 'Sorting and selection',
       text: 'The application sorts the rows according to `sortDescriptor`.',
       file: 'sorting',
@@ -137,6 +142,7 @@ export const tableDoc: ComponentDoc = {
           'stickyColumns',
           'hasStickyHeader',
           'maxHeight',
+          'isVirtualized',
           'isCompact',
           'allowsWrapping',
           'allowsColumnResizing',

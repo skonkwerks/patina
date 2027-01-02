@@ -10,9 +10,11 @@ import {
 import { tv } from 'tailwind-variants';
 
 import { itemStateStyles } from '../../internal/itemstate.js';
+import { lookOf } from '../../internal/looks.js';
 import { SelectionCheckbox } from '../../internal/selectioncheckbox.js';
 import { Cell } from './cell.js';
 import { TableLookContext } from './context.js';
+import { isEvenRow, isFirstRow } from './rowplace.js';
 
 export const tableRowStyles = tv({
   // The shared item states (`internal/itemstate.ts`): the focus ring inside the row, the hover and
@@ -23,9 +25,17 @@ export const tableRowStyles = tv({
   // React Aria sizes to fill its scroller, would come out a pixel wider and scroll.
   extend: itemStateStyles,
   // The line is drawn above each row but the first, and not below each but the last.
-  base: 'border-surface-border border-t first:border-t-0',
+  base: 'group/row',
   variants: {
     isStriped: { true: '', false: '' },
+    // A virtualized row stands alone in its place, so what depends on the rows beside it is given: the
+    // line above it, which its cells draw, and whether it is every other row.
+    isVirtualized: {
+      true: '[--patina-row-line:--theme(--color-surface-border)] relative h-full',
+      false: 'border-surface-border border-t first:border-t-0',
+    },
+    isFirst: { true: '[--patina-row-line:transparent]' },
+    isEven: { true: '', false: '' },
     hasStickyColumns: { true: '[--patina-row-fill:transparent]', false: '' },
   },
   compoundVariants: [
@@ -33,12 +43,21 @@ export const tableRowStyles = tv({
     // are easier to follow across. A row the person hovers or has selected shows that instead.
     {
       isStriped: true,
+      isVirtualized: false,
       isHovered: false,
       isSelected: false,
       class: 'even:bg-surface-hover/50',
     },
     {
+      isStriped: true,
+      isEven: true,
+      isHovered: false,
+      isSelected: false,
+      class: 'bg-surface-hover/50',
+    },
+    {
       isSelected: true,
+      isVirtualized: false,
       class:
         '[&>:first-child]:before:bg-primary [&>:first-child]:before:absolute [&>:first-child]:before:inset-y-0 [&>:first-child]:before:start-0 [&>:first-child]:before:w-0.5 forced-colors:[&>:first-child]:before:bg-[Highlight]',
     },
@@ -59,10 +78,20 @@ export const tableRowStyles = tv({
     {
       hasStickyColumns: true,
       isStriped: true,
+      isVirtualized: false,
       isHovered: false,
       isSelected: false,
       class:
         'even:[--patina-row-fill:color-mix(in_oklab,--theme(--color-surface-hover)_50%,transparent)]',
+    },
+    {
+      hasStickyColumns: true,
+      isStriped: true,
+      isEven: true,
+      isHovered: false,
+      isSelected: false,
+      class:
+        '[--patina-row-fill:color-mix(in_oklab,--theme(--color-surface-hover)_50%,transparent)]',
     },
     {
       hasStickyColumns: true,
@@ -85,6 +114,7 @@ export const tableRowStyles = tv({
         '[--patina-row-fill:color-mix(in_oklab,--theme(--color-primary)_12%,transparent)]',
     },
   ],
+  defaultVariants: { isVirtualized: false },
 });
 
 // `hasChildItems` is left out: React Aria reads it for the chevron, and not for the keyboard or the
@@ -104,14 +134,17 @@ export const Row = <T extends object>({
   ...rest
 }: RowProps<T>) => {
   const { selectionMode, selectionBehavior } = useTableOptions();
-  const { isStriped, sticky } = use(TableLookContext);
+  const { isStriped, isVirtualized, sticky } = use(TableLookContext);
   return (
     <AriaRow
       {...rest}
       className={(renderProps) =>
         tableRowStyles({
-          ...renderProps,
+          ...lookOf(renderProps),
           isStriped,
+          isVirtualized,
+          isFirst: isVirtualized && isFirstRow(renderProps),
+          isEven: isVirtualized && isStriped && isEvenRow(renderProps),
           hasStickyColumns: sticky.first + sticky.last > 0,
         })
       }

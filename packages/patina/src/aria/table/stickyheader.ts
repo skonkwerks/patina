@@ -2,6 +2,8 @@
 
 import { useLayoutEffect } from 'react';
 
+import { headOf } from './sticky.js';
+
 const HEADER_HEIGHT = '--patina-sticky-header-height';
 const HEADER_EDGE = '--patina-sticky-header-edge';
 const SCROLLBAR_WIDTH = '--patina-table-scrollbar-width';
@@ -18,7 +20,7 @@ const SCROLLBAR_HEIGHT = '--patina-table-scrollbar-height';
 const watchStickyHeader = (
   viewport: HTMLElement,
   scroller: HTMLElement,
-  head: HTMLTableSectionElement,
+  head: HTMLElement,
 ) => {
   const measure = () => {
     const height = `${String(head.getBoundingClientRect().height)}px`;
@@ -69,7 +71,7 @@ export const useStickyHeader = ({
   table: HTMLTableElement | null;
 }>) => {
   useLayoutEffect(() => {
-    const head = table?.tHead;
+    const head = headOf(table);
     return viewport && scroller && head
       ? watchStickyHeader(viewport, scroller, head)
       : undefined;
